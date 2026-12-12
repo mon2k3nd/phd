@@ -58,9 +58,9 @@ interface PresetOption {
 }
 
 const PRESET_OPTIONS: PresetOption[] = [
-  { id: "9:16", label: "9:16 (iPhone)", width: 720, height: 1280 },
-  { id: "16:10", label: "16:10 (iPad)", width: 1280, height: 800 },
-  { id: "16:9", label: "16:9 (PC)", width: 1600, height: 900 },
+  { id: "9:16", label: "9:16 (Điện thoại)", width: 720, height: 1280 },
+  { id: "16:10", label: "16:10 (Máy tính bảng)", width: 1280, height: 800 },
+  { id: "16:9", label: "16:9 (Máy tính để bàn)", width: 1600, height: 900 },
   { id: "1:1", label: "1:1 (Icon)", width: 512, height: 512 },
   { id: "3:2", label: "3:2 (Hero)", width: 1200, height: 800 },
   { id: "free", label: "Tự do", width: 1200, height: 900 },

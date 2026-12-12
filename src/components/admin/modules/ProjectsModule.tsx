@@ -491,7 +491,7 @@ function ProjectEditorCard({
       return;
     }
 
-    // Single screenshot: open interactive ImageCropModal immediately
+    // Single screenshot: open interactive ImageCropModal locked to the selected device ratio
     if (files.length === 1) {
       const bandSpec = BAND_CROP_PRESET[project.band];
       setCropState({
@@ -500,6 +500,7 @@ function ProjectEditorCard({
           fileName: files[0].name,
           title: `Căn & Cắt ảnh màn hình (${deviceMeta.title})`,
           defaultPreset: bandSpec.preset,
+          lockPreset: true,
           outputWidth: bandSpec.width,
           outputHeight: bandSpec.height,
         },
@@ -510,25 +511,32 @@ function ProjectEditorCard({
 
     setUploadingSlides(true);
     try {
+      const spec = MEDIA_SPECS[project.band];
       const currentSlides =
         project.preview?.type === "slides" ? project.preview.slides : [];
       const uploaded: ProjectSlide[] = [];
       let failCount = 0;
-      let mismatchCount = 0;
+      let rejectedCount = 0;
       let optimizedCount = 0;
 
       const results = await Promise.all(
         files.map(async (rawFile) => {
           const opt = await optimizeImageFileForSpec(rawFile, project.band);
+          const check = evaluateMediaFit(opt.width, opt.height, project.band);
+          if (!check.ok) {
+            return { rawFile, opt, check, res: null };
+          }
           const res = await uploadAdminMedia(opt.file);
-          return { rawFile, opt, res };
+          return { rawFile, opt, check, res };
         }),
       );
 
-      results.forEach(({ rawFile, opt, res }, idx) => {
+      results.forEach(({ rawFile, opt, check, res }, idx) => {
+        if (!res) {
+          rejectedCount += 1;
+          return;
+        }
         if (res.ok && res.url) {
-          const check = evaluateMediaFit(opt.width, opt.height, project.band);
-          if (!check.ok) mismatchCount += 1;
           if (opt.optimized) optimizedCount += 1;
           uploaded.push({
             label: deriveSlideLabel(rawFile.name, currentSlides.length + idx),
@@ -555,11 +563,10 @@ function ProjectEditorCard({
             },
           };
         });
-        const spec = MEDIA_SPECS[project.band];
-        if (mismatchCount > 0) {
+        if (rejectedCount > 0) {
           onNotify(
-            `Đã tải ${uploaded.length} ảnh (có ${mismatchCount} ảnh lệch tỷ lệ ${spec.ratioLabel})`,
-            `Đã tự bật chế độ "Vừa khung (Contain)" để không cắt mất hình. Chuẩn đẹp nhất cho ${spec.title}: ${spec.recommendedPx}.`,
+            `Đã tải ${uploaded.length} ảnh (từ chối ${rejectedCount} ảnh sai tỉ lệ)`,
+            `Thiết bị ${deviceMeta.title} chỉ nhận ảnh tỉ lệ ${spec.ratioLabel} (${spec.recommendedPx}). Hãy tải từng ảnh để cắt đúng khung.`,
             "info",
           );
         } else {
@@ -571,10 +578,17 @@ function ProjectEditorCard({
             "success",
           );
         }
+      } else if (rejectedCount > 0) {
+        onNotify(
+          `Từ chối ${rejectedCount} ảnh sai tỉ lệ màn hình ${deviceMeta.title}`,
+          `Vui lòng chọn ảnh đúng tỉ lệ ${spec.ratioLabel} (${spec.recommendedPx}), hoặc tải từng ảnh một để cắt chuẩn khung.`,
+          "error",
+        );
       } else {
         onNotify(
           "Tải ảnh thất bại",
-          results[0]?.res.error ?? "Không thể lưu ảnh lên máy chủ.",
+          results.find((r) => r.res && !r.res.ok)?.res?.error ??
+            "Không thể lưu ảnh lên máy chủ.",
           "error",
         );
       }
@@ -587,12 +601,21 @@ function ProjectEditorCard({
     if (!file) return;
     setUploadingVideo(true);
     try {
+      const spec = MEDIA_SPECS[project.band];
       const vDims = await readVideoDimensions(file);
+      if (vDims) {
+        const check = evaluateMediaFit(vDims.width, vDims.height, project.band);
+        if (!check.ok) {
+          onNotify(
+            `Video sai tỉ lệ màn hình ${deviceMeta.title}`,
+            `Video ${vDims.width}×${vDims.height}px không khớp chuẩn ${spec.ratioLabel} (${spec.recommendedPx}). Vui lòng chọn video đúng tỉ lệ thiết bị.`,
+            "error",
+          );
+          return;
+        }
+      }
       const res = await uploadAdminMedia(file);
       if (res.ok && res.url) {
-        const check = vDims
-          ? evaluateMediaFit(vDims.width, vDims.height, project.band)
-          : null;
         onUpdate((prev) => ({
           ...prev,
           preview: {
@@ -600,26 +623,18 @@ function ProjectEditorCard({
             src: res.url!,
             poster:
               prev.preview?.type === "video" ? prev.preview.poster : undefined,
-            fit: check?.recommendedFit ?? "cover",
+            fit: "cover",
             width: vDims?.width || undefined,
             height: vDims?.height || undefined,
           },
         }));
-        if (check && !check.ok) {
-          onNotify(
-            "Đã tải video (lệch chiều khung thiết bị)",
-            check.warningText,
-            "info",
-          );
-        } else {
-          onNotify(
-            "Đã tải video demo chuẩn khung",
-            vDims
-              ? `${file.name} (${vDims.width}×${vDims.height}px)`
-              : file.name,
-            "success",
-          );
-        }
+        onNotify(
+          "Đã tải video demo chuẩn khung",
+          vDims
+            ? `${file.name} (${vDims.width}×${vDims.height}px)`
+            : file.name,
+          "success",
+        );
       } else {
         onNotify("Tải video thất bại", res.error, "error");
       }
@@ -637,6 +652,7 @@ function ProjectEditorCard({
         fileName: file.name,
         title: `Căn & Cắt ảnh bìa Video (${deviceMeta.title})`,
         defaultPreset: bandSpec.preset,
+        lockPreset: true,
         outputWidth: bandSpec.width,
         outputHeight: bandSpec.height,
       },
@@ -1330,7 +1346,7 @@ function ProjectEditorCard({
                             : "Kéo thả nhiều ảnh chụp màn hình vào đây"}
                         </p>
                         <p className="mt-0.5 text-[12px] text-slate-500">
-                          Tự động nén ảnh nặng xuống chuẩn Retina WebP nhẹ &amp; chống vỡ khung nếu ảnh sai chiều
+                          Giới hạn đúng tỉ lệ màn hình {deviceMeta.title} ({MEDIA_SPECS[project.band].ratioLabel}) — tải 1 ảnh để cắt chuẩn khung hoặc nhiều ảnh đúng tỉ lệ
                         </p>
                       </div>
                       <button
@@ -1509,6 +1525,7 @@ function ProjectEditorCard({
                                             fileName: `${project.id}-slide-${sIdx + 1}.webp`,
                                             title: `Căn & Cắt ảnh #${sIdx + 1} (${deviceMeta.title})`,
                                             defaultPreset: bandSpec.preset,
+                                            lockPreset: true,
                                             outputWidth: bandSpec.width,
                                             outputHeight: bandSpec.height,
                                           },
@@ -1724,6 +1741,7 @@ function ProjectEditorCard({
                                     fileName: `${project.id}-poster.webp`,
                                     title: `Căn & Cắt ảnh bìa Video (${deviceMeta.title})`,
                                     defaultPreset: bandSpec.preset,
+                                    lockPreset: true,
                                     outputWidth: bandSpec.width,
                                     outputHeight: bandSpec.height,
                                   },
