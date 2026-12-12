@@ -3095,11 +3095,10 @@ export function IPhone18ProMax({
                 <PhoneContactApp contactStageTitle={contactStageTitle} />
               ) : useCustomPhoneMedia && resolvedPhoneProject ? (
                 <div className="relative h-full w-full bg-[#070b14]">
-                  <PhoneStatusBar light />
                   <DeviceMediaViewer
                     project={resolvedPhoneProject}
                     variant="phone"
-                    topOffset={contentTopOffset}
+                    topOffset={0}
                   />
                 </div>
               ) : (
