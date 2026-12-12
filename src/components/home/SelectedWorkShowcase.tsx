@@ -73,28 +73,52 @@ function ProjectCard({
         style={{ ["--edge-glow" as string]: item.accentHex }}
         className="phd-surface-card group relative flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-[24px] border border-sky-950/[0.10] bg-white/92 p-2.5 text-left shadow-[0_14px_38px_rgba(12,74,110,0.09)] ring-1 ring-inset ring-white/95 transition-[transform,border-color,box-shadow,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-sky-400/50 hover:bg-white hover:shadow-[0_26px_60px_rgba(12,74,110,0.18)] active:translate-y-0 active:scale-[0.988] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0284C7] sm:p-3"
       >
-        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[16px] border border-sky-950/[0.08] bg-[#0B172A]">
+        <div
+          className={cn(
+            "relative aspect-[16/10] w-full overflow-hidden rounded-[16px] border border-sky-950/[0.08]",
+            thumbSrc && !thumbFailed && isPortraitThumb
+              ? "bg-gradient-to-br from-[#EEF4FA] via-[#F7FAFD] to-[#E6EFF8]"
+              : "bg-[#0B172A]",
+          )}
+        >
           {thumbSrc && !thumbFailed ? (
             isPortraitThumb ? (
-              <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-gradient-to-br from-[#0B172A] via-[#13294B] to-[#0B172A] p-2.5">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={thumbSrc}
-                  alt=""
+              <div className="relative flex h-full w-full items-center justify-between gap-4 overflow-hidden px-5 pt-4 pb-0">
+                {/* Ambient subtle tint */}
+                <span
                   aria-hidden="true"
-                  onError={() => setThumbFailed(true)}
-                  className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-25 blur-xl"
+                  style={{ backgroundColor: item.accentHex }}
+                  className="pointer-events-none absolute -top-12 -right-10 h-36 w-36 rounded-full opacity-[0.12] blur-2xl transition-opacity duration-300 group-hover:opacity-[0.20]"
                 />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={thumbSrc}
-                  alt={item.title}
-                  loading="lazy"
-                  decoding="async"
-                  draggable={false}
-                  onError={() => setThumbFailed(true)}
-                  className="relative z-10 h-full w-auto max-w-full rounded-[10px] border border-white/15 object-contain shadow-[0_12px_28px_rgba(0,0,0,0.45)]"
-                />
+
+                {/* Left editorial copy inside card stage */}
+                <div className="relative z-10 flex min-w-0 flex-1 flex-col justify-center pb-4">
+                  <span className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.14em] text-[#0284C7]">
+                    {item.domain}
+                  </span>
+                  <p className="mt-1.5 line-clamp-2 text-[14px] leading-[1.35] font-bold tracking-[-0.02em] text-[#0B172A]">
+                    {item.tagline}
+                  </p>
+                  <div className="mt-3 inline-flex w-fit items-center rounded-full border border-sky-950/[0.08] bg-white/90 px-2.5 py-1 font-mono text-[10px] font-semibold text-[#0B172A] shadow-xs">
+                    {item.metric}
+                  </div>
+                </div>
+
+                {/* Right mini phone bezel peeking cleanly from bottom */}
+                <div className="relative z-10 h-[112%] w-[41%] max-w-[144px] shrink-0 translate-y-2 rounded-t-[20px] border-[4px] border-[#1F242C] border-b-0 bg-[#1F242C] p-[2px] pb-0 shadow-[0_14px_34px_rgba(15,23,42,0.28)] transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5">
+                  <div className="relative h-full w-full overflow-hidden rounded-t-[15px] bg-white">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={thumbSrc}
+                      alt={item.title}
+                      loading="lazy"
+                      decoding="async"
+                      draggable={false}
+                      onError={() => setThumbFailed(true)}
+                      className="h-full w-full object-cover object-top"
+                    />
+                  </div>
+                </div>
               </div>
             ) : (
               /* eslint-disable-next-line @next/next/no-img-element */
