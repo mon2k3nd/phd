@@ -210,25 +210,73 @@ function ProjectCard({
 }
 
 function BandHeader({
-  eyebrow,
   title,
-  note,
+  projects,
+  activeProjectId,
+  layoutGroupId,
+  onSelectProject,
 }: {
-  eyebrow: string;
   title: string;
-  note: string;
+  projects: ShowcaseProject[];
+  activeProjectId: string | null;
+  layoutGroupId: string;
+  onSelectProject: (id: string) => void;
 }) {
   return (
-    <div>
-      <p className="font-mono text-[11.5px] font-semibold uppercase tracking-[0.18em] text-[#0369A1] [text-shadow:0_1px_12px_rgba(255,255,255,0.85)]">
-        {eyebrow}
-      </p>
-      <p className="mt-2 text-[26px] leading-[1.12] font-semibold tracking-[-0.03em] text-[#0B172A] [text-shadow:0_2px_18px_rgba(255,255,255,0.78)] sm:text-[32px] xl:text-[36px]">
-        {title}
-      </p>
-      <p className="mt-2.5 max-w-[540px] text-[14.5px] leading-[1.6] text-[#1E3A5F]/85 [text-shadow:0_1px_14px_rgba(255,255,255,0.75)]">
-        {note}
-      </p>
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-3">
+        <p className="text-[28px] leading-[1.1] font-semibold tracking-[-0.03em] text-[#0B172A] [text-shadow:0_2px_18px_rgba(255,255,255,0.78)] sm:text-[34px] xl:text-[38px]">
+          {title}
+        </p>
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-950/[0.08] bg-white/75 px-3 py-1 font-mono text-[11px] font-semibold text-[#0369A1] shadow-xs backdrop-blur-md">
+          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
+          {projects.length} sản phẩm
+        </span>
+      </div>
+
+      {projects.length > 1 && (
+        <div
+          role="tablist"
+          aria-label={`Chuyển nhanh màn hình ${title}`}
+          className="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-2xl border border-sky-950/[0.08] bg-white/72 p-1.5 shadow-[0_10px_28px_rgba(12,74,110,0.08)] backdrop-blur-md"
+        >
+          {projects.map((proj) => {
+            const active = proj.id === activeProjectId;
+            return (
+              <button
+                key={proj.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => onSelectProject(proj.id)}
+                onMouseEnter={() => onSelectProject(proj.id)}
+                className={cn(
+                  "relative inline-flex cursor-pointer items-center gap-2 rounded-xl px-3 py-1.5 text-[12.5px] font-semibold transition-colors",
+                  active
+                    ? "text-white"
+                    : "text-[#0B172A]/75 hover:text-[#0B172A]",
+                )}
+              >
+                {active && (
+                  <motion.span
+                    layoutId={layoutGroupId}
+                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                    className="absolute inset-0 rounded-xl bg-[#0B172A] shadow-sm"
+                  />
+                )}
+                <span
+                  aria-hidden="true"
+                  style={{ backgroundColor: proj.accentHex }}
+                  className="relative z-10 h-2 w-2 rounded-full ring-1 ring-white/50"
+                />
+                <span className="relative z-10 truncate max-w-[160px]">
+                  {proj.title}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }
@@ -244,6 +292,8 @@ export function SelectedWorkShowcase() {
     null,
   );
   const [hoveredProjectId, setHoveredProjectId] = useState<string | null>(null);
+  const [selectedBand1ProjectId, setSelectedBand1ProjectId] = useState<string | null>(null);
+  const [selectedBand2ProjectId, setSelectedBand2ProjectId] = useState<string | null>(null);
   const [selectedBand3ProjectId, setSelectedBand3ProjectId] = useState<string | null>(null);
   const [mounted, setMounted] = useState(false);
   const [drawerThumbFailed, setDrawerThumbFailed] = useState(false);
@@ -269,27 +319,38 @@ export function SelectedWorkShowcase() {
   const band2Projects = projects.filter((p) => p.band === "tablet");
   const band3Projects = projects.filter((p) => p.band === "desktop");
 
-  const hoveredBand1ProjectId =
-    hoveredProjectId && band1Projects.some((p) => p.id === hoveredProjectId)
-      ? hoveredProjectId
-      : null;
-  const hoveredBand2ProjectId =
-    hoveredProjectId && band2Projects.some((p) => p.id === hoveredProjectId)
-      ? hoveredProjectId
-      : null;
+  const activeBand1ProjectId =
+    (hoveredProjectId &&
+      band1Projects.some((p) => p.id === hoveredProjectId) &&
+      hoveredProjectId) ||
+    (selectedBand1ProjectId &&
+      band1Projects.some((p) => p.id === selectedBand1ProjectId) &&
+      selectedBand1ProjectId) ||
+    band1Projects[0]?.id ||
+    null;
 
-  // Drive each live device strictly from its own band's hovered card (never bleed across bands)
+  const activeBand2ProjectId =
+    (hoveredProjectId &&
+      band2Projects.some((p) => p.id === hoveredProjectId) &&
+      hoveredProjectId) ||
+    (selectedBand2ProjectId &&
+      band2Projects.some((p) => p.id === selectedBand2ProjectId) &&
+      selectedBand2ProjectId) ||
+    band2Projects[0]?.id ||
+    null;
+
+  // Drive each live device strictly from its own band's active/hovered card (never bleed across bands)
   useEffect(() => {
     window.dispatchEvent(
       new CustomEvent("phd:work-stage", {
         detail: {
           category: "Tất cả",
-          mobileProjectId: hoveredBand1ProjectId,
-          tabletProjectId: hoveredBand2ProjectId,
+          mobileProjectId: activeBand1ProjectId,
+          tabletProjectId: activeBand2ProjectId,
         },
       }),
     );
-  }, [hoveredBand1ProjectId, hoveredBand2ProjectId]);
+  }, [activeBand1ProjectId, activeBand2ProjectId]);
 
   useEffect(() => {
     if (!activeProject) return;
@@ -369,9 +430,11 @@ export function SelectedWorkShowcase() {
 
                 <div className="min-w-0 lg:col-span-7">
                   <BandHeader
-                    eyebrow="01 · MOBILE APP"
-                    title="Ứng dụng di động iOS & Android"
-                    note="Trải nghiệm di động bản địa mượt mà chuẩn 120Hz, tối ưu chuyển đổi và thao tác trực tiếp."
+                    title="Ứng dụng di động"
+                    projects={band1Projects}
+                    activeProjectId={activeBand1ProjectId}
+                    layoutGroupId="band1-device-pill"
+                    onSelectProject={setSelectedBand1ProjectId}
                   />
 
                   <div
@@ -395,9 +458,10 @@ export function SelectedWorkShowcase() {
                           hoveredProjectId !== null &&
                           hoveredProjectId !== item.id
                         }
-                        onHoverChange={(hovered) =>
-                          setHoveredProjectId(hovered ? item.id : null)
-                        }
+                        onHoverChange={(hovered) => {
+                          setHoveredProjectId(hovered ? item.id : null);
+                          if (hovered) setSelectedBand1ProjectId(item.id);
+                        }}
                         onOpen={() => handleOpenProject(item)}
                       />
                     ))}
@@ -416,9 +480,11 @@ export function SelectedWorkShowcase() {
               >
                 <div className="min-w-0 lg:col-span-6">
                   <BandHeader
-                    eyebrow="02 · WEB APP & TABLET"
-                    title="Nền tảng SaaS & Trí tuệ nhân tạo"
-                    note="Bảng điều khiển telemetry thời gian thực và không gian AI trích dẫn chính xác ở tốc độ dưới giây."
+                    title="Nền tảng Web & Tablet"
+                    projects={band2Projects}
+                    activeProjectId={activeBand2ProjectId}
+                    layoutGroupId="band2-device-pill"
+                    onSelectProject={setSelectedBand2ProjectId}
                   />
 
                   <div
@@ -443,9 +509,10 @@ export function SelectedWorkShowcase() {
                           hoveredProjectId !== null &&
                           hoveredProjectId !== item.id
                         }
-                        onHoverChange={(hovered) =>
-                          setHoveredProjectId(hovered ? item.id : null)
-                        }
+                        onHoverChange={(hovered) => {
+                          setHoveredProjectId(hovered ? item.id : null);
+                          if (hovered) setSelectedBand2ProjectId(item.id);
+                        }}
                         onOpen={() => handleOpenProject(item)}
                       />
                     ))}
@@ -457,9 +524,6 @@ export function SelectedWorkShowcase() {
                     data-device-slot="work-tablet"
                     className="mx-auto hidden h-[306px] w-[434px] max-w-full lg:block xl:h-[344px] xl:w-[488px] 2xl:h-[378px] 2xl:w-[536px]"
                   />
-                  <p className="mt-5 text-center font-mono text-[11.5px] font-medium tracking-[0.02em] text-[#0B172A]/70 [text-shadow:0_1px_14px_rgba(255,255,255,0.85)]">
-                    iPad Pro · Thao tác trực tiếp trên giao diện
-                  </p>
                 </div>
               </div>
             )}
@@ -482,16 +546,15 @@ export function SelectedWorkShowcase() {
                       activeProjectId={activeBand3ProjectId}
                     />
                   </div>
-                  <p className="mt-5 text-center font-mono text-[11.5px] font-medium tracking-[0.02em] text-[#0B172A]/70 [text-shadow:0_1px_14px_rgba(255,255,255,0.85)]">
-                    Studio Display · Chuyển app trên Dock &amp; thao tác trực tiếp
-                  </p>
                 </div>
 
                 <div className="min-w-0 lg:col-span-6">
                   <BandHeader
-                    eyebrow="03 · ENTERPRISE DESKTOP"
-                    title="Hệ thống tài chính & Quản trị doanh nghiệp"
-                    note="Cổng giao dịch độ trễ thấp và nền tảng ERP vận hành đồng bộ trên hàng trăm chi nhánh."
+                    title="Hệ thống Doanh nghiệp"
+                    projects={band3Projects}
+                    activeProjectId={activeBand3ProjectId}
+                    layoutGroupId="band3-device-pill"
+                    onSelectProject={setSelectedBand3ProjectId}
                   />
 
                   <div
