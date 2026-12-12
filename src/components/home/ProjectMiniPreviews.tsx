@@ -186,63 +186,54 @@ export function ProjectMiniPreview({
     );
   }
 
-  /* 02 — Aura Maison Storefront: Luxury Editorial Fashion Commerce UI */
-  if (projectId === "aura-commerce") {
+  /* 02 — StayHub: Liquid Glass Rental & Room Management UI */
+  if (projectId === "stayhub-app") {
     return (
       <div
         className={cn(
-          "relative flex h-full w-full flex-col justify-between overflow-hidden bg-[#F4EFE6] p-4 text-[#1C1917] sm:p-5",
+          "relative flex h-full w-full flex-col justify-between overflow-hidden bg-gradient-to-br from-[#F0F7FF] via-[#FFFFFF] to-[#E0F2FE] p-4 text-[#0B172A] sm:p-5",
           hoverScale,
         )}
       >
-        <div className="flex items-center justify-between border-b border-stone-900/10 pb-2 text-[10px]">
-          <span className="font-serif text-[13px] italic tracking-tight text-stone-900">
-            Aura Maison
+        <div className="flex items-center justify-between border-b border-sky-950/10 pb-2 text-[10px]">
+          <span className="font-semibold tracking-tight text-[#0B172A]">
+            StayHub
           </span>
-          <div className="flex items-center gap-2 font-mono text-[9.5px] text-stone-500">
-            <span>SS26</span>
-            <span className="rounded-full bg-stone-900 px-2 py-0.5 text-white">
-              Bag (2)
-            </span>
-          </div>
+          <span className="rounded-full bg-[#0284C7] px-2 py-0.5 font-mono text-[9.5px] font-semibold text-white">
+            48/50 phòng
+          </span>
         </div>
 
         <div className="my-auto grid grid-cols-12 gap-3 pt-2.5">
-          {/* Editorial Product Frame */}
-          <div className="col-span-7 flex flex-col justify-between rounded-xl bg-gradient-to-br from-[#E6DCCB] to-[#D4C5AE] p-3 transition-transform duration-350 group-hover:-translate-y-0.5">
-            <span className="font-mono text-[8.5px] tracking-[0.14em] text-stone-700 uppercase">
-              Atelier Edition
+          <div className="col-span-7 flex flex-col justify-between rounded-xl border border-sky-950/[0.08] bg-white/90 p-3 shadow-xs">
+            <span className="font-mono text-[8.5px] tracking-[0.12em] text-[#0284C7] uppercase">
+              Doanh thu tháng
             </span>
-            <div className="mt-6">
-              <div className="text-[12.5px] font-semibold text-stone-900">
-                Linen Trench Coat
+            <div className="mt-4">
+              <div className="text-[15px] font-bold text-[#0B172A]">
+                184.500.000đ
               </div>
-              <div className="font-mono text-[10.5px] text-stone-700">
-                4.850.000đ
+              <div className="font-mono text-[9.5px] text-emerald-700">
+                Đã thu 96% · 2 chờ duyệt
               </div>
             </div>
           </div>
 
-          {/* Swatch & Quick Checkout Column */}
-          <div className="col-span-5 flex flex-col justify-between rounded-xl border border-stone-900/10 bg-white/85 p-3">
-            <div>
-              <div className="text-[9.5px] font-medium text-stone-500">
-                Chất liệu
-              </div>
-              <div className="mt-2 flex items-center gap-1.5">
-                <span className="h-3.5 w-3.5 rounded-full bg-[#D8CDBB] ring-1 ring-stone-900/40 ring-offset-1" />
-                <span className="h-3.5 w-3.5 rounded-full bg-[#3F3A34]" />
-                <span className="h-3.5 w-3.5 rounded-full bg-[#0F172A]" />
-              </div>
+          <div className="col-span-5 flex flex-col justify-between rounded-xl border border-sky-950/[0.08] bg-[#0B172A] p-3 text-white">
+            <div className="text-[9.5px] font-medium text-sky-200">
+              Hợp đồng &amp; QR
             </div>
-            <div className="mt-4 rounded-lg bg-stone-900 py-1.5 text-center text-[9.5px] font-medium text-white transition-colors duration-250 group-hover:bg-amber-900">
-              Đặt ngay · 0.6s
+            <div className="mt-2 font-mono text-[11px] font-semibold text-white">
+              CCCD OCR
+            </div>
+            <div className="mt-3 rounded-lg bg-[#0284C7] py-1.5 text-center text-[9.5px] font-semibold text-white">
+              Xuất PDF
             </div>
           </div>
         </div>
 
-        <div className="flex items-center justify-between border-t border-stone-900/10 pt-2.5 font-mono text-[10.5px] text-stone-700">
-          <span className="font-semibold text-amber-900">{metric}</span>
+        <div className="flex items-center justify-between border-t border-sky-950/10 pt-2.5 font-mono text-[10.5px] text-slate-600">
+          <span className="font-semibold text-[#0284C7]">{metric}</span>
           <span className="text-stone-400">{domain}</span>
         </div>
       </div>
@@ -360,43 +351,44 @@ export function ProjectMiniPreview({
     );
   }
 
-  /* 05 — Veloce Interactive Launch: Dark Kinetic Hardware Launch Stage */
-  if (projectId === "veloce-studio") {
+  /* 05 — StayNews: Community Social, StayReels & Resident Marketplace */
+  if (projectId === "staynews-app") {
     return (
       <div
         className={cn(
-          "relative flex h-full w-full flex-col justify-between overflow-hidden bg-[#101114] p-4 text-zinc-50 sm:p-5",
+          "relative flex h-full w-full flex-col justify-between overflow-hidden bg-gradient-to-br from-[#0B172A] via-[#13294B] to-[#0F172A] p-4 text-white sm:p-5",
           hoverScale,
         )}
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_48%,rgba(56,189,248,0.16),transparent_62%)]"
-        />
-
-        <div className="relative z-10 flex items-center justify-between font-mono text-[10px] text-zinc-400">
-          <span className="text-zinc-200">{domain}</span>
-          <span className="text-sky-300">60–120 FPS</span>
+        <div className="flex items-center justify-between font-mono text-[10px] text-sky-200/80">
+          <span className="font-semibold text-white">{domain}</span>
+          <span className="rounded-full bg-sky-500/20 px-2 py-0.5 text-sky-300">
+            StayReels
+          </span>
         </div>
 
-        {/* Sculptural Titanium Hardware Dial */}
-        <div className="relative z-10 my-auto flex items-center justify-center py-2">
-          <div className="relative flex h-24 w-24 items-center justify-center rounded-full border border-white/15 bg-gradient-to-b from-zinc-800/90 to-zinc-950 shadow-[0_14px_34px_rgba(0,0,0,0.65)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-108">
-            <div className="absolute -inset-2 rounded-full border border-dashed border-sky-400/35 transition-transform duration-700 ease-out group-hover:rotate-45" />
-            <div className="text-center">
-              <div className="font-mono text-[17px] leading-none font-semibold text-white">
-                100
-              </div>
-              <div className="mt-1 font-mono text-[8.5px] tracking-widest text-sky-300 uppercase">
-                VITALS
-              </div>
+        <div className="my-auto grid grid-cols-2 gap-2.5 pt-2">
+          <div className="rounded-xl border border-white/12 bg-white/[0.06] p-3">
+            <div className="font-mono text-[9px] text-sky-300 uppercase">
+              Bảng tin
+            </div>
+            <div className="mt-1.5 text-[12px] font-semibold leading-snug text-white">
+              Cộng đồng cư dân theo khu vực
+            </div>
+          </div>
+          <div className="rounded-xl border border-white/12 bg-white/[0.06] p-3">
+            <div className="font-mono text-[9px] text-emerald-300 uppercase">
+              Chợ Pass đồ
+            </div>
+            <div className="mt-1.5 text-[12px] font-semibold leading-snug text-white">
+              Trao đổi nhanh &amp; chat trực tiếp
             </div>
           </div>
         </div>
 
-        <div className="relative z-10 flex items-center justify-between border-t border-white/10 pt-2.5 font-mono text-[10.5px] text-zinc-300">
+        <div className="flex items-center justify-between border-t border-white/10 pt-2.5 font-mono text-[10.5px] text-slate-300">
           <span>{metric}</span>
-          <span className="text-zinc-500">Motion · Lenis</span>
+          <span className="text-sky-300">Flutter · Liquid Glass</span>
         </div>
       </div>
     );

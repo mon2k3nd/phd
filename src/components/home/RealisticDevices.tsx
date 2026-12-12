@@ -71,21 +71,20 @@ import { useSiteConfig } from "@/components/providers/SiteConfigProvider";
  *   macOS Enterprise Desktop switching between LedgerX Banking Portal and OmniERP Retail Web.
  */
 
-export type DeviceScene = "fulook" | "ledgerx" | "aura" | "pulse" | "mind" | "veloce";
+export type DeviceScene = "fulook" | "stayhub" | "staynews" | "ledgerx" | "pulse" | "mind";
 
 const PROJECT_SCENE: Record<string, DeviceScene> = {
   "fulook-app": "fulook",
+  "stayhub-app": "stayhub",
+  "staynews-app": "staynews",
   "pulse-saas": "pulse",
-  "aura-commerce": "aura",
   "ledgerx-web": "ledgerx",
   "documind-ai": "mind",
-  "veloce-studio": "veloce",
   "omnierp-portal": "pulse",
 };
 
 const CATEGORY_SCENE: Record<string, DeviceScene> = {
   SaaS: "pulse",
-  "E-Commerce": "aura",
   FinTech: "ledgerx",
   AI: "mind",
 };
@@ -528,57 +527,35 @@ struct LedgerView: View {
   }
 }`,
   },
-  aura: {
-    file: "AuraShelf.tsx",
+  stayhub: {
+    file: "room_billing_provider.dart",
     lang: "ts",
-    badge: "React Native",
-    code: `import { FlashList } from "@shopify/flash-list";
-import { useCart } from "@/store/cart";
+    badge: "Flutter · Riverpod",
+    code: `@riverpod
+class RoomBilling extends _$RoomBilling {
+  @override
+  Future<BillingSummary> build(String branchId) async {
+    return ref.watch(billingRepoProvider).fetch(branchId);
+  }
 
-export function AuraShelf() {
-  const { add, count } = useCart();
-  const { data } = useCatalog({
-    stale: 30_000,
-  });
-
-  return (
-    <FlashList
-      data={data?.items}
-      numColumns={2}
-      estimatedItemSize={220}
-      renderItem={({ item }) => (
-        <ProductCard
-          sku={item.sku}
-          onPress={() => add(item)}
-        />
-      )}
-    />
-  );
+  Future<void> exportPdf(String invoiceId) async {
+    await ref.read(pdfServiceProvider).generate(invoiceId);
+  }
 }`,
   },
-  veloce: {
-    file: "VeloceStage.swift",
-    lang: "swift",
-    badge: "SwiftUI · 120Hz",
-    code: `import SwiftUI
-import MetalKit
-
-struct VeloceConfigurator: View {
-  @State var finish = Finish.titanium
-  @State var reserved = false
-
-  var body: some View {
-    VStack(spacing: 14) {
-      KineticViewport(finish: finish)
-        .drawingGroup()
-
-      FinishPicker(selection: $finish)
-
-      Button("Reserve") {
-        reserved.toggle()
-      }
-      .sensoryFeedback(.impact, trigger: reserved)
-    }
+  staynews: {
+    file: "stayreels_feed.dart",
+    lang: "ts",
+    badge: "Flutter · Liquid Glass",
+    code: `class StayReelsFeed extends ConsumerWidget {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final reels = ref.watch(communityReelsProvider);
+    return PageView.builder(
+      scrollDirection: Axis.vertical,
+      itemCount: reels.length,
+      itemBuilder: (_, i) => ReelPlayerCard(reel: reels[i]),
+    );
   }
 }`,
   },
@@ -705,48 +682,21 @@ export async function GET(req: NextRequest) {
   });
 }`,
   },
-  aura: {
-    file: "app/product/[slug]/page.tsx",
+  stayhub: {
+    file: "stayhub_dashboard.dart",
     lang: "ts",
-    badge: "Next.js · RSC",
-    code: `import { notFound } from "next/navigation";
-import { getProduct } from "@/lib/catalog";
-
-export const revalidate = 60;
-
-export default async function Page({ params }: Props) {
-  const { slug } = await params;
-  const product = await getProduct(slug);
-  if (!product) notFound();
-
-  return (
-    <Suspense fallback={<Skeleton />}>
-      <Gallery images={product.images} />
-      <BuyBox
-        sku={product.sku}
-        price={product.price}
-      />
-    </Suspense>
-  );
-}`,
+    badge: "Flutter · Riverpod",
+    code: `final occupancyProvider = StreamProvider.autoDispose((ref) {
+  return ref.watch(branchSocketProvider).occupancyStream();
+});`,
   },
-  veloce: {
-    file: "app/flagship/page.tsx",
+  staynews: {
+    file: "marketplace_feed.dart",
     lang: "ts",
-    badge: "Next.js · Motion",
-    code: `import { KineticStage } from "@/components/stage";
-
-export const revalidate = 3600;
-
-export default function VeloceLaunch() {
-  return (
-    <KineticStage
-      budgetKb={420}
-      fpsTarget={120}
-      finishes={["titanium", "obsidian", "arctic"]}
-    />
-  );
-}`,
+    badge: "Flutter · Community",
+    code: `final nearbyListingsProvider = FutureProvider.family((ref, String ward) {
+  return ref.watch(marketRepoProvider).listByWard(ward);
+});`,
   },
   mind: {
     file: "rag/pipeline.ts",
@@ -1082,622 +1032,72 @@ function PhoneTabBar({
 
 const IC = 13;
 
-/* ── 1. PhoneAura (Interactive Luxury E-Commerce App — Band 1 Default) ── */
-const AURA_PRODUCTS = [
-  {
-    id: "cashmere",
-    name: "Áo khoác Cashmere",
-    short: "Cashmere",
-    price: 2490000,
-    priceLabel: "2.490.000₫",
-    tag: "MỚI · MAISON",
-    heroBg: "linear-gradient(155deg,#e8d3ad 0%,#c9a46b 52%,#8c6a3d 100%)",
-    swatchBg: "linear-gradient(150deg,#ecd9b8,#b88f55)",
-    shapeBg: "linear-gradient(160deg,#fff7e6,#e9d3a8 60%,#b5894f)",
-    accent: "#b4532a",
-  },
-  {
-    id: "silk",
-    name: "Khăn lụa Maison",
-    short: "Khăn lụa",
-    price: 890000,
-    priceLabel: "890.000₫",
-    tag: "SILK · 100%",
-    heroBg: "linear-gradient(155deg,#f5dfd7 0%,#d79b8b 54%,#9e5b4b 100%)",
-    swatchBg: "linear-gradient(150deg,#f1d9d0,#d79b8b)",
-    shapeBg: "linear-gradient(160deg,#fff4f0,#ecc1b4 60%,#b26c5a)",
-    accent: "#9f3a2c",
-  },
-  {
-    id: "bag",
-    name: "Túi da Atelier",
-    short: "Túi Maison",
-    price: 3200000,
-    priceLabel: "3.200.000₫",
-    tag: "LIMITED · 08",
-    heroBg: "linear-gradient(155deg,#dfd9c9 0%,#9e9474 52%,#5c543e 100%)",
-    swatchBg: "linear-gradient(150deg,#d9d3c2,#8e8566)",
-    shapeBg: "linear-gradient(160deg,#f7f4eb,#cbc2a6 60%,#7a7054)",
-    accent: "#5e5334",
-  },
-] as const;
-
-function formatVnd(v: number) {
-  return `${v.toLocaleString("vi-VN")}₫`;
-}
-
-function PhoneAura({ topOffset }: { topOffset: number }) {
-  const [tab, setTab] = useState(0); // 0: Cửa hàng, 1: Yêu thích, 2: Giỏ hàng
-  const [selectedIdx, setSelectedIdx] = useState(0);
-  const [liked, setLiked] = useState<Record<string, boolean>>({ cashmere: true });
-  const [cart, setCart] = useState<Record<string, number>>({ cashmere: 1, silk: 1 });
-  const [toast, setToast] = useState<string | null>(null);
-  const [paid, setPaid] = useState(false);
-
-  const featured = AURA_PRODUCTS[selectedIdx] ?? AURA_PRODUCTS[0];
-  const cartCount = Object.values(cart).reduce((a, b) => a + b, 0);
-  const cartTotal = AURA_PRODUCTS.reduce((sum, p) => sum + (cart[p.id] ?? 0) * p.price, 0);
-
-  const showToast = (msg: string) => {
-    setToast(msg);
-    window.setTimeout(() => setToast((cur) => (cur === msg ? null : cur)), 1500);
-  };
-
-  const addToCart = (id: string) => {
-    setCart((prev) => ({ ...prev, [id]: (prev[id] ?? 0) + 1 }));
-    setPaid(false);
-    showToast("Đã thêm vào giỏ ✓");
-  };
-
-  const toggleLike = (id: string) => {
-    setLiked((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
-
+/* ── 1. PhoneStayHub (Quản lý nhà trọ Liquid Glass) ── */
+function PhoneStayHub({ topOffset }: { topOffset: number }) {
   return (
-    <div className="absolute inset-0" style={{ background: "#f7f2e9", fontFamily: SF_FONT, color: "#2a2118" }}>
+    <div className="absolute inset-0" style={{ background: "linear-gradient(180deg,#f0f7ff 0%,#ffffff 55%,#e0f2fe 100%)", fontFamily: SF_FONT, color: "#0B172A" }}>
       <PhoneStatusBar light={false} />
-
-      {/* Instant mini toast */}
-      {toast && (
-        <div
-          style={{
-            position: "absolute",
-            left: "50%",
-            bottom: 50,
-            transform: "translateX(-50%)",
-            zIndex: 10,
-            padding: "4px 10px",
-            borderRadius: 999,
-            background: "rgba(24,18,12,0.92)",
-            color: "#fef3c7",
-            fontSize: 8.2,
-            fontWeight: 600,
-            whiteSpace: "nowrap",
-            boxShadow: "0 8px 18px rgba(0,0,0,0.28)",
-          }}
-        >
-          {toast}
-        </div>
-      )}
-
-      <div style={{ padding: `${topOffset}px 12px 48px`, height: "100%", boxSizing: "border-box", display: "flex", flexDirection: "column" }}>
-        {/* Header */}
+      <div style={{ padding: `${topOffset + 6}px 14px 20px`, height: "100%", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: 10 }}>
         <div className="flex items-center justify-between">
-          <span style={{ fontFamily: "var(--font-serif), Georgia, serif", fontSize: 13.5, letterSpacing: 3, fontWeight: 600 }}>
-            AURA
-          </span>
-          <button
-            type="button"
-            onClick={() => setTab(2)}
-            aria-label="Mở giỏ hàng Aura"
-            style={{
-              position: "relative",
-              background: "transparent",
-              border: "none",
-              padding: 2,
-              cursor: "pointer",
-              color: "#2a2118",
-            }}
-          >
-            <ShoppingBag size={14} />
-            <span
-              style={{
-                position: "absolute",
-                top: -3,
-                right: -4,
-                minWidth: 11,
-                height: 11,
-                padding: "0 2px",
-                borderRadius: 6,
-                background: "#b4532a",
-                color: "#fff",
-                fontSize: 6.8,
-                display: "grid",
-                placeItems: "center",
-                fontWeight: 700,
-              }}
-            >
-              {cartCount}
-            </span>
-          </button>
+          <div>
+            <div style={{ fontSize: 8.5, color: "#0284C7", fontWeight: 700, letterSpacing: 0.6 }}>STAYHUB · LIQUID GLASS</div>
+            <div style={{ fontSize: 13.5, fontWeight: 800, marginTop: 1 }}>Quản lý nhà trọ</div>
+          </div>
+          <span style={{ fontSize: 8.5, fontWeight: 700, background: "#0284C7", color: "#fff", padding: "3px 8px", borderRadius: 99 }}>48/50 phòng</span>
         </div>
-
-        {tab === 0 && (
-          <>
-            {/* Featured Hero Banner */}
-            <div
-              style={{
-                marginTop: 7,
-                height: 114,
-                borderRadius: 14,
-                position: "relative",
-                overflow: "hidden",
-                background: featured.heroBg,
-                boxShadow: "0 10px 20px -10px rgba(90,56,22,0.48)",
-                transition: "background 260ms ease",
-              }}
-            >
-              <div
-                style={{
-                  position: "absolute",
-                  right: -14,
-                  bottom: -10,
-                  width: 90,
-                  height: 118,
-                  borderRadius: "44px 44px 14px 14px",
-                  background: featured.shapeBg,
-                  boxShadow: "-8px 8px 18px rgba(80,50,15,0.32)",
-                  transform: "rotate(8deg)",
-                }}
-              />
-              <span
-                style={{
-                  position: "absolute",
-                  left: 9,
-                  top: 8,
-                  fontSize: 6.8,
-                  letterSpacing: 1.2,
-                  padding: "2px 6px",
-                  borderRadius: 6,
-                  background: "rgba(255,255,255,0.68)",
-                  fontWeight: 700,
-                }}
-              >
-                {featured.tag}
-              </span>
-              <div style={{ position: "absolute", left: 10, bottom: 9, maxWidth: 116 }}>
-                <div style={{ fontFamily: "var(--font-serif), Georgia, serif", fontSize: 13.5, lineHeight: 1.12, fontWeight: 600, color: "#1f1508" }}>
-                  {featured.name}
-                </div>
-                <div style={{ marginTop: 2.5, fontSize: 9, fontWeight: 700, color: "#2a1c0b" }}>
-                  {featured.priceLabel}
-                </div>
-              </div>
+        <div style={{ borderRadius: 14, padding: "12px", background: "linear-gradient(135deg,#0B172A 0%,#13294B 100%)", color: "#fff", boxShadow: "0 10px 24px rgba(11,23,42,0.18)" }}>
+          <div style={{ fontSize: 8, color: "#7DD3FC", fontWeight: 600 }}>DOANH THU THÁNG</div>
+          <div style={{ fontSize: 17, fontWeight: 800, marginTop: 3 }}>184.500.000đ</div>
+          <div style={{ fontSize: 8, color: "#6EE7B7", marginTop: 4 }}>Đã thu 96% · Xuất hóa đơn PDF</div>
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+          {[{ t: "Chốt điện nước", v: "128 phòng" }, { t: "Quét CCCD OCR", v: "Hợp đồng số" }, { t: "Bản đồ phòng", v: "3 chi nhánh" }, { t: "Phiếu sự cố", v: "2 đang xử lý" }].map((c) => (
+            <div key={c.t} style={{ borderRadius: 11, padding: "9px", background: "rgba(255,255,255,0.92)", border: "1px solid rgba(11,23,42,0.08)" }}>
+              <div style={{ fontSize: 8.2, color: "#64748B", fontWeight: 600 }}>{c.t}</div>
+              <div style={{ fontSize: 9.8, fontWeight: 700, marginTop: 3, color: "#0B172A" }}>{c.v}</div>
             </div>
-
-            {/* Interactive Product Thumbnails */}
-            <div style={{ marginTop: 8, fontSize: 7.5, fontWeight: 600, color: "#786953", letterSpacing: 0.4 }}>
-              CHỌN SẢN PHẨM
-            </div>
-            <div className="flex" style={{ marginTop: 4, gap: 6 }}>
-              {AURA_PRODUCTS.map((p, idx) => {
-                const active = idx === selectedIdx;
-                const isLiked = !!liked[p.id];
-                return (
-                  <div key={p.id} style={{ flex: 1 }}>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedIdx(idx)}
-                      style={{
-                        width: "100%",
-                        height: 46,
-                        borderRadius: 9,
-                        background: p.swatchBg,
-                        position: "relative",
-                        border: active ? "1.6px solid #2a2118" : "1px solid rgba(42,33,24,0.12)",
-                        cursor: "pointer",
-                        padding: 0,
-                        boxShadow: active ? "0 4px 10px rgba(42,33,24,0.2)" : "none",
-                      }}
-                    >
-                      <span
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          toggleLike(p.id);
-                        }}
-                        role="button"
-                        aria-label={`Yêu thích ${p.name}`}
-                        style={{
-                          position: "absolute",
-                          right: 4,
-                          top: 4,
-                          color: isLiked ? "#b4532a" : "#fff",
-                          display: "grid",
-                          placeItems: "center",
-                        }}
-                      >
-                        <Heart size={9.5} fill={isLiked ? "#b4532a" : "none"} />
-                      </span>
-                    </button>
-                    <div style={{ fontSize: 7.8, fontWeight: active ? 700 : 600, marginTop: 3, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                      {p.short}
-                    </div>
-                    <div style={{ fontSize: 7.2, color: "#8a6a3e" }}>{p.priceLabel}</div>
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* Primary Add-To-Cart Button */}
-            <button
-              type="button"
-              onClick={() => addToCart(featured.id)}
-              style={{
-                marginTop: "auto",
-                marginBottom: 4,
-                height: 29,
-                width: "100%",
-                borderRadius: 14,
-                border: "none",
-                background: "#2a2118",
-                color: "#f7f2e9",
-                fontSize: 9,
-                fontWeight: 600,
-                cursor: "pointer",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: 5,
-                boxShadow: "0 6px 14px rgba(42,33,24,0.22)",
-              }}
-            >
-              <ShoppingBag size={10} />
-              <span>Thêm vào giỏ · {featured.priceLabel}</span>
-            </button>
-          </>
-        )}
-
-        {tab === 1 && (
-          <div style={{ marginTop: 10, flex: 1, display: "flex", flexDirection: "column", gap: 6 }}>
-            <div style={{ fontSize: 10, fontWeight: 700 }}>Danh sách yêu thích</div>
-            {AURA_PRODUCTS.filter((p) => liked[p.id]).length === 0 ? (
-              <div style={{ fontSize: 8.5, color: "#786953", marginTop: 12 }}>
-                Chạm biểu tượng tim ở Cửa hàng để lưu sản phẩm.
-              </div>
-            ) : (
-              AURA_PRODUCTS.filter((p) => liked[p.id]).map((p) => (
-                <div
-                  key={p.id}
-                  className="flex items-center justify-between"
-                  style={{
-                    padding: "6px 8px",
-                    borderRadius: 10,
-                    background: "#efe7d9",
-                    border: "1px solid rgba(42,33,24,0.08)",
-                  }}
-                >
-                  <div className="flex items-center" style={{ gap: 7 }}>
-                    <span style={{ width: 22, height: 22, borderRadius: 6, background: p.swatchBg, flex: "none" }} />
-                    <div>
-                      <div style={{ fontSize: 8.5, fontWeight: 700 }}>{p.short}</div>
-                      <div style={{ fontSize: 7.5, color: "#8a6a3e" }}>{p.priceLabel}</div>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => addToCart(p.id)}
-                    style={{
-                      padding: "3px 7px",
-                      borderRadius: 8,
-                      border: "none",
-                      background: "#2a2118",
-                      color: "#fff",
-                      fontSize: 7.5,
-                      fontWeight: 600,
-                      cursor: "pointer",
-                    }}
-                  >
-                    + Giỏ
-                  </button>
-                </div>
-              ))
-            )}
-          </div>
-        )}
-
-        {tab === 2 && (
-          <div style={{ marginTop: 10, flex: 1, display: "flex", flexDirection: "column" }}>
-            <div className="flex items-center justify-between">
-              <span style={{ fontSize: 10, fontWeight: 700 }}>Giỏ hàng ({cartCount})</span>
-              <span style={{ fontSize: 7.5, color: "#8a6a3e" }}>Giao nhanh 24h</span>
-            </div>
-            <div style={{ marginTop: 7, display: "flex", flexDirection: "column", gap: 5 }}>
-              {AURA_PRODUCTS.filter((p) => (cart[p.id] ?? 0) > 0).map((p) => (
-                <div
-                  key={p.id}
-                  className="flex items-center justify-between"
-                  style={{
-                    padding: "5px 7px",
-                    borderRadius: 9,
-                    background: "#efe7d9",
-                  }}
-                >
-                  <div>
-                    <div style={{ fontSize: 8.5, fontWeight: 700 }}>{p.short}</div>
-                    <div style={{ fontSize: 7.2, color: "#8a6a3e" }}>{p.priceLabel}</div>
-                  </div>
-                  <div className="flex items-center" style={{ gap: 5 }}>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setCart((prev) => ({ ...prev, [p.id]: Math.max(0, (prev[p.id] ?? 0) - 1) }))
-                      }
-                      style={{ width: 16, height: 16, borderRadius: 8, border: "1px solid #c9bba4", background: "#fff", fontSize: 9, cursor: "pointer", lineHeight: 1 }}
-                    >
-                      −
-                    </button>
-                    <span style={{ fontSize: 8.5, fontWeight: 700 }}>{cart[p.id]}</span>
-                    <button
-                      type="button"
-                      onClick={() => setCart((prev) => ({ ...prev, [p.id]: (prev[p.id] ?? 0) + 1 }))}
-                      style={{ width: 16, height: 16, borderRadius: 8, border: "1px solid #c9bba4", background: "#fff", fontSize: 9, cursor: "pointer", lineHeight: 1 }}
-                    >
-                      +
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div style={{ marginTop: "auto", marginBottom: 4 }}>
-              <div className="flex items-center justify-between" style={{ fontSize: 8.5, marginBottom: 6 }}>
-                <span style={{ color: "#786953" }}>Tổng cộng</span>
-                <span style={{ fontWeight: 700 }}>{formatVnd(cartTotal)}</span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setPaid((v) => !v)}
-                style={{
-                  width: "100%",
-                  height: 28,
-                  borderRadius: 14,
-                  border: "none",
-                  background: paid ? "#15803d" : "#2a2118",
-                  color: "#fff",
-                  fontSize: 8.5,
-                  fontWeight: 600,
-                  cursor: "pointer",
-                }}
-              >
-                {paid ? "Đã tạo đơn VietQR ✓" : "Thanh toán tức thì"}
-              </button>
-            </div>
-          </div>
-        )}
+          ))}
+        </div>
       </div>
-
-      <PhoneTabBar
-        dark={false}
-        accent="#b4532a"
-        active={tab}
-        onSelect={setTab}
-        items={[
-          { icon: <LayoutGrid size={IC} />, label: "Cửa hàng" },
-          { icon: <Heart size={IC} />, label: "Yêu thích" },
-          { icon: <ShoppingBag size={IC} />, label: "Giỏ hàng", badge: cartCount },
-        ]}
-      />
     </div>
   );
 }
 
-/* ── 2. PhoneVeloce (Interactive Flagship Configurator — veloce-studio) ── */
-const VELOCE_FINISHES = [
-  {
-    id: "titanium",
-    label: "Titanium",
-    dot: "linear-gradient(135deg,#efe1c8,#8d7758)",
-    stage: "linear-gradient(145deg,#352e25 0%,#8d795c 48%,#201b15 100%)",
-    glow: "rgba(218,194,158,0.45)",
-  },
-  {
-    id: "obsidian",
-    label: "Obsidian",
-    dot: "linear-gradient(135deg,#4f5563,#111318)",
-    stage: "linear-gradient(145deg,#252832 0%,#495062 48%,#0b0d12 100%)",
-    glow: "rgba(148,163,184,0.35)",
-  },
-  {
-    id: "arctic",
-    label: "Arctic",
-    dot: "linear-gradient(135deg,#e0f2fe,#0284c7)",
-    stage: "linear-gradient(145deg,#0f2842 0%,#38bdf8 50%,#0a1829 100%)",
-    glow: "rgba(56,189,248,0.42)",
-  },
-] as const;
-
-function PhoneVeloce({ topOffset }: { topOffset: number }) {
-  const [finishIdx, setFinishIdx] = useState(0);
-  const [specMode, setSpecMode] = useState<"oled" | "asset">("oled");
-  const [reserved, setReserved] = useState(false);
-  const [tab, setTab] = useState(0);
-
-  const fin = VELOCE_FINISHES[finishIdx] ?? VELOCE_FINISHES[0];
-
+/* ── 2. PhoneStayNews (Mạng xã hội cư dân & StayReels) ── */
+function PhoneStayNews({ topOffset }: { topOffset: number }) {
   return (
-    <div className="absolute inset-0" style={{ background: "#0b0d12", fontFamily: SF_FONT, color: "#f8fafc" }}>
+    <div className="absolute inset-0" style={{ background: "linear-gradient(180deg,#081226 0%,#0E1D3B 55%,#060C18 100%)", fontFamily: SF_FONT, color: "#F8FAFC" }}>
       <PhoneStatusBar light />
-      <div style={{ padding: `${topOffset}px 12px 48px`, height: "100%", boxSizing: "border-box", display: "flex", flexDirection: "column" }}>
+      <div style={{ padding: `${topOffset + 6}px 14px 20px`, height: "100%", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: 10 }}>
         <div className="flex items-center justify-between">
-          <span style={{ fontSize: 12, fontWeight: 800, letterSpacing: 1.8 }}>VELOCE</span>
-          <span style={{ fontSize: 7.2, padding: "2px 6px", borderRadius: 99, background: "rgba(56,189,248,0.16)", color: "#7dd3fc", fontWeight: 600 }}>
-            100/100 CWV
-          </span>
-        </div>
-
-        {/* Kinetic Flagship Visual */}
-        <div
-          style={{
-            marginTop: 7,
-            height: 108,
-            borderRadius: 14,
-            background: fin.stage,
-            border: "1px solid rgba(255,255,255,0.12)",
-            position: "relative",
-            overflow: "hidden",
-            display: "grid",
-            placeItems: "center",
-            boxShadow: `0 12px 24px -12px ${fin.glow}`,
-            transition: "background 260ms ease",
-          }}
-        >
-          <div
-            style={{
-              width: 92,
-              height: 54,
-              borderRadius: 12,
-              background: "linear-gradient(135deg,rgba(255,255,255,0.28),rgba(255,255,255,0.04))",
-              border: "1px solid rgba(255,255,255,0.26)",
-              transform: "rotate(-10deg)",
-              display: "grid",
-              placeItems: "center",
-              backdropFilter: "blur(6px)",
-            }}
-          >
-            <span style={{ fontSize: 9.5, fontWeight: 700, letterSpacing: 1.4 }}>{fin.label.toUpperCase()}</span>
+          <div>
+            <div style={{ fontSize: 8.5, color: "#38BDF8", fontWeight: 700, letterSpacing: 0.6 }}>STAYNEWS · CƯ DÂN</div>
+            <div style={{ fontSize: 13.5, fontWeight: 800, marginTop: 1 }}>StayReels &amp; Chợ Pass</div>
           </div>
-          <span style={{ position: "absolute", left: 8, bottom: 7, fontSize: 7.2, color: "rgba(255,255,255,0.78)" }}>
-            Edition 2026 · GPU Native
-          </span>
+          <span style={{ fontSize: 8.5, fontWeight: 700, background: "rgba(56,189,248,0.18)", color: "#7DD3FC", padding: "3px 8px", borderRadius: 99 }}>Live</span>
         </div>
-
-        {/* Finish Swatches */}
-        <div style={{ marginTop: 8, fontSize: 7.2, color: "#94a3b8", fontWeight: 600, letterSpacing: 0.5 }}>
-          CHẤT LIỆU VỎ · {fin.label.toUpperCase()}
+        <div style={{ flex: 1, borderRadius: 14, padding: "12px", background: "linear-gradient(155deg,#1E3A5F 0%,#0F172A 100%)", border: "1px solid rgba(255,255,255,0.12)", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+          <span style={{ fontSize: 8, color: "#7DD3FC", fontWeight: 700 }}>STAYREELS · KHU VỰC Q.1</span>
+          <div>
+            <div style={{ fontSize: 12, fontWeight: 700, lineHeight: 1.3 }}>Review khu trọ &amp; đời sống cư dân 60fps</div>
+            <div style={{ fontSize: 8.5, color: "#94A3B8", marginTop: 4 }}>Chợ Pass đồ nội bộ · Chat trực tiếp</div>
+          </div>
         </div>
-        <div className="flex" style={{ marginTop: 4, gap: 5 }}>
-          {VELOCE_FINISHES.map((item, idx) => {
-            const active = idx === finishIdx;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setFinishIdx(idx)}
-                style={{
-                  flex: 1,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  gap: 4,
-                  padding: "4px 5px",
-                  borderRadius: 9,
-                  border: active ? "1px solid #38bdf8" : "1px solid rgba(255,255,255,0.1)",
-                  background: active ? "rgba(56,189,248,0.14)" : "rgba(255,255,255,0.04)",
-                  color: active ? "#fff" : "#94a3b8",
-                  fontSize: 7.5,
-                  fontWeight: 600,
-                  cursor: "pointer",
-                }}
-              >
-                <span style={{ width: 8, height: 8, borderRadius: 4, background: item.dot }} />
-                <span>{item.label}</span>
-              </button>
-            );
-          })}
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+          <div style={{ borderRadius: 11, padding: "9px", background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)" }}>
+            <div style={{ fontSize: 8.2, color: "#94A3B8" }}>Bảng tin</div>
+            <div style={{ fontSize: 9.8, fontWeight: 700, marginTop: 2 }}>Cộng đồng khu vực</div>
+          </div>
+          <div style={{ borderRadius: 11, padding: "9px", background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)" }}>
+            <div style={{ fontSize: 8.2, color: "#94A3B8" }}>Pass đồ</div>
+            <div style={{ fontSize: 9.8, fontWeight: 700, marginTop: 2 }}>Trao đổi cư dân</div>
+          </div>
         </div>
-
-        {/* Live Spec Toggle */}
-        <div
-          className="flex"
-          style={{
-            marginTop: 7,
-            padding: 2,
-            borderRadius: 9,
-            background: "rgba(255,255,255,0.05)",
-            border: "1px solid rgba(255,255,255,0.08)",
-            gap: 2,
-          }}
-        >
-          <button
-            type="button"
-            onClick={() => setSpecMode("oled")}
-            style={{
-              flex: 1,
-              padding: "4px 0",
-              borderRadius: 7,
-              border: "none",
-              cursor: "pointer",
-              fontSize: 7.5,
-              fontWeight: 600,
-              background: specMode === "oled" ? "#1e293b" : "transparent",
-              color: specMode === "oled" ? "#7dd3fc" : "#94a3b8",
-            }}
-          >
-            120Hz OLED
-          </button>
-          <button
-            type="button"
-            onClick={() => setSpecMode("asset")}
-            style={{
-              flex: 1,
-              padding: "4px 0",
-              borderRadius: 7,
-              border: "none",
-              cursor: "pointer",
-              fontSize: 7.5,
-              fontWeight: 600,
-              background: specMode === "asset" ? "#1e293b" : "transparent",
-              color: specMode === "asset" ? "#7dd3fc" : "#94a3b8",
-            }}
-          >
-            420KB Asset
-          </button>
-        </div>
-        <div style={{ marginTop: 5, fontSize: 7.5, color: "#cbd5e1", lineHeight: 1.35 }}>
-          {specMode === "oled"
-            ? "Pipeline 120Hz thuần GPU transform/opacity · 0ms jank trên mobile."
-            : "Tối ưu AVIF + Edge Caching · tải toàn bộ flagship dưới 420KB."}
-        </div>
-
-        {/* Pre-order CTA */}
-        <button
-          type="button"
-          onClick={() => setReserved((v) => !v)}
-          style={{
-            marginTop: "auto",
-            marginBottom: 4,
-            height: 29,
-            width: "100%",
-            borderRadius: 14,
-            border: "none",
-            cursor: "pointer",
-            background: reserved ? "#059669" : "linear-gradient(135deg,#0284c7,#38bdf8)",
-            color: "#fff",
-            fontSize: 8.8,
-            fontWeight: 700,
-            boxShadow: reserved
-              ? "0 6px 16px rgba(5,150,105,0.35)"
-              : "0 6px 16px rgba(2,132,199,0.35)",
-          }}
-        >
-          {reserved ? "Đã giữ suất ưu tiên ✓" : "Đặt trước ngay · 18%"}
-        </button>
       </div>
-      <PhoneTabBar
-        dark
-        accent="#38bdf8"
-        active={tab}
-        onSelect={setTab}
-        items={[
-          { icon: <Sparkles size={IC} />, label: "Cấu hình" },
-          { icon: <Activity size={IC} />, label: "Thông số" },
-          { icon: <ShoppingBag size={IC} />, label: "Đặt trước" },
-        ]}
-      />
     </div>
   );
 }
 
-/* ── 3. PhoneLedger (Interactive Mobile Banking App) ── */
 function PhoneLedger({ topOffset }: { topOffset: number }) {
   const [tab, setTab] = useState(0);
   const [activeAction, setActiveAction] = useState<string | null>(null);
@@ -2867,10 +2267,10 @@ function PhoneApp({ scene, topOffset }: { scene: DeviceScene; topOffset: number 
   switch (scene) {
     case "fulook":
       return <PhoneFulook topOffset={topOffset} />;
-    case "aura":
-      return <PhoneAura topOffset={topOffset} />;
-    case "veloce":
-      return <PhoneVeloce topOffset={topOffset} />;
+    case "stayhub":
+      return <PhoneStayHub topOffset={topOffset} />;
+    case "staynews":
+      return <PhoneStayNews topOffset={topOffset} />;
     case "pulse":
       return <PhonePulse topOffset={topOffset} />;
     case "mind":
@@ -2960,7 +2360,7 @@ export function IPhone18ProMax({
       : mode === "hero"
         ? byId ?? heroMobile
         : byId;
-  const fallbackScene: DeviceScene = "aura";
+  const fallbackScene: DeviceScene = "fulook";
   const scene = resolveDeviceScene(
     activeCategory,
     resolvedPhoneProject?.id ?? activeProjectId,
@@ -2973,7 +2373,7 @@ export function IPhone18ProMax({
   const { codeRef, lensRef, handlers } = useXray(116, xrayEnabled);
   const code = resolvedPhoneProject?.xrayCode ?? PHONE_CODE[scene];
 
-  const isLightScreen = !useCustomPhoneMedia && mode !== "contact" && scene === "aura";
+  const isLightScreen = !useCustomPhoneMedia && mode !== "contact" && scene === "stayhub";
   const contentTopOffset = 42;
 
   return (
@@ -3728,91 +3128,6 @@ function PadMind({ chromeSlot }: { chromeSlot?: ReactNode }) {
   );
 }
 
-/* ── iPad App 3: PadAura ── */
-function PadAura({ chromeSlot }: { chromeSlot?: ReactNode }) {
-  const [selected, setSelected] = useState(0);
-  const [bagCount, setBagCount] = useState(2);
-  const prods = [
-    { n: "Áo khoác Cashmere", p: "2.490.000₫", g: "linear-gradient(150deg,#ecd9b8,#b88f55)" },
-    { n: "Khăn lụa Maison", p: "890.000₫", g: "linear-gradient(150deg,#f3dcd3,#d29988)" },
-    { n: "Túi da Atelier", p: "3.200.000₫", g: "linear-gradient(150deg,#ddd6c3,#8a8060)" },
-    { n: "Giày Loafer", p: "2.150.000₫", g: "linear-gradient(150deg,#d9c6b4,#7e5a3c)" },
-  ];
-  const cur = prods[selected] ?? prods[0];
-
-  return (
-    <div className="absolute inset-0" style={{ background: "#f8f3ea", color: "#2a2118", fontFamily: SF_FONT }}>
-      <SafariChrome url="auramaison.vn" dark={false} rightSlot={chromeSlot} />
-      <div className="absolute inset-x-0 bottom-0" style={{ top: 44, padding: "0 20px" }}>
-        <div className="flex items-center justify-between" style={{ height: 30 }}>
-          <span style={{ fontFamily: "var(--font-serif), Georgia, serif", letterSpacing: 4, fontWeight: 600, fontSize: 13 }}>AURA MAISON</span>
-          <span className="flex items-center" style={{ gap: 12, fontSize: 8.5, color: "#6b5d49" }}>
-            <span>Nữ</span>
-            <span>Nam</span>
-            <span>Bộ sưu tập</span>
-            <span className="inline-flex items-center" style={{ gap: 3, fontWeight: 700, color: "#2a2118" }}>
-              <ShoppingBag size={11} /> {bagCount}
-            </span>
-          </span>
-        </div>
-        <div className="flex" style={{ gap: 14, marginTop: 4 }}>
-          <div style={{ flex: 1.1, paddingTop: 12 }}>
-            <div style={{ fontSize: 7.5, letterSpacing: 2.2, color: "#a0733a", fontWeight: 600 }}>THU · ĐÔNG 2026</div>
-            <div style={{ fontFamily: "var(--font-serif), Georgia, serif", fontSize: 21, lineHeight: 1.08, marginTop: 5 }}>
-              {cur.n}
-            </div>
-            <div style={{ fontSize: 9.5, fontWeight: 700, color: "#8a6a3e", marginTop: 4 }}>{cur.p}</div>
-            <div style={{ fontSize: 8.2, color: "#6b5d49", marginTop: 5, lineHeight: 1.45, maxWidth: 195 }}>
-              Thủ công từ cashmere &amp; lụa tơ tằm, Streaming SSR LCP 0.6s.
-            </div>
-            <div className="flex" style={{ gap: 6, marginTop: 10 }}>
-              <button
-                type="button"
-                onClick={() => setBagCount((c) => c + 1)}
-                style={{ padding: "5px 12px", borderRadius: 14, border: "none", background: "#2a2118", color: "#f8f3ea", fontSize: 8.5, fontWeight: 600, cursor: "pointer" }}
-              >
-                + Thêm vào giỏ
-              </button>
-            </div>
-          </div>
-          <div
-            style={{
-              flex: 1,
-              height: 142,
-              borderRadius: 14,
-              background: cur.g,
-              position: "relative",
-              overflow: "hidden",
-              boxShadow: "0 14px 24px -14px rgba(120,80,30,0.5)",
-            }}
-          />
-        </div>
-        <div className="flex" style={{ gap: 10, marginTop: 12 }}>
-          {prods.map((p, idx) => (
-            <button
-              key={p.n}
-              type="button"
-              onClick={() => setSelected(idx)}
-              style={{ flex: 1, textAlign: "left", background: "transparent", border: "none", padding: 0, cursor: "pointer" }}
-            >
-              <div
-                style={{
-                  height: 62,
-                  borderRadius: 10,
-                  background: p.g,
-                  border: idx === selected ? "2px solid #2a2118" : "1px solid rgba(42,33,24,0.1)",
-                }}
-              />
-              <div style={{ fontSize: 8.2, fontWeight: 600, marginTop: 4, color: "#2a2118" }}>{p.n}</div>
-              <div style={{ fontSize: 7.8, color: "#8a6a3e" }}>{p.p}</div>
-            </button>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
 /* ── iPad App 4: PadLedger ── */
 function PadLedger({ chromeSlot }: { chromeSlot?: ReactNode }) {
   const [sidebarIdx, setSidebarIdx] = useState(0);
@@ -3919,9 +3234,6 @@ function PadLedger({ chromeSlot }: { chromeSlot?: ReactNode }) {
 
 function PadApp({ scene, chromeSlot }: { scene: DeviceScene; chromeSlot?: ReactNode }) {
   switch (scene) {
-    case "aura":
-    case "veloce":
-      return <PadAura chromeSlot={chromeSlot} />;
     case "ledgerx":
       return <PadLedger chromeSlot={chromeSlot} />;
     case "mind":
@@ -4011,7 +3323,7 @@ export function IPadProLandscape({
   const { codeRef, lensRef, handlers } = useXray(172, xrayEnabled);
   const code = resolvedTabletProject?.xrayCode ?? TABLET_CODE[scene];
 
-  const isLight = !useCustomTabletMedia && (scene === "aura" || scene === "veloce");
+  const isLight = !useCustomTabletMedia && scene === "pulse";
   const chromeToggle =
     mode === "work" ? (
       <ModeTogglePill
