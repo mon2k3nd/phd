@@ -3139,59 +3139,6 @@ export function IPhone18ProMax({
               }}
             />
 
-            {/* Hyper-real Dynamic Island with dual sapphire lens reflections + FaceID IR dot */}
-            <div
-              className="pointer-events-none absolute"
-              style={{
-                left: "50%",
-                top: 9,
-                width: 64,
-                height: 18.5,
-                marginLeft: -32,
-                borderRadius: 10,
-                background: "#000",
-                boxShadow: "0 0 0 0.7px rgba(255,255,255,0.08), inset 0 0.6px 0 rgba(255,255,255,0.06)",
-                zIndex: 12,
-              }}
-            >
-              {/* FaceID IR sensor dot */}
-              <span
-                style={{
-                  position: "absolute",
-                  left: 11,
-                  top: 6.2,
-                  width: 6,
-                  height: 6,
-                  borderRadius: 3,
-                  background:
-                    mode === "contact"
-                      ? "radial-gradient(circle, #34d399 0%, #059669 65%, #022c22 100%)"
-                      : "radial-gradient(circle at 38% 35%, #4a3556 0%, #170e1d 58%, #040308 100%)",
-                  boxShadow:
-                    mode === "contact"
-                      ? "0 0 7px rgba(52,211,153,0.85)"
-                      : "inset 0 0 0 0.5px rgba(255,255,255,0.08)",
-                }}
-              />
-              {/* Dual sapphire front camera lens */}
-              <span
-                style={{
-                  position: "absolute",
-                  right: 6,
-                  top: 4,
-                  width: 10.5,
-                  height: 10.5,
-                  borderRadius: 5.5,
-                  background:
-                    "radial-gradient(circle at 34% 32%, #b5ceff 0%, #4b57d9 24%, #2a1d82 48%, #090822 76%, #000 100%)",
-                  boxShadow: "inset 0 0 0 0.9px rgba(135,150,255,0.42)",
-                }}
-              >
-                <span style={{ position: "absolute", left: 2.2, top: 1.8, width: 2.3, height: 2.3, borderRadius: 2, background: "rgba(255,255,255,0.9)" }} />
-                <span style={{ position: "absolute", right: 1.6, bottom: 1.7, width: 1.9, height: 1.9, borderRadius: 2, background: "rgba(182,110,255,0.75)" }} />
-              </span>
-            </div>
-
             {/* Subtle glass reflection + inner OLED depth */}
             <div
               className="pointer-events-none absolute inset-0"
