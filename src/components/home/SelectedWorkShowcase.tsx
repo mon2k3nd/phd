@@ -365,9 +365,6 @@ export function SelectedWorkShowcase() {
                     data-device-slot="work-phone"
                     className="mx-auto hidden h-[476px] w-[234px] max-w-full lg:block xl:h-[512px] xl:w-[252px] 2xl:h-[540px] 2xl:w-[266px]"
                   />
-                  <p className="mt-5 text-center font-mono text-[11.5px] font-medium tracking-[0.02em] text-[#0B172A]/70 [text-shadow:0_1px_14px_rgba(255,255,255,0.85)]">
-                    iPhone 18 Pro Max · Tương tác trực tiếp trên màn hình
-                  </p>
                 </div>
 
                 <div className="min-w-0 lg:col-span-7">

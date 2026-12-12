@@ -195,19 +195,27 @@ export function DeviceChoreographyLayer() {
       ry: number,
       rz: number,
       opacity: number,
+      interactive = true,
     ) => {
       if (!rt.outer || !rt.inner) return;
       const live = opacity > 0.04;
-      const key = `${x.toFixed(2)}|${yy.toFixed(2)}|${s.toFixed(4)}|${rx.toFixed(2)}|${ry.toFixed(2)}|${rz.toFixed(2)}|${opacity.toFixed(3)}|${rt.baseW.toFixed(1)}`;
+      const flat =
+        Math.abs(rx) < 0.08 && Math.abs(ry) < 0.08 && Math.abs(rz) < 0.08;
+      const unitScale = Math.abs(s - 1) < 0.002;
+      const key = `${x.toFixed(2)}|${yy.toFixed(2)}|${s.toFixed(4)}|${rx.toFixed(2)}|${ry.toFixed(2)}|${rz.toFixed(2)}|${opacity.toFixed(3)}|${rt.baseW.toFixed(1)}|${interactive ? 1 : 0}`;
       if (key === rt.key) return;
       rt.key = key;
 
-      rt.outer.style.transform = `translate3d(${x.toFixed(2)}px, ${yy.toFixed(2)}px, 0) scale(${s.toFixed(5)})`;
+      rt.outer.style.transform = unitScale
+        ? `translate3d(${Math.round(x)}px, ${Math.round(yy)}px, 0)`
+        : `translate3d(${x.toFixed(2)}px, ${yy.toFixed(2)}px, 0) scale(${s.toFixed(5)})`;
       rt.outer.style.opacity = opacity.toFixed(3);
       rt.outer.style.visibility = live ? "visible" : "hidden";
-      rt.outer.style.pointerEvents = live ? "auto" : "none";
+      rt.outer.style.pointerEvents = live && interactive ? "auto" : "none";
       rt.visible = true;
-      rt.inner.style.transform = `perspective(${PERSPECTIVE}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg)`;
+      rt.inner.style.transform = flat
+        ? "none"
+        : `perspective(${PERSPECTIVE}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg)`;
     };
 
     const syncPhoneMode = (next: PhoneMode) => {
@@ -305,13 +313,13 @@ export function DeviceChoreographyLayer() {
           const x = left - (arc * 135 + u * 165);
           const yy = top - arc * 26 - u * vh * 0.14;
 
-          const ry = lerp(10, 4, t) - (arc * 15 + u * 34);
-          const rx = lerp(4, 1, t) - arc * 8 + phoneRt.sv * 6.5;
+          const ry = lerp(10, 0, t) - (arc * 15 + u * 34);
+          const rx = lerp(4, 0, t) - arc * 8 + phoneRt.sv * 6.5;
           const rz = -(arc * 5.5 + u * 9) + phoneRt.sv * 2.8;
 
           const opacity = clamp(1 - u * 1.08, 0, 1);
 
-          commitPose(phoneRt, x, yy, s, rx, ry, rz, opacity);
+          commitPose(phoneRt, x, yy, s, rx, ry, rz, opacity, t < 0.72);
         } else if (validHero && hr) {
           // Band 1 temporarily hidden by a category filter (e.g. "SaaS" / "FinTech" / "AI")
           syncPhoneMode("hero");

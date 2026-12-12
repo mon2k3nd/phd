@@ -2989,7 +2989,12 @@ export function IPhone18ProMax({
   return (
     <div
       className={className}
-      style={{ position: "relative", width: "100%", height: "100%", transformStyle: "preserve-3d" }}
+      style={{
+        position: "relative",
+        width: "100%",
+        height: "100%",
+        transformStyle: mode === "work" ? "flat" : "preserve-3d",
+      }}
       data-device="iphone-18-pro-max"
       data-device-mode={mode}
     >
@@ -3101,10 +3106,10 @@ export function IPhone18ProMax({
               background: "#000",
             }}
           >
-            {/* Live Interactive App UI */}
+            {/* Display screen: interactive only in contact mode, pure display in hero/work */}
             <div
               ref={fade}
-              className={mode === "hero" ? "pointer-events-none absolute inset-0" : "pointer-events-auto absolute inset-0"}
+              className={mode === "contact" ? "pointer-events-auto absolute inset-0" : "pointer-events-none absolute inset-0"}
               style={{ zIndex: 2 }}
             >
               {mode === "contact" ? (
