@@ -150,12 +150,12 @@ void main() {
   // Subsurface sheet-lightning scattering inside the storm clouds
   vec2 flashDelta = vec2((uv.x - uFlashPos.x) * aspect, uv.y - uFlashPos.y);
   float flashDist = length(flashDelta);
-  float internalScatter = exp(-flashDist * 2.4) * uFlash;
-  float edgeGlow = exp(-flashDist * 4.2) * uFlash * (1.0 - n1 * 0.55);
-  vec3 lightningTint = vec3(0.68, 0.84, 1.0);
+  float internalScatter = exp(-flashDist * 2.8) * uFlash;
+  float edgeGlow = exp(-flashDist * 4.6) * uFlash * (1.0 - n1 * 0.55);
+  vec3 lightningTint = vec3(0.58, 0.78, 0.98);
 
-  sky += lightningTint * internalScatter * 0.35;
-  cloudCol += lightningTint * (internalScatter * 0.65 + edgeGlow * 0.95);
+  sky += lightningTint * internalScatter * 0.16;
+  cloudCol += lightningTint * (internalScatter * 0.24 + edgeGlow * 0.36);
 
   vec3 col = mix(sky, cloudCol, density * 0.92);
 
