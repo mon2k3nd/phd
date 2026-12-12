@@ -20,11 +20,15 @@ import { useSiteConfig } from "@/components/providers/SiteConfigProvider";
 function ProjectCard({
   item,
   isDimmed,
+  featuredWide = false,
+  wideSpanClass = "sm:col-span-2",
   onHoverChange,
   onOpen,
 }: {
   item: ShowcaseProject;
   isDimmed: boolean;
+  featuredWide?: boolean;
+  wideSpanClass?: string;
   onHoverChange: (hovered: boolean) => void;
   onOpen: () => void;
 }) {
@@ -54,7 +58,7 @@ function ProjectCard({
       initial={{ opacity: 0, y: 12, scale: 0.985 }}
       animate={{ opacity: isDimmed ? 0.74 : 1, y: 0, scale: isDimmed ? 0.992 : 1 }}
       transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-      className="h-full min-w-0"
+      className={cn("h-full min-w-0", featuredWide && wideSpanClass)}
     >
       <button
         type="button"
@@ -71,11 +75,15 @@ function ProjectCard({
           onOpen();
         }}
         style={{ ["--edge-glow" as string]: item.accentHex }}
-        className="phd-surface-card group relative flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-[24px] border border-sky-950/[0.10] bg-white/92 p-2.5 text-left shadow-[0_14px_38px_rgba(12,74,110,0.09)] ring-1 ring-inset ring-white/95 transition-[transform,border-color,box-shadow,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-sky-400/50 hover:bg-white hover:shadow-[0_26px_60px_rgba(12,74,110,0.18)] active:translate-y-0 active:scale-[0.988] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0284C7] sm:p-3"
+        className={cn(
+          "phd-surface-card group relative flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-[24px] border border-sky-950/[0.10] bg-white/92 p-2.5 text-left shadow-[0_14px_38px_rgba(12,74,110,0.09)] ring-1 ring-inset ring-white/95 transition-[transform,border-color,box-shadow,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-sky-400/50 hover:bg-white hover:shadow-[0_26px_60px_rgba(12,74,110,0.18)] active:translate-y-0 active:scale-[0.988] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0284C7] sm:p-3",
+          featuredWide && "sm:grid sm:grid-cols-12 sm:items-center sm:gap-5",
+        )}
       >
         <div
           className={cn(
             "relative aspect-[16/10] w-full overflow-hidden rounded-[16px] border border-sky-950/[0.08]",
+            featuredWide && "sm:col-span-7",
             thumbSrc && !thumbFailed && isPortraitThumb
               ? "bg-gradient-to-br from-[#EEF4FA] via-[#F7FAFD] to-[#E6EFF8]"
               : "bg-[#0B172A]",
@@ -142,7 +150,12 @@ function ProjectCard({
           <span className="phd-sheen" aria-hidden="true" />
         </div>
 
-        <div className="relative z-10 flex items-center justify-between gap-3 px-2 pt-3.5 pb-1.5">
+        <div
+          className={cn(
+            "relative z-10 flex items-center justify-between gap-3 px-2 pt-3.5 pb-1.5",
+            featuredWide && "sm:col-span-5 sm:flex-col sm:items-start sm:justify-between sm:py-2 sm:pr-2 sm:pl-0",
+          )}
+        >
           <div className="flex min-w-0 flex-1 items-center gap-3">
             {item.appIcon && !iconFailed && (
               /* eslint-disable-next-line @next/next/no-img-element */
@@ -173,9 +186,22 @@ function ProjectCard({
             </div>
           </div>
 
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-sky-950/[0.10] bg-sky-50/80 text-[#0B172A] transition-[background-color,color,border-color,transform] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:border-[#0B172A] group-hover:bg-[#0B172A] group-hover:text-white">
-            <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </span>
+          {featuredWide && (
+            <p className="hidden line-clamp-2 text-[13px] leading-[1.55] text-slate-600 sm:block">
+              {item.summary}
+            </p>
+          )}
+
+          <div className={cn("flex shrink-0 items-center", featuredWide && "sm:w-full sm:justify-between sm:pt-1")}>
+            {featuredWide && (
+              <span className="hidden text-[12px] font-semibold text-[#0284C7] sm:inline">
+                Xem chi tiết
+              </span>
+            )}
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-sky-950/[0.10] bg-sky-50/80 text-[#0B172A] transition-[background-color,color,border-color,transform] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:border-[#0B172A] group-hover:bg-[#0B172A] group-hover:text-white">
+              <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </span>
+          </div>
         </div>
       </button>
     </motion.div>
@@ -344,10 +370,15 @@ export function SelectedWorkShowcase() {
                         : "sm:max-w-[440px]",
                     )}
                   >
-                    {band1Projects.map((item) => (
+                    {band1Projects.map((item, idx) => (
                       <ProjectCard
                         key={item.id}
                         item={item}
+                        featuredWide={
+                          idx === 0 &&
+                          band1Projects.length >= 3 &&
+                          band1Projects.length % 2 === 1
+                        }
                         isDimmed={
                           hoveredProjectId !== null &&
                           hoveredProjectId !== item.id
@@ -386,10 +417,16 @@ export function SelectedWorkShowcase() {
                         : "sm:max-w-[440px]",
                     )}
                   >
-                    {band2Projects.map((item) => (
+                    {band2Projects.map((item, idx) => (
                       <ProjectCard
                         key={item.id}
                         item={item}
+                        featuredWide={
+                          idx === 0 &&
+                          band2Projects.length >= 3 &&
+                          band2Projects.length % 2 === 1
+                        }
+                        wideSpanClass="sm:col-span-2 lg:col-span-1 xl:col-span-2"
                         isDimmed={
                           hoveredProjectId !== null &&
                           hoveredProjectId !== item.id
@@ -453,10 +490,16 @@ export function SelectedWorkShowcase() {
                         : "sm:max-w-[440px]",
                     )}
                   >
-                    {band3Projects.map((item) => (
+                    {band3Projects.map((item, idx) => (
                       <ProjectCard
                         key={item.id}
                         item={item}
+                        featuredWide={
+                          idx === 0 &&
+                          band3Projects.length >= 3 &&
+                          band3Projects.length % 2 === 1
+                        }
+                        wideSpanClass="sm:col-span-2 lg:col-span-1 xl:col-span-2"
                         isDimmed={
                           hoveredProjectId !== null &&
                           hoveredProjectId !== item.id
