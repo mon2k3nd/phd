@@ -2899,8 +2899,8 @@ function SideButton({
   side,
   top,
   height,
-  width = 4.2,
-  z = -4,
+  width = 2.4,
+  z = -2.5,
   cameraControl = false,
 }: {
   side: "left" | "right";
@@ -2915,15 +2915,15 @@ function SideButton({
     top,
     height,
     width,
-    [side]: -(width - 1),
-    borderRadius: 2.2,
+    [side]: -(width - 0.6),
+    borderRadius: 1.5,
     background: cameraControl
-      ? "linear-gradient(180deg,#d8c4a2 0%,#26211c 18%,#12100d 50%,#26211c 82%,#cbb591 100%)"
+      ? "linear-gradient(180deg,#a69274 0%,#524637 50%,#9b876a 100%)"
       : side === "left"
-        ? "linear-gradient(90deg,#6b5b44 0%,#e6d4b5 48%,#9a8460 100%)"
-        : "linear-gradient(90deg,#9a8460 0%,#e6d4b5 52%,#6b5b44 100%)",
+        ? "linear-gradient(90deg,#8b785c 0%,#e6d4b5 52%,#b59f7e 100%)"
+        : "linear-gradient(90deg,#b59f7e 0%,#e6d4b5 48%,#8b785c 100%)",
     boxShadow:
-      "inset 0 1px 0 rgba(255,255,255,0.65), inset 0 -1px 1px rgba(0,0,0,0.42), 0 0 1.2px rgba(0,0,0,0.55)",
+      "inset 0 0.5px 0 rgba(255,255,255,0.55), 0 0 1px rgba(0,0,0,0.38)",
     transform: `translateZ(${z}px)`,
     pointerEvents: "none",
   };
@@ -2947,11 +2947,30 @@ export function IPhone18ProMax({
   const byId = activeProjectId
     ? allProjects.find((p) => p.id === activeProjectId)
     : undefined;
-  const defaultMobile = allProjects.find((p) => p.band === "mobile");
+  const mobileCandidates = useMemo(() => {
+    const mobiles = allProjects.filter((p) => p.band === "mobile");
+    const withMedia = mobiles.filter((p) => hasCustomDeviceMedia(p));
+    return withMedia.length > 0 ? withMedia : mobiles;
+  }, [allProjects]);
+
+  const [randomHeroIdx, setRandomHeroIdx] = useState(0);
+  useEffect(() => {
+    if (mode !== "hero" || mobileCandidates.length <= 1) return;
+    setRandomHeroIdx(Math.floor(Math.random() * mobileCandidates.length));
+  }, [mode, mobileCandidates.length]);
+
+  const defaultMobile = mobileCandidates[0] ?? allProjects[0];
+  const heroMobile =
+    mobileCandidates[randomHeroIdx % Math.max(1, mobileCandidates.length)] ??
+    defaultMobile;
 
   const resolvedPhoneProject =
-    mode === "work" ? byId ?? defaultMobile : byId;
-  const fallbackScene: DeviceScene = mode === "work" ? "fulook" : "fulook";
+    mode === "work"
+      ? byId ?? defaultMobile
+      : mode === "hero"
+        ? byId ?? heroMobile
+        : byId;
+  const fallbackScene: DeviceScene = "aura";
   const scene = resolveDeviceScene(
     activeCategory,
     resolvedPhoneProject?.id ?? activeProjectId,
@@ -2988,35 +3007,32 @@ export function IPhone18ProMax({
             pointerEvents: "none",
           }}
         />
-        {/* Physical 3D thickness — stacked micro-brushed titanium slabs */}
-        {Array.from({ length: 11 }, (_, i) => (
+        {/* Smooth CNC Titanium unibody depth (clean continuous bevel, zero stepped striping) */}
+        {[1.5, 3, 4.5, 6].map((depth, i) => (
           <span
-            key={i}
+            key={depth}
             className="pointer-events-none"
             style={{
               position: "absolute",
               inset: 0,
               borderRadius: 40,
               background:
-                i % 4 === 0
-                  ? "#b8a27e"
-                  : i % 4 === 1
-                    ? "#8f7a5c"
-                    : i % 4 === 2
-                      ? "#cbb693"
-                      : "#7d6a4e",
-              transform: `translateZ(${-(i + 1)}px)`,
-              boxShadow: i === 10 ? "inset 0 0 0 1px rgba(0,0,0,0.4)" : undefined,
+                "linear-gradient(145deg,#cbb694 0%,#9e8868 45%,#7e6b4f 100%)",
+              transform: `translateZ(${-depth}px)`,
+              boxShadow:
+                i === 3
+                  ? "inset 0 0 0 1px rgba(45,32,16,0.45), 0 2px 6px rgba(15,23,42,0.28)"
+                  : undefined,
               pointerEvents: "none",
             }}
           />
         ))}
-        {/* Tactile hardware buttons: Action, Vol+, Vol-, Power, Camera Control */}
-        <SideButton side="left" top={84} height={20} />
-        <SideButton side="left" top={118} height={38} />
-        <SideButton side="left" top={164} height={38} />
-        <SideButton side="right" top={140} height={64} />
-        <SideButton side="right" top={262} height={40} width={4.6} z={-2.5} cameraControl />
+        {/* Tactile hardware buttons: subtle flush titanium */}
+        <SideButton side="left" top={84} height={18} />
+        <SideButton side="left" top={116} height={34} />
+        <SideButton side="left" top={158} height={34} />
+        <SideButton side="right" top={138} height={58} />
+        <SideButton side="right" top={262} height={34} width={2.2} z={-2} cameraControl />
 
         {/* Front face — CNC Grade-5 Titanium machined rim */}
         <div
