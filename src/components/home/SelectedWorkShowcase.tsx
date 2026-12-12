@@ -209,74 +209,12 @@ function ProjectCard({
   );
 }
 
-function BandHeader({
-  title,
-  projects,
-  activeProjectId,
-  layoutGroupId,
-  onSelectProject,
-}: {
-  title: string;
-  projects: ShowcaseProject[];
-  activeProjectId: string | null;
-  layoutGroupId: string;
-  onSelectProject: (id: string) => void;
-}) {
+function BandHeader({ title }: { title: string }) {
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <p className="text-[28px] leading-[1.1] font-semibold tracking-[-0.03em] text-[#0B172A] [text-shadow:0_2px_18px_rgba(255,255,255,0.78)] sm:text-[34px] xl:text-[38px]">
-          {title}
-        </p>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-950/[0.08] bg-white/75 px-3 py-1 font-mono text-[11px] font-semibold text-[#0369A1] shadow-xs backdrop-blur-md">
-          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
-          {projects.length} sản phẩm
-        </span>
-      </div>
-
-      {projects.length > 1 && (
-        <div
-          role="tablist"
-          aria-label={`Chuyển nhanh màn hình ${title}`}
-          className="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-2xl border border-sky-950/[0.08] bg-white/72 p-1.5 shadow-[0_10px_28px_rgba(12,74,110,0.08)] backdrop-blur-md"
-        >
-          {projects.map((proj) => {
-            const active = proj.id === activeProjectId;
-            return (
-              <button
-                key={proj.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => onSelectProject(proj.id)}
-                onMouseEnter={() => onSelectProject(proj.id)}
-                className={cn(
-                  "relative inline-flex cursor-pointer items-center gap-2 rounded-xl px-3 py-1.5 text-[12.5px] font-semibold transition-colors",
-                  active
-                    ? "text-white"
-                    : "text-[#0B172A]/75 hover:text-[#0B172A]",
-                )}
-              >
-                {active && (
-                  <motion.span
-                    layoutId={layoutGroupId}
-                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                    className="absolute inset-0 rounded-xl bg-[#0B172A] shadow-sm"
-                  />
-                )}
-                <span
-                  aria-hidden="true"
-                  style={{ backgroundColor: proj.accentHex }}
-                  className="relative z-10 h-2 w-2 rounded-full ring-1 ring-white/50"
-                />
-                <span className="relative z-10 truncate max-w-[160px]">
-                  {proj.title}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      )}
+    <div>
+      <p className="text-[28px] leading-[1.1] font-semibold tracking-[-0.03em] text-[#0B172A] [text-shadow:0_2px_18px_rgba(255,255,255,0.78)] sm:text-[34px] xl:text-[38px]">
+        {title}
+      </p>
     </div>
   );
 }
@@ -429,13 +367,7 @@ export function SelectedWorkShowcase() {
                 </div>
 
                 <div className="min-w-0 lg:col-span-7">
-                  <BandHeader
-                    title="Ứng dụng di động"
-                    projects={band1Projects}
-                    activeProjectId={activeBand1ProjectId}
-                    layoutGroupId="band1-device-pill"
-                    onSelectProject={setSelectedBand1ProjectId}
-                  />
+                  <BandHeader title="Ứng dụng di động" />
 
                   <div
                     className={cn(
@@ -479,13 +411,7 @@ export function SelectedWorkShowcase() {
                 )}
               >
                 <div className="min-w-0 lg:col-span-6">
-                  <BandHeader
-                    title="Nền tảng Web & Tablet"
-                    projects={band2Projects}
-                    activeProjectId={activeBand2ProjectId}
-                    layoutGroupId="band2-device-pill"
-                    onSelectProject={setSelectedBand2ProjectId}
-                  />
+                  <BandHeader title="Nền tảng Web & Tablet" />
 
                   <div
                     className={cn(
@@ -549,13 +475,7 @@ export function SelectedWorkShowcase() {
                 </div>
 
                 <div className="min-w-0 lg:col-span-6">
-                  <BandHeader
-                    title="Hệ thống Doanh nghiệp"
-                    projects={band3Projects}
-                    activeProjectId={activeBand3ProjectId}
-                    layoutGroupId="band3-device-pill"
-                    onSelectProject={setSelectedBand3ProjectId}
-                  />
+                  <BandHeader title="Hệ thống Doanh nghiệp" />
 
                   <div
                     className={cn(
