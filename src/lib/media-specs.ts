@@ -29,7 +29,7 @@ export interface MediaSlotSpec {
 export const MEDIA_SPECS: Record<MediaSpecKey, MediaSlotSpec> = {
   mobile: {
     key: "mobile",
-    title: "iPhone 18 Pro Max (Màn dọc)",
+    title: "Điện thoại (Màn dọc)",
     orientation: "portrait",
     orientationLabel: "Khổ dọc",
     ratioLabel: "9:16 (hoặc 9:19.5)",
@@ -44,7 +44,7 @@ export const MEDIA_SPECS: Record<MediaSpecKey, MediaSlotSpec> = {
   },
   tablet: {
     key: "tablet",
-    title: "iPad Pro (Màn ngang)",
+    title: "Máy tính bảng (Màn ngang)",
     orientation: "landscape",
     orientationLabel: "Khổ ngang",
     ratioLabel: "16:9 (hoặc 16:10)",
@@ -59,7 +59,7 @@ export const MEDIA_SPECS: Record<MediaSpecKey, MediaSlotSpec> = {
   },
   desktop: {
     key: "desktop",
-    title: "Studio Display PC (Màn rộng)",
+    title: "Máy tính để bàn (Màn rộng)",
     orientation: "landscape",
     orientationLabel: "Khổ ngang rộng",
     ratioLabel: "16:9 (Desktop)",
