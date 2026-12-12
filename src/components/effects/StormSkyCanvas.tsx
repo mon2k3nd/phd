@@ -17,17 +17,6 @@ interface LightningBolt {
   originY: number;
   life: number;
   maxLife: number;
-  flickerSeed: number;
-}
-
-interface CloudPuff {
-  x: number;
-  y: number;
-  rx: number;
-  ry: number;
-  speed: number;
-  layer: number;
-  shade: number;
 }
 
 interface RainDrop {
@@ -36,15 +25,10 @@ interface RainDrop {
   len: number;
   speed: number;
   alpha: number;
+  width: number;
 }
 
-interface StormSkyCanvasProps {
-  soundEnabled: boolean;
-  onBoltStrike?: () => void;
-  strikeTrigger?: number;
-}
-
-function buildBoltSegments(
+function buildRealisticBolt(
   x1: number,
   y1: number,
   x2: number,
@@ -55,187 +39,272 @@ function buildBoltSegments(
   depth: number,
   out: BoltSegment[],
 ) {
-  if (displace < 4 || depth > 6) {
+  if (displace < 3 || depth > 7) {
     out.push({ x1, y1, x2, y2, width, alpha });
     return;
   }
 
   const midX = (x1 + x2) * 0.5 + (Math.random() - 0.5) * displace;
-  const midY = (y1 + y2) * 0.5 + (Math.random() - 0.5) * displace * 0.45;
+  const midY = (y1 + y2) * 0.5 + (Math.random() - 0.5) * displace * 0.35;
 
-  buildBoltSegments(x1, y1, midX, midY, displace * 0.52, width, alpha, depth + 1, out);
-  buildBoltSegments(midX, midY, x2, y2, displace * 0.52, width, alpha, depth + 1, out);
+  const nextW = Math.max(0.45, width * 0.92);
+  buildRealisticBolt(x1, y1, midX, midY, displace * 0.53, width, alpha, depth + 1, out);
+  buildRealisticBolt(midX, midY, x2, y2, displace * 0.53, nextW, alpha * 0.96, depth + 1, out);
 
-  // Forked secondary branch
-  if (depth <= 3 && Math.random() < 0.42) {
-    const branchAngle = (Math.random() > 0.5 ? 1 : -1) * (0.35 + Math.random() * 0.45);
-    const branchLen = Math.hypot(x2 - x1, y2 - y1) * (0.45 + Math.random() * 0.35);
-    const bx = midX + Math.sin(branchAngle) * branchLen;
-    const by = midY + Math.cos(branchAngle) * branchLen * 0.78;
-    buildBoltSegments(
+  if (depth <= 4 && Math.random() < 0.36) {
+    const dir = Math.random() > 0.5 ? 1 : -1;
+    const angle = dir * (0.28 + Math.random() * 0.52);
+    const len = Math.hypot(x2 - x1, y2 - y1) * (0.38 + Math.random() * 0.34);
+    const bx = midX + Math.sin(angle) * len;
+    const by = midY + Math.cos(angle) * len * 0.84;
+    buildRealisticBolt(
       midX,
       midY,
       bx,
       by,
-      displace * 0.38,
-      Math.max(0.8, width * 0.48),
-      alpha * 0.65,
+      displace * 0.36,
+      Math.max(0.35, width * 0.42),
+      alpha * 0.55,
       depth + 2,
       out,
     );
   }
 }
 
-export function StormSkyCanvas({
-  soundEnabled,
-  onBoltStrike,
-  strikeTrigger = 0,
-}: StormSkyCanvasProps) {
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const soundEnabledRef = useRef(soundEnabled);
-  const onBoltStrikeRef = useRef(onBoltStrike);
-  const audioCtxRef = useRef<AudioContext | null>(null);
-  const spawnStrikeRef = useRef<((targetX?: number) => void) | null>(null);
+const VERT_SRC = `#version 300 es
+in vec2 aPos;
+out vec2 vUv;
+void main() {
+  vUv = aPos * 0.5 + 0.5;
+  gl_Position = vec4(aPos, 0.0, 1.0);
+}`;
 
-  useEffect(() => {
-    soundEnabledRef.current = soundEnabled;
-  }, [soundEnabled]);
+const FRAG_SRC = `#version 300 es
+precision highp float;
+in vec2 vUv;
+out vec4 fragColor;
+
+uniform vec2 uRes;
+uniform float uTime;
+uniform float uFlash;
+uniform vec2 uFlashPos;
+
+float hash(vec2 p) {
+  p = fract(p * vec2(123.34, 456.21));
+  p += dot(p, p + 45.32);
+  return fract(p.x * p.y);
+}
+
+float noise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  return mix(
+    mix(hash(i + vec2(0.0, 0.0)), hash(i + vec2(1.0, 0.0)), u.x),
+    mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+    u.y
+  );
+}
+
+float fbm(vec2 p) {
+  float v = 0.0;
+  float a = 0.52;
+  mat2 rot = mat2(0.80, 0.60, -0.60, 0.80);
+  for (int i = 0; i < 6; i++) {
+    v += a * noise(p);
+    p = rot * p * 2.04 + vec2(11.3, 7.1);
+    a *= 0.5;
+  }
+  return v;
+}
+
+void main() {
+  vec2 uv = vUv;
+  float aspect = uRes.x / max(1.0, uRes.y);
+  vec2 p = vec2((uv.x - 0.5) * aspect, uv.y);
+
+  // Base deep pre-rain storm atmosphere
+  vec3 zenith = vec3(0.025, 0.045, 0.085);
+  vec3 midSky = vec3(0.055, 0.095, 0.165);
+  vec3 horizon = vec3(0.115, 0.170, 0.255);
+  vec3 sky = mix(horizon, midSky, smoothstep(0.0, 0.55, uv.y));
+  sky = mix(sky, zenith, smoothstep(0.48, 1.0, uv.y));
+
+  // Turbulent cumulonimbus storm deck
+  vec2 q = vec2(p.x * 1.15 + uTime * 0.028, (1.0 - uv.y) * 2.2 + uTime * 0.008);
+  float warp = fbm(q * 0.85 + vec2(uTime * 0.015, 0.0));
+  float n1 = fbm(q + warp * 0.85);
+  float n2 = fbm(q * 2.1 - vec2(uTime * 0.04, warp * 0.5));
+
+  float cloudMask = smoothstep(0.32, 0.78, n1 * 0.72 + n2 * 0.28);
+  float heightWeight = smoothstep(0.05, 0.85, uv.y);
+  float density = cloudMask * mix(0.45, 1.0, heightWeight);
+
+  // Dark heavy rain-bellies vs silver-slate upper edges
+  vec3 cloudDark = vec3(0.032, 0.048, 0.082);
+  vec3 cloudMid = vec3(0.095, 0.135, 0.205);
+  float rim = smoothstep(0.45, 0.85, n2) * (1.0 - smoothstep(0.6, 0.92, n1));
+  vec3 cloudCol = mix(cloudMid, cloudDark, smoothstep(0.35, 0.78, n1));
+  cloudCol += vec3(0.10, 0.15, 0.22) * rim * 0.45;
+
+  // Subsurface sheet-lightning scattering inside the storm clouds
+  vec2 flashDelta = vec2((uv.x - uFlashPos.x) * aspect, uv.y - uFlashPos.y);
+  float flashDist = length(flashDelta);
+  float internalScatter = exp(-flashDist * 2.4) * uFlash;
+  float edgeGlow = exp(-flashDist * 4.2) * uFlash * (1.0 - n1 * 0.55);
+  vec3 lightningTint = vec3(0.68, 0.84, 1.0);
+
+  sky += lightningTint * internalScatter * 0.35;
+  cloudCol += lightningTint * (internalScatter * 0.65 + edgeGlow * 0.95);
+
+  vec3 col = mix(sky, cloudCol, density * 0.92);
+
+  // Subtle horizon mist + dither to eliminate 8-bit gradient banding
+  float mist = smoothstep(0.28, 0.0, uv.y) * 0.16;
+  col = mix(col, vec3(0.14, 0.20, 0.30), mist);
+  col += (hash(gl_FragCoord.xy + uTime) - 0.5) / 255.0;
+
+  fragColor = vec4(col, 1.0);
+}`;
+
+export function StormSkyCanvas({
+  onBoltStrike,
+}: {
+  onBoltStrike?: () => void;
+}) {
+  const glCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const fxCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const onBoltStrikeRef = useRef(onBoltStrike);
 
   useEffect(() => {
     onBoltStrikeRef.current = onBoltStrike;
   }, [onBoltStrike]);
 
   useEffect(() => {
-    if (strikeTrigger > 0) {
-      spawnStrikeRef.current?.();
-    }
-  }, [strikeTrigger]);
+    const glCanvas = glCanvasRef.current;
+    const fxCanvas = fxCanvasRef.current;
+    if (!glCanvas || !fxCanvas) return;
 
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
+    const gl = glCanvas.getContext("webgl2", { antialias: false, powerPreference: "high-performance" });
+    const ctx = fxCanvas.getContext("2d");
     if (!ctx) return;
+
+    let prog: WebGLProgram | null = null;
+    let uRes: WebGLUniformLocation | null = null;
+    let uTime: WebGLUniformLocation | null = null;
+    let uFlash: WebGLUniformLocation | null = null;
+    let uFlashPos: WebGLUniformLocation | null = null;
+    let vao: WebGLVertexArrayObject | null = null;
+
+    if (gl) {
+      const compile = (type: number, src: string) => {
+        const s = gl.createShader(type);
+        if (!s) return null;
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+          gl.deleteShader(s);
+          return null;
+        }
+        return s;
+      };
+      const vs = compile(gl.VERTEX_SHADER, VERT_SRC);
+      const fs = compile(gl.FRAGMENT_SHADER, FRAG_SRC);
+      if (vs && fs) {
+        prog = gl.createProgram();
+        if (prog) {
+          gl.attachShader(prog, vs);
+          gl.attachShader(prog, fs);
+          gl.linkProgram(prog);
+          if (gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+            uRes = gl.getUniformLocation(prog, "uRes");
+            uTime = gl.getUniformLocation(prog, "uTime");
+            uFlash = gl.getUniformLocation(prog, "uFlash");
+            uFlashPos = gl.getUniformLocation(prog, "uFlashPos");
+
+            vao = gl.createVertexArray();
+            gl.bindVertexArray(vao);
+            const buf = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+            gl.bufferData(
+              gl.ARRAY_BUFFER,
+              new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]),
+              gl.STATIC_DRAW,
+            );
+            const loc = gl.getAttribLocation(prog, "aPos");
+            gl.enableVertexAttribArray(loc);
+            gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+          } else {
+            prog = null;
+          }
+        }
+      }
+    }
 
     let width = 0;
     let height = 0;
     let dpr = 1;
     let rafId = 0;
 
-    const clouds: CloudPuff[] = [];
     const drops: RainDrop[] = [];
     const bolts: LightningBolt[] = [];
     let skyFlash = 0;
-    let nextStrikeIn = 0.75; // First dramatic strike soon after load
+    let flashNormX = 0.5;
+    let flashNormY = 0.78;
+    let nextStrikeIn = 0.7;
     let lastTime = performance.now();
+    const startTime = lastTime;
 
-    const playThunder = (intensity: number) => {
-      if (!soundEnabledRef.current) return;
-      try {
-        const AudioCtor =
-          window.AudioContext ||
-          (window as unknown as { webkitAudioContext?: typeof AudioContext })
-            .webkitAudioContext;
-        if (!AudioCtor) return;
-        if (!audioCtxRef.current) {
-          audioCtxRef.current = new AudioCtor();
-        }
-        const actx = audioCtxRef.current;
-        if (actx.state === "suspended") {
-          void actx.resume();
-        }
-
-        const duration = 2.6;
-        const sampleRate = actx.sampleRate;
-        const buffer = actx.createBuffer(1, Math.floor(sampleRate * duration), sampleRate);
-        const data = buffer.getChannelData(0);
-        let lastOut = 0;
-        for (let i = 0; i < data.length; i++) {
-          const white = Math.random() * 2 - 1;
-          lastOut = (lastOut + 0.04 * white) / 1.04;
-          const t = i / sampleRate;
-          const crack = t < 0.14 ? Math.exp(-t * 16) * 1.4 : 0;
-          const rumble = Math.exp(-t * 1.15) * (0.65 + 0.35 * Math.sin(t * 11));
-          data[i] = lastOut * (crack + rumble) * 3.2;
-        }
-
-        const src = actx.createBufferSource();
-        src.buffer = buffer;
-
-        const filter = actx.createBiquadFilter();
-        filter.type = "lowpass";
-        filter.frequency.setValueAtTime(520, actx.currentTime);
-        filter.frequency.exponentialRampToValueAtTime(75, actx.currentTime + 2.2);
-
-        const gain = actx.createGain();
-        gain.gain.setValueAtTime(0.001, actx.currentTime);
-        gain.gain.linearRampToValueAtTime(0.45 * intensity, actx.currentTime + 0.04);
-        gain.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + duration);
-
-        src.connect(filter);
-        filter.connect(gain);
-        gain.connect(actx.destination);
-        src.start();
-      } catch {
-        // Ignore audio errors when blocked by browser policy
-      }
-    };
-
-    const initScene = () => {
+    const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = window.innerWidth;
       height = window.innerHeight;
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      clouds.length = 0;
-      const puffCount = width < 768 ? 18 : 28;
-      for (let i = 0; i < puffCount; i++) {
-        const layer = i % 3;
-        clouds.push({
-          x: Math.random() * (width + 400) - 200,
-          y: height * (0.04 + layer * 0.09 + Math.random() * 0.12),
-          rx: (width < 768 ? 140 : 230) + Math.random() * 190,
-          ry: 55 + Math.random() * 68,
-          speed: (14 + layer * 10 + Math.random() * 12) * (Math.random() > 0.1 ? 1 : 0.7),
-          layer,
-          shade: 0.25 + Math.random() * 0.4,
-        });
+      // Render WebGL FBM clouds at balanced internal resolution for silky 60-120fps
+      const glScale = Math.min(dpr, 1.25);
+      glCanvas.width = Math.max(1, Math.floor(width * glScale));
+      glCanvas.height = Math.max(1, Math.floor(height * glScale));
+      glCanvas.style.width = `${width}px`;
+      glCanvas.style.height = `${height}px`;
+      if (gl) {
+        gl.viewport(0, 0, glCanvas.width, glCanvas.height);
       }
 
+      fxCanvas.width = Math.max(1, Math.floor(width * dpr));
+      fxCanvas.height = Math.max(1, Math.floor(height * dpr));
+      fxCanvas.style.width = `${width}px`;
+      fxCanvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
       drops.length = 0;
-      const dropCount = width < 768 ? 55 : 105;
+      const dropCount = width < 768 ? 75 : 145;
       for (let i = 0; i < dropCount; i++) {
+        const depth = Math.random();
         drops.push({
-          x: Math.random() * (width + 200),
+          x: Math.random() * (width + 260),
           y: Math.random() * height,
-          len: 14 + Math.random() * 22,
-          speed: 780 + Math.random() * 520,
-          alpha: 0.08 + Math.random() * 0.18,
+          len: 14 + depth * 26,
+          speed: 860 + depth * 640,
+          alpha: 0.06 + depth * 0.16,
+          width: 0.65 + depth * 0.75,
         });
       }
     };
 
-    const spawnStrike = (targetX?: number) => {
-      const originX =
-        targetX !== undefined
-          ? targetX
-          : width * (0.12 + Math.random() * 0.76);
-      const originY = height * (0.04 + Math.random() * 0.12);
-      const endX = originX + (Math.random() - 0.5) * Math.min(240, width * 0.22);
-      const endY = height * (0.58 + Math.random() * 0.34);
+    const spawnStrike = () => {
+      const originX = width * (0.14 + Math.random() * 0.72);
+      const originY = height * (0.04 + Math.random() * 0.14);
+      const endX = originX + (Math.random() - 0.5) * Math.min(260, width * 0.24);
+      const endY = height * (0.62 + Math.random() * 0.34);
 
       const segments: BoltSegment[] = [];
-      buildBoltSegments(
+      buildRealisticBolt(
         originX,
         originY,
         endX,
         endY,
-        Math.min(130, width * 0.14),
-        2.9,
+        Math.min(120, width * 0.13),
+        3.1,
         1,
         0,
         segments,
@@ -246,105 +315,47 @@ export function StormSkyCanvas({
         originX,
         originY,
         life: 0,
-        maxLife: 0.42 + Math.random() * 0.18,
-        flickerSeed: Math.random() * 10,
+        maxLife: 0.38 + Math.random() * 0.16,
       });
 
-      skyFlash = Math.max(skyFlash, 0.92);
+      skyFlash = 1.0;
+      flashNormX = originX / Math.max(1, width);
+      flashNormY = 1.0 - originY / Math.max(1, height);
       onBoltStrikeRef.current?.();
-      playThunder(0.95);
     };
 
-    spawnStrikeRef.current = spawnStrike;
+    resize();
+    window.addEventListener("resize", resize);
 
-    const handleResize = () => initScene();
-    initScene();
-    window.addEventListener("resize", handleResize);
-
-    const render = (now: number) => {
+    const frame = (now: number) => {
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
 
       nextStrikeIn -= dt;
       if (nextStrikeIn <= 0) {
         spawnStrike();
-        // Occasional double strike for dramatic thunderfeel
-        if (Math.random() < 0.32) {
-          window.setTimeout(() => spawnStrike(), 170);
+        if (Math.random() < 0.34) {
+          window.setTimeout(() => spawnStrike(), 150);
         }
-        nextStrikeIn = 2.6 + Math.random() * 3.4;
+        nextStrikeIn = 2.4 + Math.random() * 3.6;
       }
 
-      skyFlash = Math.max(0, skyFlash - dt * 2.9);
+      skyFlash = Math.max(0, skyFlash - dt * 3.2);
 
-      // 1. Deep pre-rain storm sky gradient
-      const skyGrad = ctx.createLinearGradient(0, 0, 0, height);
-      const flashBoost = skyFlash * 0.38;
-      skyGrad.addColorStop(
-        0,
-        `rgb(${Math.round(7 + flashBoost * 45)}, ${Math.round(13 + flashBoost * 62)}, ${Math.round(25 + flashBoost * 95)})`,
-      );
-      skyGrad.addColorStop(
-        0.52,
-        `rgb(${Math.round(16 + flashBoost * 58)}, ${Math.round(28 + flashBoost * 78)}, ${Math.round(48 + flashBoost * 112)})`,
-      );
-      skyGrad.addColorStop(
-        1,
-        `rgb(${Math.round(28 + flashBoost * 45)}, ${Math.round(44 + flashBoost * 62)}, ${Math.round(68 + flashBoost * 85)})`,
-      );
-      ctx.fillStyle = skyGrad;
-      ctx.fillRect(0, 0, width, height);
-
-      // 2. Internal sheet-lightning glow behind clouds
-      for (const b of bolts) {
-        const progress = b.life / b.maxLife;
-        const flicker =
-          progress < 0.25
-            ? 1
-            : progress < 0.42
-              ? 0.28
-              : progress < 0.62
-                ? 0.85
-                : Math.max(0, 1 - (progress - 0.62) / 0.38);
-        if (flicker > 0.05) {
-          const glow = ctx.createRadialGradient(
-            b.originX,
-            b.originY + 30,
-            10,
-            b.originX,
-            b.originY + 30,
-            Math.max(width, height) * 0.55,
-          );
-          glow.addColorStop(0, `rgba(186, 230, 253, ${0.42 * flicker})`);
-          glow.addColorStop(0.35, `rgba(56, 189, 248, ${0.16 * flicker})`);
-          glow.addColorStop(1, "rgba(15, 23, 42, 0)");
-          ctx.fillStyle = glow;
-          ctx.fillRect(0, 0, width, height);
-        }
+      // 1. Render WebGL2 FBM volumetric storm sky
+      if (gl && prog && vao) {
+        gl.useProgram(prog);
+        gl.bindVertexArray(vao);
+        gl.uniform2f(uRes, glCanvas.width, glCanvas.height);
+        gl.uniform1f(uTime, (now - startTime) * 0.001);
+        gl.uniform1f(uFlash, skyFlash);
+        gl.uniform2f(uFlashPos, flashNormX, flashNormY);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       }
 
-      // 3. Drifting heavy storm cloud banks (soft volumetric scale-transformed radial puffs, zero hard edges)
-      for (const c of clouds) {
-        c.x += c.speed * dt;
-        if (c.x - c.rx > width + 140) {
-          c.x = -c.rx - 120;
-        }
-        ctx.save();
-        ctx.translate(c.x, c.y);
-        ctx.scale(1, c.ry / c.rx);
-        const cloudGrad = ctx.createRadialGradient(0, -c.rx * 0.08, c.rx * 0.06, 0, 0, c.rx);
-        const bodyDark = Math.round(12 + c.shade * 16 + skyFlash * 26);
-        cloudGrad.addColorStop(0, `rgba(${bodyDark + 10}, ${bodyDark + 18}, ${bodyDark + 32}, 0.58)`);
-        cloudGrad.addColorStop(0.5, `rgba(${bodyDark}, ${bodyDark + 8}, ${bodyDark + 20}, 0.30)`);
-        cloudGrad.addColorStop(1, "rgba(15, 23, 42, 0)");
-        ctx.fillStyle = cloudGrad;
-        ctx.beginPath();
-        ctx.arc(0, 0, c.rx, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
+      // 2. Render crisp lightning bolts & heavy wind rain on 2D overlay
+      ctx.clearRect(0, 0, width, height);
 
-      // 4. Jagged forked lightning bolts
       for (let i = bolts.length - 1; i >= 0; i--) {
         const b = bolts[i]!;
         b.life += dt;
@@ -352,37 +363,52 @@ export function StormSkyCanvas({
           bolts.splice(i, 1);
           continue;
         }
-        const progress = b.life / b.maxLife;
+        const p = b.life / b.maxLife;
         const flicker =
-          progress < 0.22
+          p < 0.2
             ? 1
-            : progress < 0.38
+            : p < 0.36
               ? 0.22
-              : progress < 0.56
-                ? 0.92
-                : Math.max(0, 1 - (progress - 0.56) / 0.44);
+              : p < 0.54
+                ? 0.88
+                : Math.max(0, 1 - (p - 0.54) / 0.46);
+
+        // Bright burst inside cloud deck where bolt originates
+        const cloudBurst = ctx.createRadialGradient(
+          b.originX,
+          b.originY,
+          2,
+          b.originX,
+          b.originY,
+          140,
+        );
+        cloudBurst.addColorStop(0, `rgba(224, 242, 254, ${0.85 * flicker})`);
+        cloudBurst.addColorStop(0.35, `rgba(125, 211, 252, ${0.32 * flicker})`);
+        cloudBurst.addColorStop(1, "rgba(125, 211, 252, 0)");
+        ctx.fillStyle = cloudBurst;
+        ctx.beginPath();
+        ctx.arc(b.originX, b.originY, 140, 0, Math.PI * 2);
+        ctx.fill();
 
         ctx.save();
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
+        ctx.shadowColor = "rgba(147, 197, 253, 0.95)";
+        ctx.shadowBlur = 16;
 
-        // Outer electric blue halo
-        ctx.shadowColor = "rgba(125, 211, 252, 0.95)";
-        ctx.shadowBlur = 18;
         for (const s of b.segments) {
-          ctx.strokeStyle = `rgba(186, 230, 253, ${s.alpha * flicker * 0.7})`;
-          ctx.lineWidth = s.width * 2.3;
+          ctx.strokeStyle = `rgba(191, 219, 254, ${s.alpha * flicker * 0.65})`;
+          ctx.lineWidth = s.width * 2.2;
           ctx.beginPath();
           ctx.moveTo(s.x1, s.y1);
           ctx.lineTo(s.x2, s.y2);
           ctx.stroke();
         }
 
-        // Crisp white-hot core
-        ctx.shadowBlur = 6;
+        ctx.shadowBlur = 4;
         for (const s of b.segments) {
-          ctx.strokeStyle = `rgba(248, 250, 252, ${s.alpha * flicker})`;
-          ctx.lineWidth = s.width * 0.9;
+          ctx.strokeStyle = `rgba(255, 255, 255, ${s.alpha * flicker})`;
+          ctx.lineWidth = s.width * 0.85;
           ctx.beginPath();
           ctx.moveTo(s.x1, s.y1);
           ctx.lineTo(s.x2, s.y2);
@@ -391,17 +417,17 @@ export function StormSkyCanvas({
         ctx.restore();
       }
 
-      // 5. Wind-driven pre-rain streaks
+      // Wind-driven pre-rain streaks
       ctx.save();
-      ctx.lineWidth = 1.1;
       for (const d of drops) {
         d.x -= d.speed * 0.22 * dt;
         d.y += d.speed * dt;
         if (d.y > height + 30 || d.x < -40) {
-          d.x = Math.random() * (width + 240);
+          d.x = Math.random() * (width + 260);
           d.y = -20 - Math.random() * 80;
         }
-        ctx.strokeStyle = `rgba(186, 230, 253, ${d.alpha + skyFlash * 0.14})`;
+        ctx.lineWidth = d.width;
+        ctx.strokeStyle = `rgba(203, 213, 225, ${d.alpha + skyFlash * 0.16})`;
         ctx.beginPath();
         ctx.moveTo(d.x, d.y);
         ctx.lineTo(d.x - d.len * 0.22, d.y + d.len);
@@ -409,25 +435,21 @@ export function StormSkyCanvas({
       }
       ctx.restore();
 
-      rafId = window.requestAnimationFrame(render);
+      rafId = window.requestAnimationFrame(frame);
     };
 
-    rafId = window.requestAnimationFrame(render);
+    rafId = window.requestAnimationFrame(frame);
 
     return () => {
       window.cancelAnimationFrame(rafId);
-      window.removeEventListener("resize", handleResize);
-      if (audioCtxRef.current && audioCtxRef.current.state !== "closed") {
-        void audioCtxRef.current.close().catch(() => {});
-      }
+      window.removeEventListener("resize", resize);
     };
   }, []);
 
   return (
-    <canvas
-      ref={canvasRef}
-      aria-hidden="true"
-      className="pointer-events-none fixed inset-0 h-full w-full"
-    />
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 bg-[#060C18]">
+      <canvas ref={glCanvasRef} className="absolute inset-0 h-full w-full" />
+      <canvas ref={fxCanvasRef} className="absolute inset-0 h-full w-full" />
+    </div>
   );
 }
