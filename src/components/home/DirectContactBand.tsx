@@ -263,7 +263,7 @@ export function DirectContactBand() {
                 data-surface="content"
                 onMouseEnter={() => setHoverPaused(true)}
                 onMouseLeave={() => setHoverPaused(false)}
-                className="rounded-[28px] border border-sky-950/[0.10] bg-white/88 p-6 shadow-[0_24px_64px_rgba(12,24,48,0.16)] backdrop-blur-md sm:p-8"
+                className="rounded-[28px] border border-sky-950/[0.10] bg-white/94 p-6 shadow-[0_24px_64px_rgba(12,24,48,0.16)] sm:p-8"
               >
                 {/* Interactive 7-Stage Pill Rail (01..07) */}
                 <div
@@ -493,7 +493,7 @@ export function DirectContactBand() {
                     triggerButtonPulse(e, "accent");
                     void handleCopy();
                   }}
-                  className="group inline-flex h-11 max-w-full cursor-pointer items-center gap-2 rounded-full border border-white/80 bg-white/90 px-4.5 font-mono text-[12.5px] font-medium text-[#0B172A] shadow-[0_10px_26px_rgba(12,24,48,0.12)] backdrop-blur-md transition-[transform,border-color,background-color] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-[#0284C7]/50 hover:bg-white active:scale-[0.97]"
+                  className="group inline-flex h-11 max-w-full cursor-pointer items-center gap-2 rounded-full border border-white/80 bg-white/94 px-4.5 font-mono text-[12.5px] font-medium text-[#0B172A] shadow-[0_10px_26px_rgba(12,24,48,0.12)] transition-[transform,border-color,background-color] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-[#0284C7]/50 hover:bg-white active:scale-[0.97]"
                 >
                   {copied ? (
                     <>
@@ -516,7 +516,7 @@ export function DirectContactBand() {
                       ? "noopener noreferrer"
                       : undefined
                   }
-                  className="group inline-flex h-11 items-center gap-2 rounded-full border border-white/80 bg-white/88 px-4.5 text-[13.5px] font-medium text-[#0B172A] shadow-[0_10px_26px_rgba(12,24,48,0.10)] backdrop-blur-md transition-[transform,border-color,background-color] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-[#0068FF]/50 hover:bg-white"
+                  className="group inline-flex h-11 items-center gap-2 rounded-full border border-white/80 bg-white/94 px-4.5 text-[13.5px] font-medium text-[#0B172A] shadow-[0_10px_26px_rgba(12,24,48,0.10)] transition-[transform,border-color,background-color] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-[#0068FF]/50 hover:bg-white"
                 >
                   <ZaloIcon className="h-4 w-4 text-[#0068FF] transition-transform duration-250 group-hover:scale-110 group-hover:-rotate-6" />
                   <span>Zalo</span>
@@ -526,7 +526,7 @@ export function DirectContactBand() {
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex h-11 items-center gap-2 rounded-full border border-white/80 bg-white/88 px-4.5 text-[13.5px] font-medium text-[#0B172A] shadow-[0_10px_26px_rgba(12,24,48,0.10)] backdrop-blur-md transition-[transform,border-color,background-color] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-[#16A34A]/50 hover:bg-white"
+                  className="group inline-flex h-11 items-center gap-2 rounded-full border border-white/80 bg-white/94 px-4.5 text-[13.5px] font-medium text-[#0B172A] shadow-[0_10px_26px_rgba(12,24,48,0.10)] transition-[transform,border-color,background-color] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-[#16A34A]/50 hover:bg-white"
                 >
                   <WhatsAppIcon className="h-4 w-4 text-[#16A34A] transition-transform duration-250 group-hover:scale-110 group-hover:rotate-6" />
                   <span>WhatsApp</span>
@@ -547,7 +547,7 @@ export function DirectContactBand() {
               {/* Mobile (< lg): Compact Interactive Contact Hub */}
               <div
                 data-surface="content"
-                className="w-full rounded-[24px] border border-sky-950/[0.10] bg-white/90 p-5 shadow-[0_20px_48px_rgba(12,24,48,0.16)] backdrop-blur-md lg:hidden"
+                className="w-full rounded-[24px] border border-sky-950/[0.10] bg-white/94 p-5 shadow-[0_20px_48px_rgba(12,24,48,0.16)] lg:hidden"
               >
                 <div className="flex items-center justify-between gap-3">
                   <div>

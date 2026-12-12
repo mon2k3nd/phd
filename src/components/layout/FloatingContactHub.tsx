@@ -182,7 +182,7 @@ export function FloatingContactHub({
                 damping: 30,
                 delay: 0.06,
               }}
-              className="group inline-flex h-10 items-center gap-2.5 rounded-full border px-4 text-[13px] font-medium shadow-[0_10px_28px_rgba(2,6,23,0.14)] backdrop-blur-[20px] backdrop-saturate-[170%] transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-x-1"
+              className="group inline-flex h-10 items-center gap-2.5 rounded-full border px-4 text-[13px] font-medium shadow-[0_10px_28px_rgba(2,6,23,0.14)] transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-x-1"
             >
               <ZaloIcon className="h-[15px] w-[15px] opacity-75 transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-115 group-hover:-rotate-6 group-hover:text-[#0068FF] group-hover:opacity-100" />
               <span>Zalo</span>
@@ -205,7 +205,7 @@ export function FloatingContactHub({
                 damping: 30,
                 delay: 0.03,
               }}
-              className="group inline-flex h-10 items-center gap-2.5 rounded-full border px-4 text-[13px] font-medium shadow-[0_10px_28px_rgba(2,6,23,0.14)] backdrop-blur-[20px] backdrop-saturate-[170%] transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-x-1"
+              className="group inline-flex h-10 items-center gap-2.5 rounded-full border px-4 text-[13px] font-medium shadow-[0_10px_28px_rgba(2,6,23,0.14)] transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-x-1"
             >
               <WhatsAppIcon className="h-[15px] w-[15px] opacity-75 transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-115 group-hover:rotate-6 group-hover:text-[#16A34A] group-hover:opacity-100" />
               <span>WhatsApp</span>
@@ -225,7 +225,7 @@ export function FloatingContactHub({
                 damping: 30,
                 delay: 0,
               }}
-              className="group inline-flex h-10 items-center rounded-full border pl-4 pr-1.5 text-[13px] font-medium shadow-[0_10px_28px_rgba(2,6,23,0.14)] backdrop-blur-[20px] backdrop-saturate-[170%] transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-x-1"
+              className="group inline-flex h-10 items-center rounded-full border pl-4 pr-1.5 text-[13px] font-medium shadow-[0_10px_28px_rgba(2,6,23,0.14)] transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-x-1"
             >
               <a
                 href={`mailto:${emailDisplay}`}

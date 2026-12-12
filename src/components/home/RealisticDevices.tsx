@@ -4659,15 +4659,32 @@ export function StudioDisplayPC({
     let curRY = 3;
     let curRX = 0;
     let lastKey = "";
+    let cachedDocTop = 0;
+    let cachedHeight = 0;
+
+    const measure = () => {
+      const root = rootRef.current;
+      if (!root) return;
+      const scrollY = window.__phdScroll?.y ?? window.scrollY;
+      const r = root.getBoundingClientRect();
+      cachedDocTop = r.top + scrollY;
+      cachedHeight = r.height;
+    };
+
+    measure();
+    const ro = new ResizeObserver(measure);
+    if (rootRef.current) ro.observe(rootRef.current);
+    window.addEventListener("resize", measure, { passive: true });
 
     const step = () => {
-      const root = rootRef.current;
       const tilt = tiltRef.current;
-      if (!root || !tilt) return;
-      const r = root.getBoundingClientRect();
+      if (!tilt || cachedHeight <= 0) return;
+      const scrollY = window.__phdScroll?.y ?? window.scrollY;
+      const rTop = cachedDocTop - scrollY;
+      const rBottom = rTop + cachedHeight;
       const vh = window.innerHeight || 900;
-      if (r.bottom < -120 || r.top > vh + 120) return;
-      const center = r.top + r.height * 0.5;
+      if (rBottom < -120 || rTop > vh + 120) return;
+      const center = rTop + cachedHeight * 0.5;
       const rawNorm = (center - vh * 0.52) / Math.max(1, vh * 0.62);
       const norm = rawNorm < -1 ? -1 : rawNorm > 1 ? 1 : rawNorm;
       const targetRY = 3 - norm * 8.5;
@@ -4694,6 +4711,8 @@ export function StudioDisplayPC({
     step();
 
     return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
       window.cancelAnimationFrame(waitRaf);
       if (attached) window.__phdFrameSubs?.delete(step);
     };

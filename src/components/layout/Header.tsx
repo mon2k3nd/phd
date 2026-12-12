@@ -434,7 +434,7 @@ export function Header() {
               className={cn(
                 "pointer-events-auto relative flex items-center rounded-full border transition-[background-color,border-color,box-shadow,padding,height] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]",
                 isDock
-                  ? "h-12 w-full justify-between px-4 shadow-[0_14px_38px_-6px_rgba(2,6,23,0.32),inset_0_1px_0_rgba(255,255,255,0.22)] backdrop-blur-[24px] backdrop-saturate-[180%] md:h-[46px] md:w-auto md:gap-5 md:px-5 lg:gap-6"
+                  ? "h-12 w-full justify-between px-4 shadow-[0_14px_38px_-6px_rgba(2,6,23,0.32),inset_0_1px_0_rgba(255,255,255,0.22)] md:h-[46px] md:w-auto md:gap-5 md:px-5 lg:gap-6"
                   : "h-12 w-full justify-between px-0 shadow-none md:h-[60px]",
               )}
             >
@@ -574,7 +574,7 @@ export function Header() {
                         "flex h-9 w-9 cursor-pointer items-center justify-center rounded-full transition-colors duration-200 md:hidden",
                         isDock
                           ? "bg-current/[0.08] hover:bg-current/[0.14]"
-                          : "border border-white/75 bg-white/55 shadow-[0_6px_18px_rgba(12,74,110,0.10)] backdrop-blur-md hover:bg-white/80",
+                          : "border border-white/75 bg-white/85 shadow-[0_6px_18px_rgba(12,74,110,0.10)] hover:bg-white",
                       )}
                     >
                       {mobileOpen ? (

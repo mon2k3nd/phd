@@ -347,7 +347,7 @@ export function SpiderWebArsenal() {
               {/* LEFT: Starlight Obsidian Glass Connected Production Topology */}
               <div
                 data-surface="content"
-                className="relative overflow-hidden rounded-[28px] border border-white/15 bg-[#07142D]/58 p-5 shadow-[0_24px_64px_rgba(2,6,23,0.45),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-md sm:p-7 lg:col-span-7"
+                className="relative overflow-hidden rounded-[28px] border border-white/15 bg-[#07142D]/88 p-5 shadow-[0_24px_64px_rgba(2,6,23,0.45),inset_0_1px_0_rgba(255,255,255,0.10)] sm:p-7 lg:col-span-7"
               >
                 {/* Desktop 4-Column Connected Interactive Topology Graph */}
                 <div className="relative hidden h-[338px] w-full md:block">
@@ -528,7 +528,7 @@ export function SpiderWebArsenal() {
               >
                 <div
                   ref={inspectorRef}
-                  className="relative flex w-full flex-col justify-between overflow-hidden rounded-[28px] border border-white/15 bg-[#07142D]/82 p-6 text-white shadow-[0_26px_64px_rgba(2,6,23,0.52),inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-md transition-transform duration-300 ease-out will-change-transform sm:p-7"
+                  className="relative flex w-full flex-col justify-between overflow-hidden rounded-[28px] border border-white/15 bg-[#07142D]/92 p-6 text-white shadow-[0_26px_64px_rgba(2,6,23,0.52),inset_0_1px_0_rgba(255,255,255,0.10)] transition-transform duration-300 ease-out will-change-transform sm:p-7"
                 >
                   {/* Delicate brand-colored corner ambient glow */}
                   <div

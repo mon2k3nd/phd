@@ -130,7 +130,16 @@ export function DeviceChoreographyLayer() {
   useEffect(() => {
     if (!desktop) return;
 
+    interface DocRect {
+      left: number;
+      docTop: number;
+      width: number;
+      height: number;
+    }
+
     const slotCache = new Map<SlotKey, HTMLElement | null>();
+    const docRectCache = new Map<SlotKey, DocRect | null>();
+
     const getSlot = (key: SlotKey): HTMLElement | null => {
       const cached = slotCache.get(key);
       if (cached && cached.isConnected) return cached;
@@ -140,6 +149,49 @@ export function DeviceChoreographyLayer() {
       slotCache.set(key, el);
       return el;
     };
+
+    const refreshDocRects = () => {
+      const scrollY = window.__phdScroll?.y ?? window.scrollY;
+      const keys: SlotKey[] = [
+        "hero-phone",
+        "work-phone",
+        "contact-phone",
+        "hero-tablet",
+        "work-tablet",
+      ];
+      for (const key of keys) {
+        const el = getSlot(key);
+        if (!el) {
+          docRectCache.set(key, null);
+          continue;
+        }
+        const r = el.getBoundingClientRect();
+        docRectCache.set(key, {
+          left: r.left,
+          docTop: r.top + scrollY,
+          width: r.width,
+          height: r.height,
+        });
+      }
+    };
+
+    const getViewportRect = (key: SlotKey, scrollY: number) => {
+      const d = docRectCache.get(key);
+      if (!d || d.width < 8) return null;
+      const top = d.docTop - scrollY;
+      return {
+        left: d.left,
+        top,
+        bottom: top + d.height,
+        width: d.width,
+        height: d.height,
+      };
+    };
+
+    refreshDocRects();
+    const ro = new ResizeObserver(refreshDocRects);
+    ro.observe(document.body);
+    window.addEventListener("resize", refreshDocRects, { passive: true });
 
     interface Runtime {
       outer: HTMLDivElement | null;
@@ -246,17 +298,13 @@ export function DeviceChoreographyLayer() {
 
       /* ══════════════════ 1. iPhone 18 Pro Max (3 Stops) ══════════════════ */
       if (phoneRt.outer && phoneRt.inner) {
-        const heroEl = getSlot("hero-phone");
-        const workEl = getSlot("work-phone");
-        const contactEl = getSlot("contact-phone");
+        const hr = getViewportRect("hero-phone", y);
+        const wr = getViewportRect("work-phone", y);
+        const cr = getViewportRect("contact-phone", y);
 
-        const hr = heroEl ? heroEl.getBoundingClientRect() : null;
-        const wr = workEl ? workEl.getBoundingClientRect() : null;
-        const cr = contactEl ? contactEl.getBoundingClientRect() : null;
-
-        const validHero = !!hr && hr.width >= 8;
-        const validWork = !!wr && wr.width >= 8;
-        const validContact = !!cr && cr.width >= 8;
+        const validHero = !!hr;
+        const validWork = !!wr;
+        const validContact = !!cr;
 
         phoneRt.sv += (vel - phoneRt.sv) * 0.14;
 
@@ -344,14 +392,11 @@ export function DeviceChoreographyLayer() {
 
       /* ═══════════════ 2. iPad Pro Landscape (2 Stops, Zero Band 1 Overlap) ═══════════════ */
       if (tabletRt.outer && tabletRt.inner) {
-        const heroEl = getSlot("hero-tablet");
-        const workEl = getSlot("work-tablet");
+        const hr = getViewportRect("hero-tablet", y);
+        const wr = getViewportRect("work-tablet", y);
 
-        const hr = heroEl ? heroEl.getBoundingClientRect() : null;
-        const wr = workEl ? workEl.getBoundingClientRect() : null;
-
-        const validHero = !!hr && hr.width >= 8;
-        const validWork = !!wr && wr.width >= 8;
+        const validHero = !!hr;
+        const validWork = !!wr;
 
         tabletRt.sv += (vel - tabletRt.sv) * 0.14;
 
@@ -416,6 +461,8 @@ export function DeviceChoreographyLayer() {
     frame();
 
     return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", refreshDocRects);
       window.cancelAnimationFrame(waitRaf);
       if (attached) window.__phdFrameSubs?.delete(frame);
     };
