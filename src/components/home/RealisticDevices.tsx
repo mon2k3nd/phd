@@ -2195,16 +2195,6 @@ function PhoneContactApp({ contactStageTitle }: { contactStageTitle?: string }) 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     setSubmitted(true);
-    void fetch("/api/leads", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        source: "iphone-contact",
-        scope,
-        stageTitle: stageLabel,
-        message: note.trim() || `Yêu cầu tư vấn nhanh (${scope})`,
-      }),
-    }).catch(() => {});
   };
 
   return (

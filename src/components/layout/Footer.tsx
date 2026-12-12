@@ -59,7 +59,6 @@ function LinkedInGlyph() {
 
 export function Footer() {
   const pathname = usePathname();
-  const isAdmin = pathname === "/admin" || pathname?.startsWith("/admin/");
   const isDedicatedProduct =
     pathname === "/fulook" ||
     pathname?.startsWith("/fulook/") ||
@@ -73,7 +72,7 @@ export function Footer() {
 
   // Client-only live Ho Chi Minh City studio clock (zero hydration mismatch)
   useEffect(() => {
-    if (isAdmin || isDedicatedProduct) return;
+    if (isDedicatedProduct) return;
     const updateClock = () => {
       try {
         const formatted = new Intl.DateTimeFormat("vi-VN", {
@@ -90,7 +89,7 @@ export function Footer() {
     updateClock();
     const timer = window.setInterval(updateClock, 30000);
     return () => window.clearInterval(timer);
-  }, [isAdmin]);
+  }, [isDedicatedProduct]);
 
   const handleSectionClick = (
     id: string,
@@ -120,7 +119,7 @@ export function Footer() {
     }
   }, []);
 
-  if (isAdmin || isDedicatedProduct) return null;
+  if (isDedicatedProduct) return null;
 
   const isNight = isHome;
   const zaloHref = config.contact.zaloUrl || "https://zalo.me/phddeveloper";
@@ -224,27 +223,6 @@ export function Footer() {
                 </Link>
               ),
             )}
-
-            <span
-              aria-hidden="true"
-              className={cn(
-                "h-3.5 w-px",
-                isNight ? "bg-white/16" : "bg-sky-950/15",
-              )}
-            />
-
-            <Link
-              href="/admin"
-              prefetch={false}
-              className={cn(
-                "group text-[12.5px] transition-opacity duration-200",
-                isNight
-                  ? "text-white/58 hover:text-white"
-                  : "text-slate-500 hover:text-[#0B172A]",
-              )}
-            >
-              <FooterRollLink text="Quản trị" />
-            </Link>
           </nav>
 
           {/* Right: Sleek Circular Icon Social Dock + Back-to-Top */}

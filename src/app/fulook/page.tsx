@@ -1,18 +1,14 @@
 import type { Metadata } from "next";
 import { ProductLandingPage } from "@/components/product/ProductLandingPage";
+import { DEFAULT_SITE_CONFIG } from "@/data/site-config";
 import {
   findProjectBySlug,
   getDefaultFulookProject,
-  mergeRuntimeConfig,
 } from "@/lib/project-landing";
-import { readRuntimeSiteConfig } from "@/lib/server-store";
 
-export const dynamic = "force-dynamic";
-
-export async function generateMetadata(): Promise<Metadata> {
-  const config = mergeRuntimeConfig(await readRuntimeSiteConfig());
+export function generateMetadata(): Metadata {
   const project =
-    findProjectBySlug(config.showcaseProjects, "fulook") ??
+    findProjectBySlug(DEFAULT_SITE_CONFIG.showcaseProjects, "fulook") ??
     getDefaultFulookProject();
 
   return {
@@ -28,16 +24,15 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function FulookPage() {
-  const config = mergeRuntimeConfig(await readRuntimeSiteConfig());
+export default function FulookPage() {
   const project =
-    findProjectBySlug(config.showcaseProjects, "fulook") ??
+    findProjectBySlug(DEFAULT_SITE_CONFIG.showcaseProjects, "fulook") ??
     getDefaultFulookProject();
 
   return (
     <ProductLandingPage
       project={project}
-      developerName={config.brand.name}
+      developerName={DEFAULT_SITE_CONFIG.brand.name}
     />
   );
 }

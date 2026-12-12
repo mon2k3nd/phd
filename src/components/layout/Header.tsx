@@ -94,7 +94,6 @@ function ArchitecturalMark({
 
 export function Header() {
   const pathname = usePathname();
-  const isAdmin = pathname === "/admin" || pathname?.startsWith("/admin/");
   const isDedicatedProduct =
     pathname === "/fulook" ||
     pathname?.startsWith("/fulook/") ||
@@ -131,7 +130,7 @@ export function Header() {
 
   // Zero-reflow 120Hz Smart Retract/Reveal (slides completely out on scroll down, glides back in on scroll up or top-edge hover)
   useEffect(() => {
-    if (isAdmin) return;
+    if (isDedicatedProduct) return;
     let cachedMaxScroll = Math.max(
       1,
       document.documentElement.scrollHeight - window.innerHeight,
@@ -234,7 +233,7 @@ export function Header() {
       window.removeEventListener("wheel", onWheel);
       window.removeEventListener("pointermove", onPointerMove);
     };
-  }, [isAdmin, isHome, setHiddenSafe]);
+  }, [isDedicatedProduct, isHome, setHiddenSafe]);
 
   // Lightweight IntersectionObserver for active section tracking on "/"
   useEffect(() => {
@@ -324,7 +323,7 @@ export function Header() {
     [isHome, setHiddenSafe],
   );
 
-  if (isAdmin || isDedicatedProduct) return null;
+  if (isDedicatedProduct) return null;
 
   const useLiveSkyGlass = isHome && !mobileOpen;
 

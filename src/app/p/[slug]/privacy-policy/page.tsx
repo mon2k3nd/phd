@@ -1,22 +1,27 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProductPrivacyPage } from "@/components/product/ProductPrivacyPage";
-import {
-  findProjectBySlug,
-  mergeRuntimeConfig,
-} from "@/lib/project-landing";
-import { readRuntimeSiteConfig } from "@/lib/server-store";
-
-export const dynamic = "force-dynamic";
+import { DEFAULT_SITE_CONFIG } from "@/data/site-config";
+import { findProjectBySlug } from "@/lib/project-landing";
 
 type Props = {
   params: Promise<{ slug: string }>;
 };
 
+export function generateStaticParams() {
+  return DEFAULT_SITE_CONFIG.showcaseProjects
+    .filter(
+      (p) =>
+        p.landing?.enabled &&
+        p.landing.privacyEnabled !== false &&
+        p.landing.slug.trim().length > 0,
+    )
+    .map((p) => ({ slug: p.landing!.slug.trim() }));
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const config = mergeRuntimeConfig(await readRuntimeSiteConfig());
-  const project = findProjectBySlug(config.showcaseProjects, slug);
+  const project = findProjectBySlug(DEFAULT_SITE_CONFIG.showcaseProjects, slug);
   if (!project) return { title: "Chính sách Quyền riêng tư" };
 
   return {
@@ -28,8 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function DynamicProjectPrivacyPage({ params }: Props) {
   const { slug } = await params;
-  const config = mergeRuntimeConfig(await readRuntimeSiteConfig());
-  const project = findProjectBySlug(config.showcaseProjects, slug);
+  const project = findProjectBySlug(DEFAULT_SITE_CONFIG.showcaseProjects, slug);
 
   if (!project || project.landing?.privacyEnabled === false) {
     notFound();
@@ -38,9 +42,9 @@ export default async function DynamicProjectPrivacyPage({ params }: Props) {
   return (
     <ProductPrivacyPage
       project={project}
-      developerName={config.brand.name}
-      contactEmail={config.contact.email}
-      location={config.contact.location}
+      developerName={DEFAULT_SITE_CONFIG.brand.name}
+      contactEmail={DEFAULT_SITE_CONFIG.contact.email}
+      location={DEFAULT_SITE_CONFIG.contact.location}
     />
   );
 }

@@ -115,7 +115,7 @@ test.describe("MOD-05: Fulook Featured Project Showcase & Google Play Privacy Po
     await base.assertNoRuntimeErrors();
   });
 
-  test("PHD_FULOOK_TC_004: Dynamic /p/[slug] & /p/[slug]/privacy-policy routes and Admin zero-code landing builder work end-to-end", async ({
+  test("PHD_FULOOK_TC_004: Static /p/[slug] & /p/[slug]/privacy-policy routes work and /admin + CMS APIs return 404", async ({
     page,
     request,
   }) => {
@@ -127,18 +127,16 @@ test.describe("MOD-05: Fulook Featured Project Showcase & Google Play Privacy Po
     const dynPrivacy = await request.get("/p/fulook/privacy-policy");
     expect(dynPrivacy.status()).toBe(200);
 
+    // Pure static site: /admin & CMS APIs must be removed (404)
+    expect((await request.get("/admin")).status()).toBe(404);
+    expect((await request.get("/api/site-config")).status()).toBe(404);
+
     await page.goto("/p/fulook", { waitUntil: "domcontentloaded" });
     await expect(page.locator("header")).toHaveCount(1);
     await expect(page.locator("footer")).toHaveCount(1);
     await expect(
       page.getByRole("heading", { level: 1, name: /Ảnh chụp thực địa/i }),
     ).toBeVisible();
-
-    await page.goto("/admin", { waitUntil: "domcontentloaded" });
-    await expect(
-      page.getByText("Trang giới thiệu riêng, mã QR & Chính sách CH Play"),
-    ).toBeVisible();
-    await expect(page.getByRole("switch").first()).toBeVisible();
 
     await base.assertNoRuntimeErrors();
   });
