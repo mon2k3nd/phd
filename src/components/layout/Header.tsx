@@ -95,7 +95,11 @@ function ArchitecturalMark({
 export function Header() {
   const pathname = usePathname();
   const isAdmin = pathname === "/admin" || pathname?.startsWith("/admin/");
-  const isFulook = pathname === "/fulook" || pathname?.startsWith("/fulook/");
+  const isDedicatedProduct =
+    pathname === "/fulook" ||
+    pathname?.startsWith("/fulook/") ||
+    pathname === "/p" ||
+    pathname?.startsWith("/p/");
   const isHome = pathname === "/";
   const { config } = useSiteConfig();
 
@@ -320,7 +324,7 @@ export function Header() {
     [isHome, setHiddenSafe],
   );
 
-  if (isAdmin || isFulook) return null;
+  if (isAdmin || isDedicatedProduct) return null;
 
   const useLiveSkyGlass = isHome && !mobileOpen;
 

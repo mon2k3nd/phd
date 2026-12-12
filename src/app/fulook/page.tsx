@@ -1,26 +1,43 @@
 import type { Metadata } from "next";
-import { FulookShowcasePage } from "@/components/fulook/FulookShowcasePage";
-import { FULOOK_META } from "@/data/fulook-data";
+import { ProductLandingPage } from "@/components/product/ProductLandingPage";
+import {
+  findProjectBySlug,
+  getDefaultFulookProject,
+  mergeRuntimeConfig,
+} from "@/lib/project-landing";
+import { readRuntimeSiteConfig } from "@/lib/server-store";
 
-export const metadata: Metadata = {
-  title: "Fulook — Camera GPS & Quét Tài Liệu",
-  description:
-    "Fulook giúp chụp ảnh, quay video đóng dấu thời gian và địa chỉ GPS tự động, quét tài liệu PDF và hoạt động mượt kể cả khi mất mạng.",
-  openGraph: {
-    title: FULOOK_META.displayTitle,
-    description:
-      "Ứng dụng chụp ảnh & quay video gắn dấu thời gian, địa điểm và quét tài liệu PDF.",
-    images: [
-      {
-        url: FULOOK_META.iconPath,
-        width: 512,
-        height: 512,
-        alt: "Fulook App Icon",
-      },
-    ],
-  },
-};
+export const dynamic = "force-dynamic";
 
-export default function FulookPage() {
-  return <FulookShowcasePage />;
+export async function generateMetadata(): Promise<Metadata> {
+  const config = mergeRuntimeConfig(await readRuntimeSiteConfig());
+  const project =
+    findProjectBySlug(config.showcaseProjects, "fulook") ??
+    getDefaultFulookProject();
+
+  return {
+    title: `${project.title} — ${project.tagline || "Camera GPS & Quét Tài Liệu"}`,
+    description: project.landing?.heroSubtitle || project.summary,
+    openGraph: project.appIcon
+      ? {
+          title: project.title,
+          description: project.summary,
+          images: [{ url: project.appIcon, width: 512, height: 512 }],
+        }
+      : undefined,
+  };
+}
+
+export default async function FulookPage() {
+  const config = mergeRuntimeConfig(await readRuntimeSiteConfig());
+  const project =
+    findProjectBySlug(config.showcaseProjects, "fulook") ??
+    getDefaultFulookProject();
+
+  return (
+    <ProductLandingPage
+      project={project}
+      developerName={config.brand.name}
+    />
+  );
 }

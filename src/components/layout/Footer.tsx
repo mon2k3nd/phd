@@ -60,7 +60,11 @@ function LinkedInGlyph() {
 export function Footer() {
   const pathname = usePathname();
   const isAdmin = pathname === "/admin" || pathname?.startsWith("/admin/");
-  const isFulook = pathname === "/fulook" || pathname?.startsWith("/fulook/");
+  const isDedicatedProduct =
+    pathname === "/fulook" ||
+    pathname?.startsWith("/fulook/") ||
+    pathname === "/p" ||
+    pathname?.startsWith("/p/");
   const isHome = pathname === "/";
   const { config } = useSiteConfig();
 
@@ -69,7 +73,7 @@ export function Footer() {
 
   // Client-only live Ho Chi Minh City studio clock (zero hydration mismatch)
   useEffect(() => {
-    if (isAdmin || isFulook) return;
+    if (isAdmin || isDedicatedProduct) return;
     const updateClock = () => {
       try {
         const formatted = new Intl.DateTimeFormat("vi-VN", {
@@ -116,7 +120,7 @@ export function Footer() {
     }
   }, []);
 
-  if (isAdmin || isFulook) return null;
+  if (isAdmin || isDedicatedProduct) return null;
 
   const isNight = isHome;
   const zaloHref = config.contact.zaloUrl || "https://zalo.me/phddeveloper";

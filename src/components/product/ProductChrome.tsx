@@ -4,19 +4,30 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowDownToLine, Menu, ShieldCheck, X } from "lucide-react";
-import { FULOOK_META } from "@/data/fulook-data";
 import { cn } from "@/components/ui/cn";
 
-const FULOOK_NAV = [
-  { href: "/fulook#tinh-nang", label: "Tính năng" },
-  { href: "/fulook#mau-tem", label: "Mẫu tem" },
-  { href: "/fulook#tai-app", label: "Tải ứng dụng" },
-  { href: "/fulook/privacy-policy", label: "Quyền riêng tư" },
-] as const;
+export interface ProductChromeProps {
+  appName: string;
+  appIcon?: string;
+  tagline: string;
+  basePath: string;
+  privacyPath: string;
+  showPrivacyLink?: boolean;
+  showDownloadAction?: boolean;
+  developerName?: string;
+  version?: string;
+}
 
-export function FulookHeader() {
+export function ProductHeader({
+  appName,
+  appIcon,
+  basePath,
+  privacyPath,
+  showPrivacyLink = true,
+  showDownloadAction = true,
+}: ProductChromeProps) {
   const pathname = usePathname();
-  const isPrivacy = pathname?.startsWith("/fulook/privacy");
+  const isPrivacy = pathname?.includes("/privacy");
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -33,6 +44,16 @@ export function FulookHeader() {
 
   const isDock = scrolled || mobileOpen;
 
+  const navItems = [
+    { href: `${basePath}#tinh-nang`, label: "Tính năng" },
+    ...(showDownloadAction
+      ? [{ href: `${basePath}#tai-app`, label: "Tải ứng dụng" }]
+      : []),
+    ...(showPrivacyLink
+      ? [{ href: privacyPath, label: "Quyền riêng tư" }]
+      : []),
+  ];
+
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-4 pt-3.5 sm:px-10 sm:pt-4 lg:px-14 xl:px-16 print:hidden">
       <div className="mx-auto flex w-full max-w-[1560px] justify-center">
@@ -44,30 +65,29 @@ export function FulookHeader() {
               : "h-12 w-full justify-between border-transparent bg-transparent px-0 text-[#0B172A] shadow-none md:h-[58px]",
           )}
         >
-          {/* Fulook Brand Logo */}
           <Link
-            href="/fulook"
+            href={basePath}
             className="flex shrink-0 items-center gap-2.5 text-[#0B172A] transition-opacity hover:opacity-85"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={FULOOK_META.iconPath}
-              alt="Fulook"
-              className="h-8 w-8 rounded-[9px] border border-[#0B172A]/10 bg-white object-cover shadow-xs"
-            />
+            {appIcon && (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img
+                src={appIcon}
+                alt={appName}
+                className="h-8 w-8 rounded-[9px] border border-[#0B172A]/10 bg-white object-cover shadow-xs"
+              />
+            )}
             <span className="text-[15.5px] font-bold tracking-[-0.028em] [text-shadow:0_1px_14px_rgba(255,255,255,0.65)]">
-              Fulook
+              {appName}
             </span>
           </Link>
 
-          {/* Desktop Nav */}
           <nav
-            aria-label="Điều hướng Fulook"
+            aria-label={`Điều hướng ${appName}`}
             className="hidden items-center gap-1 md:flex"
           >
-            {FULOOK_NAV.map((item) => {
-              const active =
-                item.href === "/fulook/privacy-policy" && isPrivacy;
+            {navItems.map((item) => {
+              const active = item.href === privacyPath && isPrivacy;
               return (
                 <Link
                   key={item.href}
@@ -85,20 +105,21 @@ export function FulookHeader() {
             })}
           </nav>
 
-          {/* Right CTA & Mobile Menu Toggle */}
           <div className="flex items-center gap-2">
-            <Link
-              href="/fulook#tai-app"
-              className="hidden h-9 items-center gap-1.5 rounded-full bg-[#0B172A] px-4 text-[12.5px] font-semibold text-white shadow-[0_8px_20px_rgba(11,23,42,0.18)] transition-colors hover:bg-[#0284C7] sm:inline-flex"
-            >
-              <ArrowDownToLine className="h-3.5 w-3.5" />
-              <span>Tải ứng dụng</span>
-            </Link>
+            {showDownloadAction && (
+              <Link
+                href={`${basePath}#tai-app`}
+                className="hidden h-9 items-center gap-1.5 rounded-full bg-[#0B172A] px-4 text-[12.5px] font-semibold text-white shadow-[0_8px_20px_rgba(11,23,42,0.18)] transition-colors hover:bg-[#0284C7] sm:inline-flex"
+              >
+                <ArrowDownToLine className="h-3.5 w-3.5" />
+                <span>Tải ứng dụng</span>
+              </Link>
+            )}
 
             <button
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
-              aria-label={mobileOpen ? "Đóng menu Fulook" : "Mở menu Fulook"}
+              aria-label={mobileOpen ? `Đóng menu ${appName}` : `Mở menu ${appName}`}
               className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#0B172A]/12 bg-white/85 text-[#0B172A] backdrop-blur-md md:hidden"
             >
               {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -107,11 +128,10 @@ export function FulookHeader() {
         </div>
       </div>
 
-      {/* Mobile Dropdown */}
       {mobileOpen && (
         <div className="pointer-events-auto mx-auto mt-2 max-w-[1560px] rounded-[24px] border border-[#0B172A]/10 bg-white/95 p-4 shadow-[0_20px_50px_rgba(12,74,110,0.18)] backdrop-blur-2xl md:hidden">
           <div className="flex flex-col gap-1">
-            {FULOOK_NAV.map((item) => (
+            {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
@@ -121,14 +141,6 @@ export function FulookHeader() {
                 {item.label}
               </Link>
             ))}
-            <Link
-              href="/fulook#tai-app"
-              onClick={() => setMobileOpen(false)}
-              className="mt-2 inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#0B172A] text-[13.5px] font-semibold text-white"
-            >
-              <ArrowDownToLine className="h-4 w-4" />
-              <span>Tải Fulook ngay</span>
-            </Link>
           </div>
         </div>
       )}
@@ -136,72 +148,79 @@ export function FulookHeader() {
   );
 }
 
-export function FulookFooter() {
+export function ProductFooter({
+  appName,
+  appIcon,
+  tagline,
+  basePath,
+  privacyPath,
+  showPrivacyLink = true,
+  showDownloadAction = true,
+  developerName = "PHD Developer",
+  version = "1.0.0",
+}: ProductChromeProps) {
   return (
     <footer className="relative overflow-hidden border-t border-white/15 bg-[#0B172A]/82 text-white backdrop-blur-2xl print:hidden">
       <div className="mx-auto w-full max-w-[1560px] px-6 pt-12 pb-8 sm:px-10 lg:px-14 xl:px-16">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
-          {/* Brand */}
           <div className="flex items-center gap-3.5">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={FULOOK_META.iconPath}
-              alt="Fulook Icon"
-              className="h-11 w-11 rounded-[12px] border border-white/15 bg-white object-cover shadow-md"
-            />
+            {appIcon && (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img
+                src={appIcon}
+                alt={appName}
+                className="h-11 w-11 rounded-[12px] border border-white/15 bg-white object-cover shadow-md"
+              />
+            )}
             <div>
               <div className="text-[17px] font-bold tracking-[-0.025em]">
-                Fulook
+                {appName}
               </div>
-              <div className="text-[12.5px] text-slate-300">
-                Camera GPS gắn thời gian, địa điểm &amp; quét tài liệu
-              </div>
+              <div className="text-[12.5px] text-slate-300">{tagline}</div>
             </div>
           </div>
 
-          {/* Center Nav Links */}
           <nav
-            aria-label="Liên kết chân trang Fulook"
+            aria-label={`Liên kết chân trang ${appName}`}
             className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[13.5px] font-medium text-slate-200"
           >
-            <Link href="/fulook#tinh-nang" className="hover:text-sky-300">
+            <Link href={`${basePath}#tinh-nang`} className="hover:text-sky-300">
               Tính năng
             </Link>
-            <Link href="/fulook#mau-tem" className="hover:text-sky-300">
-              Mẫu tem
-            </Link>
-            <Link href="/fulook#tai-app" className="hover:text-sky-300">
-              Tải ứng dụng
-            </Link>
-            <Link
-              href="/fulook/privacy-policy"
-              className="inline-flex items-center gap-1.5 font-semibold text-sky-300 hover:text-sky-200"
-            >
-              <ShieldCheck className="h-4 w-4" />
-              <span>Chính sách quyền riêng tư</span>
-            </Link>
+            {showDownloadAction && (
+              <Link href={`${basePath}#tai-app`} className="hover:text-sky-300">
+                Tải ứng dụng
+              </Link>
+            )}
+            {showPrivacyLink && (
+              <Link
+                href={privacyPath}
+                className="inline-flex items-center gap-1.5 font-semibold text-sky-300 hover:text-sky-200"
+              >
+                <ShieldCheck className="h-4 w-4" />
+                <span>Chính sách quyền riêng tư</span>
+              </Link>
+            )}
           </nav>
 
-          {/* Back to studio */}
           <Link
             href="/"
             className="text-[13px] font-medium text-slate-300 transition-colors hover:text-white"
           >
-            Phát triển bởi PHD Developer ↗
+            Phát triển bởi {developerName} ↗
           </Link>
         </div>
 
-        {/* Signature large watermark matching homepage footer */}
         <div
           aria-hidden="true"
-          className="mt-8 select-none text-center font-extrabold tracking-[-0.04em] text-white/[0.06] text-[clamp(3rem,12vw,9.5rem)] leading-[0.88]"
+          className="mt-8 select-none text-center font-extrabold uppercase tracking-[-0.04em] text-white/[0.06] text-[clamp(3rem,12vw,9.5rem)] leading-[0.88]"
         >
-          FULOOK
+          {appName}
         </div>
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5 text-[12px] text-slate-400">
-          <span>© 2026 Fulook. Bảo lưu mọi quyền.</span>
-          <span className="font-mono">Android &amp; iOS · v{FULOOK_META.version}</span>
+          <span>© 2026 {appName}. Bảo lưu mọi quyền.</span>
+          <span className="font-mono">v{version}</span>
         </div>
       </div>
     </footer>

@@ -15,6 +15,7 @@ import {
 } from "@/data/showcase-projects";
 import { triggerButtonPulse, trackSurfaceEdge } from "@/components/ui/tactile-press";
 import { scrollToSection } from "@/lib/scroll-to";
+import { getProjectLandingPath } from "@/lib/project-landing";
 import { useSiteConfig } from "@/components/providers/SiteConfigProvider";
 
 function ProjectCard({
@@ -305,8 +306,9 @@ export function SelectedWorkShowcase() {
   const hasBand3 = band3Projects.length > 0;
 
   const handleOpenProject = (item: ShowcaseProject) => {
-    if (item.detailHref && item.detailHref.startsWith("/")) {
-      router.push(item.detailHref);
+    const landingPath = getProjectLandingPath(item);
+    if (landingPath) {
+      router.push(landingPath);
       return;
     }
     setActiveProject(item);

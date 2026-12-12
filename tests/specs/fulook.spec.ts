@@ -29,13 +29,15 @@ test.describe("MOD-05: Fulook Featured Project Showcase & Google Play Privacy Po
       page.getByRole("heading", { level: 1, name: /Ảnh chụp thực địa/i }),
     ).toBeVisible();
 
-    // Fulook-branded Header & Footer (NOT PHD Developer nav)
+    // Fulook-branded Header & Footer (NOT PHD Developer nav, and no duplicate chrome)
+    await expect(page.locator("header")).toHaveCount(1);
+    await expect(page.locator("footer")).toHaveCount(1);
     await expect(page.getByRole("navigation", { name: "Điều hướng Fulook" })).toBeVisible();
     await expect(page.locator('header nav[aria-label="Điều hướng chính"]')).toHaveCount(0);
 
     // Real screenshot & scannable QR download present
     await expect(page.locator('img[src="/images/fulook/screen-camera.jpg"]')).toBeVisible();
-    await expect(page.getByLabel(/Mã QR tải ứng dụng Fulook/i).first().locator("svg")).toBeVisible();
+    await expect(page.getByLabel(/Mã QR tải ứng dụng/i).first().locator("svg")).toBeVisible();
     await expect(page.getByRole("link", { name: /Google Play \(CH Play\)/i }).first()).toBeVisible();
 
     await home.assertNoRuntimeErrors();
@@ -58,7 +60,7 @@ test.describe("MOD-05: Fulook Featured Project Showcase & Google Play Privacy Po
     await expect(
       page.getByRole("heading", {
         level: 1,
-        name: /Chính sách Quyền riêng tư — Ứng dụng Fulook/i,
+        name: /Chính sách Quyền riêng tư — Fulook/i,
       }),
     ).toBeVisible();
 
@@ -89,7 +91,7 @@ test.describe("MOD-05: Fulook Featured Project Showcase & Google Play Privacy Po
     expect(html).toContain("android.permission.CAMERA");
     expect(html).toContain("Google AdMob");
     expect(html).toContain("Google Play Billing");
-    expect(html).toContain("Privacy Policy — Fulook");
+    expect(html).toMatch(/Privacy Policy — (<!-- -->)?Fulook/);
 
     const shortRes = await request.get("/fulook/privacy");
     expect(shortRes.status()).toBe(200);
@@ -110,6 +112,34 @@ test.describe("MOD-05: Fulook Featured Project Showcase & Google Play Privacy Po
     await page.goto("/fulook/privacy-policy", { waitUntil: "domcontentloaded" });
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await base.assertNoHorizontalOverflow();
+    await base.assertNoRuntimeErrors();
+  });
+
+  test("PHD_FULOOK_TC_004: Dynamic /p/[slug] & /p/[slug]/privacy-policy routes and Admin zero-code landing builder work end-to-end", async ({
+    page,
+    request,
+  }) => {
+    const base = new BasePage(page);
+    base.attachErrorListeners();
+
+    const dynLanding = await request.get("/p/fulook");
+    expect(dynLanding.status()).toBe(200);
+    const dynPrivacy = await request.get("/p/fulook/privacy-policy");
+    expect(dynPrivacy.status()).toBe(200);
+
+    await page.goto("/p/fulook", { waitUntil: "domcontentloaded" });
+    await expect(page.locator("header")).toHaveCount(1);
+    await expect(page.locator("footer")).toHaveCount(1);
+    await expect(
+      page.getByRole("heading", { level: 1, name: /Ảnh chụp thực địa/i }),
+    ).toBeVisible();
+
+    await page.goto("/admin", { waitUntil: "domcontentloaded" });
+    await expect(
+      page.getByText("Trang giới thiệu riêng, mã QR & Chính sách CH Play"),
+    ).toBeVisible();
+    await expect(page.getByRole("switch").first()).toBeVisible();
+
     await base.assertNoRuntimeErrors();
   });
 });

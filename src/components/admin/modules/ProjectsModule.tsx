@@ -13,12 +13,15 @@ import {
   Code2,
   Copy,
   Crop,
+  ExternalLink,
   Film,
+  Globe,
   ImagePlus,
   Images,
   Loader2,
   Monitor,
   Plus,
+  ShieldCheck,
   SlidersHorizontal,
   Smartphone,
   Sparkles,
@@ -30,12 +33,22 @@ import {
 import type { SiteConfig } from "@/types/site";
 import {
   getProjectThumbnailSrc,
+  type AppPermissionKey,
+  type AppThirdPartySdkKey,
   type ProjectBand,
   type ProjectCategory,
+  type ProjectLandingConfig,
   type ProjectMedia,
   type ProjectSlide,
   type ShowcaseProject,
 } from "@/data/showcase-projects";
+import {
+  PERMISSION_CATALOG,
+  SDK_CATALOG,
+  getProjectLandingPath,
+  getProjectPrivacyPath,
+  slugifyProjectSlug,
+} from "@/lib/project-landing";
 import {
   MEDIA_SPECS,
   evaluateMediaFit,
@@ -849,6 +862,9 @@ function ProjectEditorCard({
   const liveUrlInvalid = Boolean(
     project.liveUrl && project.liveUrl.trim() && !isValidHttpUrl(project.liveUrl),
   );
+  const landingSlugMissing = Boolean(
+    project.landing?.enabled && !project.landing.slug.trim(),
+  );
   const projectErrorCount = [
     titleMissing,
     domainMissing,
@@ -856,7 +872,78 @@ function ProjectEditorCard({
     slidesMissing,
     videoMissing,
     liveUrlInvalid,
+    landingSlugMissing,
   ].filter(Boolean).length;
+
+  const ensureLanding = (base?: ProjectLandingConfig): ProjectLandingConfig => ({
+    enabled: true,
+    slug: base?.slug || slugifyProjectSlug(project.title || project.id),
+    heroTitle: base?.heroTitle || project.title,
+    heroSubtitle: base?.heroSubtitle || project.summary,
+    playStoreUrl: base?.playStoreUrl ?? "",
+    appStoreUrl: base?.appStoreUrl ?? "",
+    highlights:
+      base?.highlights && base.highlights.length >= 3
+        ? base.highlights
+        : [
+            {
+              title: base?.highlights?.[0]?.title || "Tính năng nổi bật 1",
+              desc:
+                base?.highlights?.[0]?.desc ||
+                "Mô tả giá trị cốt lõi đầu tiên của ứng dụng.",
+            },
+            {
+              title: base?.highlights?.[1]?.title || "Tính năng nổi bật 2",
+              desc:
+                base?.highlights?.[1]?.desc ||
+                "Hoạt động mượt mà, ổn định và dễ sử dụng trên điện thoại.",
+            },
+            {
+              title: base?.highlights?.[2]?.title || "Tính năng nổi bật 3",
+              desc:
+                base?.highlights?.[2]?.desc ||
+                "Lưu trữ an toàn trên thiết bị, bảo vệ quyền riêng tư.",
+            },
+          ],
+    privacyEnabled: base?.privacyEnabled ?? true,
+    appVersion: base?.appVersion || "1.0.0",
+    permissions: base?.permissions ?? [
+      "camera",
+      "location",
+      "photos",
+      "internet",
+    ],
+    sdks: base?.sdks ?? ["admob", "play_billing"],
+  });
+
+  const patchLanding = (patch: Partial<ProjectLandingConfig>) => {
+    onUpdate((prev) => ({
+      ...prev,
+      landing: {
+        ...ensureLanding(prev.landing),
+        ...patch,
+      },
+    }));
+  };
+
+  const toggleLandingPermission = (key: AppPermissionKey) => {
+    const cur = ensureLanding(project.landing).permissions;
+    const next = cur.includes(key)
+      ? cur.filter((k) => k !== key)
+      : [...cur, key];
+    patchLanding({ permissions: next });
+  };
+
+  const toggleLandingSdk = (key: AppThirdPartySdkKey) => {
+    const cur = ensureLanding(project.landing).sdks;
+    const next = cur.includes(key)
+      ? cur.filter((k) => k !== key)
+      : [...cur, key];
+    patchLanding({ sdks: next });
+  };
+
+  const landingPath = getProjectLandingPath(project);
+  const privacyPath = getProjectPrivacyPath(project);
 
   const mediaSummary =
     project.preview?.type === "slides"
@@ -1816,7 +1903,266 @@ function ProjectEditorCard({
                 </div>
               </div>
 
-              {/* 4. Collapsible Tùy chọn nâng cao (Tùy chọn) */}
+              {/* 4. Zero-Code Dedicated Landing Page, QR & CH Play Privacy Policy */}
+              <div className="rounded-2xl border border-sky-200/80 bg-sky-50/45 p-4 sm:p-5">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <div className="flex items-center gap-2 text-[13.5px] font-semibold text-[#0B172A]">
+                      <Globe className="h-4 w-4 text-[#0284C7]" />
+                      <span>Trang giới thiệu riêng, mã QR &amp; Chính sách CH Play</span>
+                    </div>
+                    <p className="mt-0.5 text-[12px] text-slate-600">
+                      Tự động tạo trang riêng &amp; Chính sách Quyền riêng tư khi thêm app mới — không cần sửa mã nguồn.
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={Boolean(project.landing?.enabled)}
+                    onClick={() => {
+                      const nextEnabled = !project.landing?.enabled;
+                      onUpdate((prev) => ({
+                        ...prev,
+                        landing: {
+                          ...ensureLanding(prev.landing),
+                          enabled: nextEnabled,
+                        },
+                      }));
+                    }}
+                    className={cn(
+                      "inline-flex cursor-pointer items-center gap-2 rounded-full border px-3.5 py-1.5 text-[12.5px] font-semibold transition-colors",
+                      project.landing?.enabled
+                        ? "border-[#0284C7] bg-[#0284C7] text-white"
+                        : "border-sky-950/15 bg-white text-slate-700 hover:bg-sky-50",
+                    )}
+                  >
+                    <span>
+                      {project.landing?.enabled ? "Đang bật trang riêng" : "Bật trang riêng"}
+                    </span>
+                  </button>
+                </div>
+
+                {project.landing?.enabled && (
+                  <div className="mt-4 space-y-4 border-t border-sky-950/[0.08] pt-4">
+                    {/* Generated live URLs */}
+                    <div className="flex flex-wrap items-center gap-2 rounded-xl border border-sky-950/[0.08] bg-white/90 px-3.5 py-2.5 text-[12px]">
+                      <span className="font-semibold text-slate-600">Đường dẫn tự động:</span>
+                      {landingPath && (
+                        <a
+                          href={landingPath}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 rounded-full bg-sky-50 px-2.5 py-0.5 font-mono font-semibold text-[#0284C7] hover:underline"
+                        >
+                          <span>{landingPath}</span>
+                          <ExternalLink className="h-3 w-3" />
+                        </a>
+                      )}
+                      {project.landing.privacyEnabled && (
+                        <a
+                          href={privacyPath}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 font-mono font-semibold text-emerald-700 hover:underline"
+                        >
+                          <ShieldCheck className="h-3 w-3" />
+                          <span>{privacyPath}</span>
+                          <ExternalLink className="h-3 w-3" />
+                        </a>
+                      )}
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-3.5 md:grid-cols-12">
+                      <FieldGroup
+                        label="Đường dẫn (Slug) *"
+                        className="md:col-span-4"
+                      >
+                        <GlassInput
+                          value={project.landing.slug}
+                          onChange={(e) =>
+                            patchLanding({ slug: slugifyProjectSlug(e.target.value) })
+                          }
+                          placeholder="vd: ten-app"
+                          className={
+                            landingSlugMissing
+                              ? "border-red-400 focus:border-red-500"
+                              : undefined
+                          }
+                        />
+                        {landingSlugMissing && (
+                          <p className="text-[11.5px] font-medium text-red-600">
+                            Không được để trống
+                          </p>
+                        )}
+                      </FieldGroup>
+
+                      <FieldGroup label="Phiên bản app" className="md:col-span-2">
+                        <GlassInput
+                          value={project.landing.appVersion ?? "1.0.0"}
+                          onChange={(e) => patchLanding({ appVersion: e.target.value })}
+                          placeholder="1.0.0"
+                        />
+                      </FieldGroup>
+
+                      <FieldGroup
+                        label="Link Google Play (CH Play)"
+                        className="md:col-span-3"
+                      >
+                        <GlassInput
+                          type="url"
+                          value={project.landing.playStoreUrl ?? ""}
+                          onChange={(e) => patchLanding({ playStoreUrl: e.target.value })}
+                          placeholder="https://play.google.com/..."
+                        />
+                      </FieldGroup>
+
+                      <FieldGroup
+                        label="Link App Store (iOS)"
+                        className="md:col-span-3"
+                      >
+                        <GlassInput
+                          type="url"
+                          value={project.landing.appStoreUrl ?? ""}
+                          onChange={(e) => patchLanding({ appStoreUrl: e.target.value })}
+                          placeholder="https://apps.apple.com/..."
+                        />
+                      </FieldGroup>
+
+                      <FieldGroup label="Tiêu đề lớn trang riêng" className="md:col-span-6">
+                        <GlassInput
+                          value={project.landing.heroTitle}
+                          onChange={(e) => patchLanding({ heroTitle: e.target.value })}
+                          placeholder="Tiêu đề ngắn gọn, ấn tượng cho người dùng..."
+                        />
+                      </FieldGroup>
+
+                      <FieldGroup label="Mô tả ngắn trang riêng" className="md:col-span-6">
+                        <GlassInput
+                          value={project.landing.heroSubtitle}
+                          onChange={(e) => patchLanding({ heroSubtitle: e.target.value })}
+                          placeholder="1–2 câu giới thiệu công dụng chính của ứng dụng..."
+                        />
+                      </FieldGroup>
+                    </div>
+
+                    {/* 3 Highlights */}
+                    <div className="space-y-2">
+                      <span className="text-[12px] font-semibold text-[#0B172A]">
+                        3 điểm nổi bật hiển thị trên trang riêng
+                      </span>
+                      <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+                        {ensureLanding(project.landing).highlights.slice(0, 3).map((hl, hIdx) => (
+                          <div
+                            key={hIdx}
+                            className="space-y-2 rounded-xl border border-sky-950/[0.08] bg-white/85 p-3"
+                          >
+                            <GlassInput
+                              value={hl.title}
+                              onChange={(e) => {
+                                const list = [...ensureLanding(project.landing).highlights];
+                                list[hIdx] = { ...list[hIdx]!, title: e.target.value };
+                                patchLanding({ highlights: list });
+                              }}
+                              placeholder={`Điểm nổi bật 0${hIdx + 1}`}
+                              className="h-9 text-[12.5px]"
+                            />
+                            <GlassTextarea
+                              value={hl.desc}
+                              onChange={(e) => {
+                                const list = [...ensureLanding(project.landing).highlights];
+                                list[hIdx] = { ...list[hIdx]!, desc: e.target.value };
+                                patchLanding({ highlights: list });
+                              }}
+                              placeholder="Mô tả ngắn..."
+                              className="min-h-[64px] text-[12px]"
+                            />
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* CH Play Privacy Policy Builder */}
+                    <div className="rounded-xl border border-emerald-200/80 bg-white/90 p-3.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-emerald-950">
+                          <ShieldCheck className="h-4 w-4 text-emerald-600" />
+                          <span>Tự động tạo trang Chính sách Quyền riêng tư (CH Play)</span>
+                        </span>
+                        <label className="inline-flex cursor-pointer items-center gap-2 text-[12px] font-semibold text-slate-700">
+                          <input
+                            type="checkbox"
+                            checked={project.landing.privacyEnabled}
+                            onChange={(e) =>
+                              patchLanding({ privacyEnabled: e.target.checked })
+                            }
+                            className="h-4 w-4 rounded accent-[#0284C7]"
+                          />
+                          <span>Bật trang Chính sách</span>
+                        </label>
+                      </div>
+
+                      {project.landing.privacyEnabled && (
+                        <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2">
+                          <div>
+                            <p className="mb-1.5 text-[11.5px] font-semibold text-slate-600">
+                              Quyền ứng dụng sử dụng:
+                            </p>
+                            <div className="flex flex-wrap gap-1.5">
+                              {PERMISSION_CATALOG.map((perm) => {
+                                const active = project.landing?.permissions?.includes(perm.key);
+                                return (
+                                  <button
+                                    key={perm.key}
+                                    type="button"
+                                    onClick={() => toggleLandingPermission(perm.key)}
+                                    className={cn(
+                                      "cursor-pointer rounded-full border px-2.5 py-1 text-[11.5px] font-medium transition-colors",
+                                      active
+                                        ? "border-[#0284C7] bg-sky-50 text-[#0284C7]"
+                                        : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50",
+                                    )}
+                                  >
+                                    {perm.label}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          </div>
+
+                          <div>
+                            <p className="mb-1.5 text-[11.5px] font-semibold text-slate-600">
+                              Dịch vụ bên thứ ba tích hợp:
+                            </p>
+                            <div className="flex flex-wrap gap-1.5">
+                              {SDK_CATALOG.map((sdk) => {
+                                const active = project.landing?.sdks?.includes(sdk.key);
+                                return (
+                                  <button
+                                    key={sdk.key}
+                                    type="button"
+                                    onClick={() => toggleLandingSdk(sdk.key)}
+                                    className={cn(
+                                      "cursor-pointer rounded-full border px-2.5 py-1 text-[11.5px] font-medium transition-colors",
+                                      active
+                                        ? "border-emerald-600 bg-emerald-50 text-emerald-800"
+                                        : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50",
+                                    )}
+                                  >
+                                    {sdk.label}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* 5. Collapsible Tùy chọn nâng cao (Tùy chọn) */}
               <div className="rounded-2xl border border-sky-950/[0.08] bg-white/65">
                 <button
                   type="button"

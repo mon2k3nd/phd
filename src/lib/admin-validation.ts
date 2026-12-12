@@ -76,6 +76,14 @@ export function validateSiteConfig(config: SiteConfig): AdminValidationResult {
           message: "Đường dẫn bản thật phải bắt đầu bằng http:// hoặc https://",
         });
       }
+      if (project.landing?.enabled && !project.landing.slug.trim()) {
+        pushIssue({
+          tab: "projects",
+          itemId: project.id,
+          field: "landing.slug",
+          message: "Đường dẫn trang riêng (slug) không được để trống",
+        });
+      }
       if (project.preview?.type === "slides" && project.preview.slides.length === 0) {
         pushIssue({
           tab: "projects",

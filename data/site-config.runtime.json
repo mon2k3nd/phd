@@ -60,6 +60,43 @@
             "position": "center"
           }
         ]
+      },
+      "landing": {
+        "enabled": true,
+        "slug": "fulook",
+        "heroTitle": "Ảnh chụp thực địa, đúng giờ & đúng nơi.",
+        "heroSubtitle": "Chụp ảnh, quay video đóng dấu thời gian và địa chỉ GPS tự động — vận hành ổn định ngay cả khi không có sóng mạng.",
+        "playStoreUrl": "https://play.google.com/store/apps",
+        "appStoreUrl": "",
+        "highlights": [
+          {
+            "title": "Đóng dấu tự động khi chụp",
+            "desc": "Thời gian, địa chỉ thực tế và logo riêng được gắn gọn gàng lên ảnh hoặc video ngay khoảnh khắc bấm máy."
+          },
+          {
+            "title": "Chụp chuẩn kể cả khi mất mạng",
+            "desc": "Dữ liệu địa danh và bản đồ khu vực lưu sẵn trên thiết bị, giữ tốc độ ghi hình ổn định tại vùng không có sóng."
+          },
+          {
+            "title": "Quét tài liệu & xuất PDF",
+            "desc": "Căn thẳng giấy tờ trong một chạm, làm rõ chữ ký và gộp ảnh hiện trường thành tệp PDF để gửi bàn giao ngay."
+          }
+        ],
+        "privacyEnabled": true,
+        "appVersion": "1.0.0",
+        "permissions": [
+          "camera",
+          "microphone",
+          "location",
+          "photos",
+          "internet"
+        ],
+        "sdks": [
+          "admob",
+          "play_billing",
+          "openstreetmap",
+          "open_meteo"
+        ]
       }
     },
     {

@@ -65,6 +65,39 @@ export interface ProjectXrayCode {
   code: string;
 }
 
+export type AppPermissionKey =
+  | "camera"
+  | "microphone"
+  | "location"
+  | "photos"
+  | "internet";
+
+export type AppThirdPartySdkKey =
+  | "admob"
+  | "play_billing"
+  | "openstreetmap"
+  | "open_meteo";
+
+export interface ProjectHighlightItem {
+  title: string;
+  desc: string;
+}
+
+export interface ProjectLandingConfig {
+  enabled: boolean;
+  /** URL slug: e.g. "fulook" -> /p/fulook (and /fulook alias) */
+  slug: string;
+  heroTitle: string;
+  heroSubtitle: string;
+  playStoreUrl?: string;
+  appStoreUrl?: string;
+  highlights: ProjectHighlightItem[];
+  privacyEnabled: boolean;
+  appVersion?: string;
+  permissions: AppPermissionKey[];
+  sdks: AppThirdPartySdkKey[];
+}
+
 export interface ShowcaseProject {
   id: string;
   title: string;
@@ -75,8 +108,10 @@ export interface ShowcaseProject {
   domain: string;
   /** Icon App / Logo vuông (1:1, khuyên dùng 256×256 px) hiển thị cạnh tên dự án. */
   appIcon?: string;
-  /** Đường dẫn trang giới thiệu chi tiết nội bộ (VD: "/fulook"). Khi có giá trị, bấm vào thẻ sẽ chuyển thẳng sang trang này thay vì mở Drawer. */
+  /** Đường dẫn trang giới thiệu chi tiết nội bộ (VD: "/fulook" hoặc "/p/ten-app"). */
   detailHref?: string;
+  /** Cấu hình trang giới thiệu riêng + mã QR tải app + Chính sách quyền riêng tư (không cần sửa code). */
+  landing?: ProjectLandingConfig;
   /** Link sản phẩm thật (tùy chọn). Khi điền sẽ tự hiện nút "Xem bản thật ↗" trong Hồ sơ & màn hình thiết bị. */
   liveUrl?: string;
   metric: string;
@@ -129,6 +164,33 @@ export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
           position: "center",
         },
       ],
+    },
+    landing: {
+      enabled: true,
+      slug: "fulook",
+      heroTitle: "Ảnh chụp thực địa, đúng giờ & đúng nơi.",
+      heroSubtitle:
+        "Chụp ảnh, quay video đóng dấu thời gian và địa chỉ GPS tự động — vận hành ổn định ngay cả khi không có sóng mạng.",
+      playStoreUrl: "https://play.google.com/store/apps",
+      appStoreUrl: "",
+      highlights: [
+        {
+          title: "Đóng dấu tự động khi chụp",
+          desc: "Thời gian, địa chỉ thực tế và logo riêng được gắn gọn gàng lên ảnh hoặc video ngay khoảnh khắc bấm máy.",
+        },
+        {
+          title: "Chụp chuẩn kể cả khi mất mạng",
+          desc: "Dữ liệu địa danh và bản đồ khu vực lưu sẵn trên thiết bị, giữ tốc độ ghi hình ổn định tại vùng không có sóng.",
+        },
+        {
+          title: "Quét tài liệu & xuất PDF",
+          desc: "Căn thẳng giấy tờ trong một chạm, làm rõ chữ ký và gộp ảnh hiện trường thành tệp PDF để gửi bàn giao ngay.",
+        },
+      ],
+      privacyEnabled: true,
+      appVersion: "1.0.0",
+      permissions: ["camera", "microphone", "location", "photos", "internet"],
+      sdks: ["admob", "play_billing", "openstreetmap", "open_meteo"],
     },
   },
   {
