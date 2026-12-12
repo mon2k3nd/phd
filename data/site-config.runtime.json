@@ -1,0 +1,1552 @@
+{
+  "brand": {
+    "name": "PHD Developer",
+    "shortName": "PHD",
+    "subtitle": "SOFTWARE STUDIO",
+    "domain": "phddeveloper.vn",
+    "monogram": "PHD",
+    "role": "Full-stack & Principal Software Architect",
+    "tagline": "Thiết kế và trực tiếp triển khai các hệ thống phần mềm trọng yếu, chịu tải lớn và an toàn cấp doanh nghiệp.",
+    "avatar": "/images/founder-avatar.png"
+  },
+  "defaults": {
+    "theme": "light",
+    "brandPreset": "black"
+  },
+  "homeHero": {
+    "headlinePrefix": "Kiến tạo sản phẩm số",
+    "headlineHighlight": "chuẩn mực.",
+    "subtitle": "Thiết kế và trực tiếp lập trình Web App, SaaS và hệ thống doanh nghiệp hiệu năng cao.",
+    "primaryCtaLabel": "Xem dự án",
+    "secondaryCtaLabel": "Liên hệ hợp tác",
+    "cyberPortrait": "/images/hero-cyber.png",
+    "suitPortrait": "/images/hero-suit.png"
+  },
+  "showcaseProjects": [
+    {
+      "id": "fulook-app",
+      "title": "Fulook",
+      "category": "SaaS",
+      "year": "2026",
+      "platform": "Mobile & Web",
+      "band": "mobile",
+      "domain": "fulook.app",
+      "appIcon": "/images/fulook/icon.png",
+      "detailHref": "/fulook",
+      "liveUrl": "",
+      "metric": "Camera GPS · Offline",
+      "surfaceClass": "bg-[#F6F1E7]",
+      "inkClass": "text-[#1C1917]",
+      "mutedClass": "text-[#57534E]",
+      "accentHex": "#8A2811",
+      "tagline": "Camera gắn thời gian, địa điểm & quét tài liệu",
+      "summary": "Ứng dụng chụp ảnh, quay video đóng dấu thời gian và địa chỉ GPS chính xác theo thời gian thực. Hỗ trợ 5 mẫu tem đẹp mắt, quét tài liệu thành PDF và hoạt động mượt kể cả khi không có mạng.",
+      "architecture": "Thiết kế tối ưu cho di động với khả năng xử lý ảnh và lưu trữ trực tiếp trên thiết bị, tích hợp bản đồ offline 63 tỉnh/thành và xuất báo cáo PDF nhanh chóng.",
+      "role": "Mobile App Design & Development (iOS & Android)",
+      "stack": [
+        "Flutter",
+        "Android & iOS",
+        "GPS & Maps",
+        "PDF Scan"
+      ],
+      "preview": {
+        "type": "slides",
+        "slides": [
+          {
+            "label": "Camera GPS Fulook",
+            "src": "/images/fulook/screen-camera.jpg",
+            "alt": "Giao diện chụp ảnh thực tế trên ứng dụng Fulook",
+            "fit": "cover",
+            "position": "center"
+          }
+        ]
+      }
+    },
+    {
+      "id": "du-an-mxj5pdma",
+      "title": "Dự án mới",
+      "category": "SaaS",
+      "year": "2026",
+      "platform": "Mobile & Web",
+      "band": "mobile",
+      "domain": "app.phddeveloper.vn",
+      "liveUrl": "",
+      "metric": "+120% Hiệu suất",
+      "surfaceClass": "bg-[#F3F8FD]",
+      "inkClass": "text-[#0B172A]",
+      "mutedClass": "text-[#475569]",
+      "accentHex": "#0284C7",
+      "tagline": "Web & Product Engineering",
+      "summary": "Mô tả ngắn gọn giá trị sản phẩm, bài toán giải quyết và trải nghiệm thực tế của khách hàng.",
+      "architecture": "Next.js App Router kết hợp API tối ưu, bộ nhớ đệm thông minh và quy chuẩn hiệu năng Core Web Vitals.",
+      "role": "Full-stack Product Engineer",
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "PostgreSQL"
+      ],
+      "preview": {
+        "type": "slides",
+        "slides": []
+      },
+      "appIcon": "/uploads/1797003908028-vpyr-anh-chatgpt-23-57-42-9-thg-12-2026.webp"
+    },
+    {
+      "id": "pulse-saas",
+      "title": "PHD Pulse Observability",
+      "category": "SaaS",
+      "year": "2026",
+      "platform": "Web & Tablet",
+      "band": "tablet",
+      "domain": "pulse.phddeveloper.vn",
+      "metric": "< 12ms · 28+ Teams",
+      "surfaceClass": "bg-[#0F172A]",
+      "inkClass": "text-white",
+      "mutedClass": "text-slate-400",
+      "accentHex": "#38BDF8",
+      "tagline": "Real-time API & Cloud Telemetry",
+      "summary": "Ứng dụng Web SaaS giám sát hiệu năng API thời gian thực, tối ưu chi phí Cloud và cảnh báo độ trễ p99 đa cụm.",
+      "architecture": "Kiến trúc Edge Ingest viết bằng Go kết hợp ClickHouse phân vùng theo chuỗi thời gian, đẩy dữ liệu biểu đồ xuống giao diện Next.js ở tốc độ 60fps không rớt khung hình.",
+      "role": "Thiết kế UI/UX, Frontend Next.js & Backend Go",
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Go",
+        "ClickHouse",
+        "Tailwind CSS"
+      ],
+      "preview": {
+        "type": "interactive"
+      }
+    },
+    {
+      "id": "documind-ai",
+      "title": "DocuMind AI Workspace",
+      "category": "AI",
+      "year": "2025",
+      "platform": "Web & Tablet",
+      "band": "tablet",
+      "domain": "ai.documind.vn",
+      "metric": "4M+ Tài liệu · 1.4s",
+      "surfaceClass": "bg-[#EAEFEB]",
+      "inkClass": "text-[#14231A]",
+      "mutedClass": "text-[#4B6353]",
+      "accentHex": "#0D9488",
+      "tagline": "Enterprise Knowledge Retrieval",
+      "summary": "Không gian làm việc Web AI cho doanh nghiệp tra cứu tài liệu nội bộ kèm trích dẫn trực quan theo thời gian thực.",
+      "architecture": "Pipeline hybrid-search kết hợp pgvector và trích dẫn theo từng đoạn văn bản gốc, hỗ trợ phân quyền phòng ban và streaming câu trả lời mượt trên trình duyệt.",
+      "role": "Full-stack & AI UI Engineering",
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Python",
+        "PostgreSQL"
+      ],
+      "preview": {
+        "type": "interactive"
+      }
+    },
+    {
+      "id": "ledgerx-web",
+      "title": "LedgerX Banking Portal",
+      "category": "FinTech",
+      "year": "2025",
+      "platform": "Enterprise Desktop",
+      "band": "desktop",
+      "domain": "portal.ledgerx.vn",
+      "metric": "14.500 TPS · SLA 99.98%",
+      "surfaceClass": "bg-[#E8EEF5]",
+      "inkClass": "text-[#0F172A]",
+      "mutedClass": "text-[#475569]",
+      "accentHex": "#0369A1",
+      "tagline": "Institutional Settlement Core",
+      "summary": "Cổng giao dịch tài chính và đối soát sổ cái thời gian thực qua WebSocket nhị phân với bảng điều khiển 60fps.",
+      "architecture": "Lõi đối soát sổ cái kép viết bằng Go & Redis Streams, xác thực đa tầng chuẩn doanh nghiệp và giao diện React 19 tối ưu độ trễ cập nhật từng mili-giây.",
+      "role": "Principal Web Architect",
+      "stack": [
+        "React 19",
+        "TypeScript",
+        "Go",
+        "WebSockets",
+        "Redis"
+      ],
+      "preview": {
+        "type": "interactive"
+      }
+    },
+    {
+      "id": "omnierp-portal",
+      "title": "OmniERP Retail Web",
+      "category": "SaaS",
+      "year": "2024",
+      "platform": "Enterprise Desktop",
+      "band": "desktop",
+      "domain": "erp.omniretail.vn",
+      "metric": "420+ Chi nhánh",
+      "surfaceClass": "bg-[#F3F4F6]",
+      "inkClass": "text-[#111827]",
+      "mutedClass": "text-[#6B7280]",
+      "accentHex": "#0284C7",
+      "tagline": "Multi-Branch Operations Suite",
+      "summary": "Nền tảng Web quản trị tồn kho và bán hàng đa chi nhánh đồng bộ dưới 500ms cho hệ thống bán lẻ toàn quốc.",
+      "architecture": "Thiết kế đồng bộ trạng thái kho theo event-driven trên PostgreSQL & Docker/Kubernetes đa vùng, xử lý mượt hơn 180.000 đơn hàng cao điểm mỗi ngày.",
+      "role": "Full-stack Lead",
+      "stack": [
+        "Next.js",
+        "Go",
+        "PostgreSQL",
+        "Docker",
+        "Kubernetes"
+      ],
+      "preview": {
+        "type": "interactive"
+      }
+    }
+  ],
+  "sdlcStages": [
+    {
+      "step": "01",
+      "short": "Phân tích yêu cầu",
+      "title": "Tiếp nhận & Phân tích yêu cầu",
+      "en": "Requirement Analysis",
+      "provider": "BA, PM và Tech Lead trao đổi trực tiếp với khách hàng để làm rõ mục tiêu, bài toán nghiệp vụ và tính năng mong muốn.",
+      "client": "Mô tả nhu cầu thực tế, luồng sử dụng, đối tượng người dùng và các kỳ vọng chính.",
+      "output": "Tài liệu đặc tả yêu cầu (SRS / BRD) và danh sách tính năng chi tiết."
+    },
+    {
+      "step": "02",
+      "short": "Kế hoạch & Báo giá",
+      "title": "Lập kế hoạch & Báo giá",
+      "en": "Planning & Estimation",
+      "provider": "Ước lượng khối lượng công việc, đề xuất công nghệ, nhân sự, lộ trình và chi phí (kèm 15–20% dự phòng thay đổi).",
+      "client": "Xem xét ngân sách, thời gian dự kiến, mô hình hợp tác (trọn gói, theo sprint/thời gian...) và ký hợp đồng.",
+      "output": "Kế hoạch dự án, timeline, báo giá minh bạch và hợp đồng triển khai."
+    },
+    {
+      "step": "03",
+      "short": "Thiết kế UI/UX",
+      "title": "Thiết kế hệ thống & Giao diện",
+      "en": "UI/UX & System Design",
+      "provider": "Thiết kế kiến trúc hệ thống, cơ sở dữ liệu, API và bản vẽ giao diện (wireframe / mockup / prototype).",
+      "client": "Góp ý và duyệt giao diện, trải nghiệm người dùng trước khi bắt tay lập trình.",
+      "output": "Bản thiết kế giao diện hoàn chỉnh và tài liệu kiến trúc kỹ thuật."
+    },
+    {
+      "step": "04",
+      "short": "Phát triển",
+      "title": "Phát triển phần mềm",
+      "en": "Development",
+      "provider": "Đội Frontend, Backend chia nhỏ công việc theo từng sprint (1–2 tuần Agile/Scrum), viết code, review code nội bộ và demo định kỳ.",
+      "client": "Theo dõi tiến độ, tham gia buổi demo và phản hồi sớm để điều chỉnh kịp thời.",
+      "output": "Các bản build và tính năng hoàn chỉnh theo từng giai đoạn."
+    },
+    {
+      "step": "05",
+      "short": "Kiểm thử & UAT",
+      "title": "Kiểm thử & Nghiệm thu",
+      "en": "Testing & UAT",
+      "provider": "QA/QC kiểm thử chức năng, hiệu năng, bảo mật và phối hợp xử lý lỗi triệt để cùng Developer.",
+      "client": "Thực hiện kiểm thử chấp nhận người dùng (UAT) trên môi trường thử nghiệm để xác nhận đúng nhu cầu.",
+      "output": "Báo cáo kiểm thử, danh sách lỗi đã khắc phục và biên bản nghiệm thu."
+    },
+    {
+      "step": "06",
+      "short": "Triển khai",
+      "title": "Triển khai & Bàn giao",
+      "en": "Deployment & Handover",
+      "provider": "Đưa hệ thống lên máy chủ thật (production) hoặc kho ứng dụng, cấu hình vận hành, đào tạo sử dụng và bàn giao mã nguồn/tài liệu.",
+      "client": "Tiếp nhận hệ thống, cho đội ngũ vận hành làm quen và đưa vào sử dụng thực tế.",
+      "output": "Hệ thống chạy thực tế, tài liệu hướng dẫn và biên bản bàn giao chính thức."
+    },
+    {
+      "step": "07",
+      "short": "Bảo trì & Nâng cấp",
+      "title": "Bảo trì & Nâng cấp",
+      "en": "Maintenance & Support",
+      "provider": "Theo dõi hệ thống, xử lý sự cố phát sinh, vá lỗi và phát triển tính năng mới theo gói bảo hành/bảo trì.",
+      "client": "Báo cáo sự cố nếu có và đặt thêm các hạng mục nâng cấp theo nhu cầu kinh doanh.",
+      "output": "Vận hành ổn định theo SLA và các bản cập nhật nâng cấp định kỳ."
+    }
+  ],
+  "arsenalMetrics": [
+    {
+      "value": "9",
+      "suffix": "+",
+      "label": "năm"
+    },
+    {
+      "value": "35",
+      "suffix": "+",
+      "label": "hệ thống"
+    },
+    {
+      "value": "100",
+      "suffix": "%",
+      "label": "mã nguồn"
+    }
+  ],
+  "arsenalNodes": [
+    {
+      "id": "nextjs",
+      "name": "Next.js",
+      "icon": "/assets/icons/nextjs.svg",
+      "layer": "Frontend",
+      "role": "Web & Edge SSR",
+      "accentHex": "#38BDF8",
+      "metricValue": "0.6s",
+      "metricLabel": "LCP Edge",
+      "note": "Streaming SSR, App Router và tách bundle theo tuyến đường.",
+      "snippetFile": "app/page.tsx",
+      "snippetLines": [
+        "export const runtime = \"edge\";",
+        "export default async function Page() {",
+        "  return <StreamView cache={60} />;",
+        "}"
+      ],
+      "col": 0,
+      "row": 0
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript",
+      "icon": "/assets/icons/typescript.svg",
+      "layer": "Frontend",
+      "role": "End-to-End Types",
+      "accentHex": "#60A5FA",
+      "metricValue": "100%",
+      "metricLabel": "Type-Safe API",
+      "note": "Kiểu tĩnh đồng bộ từ giao diện đến hợp đồng dữ liệu Backend.",
+      "snippetFile": "schema/contract.ts",
+      "snippetLines": [
+        "export type OrderEvent = {",
+        "  readonly id: string;",
+        "  readonly amountVnd: number;",
+        "};"
+      ],
+      "col": 0,
+      "row": 1
+    },
+    {
+      "id": "go",
+      "name": "Go",
+      "icon": "/assets/icons/go.svg",
+      "layer": "Backend",
+      "role": "Concurrent API",
+      "accentHex": "#38BDF8",
+      "metricValue": "< 12ms",
+      "metricLabel": "p99 Latency",
+      "note": "API Gateway, worker bất đồng bộ và WebSocket chịu tải cao.",
+      "snippetFile": "cmd/gateway/main.go",
+      "snippetLines": [
+        "mux.Handle(\"GET /v1/pulse\", stream)",
+        "srv := &http.Server{ReadTimeout: 3 * s}",
+        "log.Fatal(srv.ListenAndServe())"
+      ],
+      "col": 1,
+      "row": 0
+    },
+    {
+      "id": "rust",
+      "name": "Rust",
+      "icon": "/assets/icons/rust.svg",
+      "layer": "Backend",
+      "role": "Zero-GC Core",
+      "accentHex": "#FB923C",
+      "metricValue": "0 GC",
+      "metricLabel": "Memory Safe",
+      "note": "Xử lý nhị phân thời gian thực với độ chính xác và tốc độ tuyệt đối.",
+      "snippetFile": "src/engine.rs",
+      "snippetLines": [
+        "pub fn match_order(b: &[u8]) -> Result<Tx> {",
+        "  let frame = decode_zero_copy(b)?;",
+        "  Ok(settle_atomic(frame))",
+        "}"
+      ],
+      "col": 1,
+      "row": 1
+    },
+    {
+      "id": "postgres",
+      "name": "PostgreSQL",
+      "icon": "/assets/icons/postgres.svg",
+      "layer": "Data",
+      "role": "ACID & Vector",
+      "accentHex": "#7DD3FC",
+      "metricValue": "ACID",
+      "metricLabel": "Partitioned DB",
+      "note": "Lược đồ chuẩn hóa, chỉ mục tối ưu và pgvector cho tìm kiếm AI.",
+      "snippetFile": "migrations/004_idx.sql",
+      "snippetLines": [
+        "CREATE INDEX CONCURRENTLY idx_ledger",
+        "  ON entries (tenant_id, created_at DESC)",
+        "  INCLUDE (balance_after);"
+      ],
+      "col": 2,
+      "row": 0
+    },
+    {
+      "id": "redis",
+      "name": "Redis",
+      "icon": "/assets/icons/redis.svg",
+      "layer": "Data",
+      "role": "Sub-ms Cache",
+      "accentHex": "#F87171",
+      "metricValue": "< 1ms",
+      "metricLabel": "Cache & Streams",
+      "note": "Bộ nhớ đệm nhiều tầng, hàng đợi tác vụ và đồng bộ trạng thái tức thì.",
+      "snippetFile": "cache/streams.redis",
+      "snippetLines": [
+        "XADD events:live MAXLEN ~ 10000 *",
+        "  node \"edge-sg1\" status \"ready\"",
+        "EXPIRE session:user 900"
+      ],
+      "col": 2,
+      "row": 1
+    },
+    {
+      "id": "docker",
+      "name": "Docker",
+      "icon": "/assets/icons/docker.svg",
+      "layer": "Cloud",
+      "role": "Distroless Build",
+      "accentHex": "#38BDF8",
+      "metricValue": "0s",
+      "metricLabel": "Zero Downtime",
+      "note": "Multi-stage container nhẹ, khởi chạy nhanh và đồng nhất mọi môi trường.",
+      "snippetFile": "Dockerfile",
+      "snippetLines": [
+        "FROM gcr.io/distroless/static:nonroot",
+        "COPY --from=build /bin/api /api",
+        "ENTRYPOINT [\"/api\"]"
+      ],
+      "col": 3,
+      "row": 0
+    },
+    {
+      "id": "aws",
+      "name": "AWS",
+      "icon": "/assets/icons/aws.svg",
+      "layer": "Cloud",
+      "role": "Multi-AZ Edge",
+      "accentHex": "#FBBF24",
+      "metricValue": "99.98%",
+      "metricLabel": "Global SLA",
+      "note": "Hạ tầng tự động co giãn, CDN toàn cầu và sao lưu đa vùng chủ động.",
+      "snippetFile": "infra/cluster.tf",
+      "snippetLines": [
+        "resource \"aws_ecs_service\" \"core\" {",
+        "  desired_count = 6",
+        "  deployment    = \"blue_green\"",
+        "}"
+      ],
+      "col": 3,
+      "row": 1
+    }
+  ],
+  "contact": {
+    "email": "hello@phddeveloper.example",
+    "zaloUrl": "https://zalo.me/phddeveloper",
+    "whatsappUrl": "https://wa.me/84909000000",
+    "location": "Quận 1, TP. Hồ Chí Minh",
+    "responseSla": "Phản hồi trong vòng 4 giờ làm việc",
+    "phoneDisplay": "Liên hệ qua biểu mẫu báo giá",
+    "telegramUrl": "https://t.me/phddeveloper",
+    "calendarUrl": "/hire#quote",
+    "timezone": "GMT+7 (Giờ Việt Nam)"
+  },
+  "socials": {
+    "github": "https://github.com/phd-developer",
+    "linkedin": "https://linkedin.com/in/phd-developer",
+    "youtube": "https://youtube.com/@phddeveloper",
+    "tiktok": "https://tiktok.com/@phddeveloper",
+    "facebook": "https://facebook.com/phddeveloper",
+    "x": "https://x.com/phddeveloper"
+  },
+  "availability": {
+    "available": true,
+    "label": "Sẵn sàng nhận 02 dự án trọng điểm Q2/2026",
+    "sublabel": "Tư vấn kiến trúc, xây dựng hệ thống lõi & cố vấn kỹ thuật CTO",
+    "nextSlot": "Tháng 05/2026"
+  },
+  "announcement": {
+    "enabled": false,
+    "badge": "Mới phát hành",
+    "text": "PHD Enterprise Starter Kit v2.4 — Kiến trúc Multi-tenant Next.js + Go + Observability sẵn sàng production.",
+    "ctaLabel": "Xem chi tiết",
+    "ctaHref": "/ecosystem"
+  },
+  "hero": {
+    "eyebrow": "FULL-STACK & PRINCIPAL SOFTWARE ARCHITECT",
+    "headlinePrefix": "Kiến trúc & phát triển",
+    "headlineHighlight": "hệ thống lõi",
+    "rotatingWords": [
+      "chịu tải triệu giao dịch.",
+      "tài chính & doanh nghiệp.",
+      "AI vận hành thực tế.",
+      "từ bản vẽ đến Production."
+    ],
+    "subtitle": "Hơn 9 năm trực tiếp thiết kế kiến trúc, viết mã nguồn nền tảng và dẫn dắt triển khai những hệ thống phần mềm trị giá hàng chục đến hàng trăm tỷ đồng — nơi độ tin cậy, bảo mật và hiệu năng quyết định sinh tử của doanh nghiệp.",
+    "primaryCtaLabel": "Nhận báo giá dự án",
+    "primaryCtaHref": "/hire#quote",
+    "secondaryCtaLabel": "Xem kiến trúc lõi",
+    "secondaryCtaHref": "/#architecture",
+    "experienceBadgeValue": "9+ năm",
+    "experienceBadgeLabel": "Full-stack & System Architecture",
+    "stats": [
+      {
+        "value": 9,
+        "suffix": "+",
+        "label": "Năm thực chiến",
+        "detail": "Full-stack, Cloud-native & Distributed Systems"
+      },
+      {
+        "value": 35,
+        "suffix": "+",
+        "label": "Hệ thống Production",
+        "detail": "FinTech, ERP, AI Platform, Thương mại điện tử"
+      },
+      {
+        "value": 99.98,
+        "suffix": "%",
+        "label": "SLA trung bình",
+        "detail": "Kiến trúc Multi-AZ, Zero-downtime Deployment"
+      },
+      {
+        "value": 150,
+        "prefix": ">",
+        "suffix": " tỷ",
+        "label": "Quy mô dự án từng dẫn dắt",
+        "detail": "Tổng giá trị hợp đồng & khối lượng giao dịch"
+      }
+    ]
+  },
+  "marqueeStack": [
+    "TypeScript",
+    "Next.js App Router",
+    "Go (Golang)",
+    "Rust",
+    "Node.js",
+    "PostgreSQL",
+    "Apache Kafka",
+    "Redis Cluster",
+    "Kubernetes",
+    "Terraform",
+    "ClickHouse",
+    "gRPC / GraphQL",
+    "AWS / GCP",
+    "OpenTelemetry",
+    "LangGraph / RAG",
+    "Zero-Trust Security"
+  ],
+  "about": {
+    "eyebrow": "VỀ PHD DEVELOPER",
+    "title": "Không bán slide lý thuyết. Trực tiếp chịu trách nhiệm đến từng dòng code trên Production.",
+    "lead": "Sự khác biệt giữa một bản demo đẹp mắt và một hệ thống doanh nghiệp vận hành bền bỉ suốt 5–10 năm nằm ở kỷ luật kiến trúc ngay từ tuần đầu tiên.",
+    "paragraphs": [
+      "Tôi là PHD — Kỹ sư Phần mềm Full-stack & Kiến trúc sư Hệ thống (Principal Software Architect) tại Việt Nam. Trong gần một thập kỷ làm nghề, tôi từng đóng vai trò kiến trúc sư trưởng và trực tiếp phát triển lõi kỹ thuật cho các nền tảng thanh toán trung gian, cổng kết nối ngân hàng, hệ thống quản trị chuỗi cung ứng đa quốc gia và nền tảng AI cho khối tài chính — bán lẻ.",
+      "Doanh nghiệp tìm đến tôi khi bài toán không còn cho phép thử sai: hệ thống cũ chạm ngưỡng nghẽn cổ chai ở giờ cao điểm, cần hiện đại hóa từ monolith sang kiến trúc phân tán an toàn, hoặc cần một đối tác kỹ thuật đủ tầm để xây dựng sản phẩm lõi đạt chuẩn kiểm toán bảo mật từ ngày đầu ra mắt."
+    ],
+    "location": "TP. Hồ Chí Minh & Hà Nội (Làm việc toàn cầu)",
+    "workingHours": "08:30 – 19:00 GMT+7 · Hỗ trợ phản ứng sự cố khẩn cấp 24/7 theo SLA",
+    "pillars": [
+      {
+        "icon": "shield",
+        "title": "Bảo mật & Kiểm toán từ lõi",
+        "description": "Chuẩn hoá OWASP ASVS, mã hoá dữ liệu đầu-cuối, phân quyền RBAC/ABAC và nhật ký truy vết bất biến ngay trong kiến trúc."
+      },
+      {
+        "icon": "cpu",
+        "title": "Hiệu năng có thể đo kiểm",
+        "description": "Mọi API trọng yếu đều có mục tiêu p99 latency rõ ràng, chạy load-test k6/Locust thực tế trước khi nghiệm thu."
+      },
+      {
+        "icon": "layers",
+        "title": "Mã nguồn sạch & Bàn giao trọn vẹn",
+        "description": "100% quyền sở hữu trí tuệ thuộc khách hàng. Đầy đủ ADR kiến trúc, CI/CD tự động, Runbook vận hành và đào tạo team nội bộ."
+      },
+      {
+        "icon": "activity",
+        "title": "Tư duy bài toán kinh doanh",
+        "description": "Không over-engineer để khoe công nghệ. Chọn đúng công nghệ tối ưu tổng chi phí hạ tầng (TCO) và tốc độ ra thị trường."
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "enterprise-architecture",
+      "icon": "blocks",
+      "tag": "System Architecture",
+      "title": "Kiến trúc Hệ thống Phân tán & Chịu tải cao",
+      "description": "Thiết kế kiến trúc Event-driven, Microservices/Modular Monolith, tách đọc-ghi CQRS và chiến lược phân mảnh dữ liệu cho hệ thống hàng chục nghìn TPS.",
+      "deliverables": [
+        "Tài liệu thiết kế kỹ thuật (HLD/LLD & ADR)",
+        "Kịch bản Disaster Recovery (RPO/RTO < 5 phút)",
+        "Kiểm định tải & tối ưu chi phí Cloud 30–50%"
+      ]
+    },
+    {
+      "id": "fullstack-platforms",
+      "icon": "code",
+      "tag": "Full-stack Product",
+      "title": "Phát triển Nền tảng Web & Mobile End-to-End",
+      "description": "Xây dựng trọn gói giao diện Next.js/React siêu mượt kết hợp Backend Go/Node.js/Rust hiệu năng cao, trải nghiệm chuẩn sản phẩm toàn cầu.",
+      "deliverables": [
+        "Design System tùy biến & Web Vitals > 95",
+        "API chuẩn OpenAPI/gRPC, Type-safe đầu-cuối",
+        "Hỗ trợ Multi-tenant, đa ngôn ngữ & đa tiền tệ"
+      ]
+    },
+    {
+      "id": "fintech-core",
+      "icon": "landmark",
+      "tag": "FinTech & Banking",
+      "title": "Tích hợp Thanh toán, Core Banking & Ledger",
+      "description": "Triển khai sổ cái kế toán kép (Double-entry Ledger) đảm bảo Idempotency tuyệt đối, tích hợp NAPAS 24/7, VietQR, eKYC và đối soát tự động.",
+      "deliverables": [
+        "Cơ chế chống giao dịch trùng lặp & Race Condition",
+        "Hệ thống đối soát chênh lệch thời gian thực",
+        "Sẵn sàng đánh giá bảo mật PCI-DSS / ISO 27001"
+      ]
+    },
+    {
+      "id": "ai-enterprise",
+      "icon": "sparkles",
+      "tag": "Applied AI & Agents",
+      "title": "Nền tảng Enterprise AI, RAG & Agentic Workflow",
+      "description": "Đưa AI vào quy trình vận hành thực tế: tra cứu tri thức nội bộ có phân quyền, tự động hóa xử lý chứng từ, kiểm soát hallucination và chi phí token.",
+      "deliverables": [
+        "Hybrid Search (Vector + BM25) & Citation chính xác",
+        "Guardrails chống rò rỉ dữ liệu mật (PII Redaction)",
+        "Hệ thống Eval tự động & theo dõi độ trễ LLM"
+      ]
+    },
+    {
+      "id": "cloud-devops",
+      "icon": "server",
+      "tag": "Cloud & Platform",
+      "title": "Hạ tầng Cloud-Native, Kubernetes & Observability",
+      "description": "Tự động hóa hoàn toàn hạ tầng bằng Terraform/GitOps, triển khai không gián đoạn (Blue-Green/Canary) cùng hệ thống giám sát OpenTelemetry.",
+      "deliverables": [
+        "Infrastructure as Code tái lập trong 15 phút",
+        "Dashboard Grafana/Prometheus + cảnh báo thông minh",
+        "Tối ưu quy trình CI/CD rút ngắn 70% thời gian release"
+      ]
+    },
+    {
+      "id": "cto-advisory",
+      "icon": "compass",
+      "tag": "Advisory & Audit",
+      "title": "Kiểm toán Mã nguồn, Tối ưu Hệ thống & Cố vấn CTO",
+      "description": "Đồng hành cùng ban lãnh đạo gỡ nút thắt hiệu năng, tái cấu trúc nợ kỹ thuật (Technical Debt), phỏng vấn nhân sự Senior và thẩm định công nghệ M&A.",
+      "deliverables": [
+        "Báo cáo kiểm toán kiến trúc & lỗ hổng bảo mật",
+        "Lộ trình nâng cấp không làm gián đoạn kinh doanh",
+        "Code Review & Mentoring trực tiếp cho đội ngũ Tech Lead"
+      ]
+    }
+  ],
+  "caseStudies": [
+    {
+      "id": "core-payment-switch",
+      "slug": "he-thong-chuyen-mach-thanh-toan-da-kenh",
+      "category": "FinTech / Core Ledger",
+      "sector": "Tài chính — Ngân hàng",
+      "year": "2025",
+      "title": "Nền tảng Chuyển mạch Thanh toán & Đối soát Đa ngân hàng",
+      "client": "Trung gian Thanh toán Top 5 Việt Nam (NDA)",
+      "summary": "Tái kiến trúc toàn bộ lõi xử lý giao dịch VietQR & chuyển khoản 24/7 từ hệ thống đơn khối sang kiến trúc Event-driven với sổ cái kép bất biến.",
+      "impactMetric": "14.500 TPS",
+      "impactLabel": "Đỉnh chịu tải ổn định · p99 < 42ms",
+      "architectureNote": "Go gRPC microservices + Kafka partitioned ledger + PostgreSQL Citus + Redis Lua atomic locks.",
+      "stack": [
+        "Go",
+        "Kafka",
+        "PostgreSQL",
+        "Redis Cluster",
+        "Kubernetes",
+        "gRPC"
+      ],
+      "featured": true,
+      "scaleValue": "Khối lượng > 18.000 tỷ VND/tháng"
+    },
+    {
+      "id": "enterprise-ai-hub",
+      "slug": "nen-tang-tro-ly-ai-tri-thuc-tap-doan",
+      "category": "Enterprise AI / RAG",
+      "sector": "Tập đoàn Đa ngành",
+      "year": "2025",
+      "title": "Trung tâm AI Tri thức & Tự động hóa Thẩm định Hồ sơ Nội bộ",
+      "client": "Tập đoàn Tài chính & Bảo hiểm (12.000+ nhân sự)",
+      "summary": "Xây dựng nền tảng AI Private-Cloud hỗ trợ tra cứu hơn 4 triệu tài liệu quy định, hợp đồng và thẩm định hồ sơ tự động với phân quyền theo cấp bậc.",
+      "impactMetric": "Giảm 68%",
+      "impactLabel": "Thời gian xử lý thẩm định hồ sơ",
+      "architectureNote": "Next.js App Router + Python FastAPI Orchestrator + Qdrant Hybrid Search + vLLM On-Premise.",
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Python",
+        "Qdrant",
+        "vLLM",
+        "OpenTelemetry"
+      ],
+      "featured": true,
+      "scaleValue": "12.000 người dùng nội bộ hoạt động hàng ngày"
+    },
+    {
+      "id": "omnichannel-erp",
+      "slug": "he-thong-erp-chuoi-cung-ung-ban-le",
+      "category": "Cloud ERP / Logistics",
+      "sector": "Bán lẻ & Chuỗi cung ứng",
+      "year": "2024",
+      "title": "Hệ thống Quản trị Kho vận & Đồng bộ Tồn kho Thời gian thực",
+      "client": "Chuỗi Bán lẻ 420+ Cửa hàng Toàn quốc",
+      "summary": "Thay thế hoàn toàn hệ thống legacy bằng nền tảng Cloud ERP đa điểm bán, đồng bộ tồn kho giữa POS, sàn TMĐT và kho trung tâm chỉ trong dưới 500ms.",
+      "impactMetric": "99.99%",
+      "impactLabel": "Uptime xuyên suốt mùa sale 11.11 & Tết",
+      "architectureNote": "Modular Monolith TypeScript/Go + Temporal Workflow + ClickHouse BI Realtime.",
+      "stack": [
+        "Next.js",
+        "Go",
+        "Temporal",
+        "ClickHouse",
+        "PostgreSQL",
+        "AWS EKS"
+      ],
+      "featured": true,
+      "scaleValue": "Xử lý 1,2 triệu đơn hàng/ngày cao điểm"
+    },
+    {
+      "id": "wealth-super-portal",
+      "slug": "cong-dau-tu-quan-ly-tai-san-ca-nhan",
+      "category": "WealthTech / Web & Mobile",
+      "sector": "Chứng khoán & Quản lý quỹ",
+      "year": "2024",
+      "title": "Cổng Giao dịch & Phân tích Danh mục Tài sản Thời gian thực",
+      "client": "Công ty Chứng khoán & Quản lý Quỹ (HCM)",
+      "summary": "Thiết kế giao diện bảng giá độ trễ thấp sử dụng WebSocket nhị phân, biểu đồ tài chính 60fps và luồng đặt lệnh xác thực sinh trắc học chuẩn thông tư mới.",
+      "impactMetric": "< 18ms",
+      "impactLabel": "Độ trễ cập nhật sổ lệnh WebSocket",
+      "architectureNote": "React 19 + Rust WebSocket Fan-out Gateway + NATS JetStream.",
+      "stack": [
+        "React",
+        "TypeScript",
+        "Rust",
+        "NATS",
+        "WebSockets",
+        "Tailwind"
+      ],
+      "scaleValue": "280.000+ nhà đầu tư cá nhân"
+    },
+    {
+      "id": "b2b-saas-billing",
+      "slug": "nen-tang-saas-quan-tri-doanh-nghiep-multi-tenant",
+      "category": "B2B SaaS / Multi-tenant",
+      "sector": "Phần mềm Doanh nghiệp",
+      "year": "2024",
+      "title": "Nền tảng B2B SaaS Quản trị Vận hành & Tính cước Theo Mức Dùng",
+      "client": "Startup Công nghệ Series B (Singapore & Việt Nam)",
+      "summary": "Kiến trúc cô lập dữ liệu Multi-tenant (Row-Level Security + Dedicated Schema tùy gói), động cơ tính cước linh hoạt và cổng quản trị Self-service.",
+      "impactMetric": "3.4x",
+      "impactLabel": "Tốc độ onboard khách hàng Enterprise mới",
+      "architectureNote": "Next.js + Node.js NestJS + PostgreSQL RLS + Stripe/VNPay Billing Engine.",
+      "stack": [
+        "Next.js",
+        "NestJS",
+        "PostgreSQL",
+        "Redis",
+        "Terraform",
+        "Docker"
+      ],
+      "scaleValue": "650+ doanh nghiệp trả phí toàn Đông Nam Á"
+    },
+    {
+      "id": "industrial-iot-telemetry",
+      "slug": "he-thong-giam-sat-nha-may-iot-thoi-gian-thuc",
+      "category": "Industrial IoT / Data",
+      "sector": "Sản xuất & Năng lượng",
+      "year": "2023",
+      "title": "Nền tảng Thu thập & Dự báo Lỗi Thiết bị cho 14 Nhà máy Sản xuất",
+      "client": "Tập đoàn Sản xuất Công nghiệp Nặng",
+      "summary": "Xây dựng đường ống dữ liệu tiếp nhận 80.000 tín hiệu cảm biến/giây qua MQTT, lưu trữ chuỗi thời gian và cảnh báo bất thường trước khi dừng dây chuyền.",
+      "impactMetric": "Tiết kiệm 42 tỷ",
+      "impactLabel": "Chi phí giảm thời gian chết máy mỗi năm",
+      "architectureNote": "EMQX MQTT Broker + Go Ingestion Workers + TimescaleDB + Grafana Embedded.",
+      "stack": [
+        "Go",
+        "MQTT",
+        "TimescaleDB",
+        "Kafka",
+        "React",
+        "Docker Swarm"
+      ],
+      "scaleValue": "80.000 events/giây liên tục 24/7"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "rev-1",
+      "quote": "Điểm tôi đánh giá cao nhất ở PHD không chỉ là năng lực lập trình Full-stack cực nhanh mà là tư duy nhìn trước rủi ro hệ thống. Bản thiết kế sổ cái giao dịch của anh giúp chúng tôi vượt qua đợt kiểm toán bảo mật ngân hàng ngay lần đầu mà không có lỗi nghiêm trọng nào.",
+      "author": "Nguyễn Minh Quân",
+      "initials": "MQ",
+      "role": "CTO",
+      "company": "PayCore FinTech JSC",
+      "location": "TP. Hồ Chí Minh",
+      "project": "Lõi Chuyển mạch & Đối soát 24/7",
+      "rating": 5
+    },
+    {
+      "id": "rev-2",
+      "quote": "Trước khi làm việc với PHD, hệ thống tồn kho của chúng tôi sập liên tục mỗi đợt Flash Sale. Sau 10 tuần tái cấu trúc kiến trúc và tối ưu truy vấn PostgreSQL/Redis, chúng tôi vừa vượt qua đỉnh 1,2 triệu đơn/ngày với CPU database chỉ ở mức 34%.",
+      "author": "Trần Hải Đăng",
+      "initials": "HĐ",
+      "role": "VP of Engineering",
+      "company": "VinaRetail Commerce",
+      "location": "Hà Nội",
+      "project": "Tái kiến trúc Cloud ERP & POS",
+      "rating": 5
+    },
+    {
+      "id": "rev-3",
+      "quote": "Rất hiếm kỹ sư tại Việt Nam vừa ngồi trao đổi sòng phẳng với Ban Giám đốc về bài toán chi phí – ROI, vừa có thể trực tiếp nhảy vào code Next.js, Go lẫn Kubernetes ở đẳng cấp Principal. Mọi cam kết tiến độ đều giữ đúng từng ngày.",
+      "author": "Lê Thảo Nguyên",
+      "initials": "TN",
+      "role": "Founder & CEO",
+      "company": "NexaFlow B2B SaaS",
+      "location": "Singapore / TP. HCM",
+      "project": "Kiến trúc Multi-tenant SaaS & Series B Audit",
+      "rating": 5
+    },
+    {
+      "id": "rev-4",
+      "quote": "Hệ thống AI RAG nội bộ do PHD thiết kế giải quyết triệt để vấn đề bảo mật dữ liệu mật và trích dẫn chính xác điều khoản hợp đồng. Đội kỹ thuật nội bộ của chúng tôi tiếp nhận bàn giao cực kỳ nhẹ nhàng nhờ tài liệu ADR viết quá chỉn chu.",
+      "author": "Phạm Quốc Bảo",
+      "initials": "QB",
+      "role": "Giám đốc Chuyển đổi Số",
+      "company": "Aegis Financial Group",
+      "location": "Hà Nội",
+      "project": "Nền tảng Enterprise AI Private-Cloud",
+      "rating": 5
+    },
+    {
+      "id": "rev-5",
+      "quote": "Chỉ trong 2 tuần kiểm toán hệ thống, PHD đã chỉ ra 4 điểm nghẽn kiến trúc và giúp chúng tôi cắt giảm hơn 42% hóa đơn AWS hàng tháng — tiết kiệm lớn hơn gấp nhiều lần chi phí tư vấn.",
+      "author": "Võ Hoàng Nam",
+      "initials": "HN",
+      "role": "Head of Infrastructure",
+      "company": "SwiftLogix Vietnam",
+      "location": "Đà Nẵng",
+      "project": "Cloud FinOps & Performance Audit",
+      "rating": 5
+    },
+    {
+      "id": "rev-6",
+      "quote": "Giao diện Web giao dịch đạt độ mượt ấn tượng ngay cả khi đẩy hàng nghìn tick giá mỗi giây. Sự tỉ mỉ trong từng chi tiết micro-interaction và chất lượng mã nguồn TypeScript thực sự ở tầm quốc tế.",
+      "author": "Đặng Khánh Linh",
+      "initials": "KL",
+      "role": "Product Director",
+      "company": "FinSight Wealth",
+      "location": "TP. Hồ Chí Minh",
+      "project": "Cổng Phân tích & Giao dịch Thời gian thực",
+      "rating": 5
+    }
+  ],
+  "packages": [
+    {
+      "id": "pkg-audit",
+      "name": "Kiến trúc & Kiểm toán Chuyên sâu",
+      "badge": "Khởi đầu nhanh",
+      "priceVnd": "45.000.000 đ",
+      "priceUsd": "$1,800",
+      "duration": "2 tuần",
+      "summary": "Dành cho doanh nghiệp cần thẩm định kiến trúc, xử lý điểm nghẽn hiệu năng hoặc lên bản vẽ kỹ thuật chuẩn trước khi đầu tư xây dựng hệ thống lớn.",
+      "idealFor": "CTO, Tech Lead, Doanh nghiệp đang gặp bottleneck",
+      "features": [
+        "Đánh giá toàn diện Kiến trúc, Database, Security & Cloud Cost",
+        "Bản vẽ HLD/LLD & bộ tài liệu quyết định kiến trúc (ADR)",
+        "Kịch bản Load-test thực tế & báo cáo định lượng độ trễ p95/p99",
+        "Lộ trình tái cấu trúc theo từng sprint không gián đoạn vận hành",
+        "02 buổi workshop trực tiếp cùng Ban Giám đốc & đội kỹ thuật"
+      ],
+      "ctaLabel": "Đặt lịch Kiểm toán"
+    },
+    {
+      "id": "pkg-mvp-core",
+      "name": "Xây dựng Sản phẩm Lõi (Full-stack)",
+      "badge": "Phổ biến nhất",
+      "featured": true,
+      "priceVnd": "180.000.000 đ",
+      "priceUsd": "$7,200",
+      "duration": "6 – 10 tuần",
+      "summary": "Trực tiếp thiết kế và phát triển trọn gói nền tảng Web/App sẵn sàng Production — chuẩn bảo mật, giao diện đẳng cấp và mở rộng dễ dàng.",
+      "idealFor": "Startup gọi vốn, Doanh nghiệp ra mắt sản phẩm số mới",
+      "features": [
+        "Thiết kế UI/UX Design System + Frontend Next.js hiệu năng cao",
+        "Backend Go/Node.js chuẩn Clean Architecture & API Documentation",
+        "Cơ sở dữ liệu tối ưu, xác thực SSO/RBAC & tích hợp thanh toán",
+        "Hạ tầng Docker/Cloud, CI/CD tự động & giám sát lỗi Realtime",
+        "Bàn giao 100% mã nguồn, đào tạo team & bảo hành kỹ thuật 90 ngày"
+      ],
+      "ctaLabel": "Nhận báo giá chi tiết"
+    },
+    {
+      "id": "pkg-enterprise",
+      "name": "Hệ thống Enterprise & Cố vấn Chiến lược",
+      "badge": "Theo quy mô",
+      "priceVnd": "Từ 500.000.000 đ",
+      "priceUsd": "Từ $20,000",
+      "duration": "3 – 12 tháng",
+      "summary": "Đồng hành kiến trúc sư trưởng cho các dự án trọng điểm trị giá hàng chục đến hàng trăm tỷ: FinTech, Core ERP, AI Platform & chuyển đổi số quy mô lớn.",
+      "idealFor": "Tập đoàn, Ngân hàng, FinTech & Doanh nghiệp quy mô lớn",
+      "features": [
+        "Kiến trúc Multi-region High Availability cam kết SLA 99.95%+",
+        "Điều phối đội ngũ kỹ sư chuyên sâu theo quy trình chuẩn quốc tế",
+        "Kiểm thử xâm nhập (Pentest ready), tuân thủ ISO 27001 / PCI-DSS",
+        "Chuyển giao công nghệ toàn diện, tuyển dụng & huấn luyện đội nội bộ",
+        "Hợp đồng bảo mật NDA chặt chẽ & hỗ trợ SLA ưu tiên 24/7"
+      ],
+      "ctaLabel": "Trao đổi trực tiếp với PHD"
+    }
+  ],
+  "hireProcess": [
+    {
+      "step": "01",
+      "title": "Khảo sát & Làm rõ Bài toán",
+      "duration": "Ngày 1 – 2",
+      "description": "Trao đổi trực tiếp 1-1 (ký NDA nếu cần) để hiểu sâu mục tiêu kinh doanh, lưu lượng dự kiến, ràng buộc pháp lý và ngân sách thực tế.",
+      "deliverable": "Tóm tắt phạm vi & ước tính ngân sách minh bạch"
+    },
+    {
+      "step": "02",
+      "title": "Thiết kế Kiến trúc & Prototype",
+      "duration": "Tuần 1",
+      "description": "Chốt lược đồ hệ thống, cấu trúc dữ liệu, hợp đồng API và giao diện tương tác mẫu để hai bên thống nhất tuyệt đối trước khi viết code đại trà.",
+      "deliverable": "System Blueprint + Interactive UI Prototype"
+    },
+    {
+      "step": "03",
+      "title": "Phát triển theo Sprint & Demo hàng tuần",
+      "duration": "Tuần 2 – N",
+      "description": "Triển khai từng tính năng lên môi trường Staging mỗi tuần. Bạn luôn theo dõi tiến độ thực tế trên bản chạy thật thay vì báo cáo giấy.",
+      "deliverable": "Bản dựng Staging hàng tuần + Báo cáo test tự động"
+    },
+    {
+      "step": "04",
+      "title": "Kiểm định Tải, Go-Live & Chuyển giao",
+      "duration": "Tuần cuối + Bảo hành",
+      "description": "Chạy Load-test, rà soát bảo mật, đưa lên Production không gián đoạn và bàn giao trọn vẹn mã nguồn, Runbook cùng đào tạo đội vận hành.",
+      "deliverable": "Production SLA + 100% Source Code & Runbook"
+    }
+  ],
+  "ecosystemProducts": [
+    {
+      "id": "eco-sentinel-ops",
+      "name": "PHD Pulse Observability",
+      "tagline": "Bảng điều khiển giám sát độ trễ API, chi phí Cloud & cảnh báo sự cố thông minh",
+      "status": "production",
+      "statusLabel": "Đang vận hành",
+      "category": "DevOps & Telemetry",
+      "description": "Nền tảng thu thập OpenTelemetry gọn nhẹ, tự động phát hiện bất thường p99 latency và phân bổ chi phí hạ tầng theo từng tính năng kinh doanh.",
+      "metrics": [
+        {
+          "label": "Độ trễ ingest",
+          "value": "< 12ms"
+        },
+        {
+          "label": "Doanh nghiệp dùng",
+          "value": "28+"
+        },
+        {
+          "label": "Tiết kiệm Cloud",
+          "value": "~35%"
+        }
+      ],
+      "stack": [
+        "Go",
+        "ClickHouse",
+        "Next.js",
+        "OpenTelemetry"
+      ],
+      "href": "/hire#quote",
+      "repoHref": "https://github.com/phd-developer",
+      "image": "/images/ecosystem-hero.png",
+      "featured": true
+    },
+    {
+      "id": "eco-ledger-core",
+      "name": "LedgerX Engine",
+      "tagline": "Nhân sổ cái kế toán kép chuẩn tài chính hỗ trợ Idempotency & Multi-currency",
+      "status": "enterprise",
+      "statusLabel": "Enterprise License",
+      "category": "FinTech Core",
+      "description": "Module lõi xử lý giao dịch ví điện tử, điểm thưởng và đối soát tự động với khả năng chịu tải 10.000+ TPS trên cụm PostgreSQL chuẩn.",
+      "metrics": [
+        {
+          "label": "Thông lượng",
+          "value": "12K TPS"
+        },
+        {
+          "label": "Sai lệch đối soát",
+          "value": "0.00%"
+        },
+        {
+          "label": "Ngôn ngữ lõi",
+          "value": "Go / SQL"
+        }
+      ],
+      "stack": [
+        "Go",
+        "PostgreSQL",
+        "gRPC",
+        "Kafka"
+      ],
+      "href": "/hire#quote",
+      "featured": true
+    },
+    {
+      "id": "eco-viet-rag",
+      "name": "DocuMind Enterprise RAG",
+      "tagline": "Khung triển khai AI tra cứu tài liệu tiếng Việt chạy nội bộ (On-Premise)",
+      "status": "beta",
+      "statusLabel": "Beta 2.0",
+      "category": "Applied AI",
+      "description": "Tối ưu riêng cho OCR bảng biểu PDF tiếng Việt, văn bản pháp quy và hợp đồng doanh nghiệp, kèm bộ lọc bảo mật dữ liệu và trích dẫn từng trang.",
+      "metrics": [
+        {
+          "label": "Độ chính xác trích dẫn",
+          "value": "96.4%"
+        },
+        {
+          "label": "Triển khai",
+          "value": "Private VPC"
+        },
+        {
+          "label": "Thời gian phản hồi",
+          "value": "1.4s"
+        }
+      ],
+      "stack": [
+        "Python",
+        "TypeScript",
+        "Qdrant",
+        "LangGraph"
+      ],
+      "href": "/hire#quote"
+    },
+    {
+      "id": "eco-nextjs-forge",
+      "name": "PHD Forge CLI",
+      "tagline": "Công cụ khởi tạo dự án Monorepo chuẩn Production cho đội ngũ kỹ sư Việt",
+      "status": "open-source",
+      "statusLabel": "Mã nguồn mở",
+      "category": "Developer Tools",
+      "description": "Tích hợp sẵn cấu trúc Turborepo, Next.js App Router, kiểm soát chất lượng CI/CD, cấu hình Docker multi-stage và bộ bảo mật HTTP Headers.",
+      "metrics": [
+        {
+          "label": "GitHub Stars",
+          "value": "1.8K+"
+        },
+        {
+          "label": "Lượt tải/tháng",
+          "value": "9.4K"
+        },
+        {
+          "label": "Giấy phép",
+          "value": "MIT"
+        }
+      ],
+      "stack": [
+        "TypeScript",
+        "Node.js",
+        "Turborepo",
+        "Docker"
+      ],
+      "href": "/shop#opensource",
+      "repoHref": "https://github.com/phd-developer"
+    }
+  ],
+  "shopMicroServices": [
+    {
+      "id": "srv-arch-review",
+      "title": "Review Kiến trúc & Lộ trình Kỹ thuật (90 phút)",
+      "priceVnd": "3.500.000 đ",
+      "priceUsd": "$140",
+      "turnaround": "Trong 48 giờ",
+      "category": "Tư vấn 1-1",
+      "description": "Phiên làm việc trực tiếp mổ xẻ sơ đồ kiến trúc, chọn tech stack, giải bài toán scale và tránh các sai lầm tốn hàng trăm triệu về sau.",
+      "includes": [
+        "90 phút trao đổi sâu 1-1 qua Google Meet/Zoom",
+        "Bản ghi chú tổng hợp & đề xuất hành động cụ thể",
+        "Hỗ trợ giải đáp follow-up qua email trong 7 ngày"
+      ],
+      "ctaLabel": "Đặt lịch phiên Review"
+    },
+    {
+      "id": "srv-perf-rescue",
+      "title": "Tối ưu Hiệu năng Web / Next.js & Core Web Vitals",
+      "priceVnd": "8.500.000 đ",
+      "priceUsd": "$340",
+      "turnaround": "3 – 5 ngày",
+      "popular": true,
+      "category": "Performance",
+      "description": "Cứu hộ tốc độ tải trang, loại bỏ render-blocking, tối ưu bundle JS, caching SSR/ISR và đẩy điểm Lighthouse Performance lên 90–100.",
+      "includes": [
+        "Phân tích flamegraph, bundle & truy vấn chậm",
+        "Pull Request tối ưu trực tiếp trên repo của bạn",
+        "Báo cáo đối chiếu chỉ số LCP/INP/CLS trước & sau"
+      ],
+      "ctaLabel": "Đặt gói Tối ưu ngay"
+    },
+    {
+      "id": "srv-db-tuning",
+      "title": "Tối ưu Cơ sở dữ liệu PostgreSQL / MySQL Chuyên sâu",
+      "priceVnd": "12.000.000 đ",
+      "priceUsd": "$480",
+      "turnaround": "3 – 5 ngày",
+      "category": "Database",
+      "description": "Xử lý truy vấn treo, khóa bảng (deadlock), thiết kế lại chiến lược Index, Partitioning và cấu hình Connection Pooling (PgBouncer).",
+      "includes": [
+        "Phân tích pg_stat_statements & EXPLAIN ANALYZE",
+        "Bộ script migration index zero-downtime",
+        "Tối ưu cấu hình RAM/IOPS giúp giảm 30–50% tải CPU"
+      ],
+      "ctaLabel": "Tối ưu Database"
+    },
+    {
+      "id": "srv-security-check",
+      "title": "Rà soát Bảo mật & Lỗ hổng OWASP API",
+      "priceVnd": "15.000.000 đ",
+      "priceUsd": "$600",
+      "turnaround": "5 ngày",
+      "category": "Security",
+      "description": "Kiểm tra xác thực JWT/Session, phân quyền IDOR, SQLi/XSS, Rate Limiting và rò rỉ bí mật hạ tầng trước khi ra mắt khách hàng lớn.",
+      "includes": [
+        "Báo cáo phân loại rủi ro Critical/High/Medium",
+        "Hướng dẫn vá lỗi kèm đoạn mã mẫu chi tiết",
+        "Kiểm tra lại (Re-test) miễn phí sau khi đội bạn vá"
+      ],
+      "ctaLabel": "Kiểm tra Bảo mật"
+    },
+    {
+      "id": "srv-cicd-k8s",
+      "title": "Thiết lập CI/CD & Docker Production Zero-Downtime",
+      "priceVnd": "14.000.000 đ",
+      "priceUsd": "$560",
+      "turnaround": "4 – 6 ngày",
+      "category": "DevOps",
+      "description": "Xây dựng pipeline GitHub Actions tự động test, build image tối ưu dung lượng, deploy an toàn kèm rollback 1 chạm và cảnh báo Telegram/Slack.",
+      "includes": [
+        "Dockerfile multi-stage chuẩn bảo mật non-root",
+        "Pipeline Staging + Production tách biệt rõ ràng",
+        "Tài liệu vận hành & hướng dẫn cho cả đội Dev"
+      ],
+      "ctaLabel": "Triển khai CI/CD"
+    },
+    {
+      "id": "srv-payment-integration",
+      "title": "Tích hợp Cổng Thanh toán VietQR / VNPay / Stripe",
+      "priceVnd": "9.500.000 đ",
+      "priceUsd": "$380",
+      "turnaround": "3 – 5 ngày",
+      "category": "FinTech",
+      "description": "Tích hợp thanh toán chuẩn chỉnh với xử lý Webhook chữ ký số, chống ghi có hai lần (Idempotency) và cơ chế tự động đối soát khi mạng lỗi.",
+      "includes": [
+        "Module Backend xử lý Webhook & Retry an toàn",
+        "Giao diện Checkout QR Realtime + trạng thái đơn",
+        "Bộ test case mô phỏng lỗi mạng & giao dịch trùng"
+      ],
+      "ctaLabel": "Tích hợp Thanh toán"
+    }
+  ],
+  "shopTemplates": [
+    {
+      "id": "tpl-enterprise-saas",
+      "title": "PHD Enterprise SaaS Boilerplate",
+      "tagline": "Bộ khung Multi-tenant Next.js 16 + Go/Node + RBAC + Billing sẵn sàng thương mại hóa",
+      "priceVnd": "3.900.000 đ",
+      "priceUsd": "$159",
+      "originalPriceVnd": "5.500.000 đ",
+      "badge": "Bán chạy nhất",
+      "image": "/images/template-preview.png",
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Tailwind v4",
+        "PostgreSQL",
+        "Docker"
+      ],
+      "highlights": [
+        "Sẵn sàng phân quyền Workspace/Role, Audit Logs & SSO",
+        "Tích hợp sẵn VietQR Webhook + Stripe Subscription",
+        "6 bộ màu thương hiệu, Dark/Light mode & Command Palette ⌘K",
+        "Cập nhật trọn đời + quyền dùng không giới hạn dự án khách hàng"
+      ],
+      "demoUrl": "/ecosystem",
+      "buyUrl": "/hire#quote"
+    },
+    {
+      "id": "tpl-ai-workspace",
+      "title": "PHD AI Copilot & RAG Starter Kit",
+      "tagline": "Giao diện chat AI streaming mượt mà kèm pipeline trích dẫn tài liệu & kiểm soát token",
+      "priceVnd": "2.900.000 đ",
+      "priceUsd": "$119",
+      "originalPriceVnd": "4.200.000 đ",
+      "badge": "Mới 2026",
+      "image": "/images/ecosystem-hero.png",
+      "stack": [
+        "Next.js",
+        "Motion",
+        "Vector DB",
+        "Streaming SSE",
+        "TypeScript"
+      ],
+      "highlights": [
+        "Streaming Markdown + highlight code + trích dẫn nguồn trực tiếp",
+        "Quản lý hạn mức người dùng, lịch sử hội thoại & xuất báo cáo",
+        "Hỗ trợ đa mô hình OpenAI, Gemini, Claude & Ollama nội bộ",
+        "Kèm tài liệu kiến trúc triển khai production trên VPS/Cloud"
+      ],
+      "demoUrl": "/ecosystem",
+      "buyUrl": "/hire#quote"
+    },
+    {
+      "id": "tpl-architect-portfolio",
+      "title": "PHD Executive Developer System",
+      "tagline": "Nền tảng thương hiệu cá nhân đa năng cho Senior/Principal Engineer & Tech Founder",
+      "priceVnd": "1.900.000 đ",
+      "priceUsd": "$79",
+      "badge": "Thiết kế độc quyền",
+      "image": "/images/blog-architecture.png",
+      "stack": [
+        "Next.js",
+        "Tailwind v4",
+        "Motion",
+        "Lenis",
+        "CMS JSON"
+      ],
+      "highlights": [
+        "Trọn bộ 8 trang: Trang chủ, Hợp tác, Hệ sinh thái, Shop, Blog, Video, Tài trợ, Admin",
+        "CMS nội bộ sửa nội dung & đổi 6 theme màu ngay trên trình duyệt",
+        "Tối ưu SEO tiếng Việt, Core Web Vitals & hiệu ứng chuyển động mượt",
+        "Mã nguồn sạch, tách component rõ ràng dễ mở rộng"
+      ],
+      "demoUrl": "/admin",
+      "buyUrl": "/hire#quote"
+    }
+  ],
+  "openSourceRepos": [
+    {
+      "id": "oss-idempotent-go",
+      "name": "go-idempotent-ledger",
+      "description": "Thư viện Go triển khai giao dịch sổ cái kế toán kép có bảo vệ chống trùng lặp và lock tối ưu cho PostgreSQL.",
+      "language": "Go",
+      "stars": "1.2k",
+      "license": "MIT",
+      "tags": [
+        "FinTech",
+        "PostgreSQL",
+        "Idempotency"
+      ],
+      "url": "https://github.com/phd-developer"
+    },
+    {
+      "id": "oss-next-security",
+      "name": "next-enterprise-headers",
+      "description": "Bộ cấu hình bảo mật CSP, Rate-Limit dựa trên Redis và chống CSRF chuẩn cho ứng dụng Next.js App Router.",
+      "language": "TypeScript",
+      "stars": "840",
+      "license": "MIT",
+      "tags": [
+        "Next.js",
+        "Security",
+        "Middleware"
+      ],
+      "url": "https://github.com/phd-developer"
+    },
+    {
+      "id": "oss-k6-vietnam",
+      "name": "k6-fintech-loadtest-kit",
+      "description": "Tập kịch bản kiểm thử chịu tải mô phỏng lưu lượng Flash Sale và cao điểm trả lương cho API tài chính.",
+      "language": "JavaScript",
+      "stars": "610",
+      "license": "Apache-2.0",
+      "tags": [
+        "Load Testing",
+        "k6",
+        "SRE"
+      ],
+      "url": "https://github.com/phd-developer"
+    },
+    {
+      "id": "oss-viet-chunker",
+      "name": "viet-legal-rag-chunker",
+      "description": "Bộ tách đoạn tài liệu thông minh theo cấu trúc Chương – Điều – Khoản cho văn bản pháp lý và hợp đồng tiếng Việt.",
+      "language": "Python",
+      "stars": "930",
+      "license": "MIT",
+      "tags": [
+        "AI",
+        "RAG",
+        "Vietnamese NLP"
+      ],
+      "url": "https://github.com/phd-developer"
+    }
+  ],
+  "videoChannelStats": {
+    "subscribers": "84.5K+",
+    "totalViews": "4.2M+",
+    "publishedVideos": "118",
+    "avgWatchRate": "64%"
+  },
+  "videos": [
+    {
+      "id": "vid-1",
+      "title": "Thiết kế hệ thống thanh toán chịu tải 10.000 TPS — Tránh Race Condition & Double Spend",
+      "platform": "YouTube",
+      "category": "System Design",
+      "duration": "28:40",
+      "views": "142K",
+      "publishedAt": "02/2026",
+      "summary": "Mổ xẻ từng lớp kiến trúc từ API Gateway, Idempotency Key, Redis Lock cho tới Double-entry Ledger trong PostgreSQL.",
+      "videoUrl": "https://youtube.com",
+      "codeUrl": "https://github.com/phd-developer",
+      "featured": true,
+      "aspect": "16:9"
+    },
+    {
+      "id": "vid-2",
+      "title": "Tái cấu trúc Monolith 500K dòng code sang Modular Architecture không downtime",
+      "platform": "YouTube",
+      "category": "Architecture",
+      "duration": "34:15",
+      "views": "98K",
+      "publishedAt": "01/2026",
+      "summary": "Chiến lược Strangler Fig thực tế áp dụng trên hệ thống bán lẻ 400 cửa hàng mà không làm gián đoạn bán hàng.",
+      "videoUrl": "https://youtube.com",
+      "codeUrl": "https://github.com/phd-developer",
+      "featured": true,
+      "aspect": "16:9"
+    },
+    {
+      "id": "vid-3",
+      "title": "Xây dựng Enterprise AI RAG tiếng Việt: Vì sao Vector Search đơn thuần luôn sai sót?",
+      "platform": "YouTube",
+      "category": "Applied AI",
+      "duration": "24:10",
+      "views": "115K",
+      "publishedAt": "12/2025",
+      "summary": "Kết hợp BM25 + Dense Embeddings + Cross-encoder Reranking và kỹ thuật đánh giá chất lượng câu trả lời tự động.",
+      "videoUrl": "https://youtube.com",
+      "codeUrl": "https://github.com/phd-developer",
+      "featured": true,
+      "aspect": "16:9"
+    },
+    {
+      "id": "vid-4",
+      "title": "Tại sao 90% truy vấn PostgreSQL chậm dù đã đánh Index?",
+      "platform": "Shorts",
+      "category": "Database",
+      "duration": "01:18",
+      "views": "320K",
+      "publishedAt": "03/2026",
+      "summary": "Giải thích ngắn gọn về Composite Index order, Cardinality và bẫy implicit type casting trong production.",
+      "videoUrl": "https://youtube.com",
+      "aspect": "9:16"
+    },
+    {
+      "id": "vid-5",
+      "title": "3 quy tắc vàng để giảm 45% hóa đơn AWS mà không giảm hiệu năng",
+      "platform": "TikTok",
+      "category": "Cloud FinOps",
+      "duration": "01:42",
+      "views": "265K",
+      "publishedAt": "02/2026",
+      "summary": "NAT Gateway cost trap, chiến lược Graviton ARM64 và tối ưu lưu trữ log CloudWatch thực tế.",
+      "videoUrl": "https://tiktok.com",
+      "aspect": "9:16"
+    },
+    {
+      "id": "vid-6",
+      "title": "Next.js App Router + Streaming SSR: Bí quyết đạt 99 điểm Web Vitals",
+      "platform": "Shorts",
+      "category": "Frontend",
+      "duration": "01:25",
+      "views": "188K",
+      "publishedAt": "01/2026",
+      "summary": "Tách Server/Client boundary gọn gàng, suspense streaming và tối ưu font tiếng Việt không giật layout.",
+      "videoUrl": "https://youtube.com",
+      "codeUrl": "https://github.com/phd-developer",
+      "aspect": "9:16"
+    },
+    {
+      "id": "vid-7",
+      "title": "Bài học đắt giá từ một sự cố Redis Cluster lúc 2 giờ sáng",
+      "platform": "TikTok",
+      "category": "Postmortem",
+      "duration": "01:55",
+      "views": "410K",
+      "publishedAt": "11/2025",
+      "summary": "Cache Stampede đã làm sập toàn bộ cụm dịch vụ như thế nào và cách singleflight + probabilistic expiration giải cứu.",
+      "videoUrl": "https://tiktok.com",
+      "aspect": "9:16"
+    },
+    {
+      "id": "vid-8",
+      "title": "Kỹ sư Senior khác Principal ở điểm nào khi thiết kế hệ thống?",
+      "platform": "TikTok",
+      "category": "Career",
+      "duration": "01:36",
+      "views": "294K",
+      "publishedAt": "10/2025",
+      "summary": "Từ việc giải đúng bài toán kỹ thuật sang cân bằng đánh đổi chi phí, con người và rủi ro dài hạn.",
+      "videoUrl": "https://tiktok.com",
+      "aspect": "9:16"
+    }
+  ],
+  "sponsorStats": [
+    {
+      "value": "84.5K+",
+      "label": "Kỹ sư & Tech Lead theo dõi",
+      "detail": "YouTube, TikTok, LinkedIn & Bản tin kỹ thuật"
+    },
+    {
+      "value": "4.2M+",
+      "label": "Lượt xem kỹ thuật chuyên sâu",
+      "detail": "Tập trung chủ đề System Design, Cloud & AI"
+    },
+    {
+      "value": "74%",
+      "label": "Khán giả Senior / Lead / CTO",
+      "detail": "Nhóm trực tiếp ra quyết định công cụ & hạ tầng"
+    },
+    {
+      "value": "8.6%",
+      "label": "Tỷ lệ nhấp liên kết (CTR) trung bình",
+      "detail": "Gấp 3 lần mặt bằng chung quảng cáo công nghệ"
+    }
+  ],
+  "sponsorWhy": [
+    {
+      "title": "Tệp khán giả có quyền quyết định công nghệ",
+      "description": "Không phải tệp giải trí đại trà — người theo dõi PHD Developer phần lớn là lập trình viên có kinh nghiệm, Tech Lead, Engineering Manager và Founder startup.",
+      "metric": "74% Mid–Principal+"
+    },
+    {
+      "title": "Lồng ghép kỹ thuật thực chiến, không đọc kịch bản cứng",
+      "description": "Mọi công cụ Cloud, DevTools, Database hay API đều được cài đặt, benchmark và demo trên bài toán thực tế nên tạo niềm tin chuyển đổi cực cao.",
+      "metric": "Demo Production thật"
+    },
+    {
+      "title": "Nội dung trường tồn (Evergreen SEO & Video)",
+      "description": "Các bài viết phân tích kiến trúc và video System Design tiếp tục mang lại lượt truy cập chất lượng suốt 12–24 tháng sau ngày xuất bản.",
+      "metric": "Hiệu quả dài hạn"
+    },
+    {
+      "title": "Báo cáo hiệu quả minh bạch từng chiến dịch",
+      "description": "Cung cấp UTM tracking riêng, thống kê lượt xem, tỷ lệ giữ chân khán giả và số lượt đăng ký dùng thử ngay sau 7 và 30 ngày.",
+      "metric": "100% đo lường rõ ràng"
+    }
+  ],
+  "sponsorTiers": [
+    {
+      "id": "sp-newsletter",
+      "name": "Bản tin & Blog Kỹ thuật",
+      "priceVnd": "6.000.000 đ",
+      "priceUsd": "$240",
+      "cadence": "mỗi số phát hành",
+      "summary": "Xuất hiện nổi bật trong bản tin kỹ thuật hàng tuần và bài phân tích chuyên sâu trên phddeveloper.vn.",
+      "deliverables": [
+        "01 vị trí tài trợ chính trên Newsletter (14.000+ subscribers)",
+        "01 khối giới thiệu sản phẩm trong bài Blog kỹ thuật mới nhất",
+        "Liên kết UTM riêng + báo cáo click sau 14 ngày"
+      ],
+      "slotsRemaining": 3
+    },
+    {
+      "id": "sp-video-integration",
+      "name": "Tích hợp Video Chuyên sâu (60–90s)",
+      "priceVnd": "15.000.000 đ",
+      "priceUsd": "$600",
+      "cadence": "mỗi video YouTube",
+      "badge": "Hiệu quả nhất",
+      "featured": true,
+      "summary": "Lồng ghép demo trực tiếp sản phẩm công nghệ của bạn vào video System Design / Coding dài trên YouTube.",
+      "deliverables": [
+        "Đoạn tích hợp tự nhiên 60–90 giây kèm demo giao diện thực",
+        "Ghim bình luận đầu tiên + liên kết hàng đầu trong mô tả",
+        "Chia sẻ chéo trên LinkedIn & cộng đồng kỹ sư PHD",
+        "Duyệt nội dung kịch bản trước khi ghi hình"
+      ],
+      "slotsRemaining": 2
+    },
+    {
+      "id": "sp-dedicated",
+      "name": "Video & Bài viết Đánh giá Chuyên biệt",
+      "priceVnd": "32.000.000 đ",
+      "priceUsd": "$1,280",
+      "cadence": "trọn gói chiến dịch",
+      "badge": "Toàn diện",
+      "summary": "Sản xuất trọn bộ 01 video hướng dẫn triển khai dự án thật bằng nền tảng của bạn + 01 bài kỹ thuật chi tiết & mã nguồn GitHub.",
+      "deliverables": [
+        "01 Video YouTube chuyên biệt (15–25 phút) + 02 Video ngắn Reels/TikTok",
+        "01 Bài phân tích kỹ thuật chuẩn SEO đăng vĩnh viễn trên Blog",
+        "Mã nguồn mẫu công khai trên GitHub gắn thương hiệu đối tác",
+        "Quyền sử dụng trích đoạn video làm tư liệu truyền thông B2B"
+      ],
+      "slotsRemaining": 1
+    },
+    {
+      "id": "sp-monthly-partner",
+      "name": "Đối tác Đồng hành Hàng tháng",
+      "priceVnd": "45.000.000 đ",
+      "priceUsd": "$1,800",
+      "cadence": "mỗi tháng (tối thiểu 3 tháng)",
+      "summary": "Gắn thương hiệu xuyên suốt toàn bộ hệ sinh thái nội dung PHD Developer — phù hợp cho Cloud, SaaS DevTools và tuyển dụng Tech.",
+      "deliverables": [
+        "Logo & Banner đối tác trên trang chủ & tất cả bài Blog",
+        "02 lần tích hợp Video YouTube + 04 số Newsletter mỗi tháng",
+        "Ưu tiên xuất hiện trong workshop / livestream kỹ thuật hàng tháng"
+      ],
+      "slotsRemaining": 1
+    }
+  ],
+  "hireFaqs": [
+    {
+      "question": "PHD Developer trực tiếp thực hiện hay giao lại cho bên thứ ba?",
+      "answer": "Tôi trực tiếp chịu trách nhiệm kiến trúc, trực tiếp viết mã nguồn phần lõi và review 100% pull request. Với các dự án quy mô lớn cần tốc độ cao, tôi phối hợp cùng nhóm cộng sự Senior lâu năm đã cùng làm qua nhiều dự án thực tế — tuyệt đối không bán thầu ẩn danh."
+    },
+    {
+      "question": "Quyền sở hữu mã nguồn và bảo mật thông tin (NDA) được cam kết như thế nào?",
+      "answer": "100% mã nguồn, tài liệu kiến trúc và tài sản trí tuệ thuộc toàn quyền sở hữu của doanh nghiệp khách hàng sau khi nghiệm thu. Chúng tôi ký thỏa thuận bảo mật NDA ngay từ buổi khảo sát đầu tiên trước khi tiếp cận dữ liệu nội bộ."
+    },
+    {
+      "question": "Lộ trình thanh toán cho dự án lớn thường chia theo hình thức nào?",
+      "answer": "Thanh toán minh bạch theo từng mốc nghiệm thu (Milestone): thông thường 30% khi chốt kiến trúc, 40% khi nghiệm thu bản Beta trên Staging, và 30% khi Go-Live và bàn giao hoàn chỉnh. Hỗ trợ xuất hóa đơn VAT doanh nghiệp tại Việt Nam hoặc hợp đồng quốc tế (USD)."
+    },
+    {
+      "question": "Nếu doanh nghiệp đã có sẵn đội kỹ thuật nội bộ thì hợp tác ra sao?",
+      "answer": "Rất thuận lợi. Tôi có thể tham gia ở vai trò Principal Architect / Fractional CTO: thiết kế kiến trúc lõi, thiết lập chuẩn mã nguồn & CI/CD, cùng code những module khó nhất và huấn luyện đội nội bộ tiếp quản mượt mà sau 1–3 tháng."
+    },
+    {
+      "question": "Sau khi bàn giao hệ thống có chế độ bảo hành và hỗ trợ SLA không?",
+      "answer": "Mọi gói phát triển trọn gói đều đi kèm 90 ngày bảo hành lỗi miễn phí. Với các hệ thống vận hành 24/7 quan trọng, khách hàng có thể chọn thêm gói bảo trì định kỳ (Retainer SLA) để giám sát, nâng cấp bảo mật và phản ứng sự cố ưu tiên."
+    }
+  ],
+  "sponsorFaqs": [
+    {
+      "question": "Những nhóm sản phẩm nào phù hợp tài trợ trên PHD Developer?",
+      "answer": "Các sản phẩm phục vụ kỹ sư phần mềm và doanh nghiệp công nghệ: nền tảng Cloud/VPS, Database, API/AI Infrastructure, DevTools, giải pháp bảo mật, SaaS B2B, khóa đào tạo chất lượng cao hoặc thương hiệu công nghệ tuyển dụng nhân sự Senior."
+    },
+    {
+      "question": "Tôi có nhận quảng cáo cho dự án tiền ảo không rõ ràng hoặc cá cược không?",
+      "answer": "Tuyệt đối không. Uy tín với cộng đồng kỹ sư là tài sản lớn nhất của tôi. Tôi chỉ giới thiệu những công cụ, dịch vụ mà chính tôi đã kiểm chứng chất lượng kỹ thuật."
+    },
+    {
+      "question": "Thời gian triển khai một chiến dịch tài trợ mất bao lâu?",
+      "answer": "Với gói Newsletter/Blog mất từ 3–5 ngày làm việc. Với gói Video tích hợp hoặc Video chuyên biệt thường cần 7–14 ngày để trải nghiệm sản phẩm, xây demo thật, duyệt kịch bản và hậu kỳ chỉn chu."
+    },
+    {
+      "question": "Có hỗ trợ xuất hóa đơn doanh nghiệp và hợp đồng truyền thông không?",
+      "answer": "Có đầy đủ hợp đồng dịch vụ, biên bản nghiệm thu kèm báo cáo hiệu quả và hóa đơn tài chính hợp lệ cho cả doanh nghiệp tại Việt Nam và đối tác nước ngoài."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "name": "phd-developer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PHD Developer — Full-stack & Principal Software Architect | Kiến trúc hệ thống doanh nghiệp, sản phẩm công nghệ & chia sẻ kỹ thuật",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "playwright test",
+    "test:e2e:flaky": "playwright test --repeat-each=3 --retries=0"
+  },
+  "dependencies": {
+    "@types/qrcode": "^1.5.6",
+    "clsx": "latest",
+    "lenis": "latest",
+    "lucide-react": "latest",
+    "motion": "latest",
+    "next": "latest",
+    "qrcode": "^1.5.4",
+    "react": "latest",
+    "react-dom": "latest",
+    "tailwind-merge": "latest"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@tailwindcss/postcss": "latest",
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "tailwindcss": "latest",
+    "typescript": "latest"
+  }
+}

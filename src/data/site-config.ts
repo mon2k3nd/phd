@@ -1,0 +1,283 @@
+import type { SiteConfig } from "@/types/site";
+import { SHOWCASE_PROJECTS } from "@/data/showcase-projects";
+
+export const DEFAULT_SITE_CONFIG: SiteConfig = {
+  brand: {
+    name: "PHD Developer",
+    shortName: "PHD",
+    subtitle: "SOFTWARE STUDIO",
+    domain: "phddeveloper.vn",
+  },
+  defaults: {
+    theme: "dark",
+    brandPreset: "black",
+  },
+  homeHero: {
+    headlinePrefix: "Kiến tạo sản phẩm số",
+    headlineHighlight: "chuẩn mực.",
+    subtitle:
+      "Thiết kế và trực tiếp lập trình Web App, SaaS và hệ thống doanh nghiệp hiệu năng cao.",
+    primaryCtaLabel: "Xem dự án",
+    secondaryCtaLabel: "Liên hệ hợp tác",
+    cyberPortrait: "/images/hero-cyber.png",
+    suitPortrait: "/images/hero-suit.png",
+  },
+  showcaseProjects: SHOWCASE_PROJECTS,
+  sdlcStages: [
+    {
+      step: "01",
+      short: "Phân tích yêu cầu",
+      title: "Tiếp nhận & Phân tích yêu cầu",
+      en: "Requirement Analysis",
+      provider:
+        "BA, PM và Tech Lead trao đổi trực tiếp với khách hàng để làm rõ mục tiêu, bài toán nghiệp vụ và tính năng mong muốn.",
+      client:
+        "Mô tả nhu cầu thực tế, luồng sử dụng, đối tượng người dùng và các kỳ vọng chính.",
+      output:
+        "Tài liệu đặc tả yêu cầu (SRS / BRD) và danh sách tính năng chi tiết.",
+    },
+    {
+      step: "02",
+      short: "Kế hoạch & Báo giá",
+      title: "Lập kế hoạch & Báo giá",
+      en: "Planning & Estimation",
+      provider:
+        "Ước lượng khối lượng công việc, đề xuất công nghệ, nhân sự, lộ trình và chi phí (kèm 15–20% dự phòng thay đổi).",
+      client:
+        "Xem xét ngân sách, thời gian dự kiến, mô hình hợp tác (trọn gói, theo sprint/thời gian...) và ký hợp đồng.",
+      output:
+        "Kế hoạch dự án, timeline, báo giá minh bạch và hợp đồng triển khai.",
+    },
+    {
+      step: "03",
+      short: "Thiết kế UI/UX",
+      title: "Thiết kế hệ thống & Giao diện",
+      en: "UI/UX & System Design",
+      provider:
+        "Thiết kế kiến trúc hệ thống, cơ sở dữ liệu, API và bản vẽ giao diện (wireframe / mockup / prototype).",
+      client:
+        "Góp ý và duyệt giao diện, trải nghiệm người dùng trước khi bắt tay lập trình.",
+      output: "Bản thiết kế giao diện hoàn chỉnh và tài liệu kiến trúc kỹ thuật.",
+    },
+    {
+      step: "04",
+      short: "Phát triển",
+      title: "Phát triển phần mềm",
+      en: "Development",
+      provider:
+        "Đội Frontend, Backend chia nhỏ công việc theo từng sprint (1–2 tuần Agile/Scrum), viết code, review code nội bộ và demo định kỳ.",
+      client:
+        "Theo dõi tiến độ, tham gia buổi demo và phản hồi sớm để điều chỉnh kịp thời.",
+      output: "Các bản build và tính năng hoàn chỉnh theo từng giai đoạn.",
+    },
+    {
+      step: "05",
+      short: "Kiểm thử & UAT",
+      title: "Kiểm thử & Nghiệm thu",
+      en: "Testing & UAT",
+      provider:
+        "QA/QC kiểm thử chức năng, hiệu năng, bảo mật và phối hợp xử lý lỗi triệt để cùng Developer.",
+      client:
+        "Thực hiện kiểm thử chấp nhận người dùng (UAT) trên môi trường thử nghiệm để xác nhận đúng nhu cầu.",
+      output:
+        "Báo cáo kiểm thử, danh sách lỗi đã khắc phục và biên bản nghiệm thu.",
+    },
+    {
+      step: "06",
+      short: "Triển khai",
+      title: "Triển khai & Bàn giao",
+      en: "Deployment & Handover",
+      provider:
+        "Đưa hệ thống lên máy chủ thật (production) hoặc kho ứng dụng, cấu hình vận hành, đào tạo sử dụng và bàn giao mã nguồn/tài liệu.",
+      client:
+        "Tiếp nhận hệ thống, cho đội ngũ vận hành làm quen và đưa vào sử dụng thực tế.",
+      output:
+        "Hệ thống chạy thực tế, tài liệu hướng dẫn và biên bản bàn giao chính thức.",
+    },
+    {
+      step: "07",
+      short: "Bảo trì & Nâng cấp",
+      title: "Bảo trì & Nâng cấp",
+      en: "Maintenance & Support",
+      provider:
+        "Theo dõi hệ thống, xử lý sự cố phát sinh, vá lỗi và phát triển tính năng mới theo gói bảo hành/bảo trì.",
+      client:
+        "Báo cáo sự cố nếu có và đặt thêm các hạng mục nâng cấp theo nhu cầu kinh doanh.",
+      output: "Vận hành ổn định theo SLA và các bản cập nhật nâng cấp định kỳ.",
+    },
+  ],
+  arsenalMetrics: [
+    { value: "9", suffix: "+", label: "năm" },
+    { value: "35", suffix: "+", label: "hệ thống" },
+    { value: "100", suffix: "%", label: "mã nguồn" },
+  ],
+  arsenalNodes: [
+    {
+      id: "nextjs",
+      name: "Next.js",
+      icon: "/assets/icons/nextjs.svg",
+      layer: "Frontend",
+      role: "Web & Edge SSR",
+      accentHex: "#38BDF8",
+      metricValue: "0.6s",
+      metricLabel: "LCP Edge",
+      note: "Streaming SSR, App Router và tách bundle theo tuyến đường.",
+      snippetFile: "app/page.tsx",
+      snippetLines: [
+        'export const runtime = "edge";',
+        "export default async function Page() {",
+        "  return <StreamView cache={60} />;",
+        "}",
+      ],
+      col: 0,
+      row: 0,
+    },
+    {
+      id: "typescript",
+      name: "TypeScript",
+      icon: "/assets/icons/typescript.svg",
+      layer: "Frontend",
+      role: "End-to-End Types",
+      accentHex: "#60A5FA",
+      metricValue: "100%",
+      metricLabel: "Type-Safe API",
+      note: "Kiểu tĩnh đồng bộ từ giao diện đến hợp đồng dữ liệu Backend.",
+      snippetFile: "schema/contract.ts",
+      snippetLines: [
+        "export type OrderEvent = {",
+        "  readonly id: string;",
+        "  readonly amountVnd: number;",
+        "};",
+      ],
+      col: 0,
+      row: 1,
+    },
+    {
+      id: "go",
+      name: "Go",
+      icon: "/assets/icons/go.svg",
+      layer: "Backend",
+      role: "Concurrent API",
+      accentHex: "#38BDF8",
+      metricValue: "< 12ms",
+      metricLabel: "p99 Latency",
+      note: "API Gateway, worker bất đồng bộ và WebSocket chịu tải cao.",
+      snippetFile: "cmd/gateway/main.go",
+      snippetLines: [
+        'mux.Handle("GET /v1/pulse", stream)',
+        "srv := &http.Server{ReadTimeout: 3 * s}",
+        "log.Fatal(srv.ListenAndServe())",
+      ],
+      col: 1,
+      row: 0,
+    },
+    {
+      id: "rust",
+      name: "Rust",
+      icon: "/assets/icons/rust.svg",
+      layer: "Backend",
+      role: "Zero-GC Core",
+      accentHex: "#FB923C",
+      metricValue: "0 GC",
+      metricLabel: "Memory Safe",
+      note: "Xử lý nhị phân thời gian thực với độ chính xác và tốc độ tuyệt đối.",
+      snippetFile: "src/engine.rs",
+      snippetLines: [
+        "pub fn match_order(b: &[u8]) -> Result<Tx> {",
+        "  let frame = decode_zero_copy(b)?;",
+        "  Ok(settle_atomic(frame))",
+        "}",
+      ],
+      col: 1,
+      row: 1,
+    },
+    {
+      id: "postgres",
+      name: "PostgreSQL",
+      icon: "/assets/icons/postgres.svg",
+      layer: "Data",
+      role: "ACID & Vector",
+      accentHex: "#7DD3FC",
+      metricValue: "ACID",
+      metricLabel: "Partitioned DB",
+      note: "Lược đồ chuẩn hóa, chỉ mục tối ưu và pgvector cho tìm kiếm AI.",
+      snippetFile: "migrations/004_idx.sql",
+      snippetLines: [
+        "CREATE INDEX CONCURRENTLY idx_ledger",
+        "  ON entries (tenant_id, created_at DESC)",
+        "  INCLUDE (balance_after);",
+      ],
+      col: 2,
+      row: 0,
+    },
+    {
+      id: "redis",
+      name: "Redis",
+      icon: "/assets/icons/redis.svg",
+      layer: "Data",
+      role: "Sub-ms Cache",
+      accentHex: "#F87171",
+      metricValue: "< 1ms",
+      metricLabel: "Cache & Streams",
+      note: "Bộ nhớ đệm nhiều tầng, hàng đợi tác vụ và đồng bộ trạng thái tức thì.",
+      snippetFile: "cache/streams.redis",
+      snippetLines: [
+        "XADD events:live MAXLEN ~ 10000 *",
+        '  node "edge-sg1" status "ready"',
+        "EXPIRE session:user 900",
+      ],
+      col: 2,
+      row: 1,
+    },
+    {
+      id: "docker",
+      name: "Docker",
+      icon: "/assets/icons/docker.svg",
+      layer: "Cloud",
+      role: "Distroless Build",
+      accentHex: "#38BDF8",
+      metricValue: "0s",
+      metricLabel: "Zero Downtime",
+      note: "Multi-stage container nhẹ, khởi chạy nhanh và đồng nhất mọi môi trường.",
+      snippetFile: "Dockerfile",
+      snippetLines: [
+        "FROM gcr.io/distroless/static:nonroot",
+        "COPY --from=build /bin/api /api",
+        'ENTRYPOINT ["/api"]',
+      ],
+      col: 3,
+      row: 0,
+    },
+    {
+      id: "aws",
+      name: "AWS",
+      icon: "/assets/icons/aws.svg",
+      layer: "Cloud",
+      role: "Multi-AZ Edge",
+      accentHex: "#FBBF24",
+      metricValue: "99.98%",
+      metricLabel: "Global SLA",
+      note: "Hạ tầng tự động co giãn, CDN toàn cầu và sao lưu đa vùng chủ động.",
+      snippetFile: "infra/cluster.tf",
+      snippetLines: [
+        'resource "aws_ecs_service" "core" {',
+        "  desired_count = 6",
+        '  deployment    = "blue_green"',
+        "}",
+      ],
+      col: 3,
+      row: 1,
+    },
+  ],
+  contact: {
+    email: "hello@phddeveloper.example",
+    zaloUrl: "https://zalo.me/phddeveloper",
+    whatsappUrl: "https://wa.me/84909000000",
+    location: "Quận 1, TP. Hồ Chí Minh",
+    responseSla: "Phản hồi trong vòng 4 giờ làm việc",
+  },
+  socials: {
+    github: "https://github.com/phd-developer",
+    linkedin: "https://linkedin.com/in/phd-developer",
+  },
+};
