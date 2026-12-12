@@ -323,30 +323,25 @@ export function StormSkyCanvas({
         }
       }
 
-      // 3. Drifting heavy storm cloud banks
+      // 3. Drifting heavy storm cloud banks (soft volumetric scale-transformed radial puffs, zero hard edges)
       for (const c of clouds) {
         c.x += c.speed * dt;
-        if (c.x - c.rx > width + 120) {
-          c.x = -c.rx - 100;
+        if (c.x - c.rx > width + 140) {
+          c.x = -c.rx - 120;
         }
-        const cloudGrad = ctx.createRadialGradient(
-          c.x,
-          c.y - c.ry * 0.15,
-          c.rx * 0.12,
-          c.x,
-          c.y,
-          c.rx,
-        );
-        const rimAlpha = 0.16 + skyFlash * 0.26;
-        const bodyDark = Math.round(14 + c.shade * 18 + skyFlash * 30);
-        cloudGrad.addColorStop(0, `rgba(${bodyDark + 12}, ${bodyDark + 22}, ${bodyDark + 38}, 0.72)`);
-        cloudGrad.addColorStop(0.55, `rgba(${bodyDark}, ${bodyDark + 8}, ${bodyDark + 20}, 0.52)`);
-        cloudGrad.addColorStop(0.85, `rgba(125, 211, 252, ${rimAlpha * 0.25})`);
+        ctx.save();
+        ctx.translate(c.x, c.y);
+        ctx.scale(1, c.ry / c.rx);
+        const cloudGrad = ctx.createRadialGradient(0, -c.rx * 0.08, c.rx * 0.06, 0, 0, c.rx);
+        const bodyDark = Math.round(12 + c.shade * 16 + skyFlash * 26);
+        cloudGrad.addColorStop(0, `rgba(${bodyDark + 10}, ${bodyDark + 18}, ${bodyDark + 32}, 0.58)`);
+        cloudGrad.addColorStop(0.5, `rgba(${bodyDark}, ${bodyDark + 8}, ${bodyDark + 20}, 0.30)`);
         cloudGrad.addColorStop(1, "rgba(15, 23, 42, 0)");
         ctx.fillStyle = cloudGrad;
         ctx.beginPath();
-        ctx.ellipse(c.x, c.y, c.rx, c.ry, 0, 0, Math.PI * 2);
+        ctx.arc(0, 0, c.rx, 0, Math.PI * 2);
         ctx.fill();
+        ctx.restore();
       }
 
       // 4. Jagged forked lightning bolts
