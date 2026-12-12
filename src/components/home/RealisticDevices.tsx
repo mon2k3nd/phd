@@ -2945,7 +2945,7 @@ export function IPhone18ProMax({
       ? config.showcaseProjects
       : SHOWCASE_PROJECTS;
   const byId = activeProjectId
-    ? allProjects.find((p) => p.id === activeProjectId)
+    ? allProjects.find((p) => p.id === activeProjectId && p.band === "mobile")
     : undefined;
   const mobileCandidates = useMemo(() => {
     const mobiles = allProjects.filter((p) => p.band === "mobile");
@@ -4003,11 +4003,11 @@ export function IPadProLandscape({
       ? config.showcaseProjects
       : SHOWCASE_PROJECTS;
   const byId = activeProjectId
-    ? allProjects.find((p) => p.id === activeProjectId)
+    ? allProjects.find((p) => p.id === activeProjectId && p.band === "tablet")
     : undefined;
   const defaultTablet = allProjects.find((p) => p.band === "tablet");
 
-  const scene = resolveDeviceScene(activeCategory, activeProjectId, "pulse");
+  const scene = resolveDeviceScene(activeCategory, byId?.id ?? null, "pulse");
   const resolvedTabletProject =
     mode === "work" ? byId ?? defaultTablet : byId;
   const useCustomTabletMedia = hasCustomDeviceMedia(resolvedTabletProject);

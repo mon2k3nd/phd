@@ -63,10 +63,12 @@ export function DeviceChoreographyLayer() {
   const desktop = useDesktop();
   const [stage, setStage] = useState<{
     category: string;
-    projectId: string | null;
+    mobileProjectId: string | null;
+    tabletProjectId: string | null;
   }>({
     category: "Tất cả",
-    projectId: null,
+    mobileProjectId: null,
+    tabletProjectId: null,
   });
   const [contactStageTitle, setContactStageTitle] = useState<string>(
     "01 · Tiếp nhận & Phân tích",
@@ -82,19 +84,28 @@ export function DeviceChoreographyLayer() {
   const phoneModeRef = useRef<PhoneMode>("hero");
   const tabletModeRef = useRef<TabletMode>("hero");
 
-  // Listen to #work stage events (category filter + hovered card)
+  // Listen to #work stage events (category filter + band-isolated hovered card)
   useEffect(() => {
     const onWorkStage = (e: Event) => {
       const d = (
-        e as CustomEvent<{ category?: string; projectId?: string | null }>
+        e as CustomEvent<{
+          category?: string;
+          mobileProjectId?: string | null;
+          tabletProjectId?: string | null;
+        }>
       ).detail;
       if (!d) return;
       setStage((prev) => {
         const category = d.category ?? prev.category;
-        const projectId = d.projectId !== undefined ? d.projectId : prev.projectId;
-        return prev.category === category && prev.projectId === projectId
+        const mobileProjectId =
+          d.mobileProjectId !== undefined ? d.mobileProjectId : prev.mobileProjectId;
+        const tabletProjectId =
+          d.tabletProjectId !== undefined ? d.tabletProjectId : prev.tabletProjectId;
+        return prev.category === category &&
+          prev.mobileProjectId === mobileProjectId &&
+          prev.tabletProjectId === tabletProjectId
           ? prev
-          : { category, projectId };
+          : { category, mobileProjectId, tabletProjectId };
       });
     };
 
@@ -433,7 +444,7 @@ export function DeviceChoreographyLayer() {
         <div ref={phoneInner} style={innerStyle}>
           <IPhone18ProMax
             activeCategory={stage.category}
-            activeProjectId={stage.projectId}
+            activeProjectId={stage.mobileProjectId}
             mode={phoneMode}
             contactStageTitle={contactStageTitle}
             onActivate={phoneMode === "hero" ? openWorkFromHero : undefined}
@@ -444,7 +455,7 @@ export function DeviceChoreographyLayer() {
         <div ref={tabletInner} style={innerStyle}>
           <IPadProLandscape
             activeCategory={stage.category}
-            activeProjectId={stage.projectId}
+            activeProjectId={stage.tabletProjectId}
             mode={tabletMode}
             onActivate={tabletMode === "hero" ? openWorkFromHero : undefined}
           />

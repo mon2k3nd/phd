@@ -265,14 +265,31 @@ export function SelectedWorkShowcase() {
     setMounted(true);
   }, []);
 
-  // Drive the live iPhone, iPad Pro & Studio Display screens from the hovered card
+  const band1Projects = projects.filter((p) => p.band === "mobile");
+  const band2Projects = projects.filter((p) => p.band === "tablet");
+  const band3Projects = projects.filter((p) => p.band === "desktop");
+
+  const hoveredBand1ProjectId =
+    hoveredProjectId && band1Projects.some((p) => p.id === hoveredProjectId)
+      ? hoveredProjectId
+      : null;
+  const hoveredBand2ProjectId =
+    hoveredProjectId && band2Projects.some((p) => p.id === hoveredProjectId)
+      ? hoveredProjectId
+      : null;
+
+  // Drive each live device strictly from its own band's hovered card (never bleed across bands)
   useEffect(() => {
     window.dispatchEvent(
       new CustomEvent("phd:work-stage", {
-        detail: { category: "Tất cả", projectId: hoveredProjectId },
+        detail: {
+          category: "Tất cả",
+          mobileProjectId: hoveredBand1ProjectId,
+          tabletProjectId: hoveredBand2ProjectId,
+        },
       }),
     );
-  }, [hoveredProjectId]);
+  }, [hoveredBand1ProjectId, hoveredBand2ProjectId]);
 
   useEffect(() => {
     if (!activeProject) return;
@@ -286,10 +303,6 @@ export function SelectedWorkShowcase() {
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [activeProject]);
-
-  const band1Projects = projects.filter((p) => p.band === "mobile");
-  const band2Projects = projects.filter((p) => p.band === "tablet");
-  const band3Projects = projects.filter((p) => p.band === "desktop");
 
   const activeBand3ProjectId =
     (hoveredProjectId &&
