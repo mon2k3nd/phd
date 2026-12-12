@@ -137,7 +137,14 @@ test.describe("MOD-05: Fulook Featured Project Showcase & Google Play Privacy Po
     await expect(
       page.getByRole("heading", { level: 1, name: /Ảnh chụp thực địa/i }),
     ).toBeVisible();
-
     await base.assertNoRuntimeErrors();
+
+    // Custom Stormy 404 page renders with canvas & back-home CTA
+    await page.goto("/khong-ton-tai-404", { waitUntil: "domcontentloaded" });
+    await expect(page.getByRole("heading", { level: 1, name: "404" })).toBeVisible();
+    await expect(page.locator("canvas").first()).toBeVisible();
+    await expect(page.getByRole("link", { name: /Về trang chủ/i })).toBeVisible();
+    await base.assertNoHorizontalOverflow();
+    expect(base.pageErrors).toEqual([]);
   });
 });
