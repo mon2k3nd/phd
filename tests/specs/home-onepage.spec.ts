@@ -106,25 +106,23 @@ test.describe("MOD-01 & MOD-02: One-Page Navigation & Sunlit Sky Hero", () => {
     await home.assertNoRuntimeErrors();
   });
 
-  test("PHD_NAV_TC_004: One-click Copy Email in DirectContactBand shows confirmation state", async ({
+  test("PHD_NAV_TC_004: Centered Contact Tablet validates empty fields cleanly", async ({
     page,
-    context,
   }) => {
-    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     const home = new HomePage(page);
     home.attachErrorListeners();
 
     await home.goto();
-    await home.contactSection.scrollIntoViewIfNeeded();
+    await home.clickHeaderNav("Liên hệ");
+    await home.waitForSectionNearViewport("contact");
+    await page.waitForTimeout(500);
 
-    const copyBtn = home.contactSection
-      .locator('button[type="button"]')
-      .filter({ hasText: /@/ })
-      .first();
-    await expect(copyBtn).toBeVisible();
-    await copyBtn.click();
+    const submitBtn = page.getByRole("button", { name: "Gửi yêu cầu" });
+    await expect(submitBtn).toBeVisible();
+    await submitBtn.click();
 
-    await expect(home.contactSection.getByText("Đã sao chép")).toBeVisible();
+    await expect(page.getByText("Vui lòng nhập họ tên hoặc đơn vị.")).toBeVisible();
+    await expect(page.getByText("Vui lòng nhập Email hoặc SĐT.")).toBeVisible();
     await home.assertNoRuntimeErrors();
   });
 });

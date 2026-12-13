@@ -32,10 +32,11 @@ type SlotKey =
   | "work-phone"
   | "contact-phone"
   | "hero-tablet"
-  | "work-tablet";
+  | "work-tablet"
+  | "contact-tablet";
 
 type PhoneMode = "hero" | "work" | "contact";
-type TabletMode = "hero" | "work";
+type TabletMode = "hero" | "work" | "contact";
 
 const PERSPECTIVE = 1750;
 
@@ -155,9 +156,9 @@ export function DeviceChoreographyLayer() {
       const keys: SlotKey[] = [
         "hero-phone",
         "work-phone",
-        "contact-phone",
         "hero-tablet",
         "work-tablet",
+        "contact-tablet",
       ];
       for (const key of keys) {
         const el = getSlot(key);
@@ -400,20 +401,48 @@ export function DeviceChoreographyLayer() {
         }
       }
 
-      /* ═══════════════ 2. iPad Pro Landscape (2 Stops, Zero Band 1 Overlap) ═══════════════ */
+      /* ═══════════════ 2. iPad Pro Landscape (3 Stops: Hero → Work → Giant Centered Contact) ═══════════════ */
       if (tabletRt.outer && tabletRt.inner) {
         const hr = getViewportRect("hero-tablet", y);
         const wr = getViewportRect("work-tablet", y);
+        const cr = getViewportRect("contact-tablet", y);
 
         const validHero = !!hr;
         const validWork = !!wr;
+        const validContact = !!cr;
 
         tabletRt.sv += (vel - tabletRt.sv) * 0.14;
 
-        // Band 2 arrival: swoop cleanly from right sky as `work-tablet` enters `vh * 1.12`
-        const workActive = validWork && y > 8 && wr.top < vh * 1.12;
+        const contactActive =
+          validContact &&
+          cr.top < vh * 1.32 &&
+          (!validWork || wr.bottom < 84);
 
-        if (workActive && wr) {
+        // Band 2 arrival: swoop cleanly from right sky as `work-tablet` enters `vh * 1.12`
+        const workActive = validWork && y > 8 && wr.top < vh * 1.12 && !contactActive;
+
+        if (contactActive && cr) {
+          syncTabletMode("contact");
+          ensureSize(tabletRt, cr.width, cr.height);
+
+          const cT = smootherstep((vh * 1.32 - cr.top) / Math.max(1, vh * 0.78));
+          const cExit = smootherstep((72 - cr.bottom) / Math.max(1, vh * 0.42));
+
+          // Smooth downward glide from above + scale up into the giant centered tablet
+          const x = cr.left + (1 - cT) * 90;
+          const yy = cr.top - (1 - cT) * 260 - cExit * vh * 0.14;
+          const s = lerp(0.72, 1, cT) - cExit * 0.06;
+
+          const ry = (1 - cT) * -14 - cExit * 20;
+          const rx = (1 - cT) * 10 + tabletRt.sv * 4;
+          const rz = (1 - cT) * 4 + cExit * 6 - tabletRt.sv * 1.8;
+
+          const arriveOp = smootherstep(cT / 0.35);
+          const exitOp = clamp(1 - cExit * 1.08, 0, 1);
+          const opacity = Math.min(arriveOp, exitOp);
+
+          commitPose(tabletRt, x, yy, s, rx, ry, rz, opacity, cExit < 0.45);
+        } else if (workActive && wr) {
           syncTabletMode("work");
           ensureSize(tabletRt, wr.width, wr.height);
 

@@ -58,6 +58,7 @@ import {
   type ShowcaseProject,
 } from "@/data/showcase-projects";
 import { useSiteConfig } from "@/components/providers/SiteConfigProvider";
+import { ContactTabletForm } from "@/components/home/ContactTabletForm";
 
 /**
  * RealisticDevices — hyper-realistic, bare-sky physical hardware with direct in-screen interactivity.
@@ -116,7 +117,7 @@ export interface IPhoneProps extends DeviceProps {
 }
 
 export interface IPadProps extends DeviceProps {
-  mode?: "hero" | "work";
+  mode?: "hero" | "work" | "contact";
 }
 
 /* ───────────────────────────── shared primitives ───────────────────────────── */
@@ -3777,7 +3778,9 @@ export function IPadProLandscape({
               className={mode === "hero" ? "pointer-events-none absolute inset-0" : "pointer-events-auto absolute inset-0"}
               style={{ zIndex: 2 }}
             >
-              {useCustomTabletMedia && resolvedTabletProject ? (
+              {mode === "contact" ? (
+                <ContactTabletForm />
+              ) : useCustomTabletMedia && resolvedTabletProject ? (
                 <div className="relative h-full w-full bg-[#091121]">
                   <SafariChrome
                     url={resolvedTabletProject.domain}
