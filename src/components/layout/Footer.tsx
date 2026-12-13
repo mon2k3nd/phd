@@ -7,9 +7,8 @@ import {
   useState,
   type MouseEvent,
 } from "react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUp, Mail, MapPin } from "lucide-react";
+import { ArrowUp, Mail } from "lucide-react";
 import { useSiteConfig } from "@/components/providers/SiteConfigProvider";
 import {
   WhatsAppIcon,
@@ -17,28 +16,6 @@ import {
 } from "@/components/ui/contact-channel-icons";
 import { cn } from "@/components/ui/cn";
 import { scrollToSection } from "@/lib/scroll-to";
-
-const SECTION_LINKS = [
-  { id: "hero", label: "Trang chủ" },
-  { id: "work", label: "Dự án" },
-  { id: "contact", label: "Liên hệ" },
-] as const;
-
-function FooterRollLink({ text }: { text: string }) {
-  return (
-    <span className="relative inline-grid overflow-hidden py-[2px] -my-[2px] leading-[1.3]">
-      <span className="col-start-1 row-start-1 block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-[120%]">
-        {text}
-      </span>
-      <span
-        aria-hidden="true"
-        className="col-start-1 row-start-1 block translate-y-[120%] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0"
-      >
-        {text}
-      </span>
-    </span>
-  );
-}
 
 function GitHubGlyph() {
   return (
@@ -89,15 +66,6 @@ export function Footer() {
     const timer = window.setInterval(updateClock, 30000);
     return () => window.clearInterval(timer);
   }, [isDedicatedProduct]);
-
-  const handleSectionClick = (
-    id: string,
-    e: MouseEvent<HTMLAnchorElement>,
-  ) => {
-    if (!isHome) return;
-    e.preventDefault();
-    scrollToSection(id);
-  };
 
   // 120Hz pure GPU radial moonlight spotlight sweeping across the monumental wordmark (0 React re-renders)
   const handleWordmarkMove = useCallback((e: MouseEvent<HTMLButtonElement>) => {
@@ -152,234 +120,115 @@ export function Footer() {
             : "border-sky-950/12 text-slate-700",
         )}
       >
-        {/* 1. EXPANSIVE EDITORIAL STUDIO GRID */}
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
-          {/* Left: Brand Statement + Direct Mail CTA */}
-          <div className="lg:col-span-5">
-            <div className="flex flex-wrap items-center gap-3.5">
-              <svg
-                width="26"
-                height="26"
-                viewBox="0 0 20 20"
-                fill="none"
-                aria-hidden="true"
-                className="h-6.5 w-6.5 shrink-0"
-              >
-                <path
-                  fillRule="evenodd"
-                  clipRule="evenodd"
-                  d="M3 3.25H10.8C13.85 3.25 16 5.1 16 7.85C16 10.6 13.85 12.45 10.8 12.45H6.2V16.75H3V3.25ZM6.2 6.1V9.6H10.45C11.85 9.6 12.75 8.9 12.75 7.85C12.75 6.8 11.85 6.1 10.45 6.1H6.2Z"
-                  fill="currentColor"
-                />
-                <path
-                  d="M11.15 13.95H16.85L15.1 16.75H9.4L11.15 13.95Z"
-                  fill={isNight ? "#7DD3FC" : "#0284C7"}
-                />
-              </svg>
-              <span
-                className={cn(
-                  "text-[18px] font-semibold tracking-[-0.025em] sm:text-[20px]",
-                  isNight ? "text-white" : "text-[#0B172A]",
-                )}
-              >
-                {config.brand.name}
-              </span>
-              <span
-                className={cn(
-                  "inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[11.5px] tabular-nums",
-                  isNight
-                    ? "border-emerald-400/25 bg-emerald-500/10 text-emerald-200"
-                    : "border-emerald-600/20 bg-emerald-50 text-emerald-700",
-                )}
-              >
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                Hà Nội{localTime ? ` · ${localTime} ICT` : " · GMT+7"}
-              </span>
-            </div>
-
-            <h2
+        {/* 1. MINIMAL TOP STUDIO BAR */}
+        <div className="flex flex-wrap items-center justify-between gap-6">
+          <div className="flex flex-wrap items-center gap-3.5">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 20 20"
+              fill="none"
+              aria-hidden="true"
+              className="h-6 w-6 shrink-0"
+            >
+              <path
+                fillRule="evenodd"
+                clipRule="evenodd"
+                d="M3 3.25H10.8C13.85 3.25 16 5.1 16 7.85C16 10.6 13.85 12.45 10.8 12.45H6.2V16.75H3V3.25ZM6.2 6.1V9.6H10.45C11.85 9.6 12.75 8.9 12.75 7.85C12.75 6.8 11.85 6.1 10.45 6.1H6.2Z"
+                fill="currentColor"
+              />
+              <path
+                d="M11.15 13.95H16.85L15.1 16.75H9.4L11.15 13.95Z"
+                fill={isNight ? "#7DD3FC" : "#0284C7"}
+              />
+            </svg>
+            <span
               className={cn(
-                "mt-6 max-w-xl text-[26px] leading-[1.2] font-semibold tracking-[-0.03em] sm:text-[34px] lg:text-[38px]",
+                "text-[18px] font-semibold tracking-[-0.025em] sm:text-[20px]",
                 isNight ? "text-white" : "text-[#0B172A]",
               )}
             >
-              Sẵn sàng đồng hành xây dựng sản phẩm số tiếp theo của bạn.
-            </h2>
+              {config.brand.name}
+            </span>
+            <span
+              className={cn(
+                "inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[11.5px] tabular-nums",
+                isNight
+                  ? "border-white/15 bg-white/[0.04] text-white/75"
+                  : "border-sky-950/12 bg-white/75 text-slate-700",
+              )}
+            >
+              Hà Nội{localTime ? ` · ${localTime} ICT` : " · GMT+7"}
+            </span>
+          </div>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <a
-                href={`mailto:${emailDisplay}`}
+          <div className="flex flex-wrap items-center gap-2.5">
+            <a
+              href={config.socials.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              title="GitHub"
+              className={iconBtnClass}
+            >
+              <GitHubGlyph />
+            </a>
+            <a
+              href={config.socials.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              title="LinkedIn"
+              className={iconBtnClass}
+            >
+              <LinkedInGlyph />
+            </a>
+            <a
+              href={zaloHref}
+              target={zaloHref.startsWith("http") ? "_blank" : undefined}
+              rel={zaloHref.startsWith("http") ? "noopener noreferrer" : undefined}
+              aria-label="Zalo"
+              title="Zalo"
+              className={iconBtnClass}
+            >
+              <ZaloIcon className="h-4.5 w-4.5" />
+            </a>
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp"
+              title="WhatsApp"
+              className={iconBtnClass}
+            >
+              <WhatsAppIcon className="h-4.5 w-4.5" />
+            </a>
+            <a
+              href={`mailto:${emailDisplay}`}
+              aria-label="Email"
+              title={emailDisplay}
+              className={iconBtnClass}
+            >
+              <Mail className="h-4.5 w-4.5" />
+            </a>
+
+            {isHome && (
+              <button
+                type="button"
+                onClick={() => scrollToSection("hero")}
+                aria-label="Cuộn lên đầu trang"
+                title="Lên đầu trang"
                 className={cn(
-                  "group inline-flex items-center gap-2.5 rounded-full border px-5 py-3 text-[14.5px] font-medium transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 sm:text-[15.5px]",
+                  "group ml-1 inline-flex h-11 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border px-4.5 text-[13.5px] font-medium transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5",
                   isNight
-                    ? "border-white/20 bg-white/[0.06] text-white hover:border-white hover:bg-white hover:text-[#07132B]"
-                    : "border-sky-950/15 bg-white text-[#0B172A] hover:border-[#0B172A] hover:bg-[#0B172A] hover:text-white",
+                    ? "border-white/20 bg-white/[0.06] text-white/90 hover:border-white hover:bg-white hover:text-[#07132B]"
+                    : "border-sky-950/12 bg-white/80 text-[#0B172A] hover:border-[#0B172A] hover:bg-[#0B172A] hover:text-white",
                 )}
               >
-                <Mail className="h-4 w-4 shrink-0" />
-                <span>{emailDisplay}</span>
-              </a>
-            </div>
-          </div>
-
-          {/* Middle: Large Navigation Links */}
-          <div className="lg:col-span-3">
-            <p
-              className={cn(
-                "font-mono text-[11.5px] tracking-[0.2em] uppercase",
-                isNight ? "text-sky-300/70" : "text-sky-700/80",
-              )}
-            >
-              Điều hướng
-            </p>
-            <nav
-              aria-label="Điều hướng chân trang"
-              className="mt-5 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-1 lg:gap-y-3.5"
-            >
-              {SECTION_LINKS.map((item) =>
-                isHome ? (
-                  <a
-                    key={item.id}
-                    href={`#${item.id}`}
-                    onClick={(e) => handleSectionClick(item.id, e)}
-                    className={cn(
-                      "group w-fit text-[18px] font-medium tracking-[-0.015em] transition-opacity duration-200 sm:text-[20px]",
-                      isNight
-                        ? "text-white/80 hover:text-white"
-                        : "text-slate-700 hover:text-[#0B172A]",
-                    )}
-                  >
-                    <FooterRollLink text={item.label} />
-                  </a>
-                ) : (
-                  <Link
-                    key={item.id}
-                    href={`/#${item.id}`}
-                    prefetch={false}
-                    className="group w-fit text-[18px] font-medium tracking-[-0.015em] text-slate-700 transition-colors hover:text-[#0B172A] sm:text-[20px]"
-                  >
-                    <FooterRollLink text={item.label} />
-                  </Link>
-                ),
-              )}
-            </nav>
-          </div>
-
-          {/* Right: Hanoi Location Card + Social Dock + Back-to-Top */}
-          <div className="lg:col-span-4">
-            <p
-              className={cn(
-                "font-mono text-[11.5px] tracking-[0.2em] uppercase",
-                isNight ? "text-sky-300/70" : "text-sky-700/80",
-              )}
-            >
-              Vị trí &amp; Kết nối
-            </p>
-
-            <div
-              className={cn(
-                "mt-5 rounded-2xl border p-5",
-                isNight
-                  ? "border-white/12 bg-slate-950/35"
-                  : "border-sky-950/10 bg-white/75",
-              )}
-            >
-              <div className="flex items-start gap-3">
-                <MapPin
-                  className={cn(
-                    "mt-0.5 h-5 w-5 shrink-0",
-                    isNight ? "text-sky-300" : "text-sky-600",
-                  )}
-                />
-                <div>
-                  <p
-                    className={cn(
-                      "text-[16px] font-semibold tracking-[-0.015em]",
-                      isNight ? "text-white" : "text-[#0B172A]",
-                    )}
-                  >
-                    Hà Nội, Việt Nam
-                  </p>
-                  <p
-                    className={cn(
-                      "mt-1 text-[13.5px]",
-                      isNight ? "text-white/62" : "text-slate-600",
-                    )}
-                  >
-                    {config.contact.responseSla || "Phản hồi trong vòng 4 giờ làm việc"}
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-5 flex flex-wrap items-center gap-2.5">
-              <a
-                href={config.socials.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-                title="GitHub"
-                className={iconBtnClass}
-              >
-                <GitHubGlyph />
-              </a>
-              <a
-                href={config.socials.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                title="LinkedIn"
-                className={iconBtnClass}
-              >
-                <LinkedInGlyph />
-              </a>
-              <a
-                href={zaloHref}
-                target={zaloHref.startsWith("http") ? "_blank" : undefined}
-                rel={zaloHref.startsWith("http") ? "noopener noreferrer" : undefined}
-                aria-label="Zalo"
-                title="Zalo"
-                className={iconBtnClass}
-              >
-                <ZaloIcon className="h-4.5 w-4.5" />
-              </a>
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="WhatsApp"
-                title="WhatsApp"
-                className={iconBtnClass}
-              >
-                <WhatsAppIcon className="h-4.5 w-4.5" />
-              </a>
-              <a
-                href={`mailto:${emailDisplay}`}
-                aria-label="Email"
-                title={emailDisplay}
-                className={iconBtnClass}
-              >
-                <Mail className="h-4.5 w-4.5" />
-              </a>
-
-              {isHome && (
-                <button
-                  type="button"
-                  onClick={() => scrollToSection("hero")}
-                  aria-label="Cuộn lên đầu trang"
-                  title="Lên đầu trang"
-                  className={cn(
-                    "group ml-auto inline-flex h-11 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border px-4.5 text-[13.5px] font-medium transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5",
-                    isNight
-                      ? "border-white/20 bg-white/[0.06] text-white/90 hover:border-white hover:bg-white hover:text-[#07132B]"
-                      : "border-sky-950/12 bg-white/80 text-[#0B172A] hover:border-[#0B172A] hover:bg-[#0B172A] hover:text-white",
-                  )}
-                >
-                  <ArrowUp className="h-4 w-4 transition-transform duration-250 group-hover:-translate-y-0.5" />
-                  <span>Đầu trang</span>
-                </button>
-              )}
-            </div>
+                <ArrowUp className="h-4 w-4 transition-transform duration-250 group-hover:-translate-y-0.5" />
+                <span>Đầu trang</span>
+              </button>
+            )}
           </div>
         </div>
 
