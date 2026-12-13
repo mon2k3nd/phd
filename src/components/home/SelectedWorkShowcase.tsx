@@ -358,7 +358,7 @@ export function SelectedWorkShowcase() {
           <div className="mt-6 lg:mt-8">
             {/* Band 1 — Mobile App: Bare floating iPhone 18 Pro Max (LEFT) + Mobile projects (RIGHT) */}
             {hasBand1 && (
-              <div className="grid grid-cols-1 items-center gap-10 py-12 lg:grid-cols-12 lg:gap-12 lg:py-20">
+              <div className="grid grid-cols-1 items-center gap-10 py-16 lg:min-h-[82vh] lg:grid-cols-12 lg:gap-14 lg:py-28">
                 <div className="hidden min-w-0 flex-col items-center lg:col-span-5 lg:flex">
                   <div
                     data-device-slot="work-phone"
@@ -406,7 +406,7 @@ export function SelectedWorkShowcase() {
             {hasBand2 && (
               <div
                 className={cn(
-                  "grid grid-cols-1 items-center gap-10 py-12 lg:grid-cols-12 lg:gap-12 lg:py-20",
+                  "grid grid-cols-1 items-center gap-10 py-16 lg:mt-12 lg:min-h-[82vh] lg:grid-cols-12 lg:gap-14 lg:py-28",
                   hasBand1 && "border-t border-sky-950/[0.08]",
                 )}
               >
@@ -458,7 +458,7 @@ export function SelectedWorkShowcase() {
             {hasBand3 && (
               <div
                 className={cn(
-                  "grid grid-cols-1 items-center gap-10 py-12 lg:grid-cols-12 lg:gap-12 lg:py-20",
+                  "grid grid-cols-1 items-center gap-10 py-16 lg:mt-12 lg:min-h-[82vh] lg:grid-cols-12 lg:gap-14 lg:py-28",
                   (hasBand1 || hasBand2) && "border-t border-sky-950/[0.08]",
                 )}
               >
