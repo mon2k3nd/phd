@@ -1639,7 +1639,7 @@ function PhoneContactApp({ contactStageTitle }: { contactStageTitle?: string }) 
           flexDirection: "column",
         }}
       >
-        {/* App Header + Live Online Indicator */}
+        {/* App Header */}
         <div className="flex items-center justify-between">
           <div className="flex items-center" style={{ gap: 6 }}>
             <span
@@ -1653,68 +1653,69 @@ function PhoneContactApp({ contactStageTitle }: { contactStageTitle?: string }) 
                 fontSize: 8.5,
                 fontWeight: 800,
                 color: "#fff",
-                boxShadow: "0 4px 10px rgba(2,132,199,0.45)",
               }}
             >
               PHD
             </span>
             <div>
               <div style={{ fontSize: 10, fontWeight: 700, lineHeight: 1.15 }}>PHD Developer</div>
-              <div style={{ fontSize: 7.2, color: "#94a3b8" }}>Liên hệ trực tiếp</div>
+              <div style={{ fontSize: 7.2, color: "#94a3b8" }}>Kết nối trực tiếp</div>
             </div>
           </div>
           <span
-            className="inline-flex items-center"
             style={{
-              gap: 3.5,
-              padding: "2px 6px",
-              borderRadius: 999,
-              background: "rgba(16,185,129,0.16)",
-              border: "1px solid rgba(52,211,153,0.32)",
-              fontSize: 7,
-              fontWeight: 600,
-              color: "#6ee7b7",
+              width: 7,
+              height: 7,
+              borderRadius: 4,
+              background: "#34d399",
+              boxShadow: "0 0 8px #34d399",
             }}
-          >
-            <span style={{ width: 4.5, height: 4.5, borderRadius: 3, background: "#34d399", boxShadow: "0 0 6px #34d399" }} />
-            Online · &lt; 2h
-          </span>
+          />
         </div>
 
-        {/* Live Synced SDLC Stage Badge */}
+        {/* Live Synced 7-Step Progress Widget */}
         <div
           style={{
-            marginTop: 8,
-            padding: "5px 8px",
-            borderRadius: 10,
-            background: "rgba(56,189,248,0.12)",
-            border: "1px solid rgba(56,189,248,0.26)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: 4,
+            marginTop: 10,
+            padding: "10px 10px 9px",
+            borderRadius: 14,
+            background: "linear-gradient(145deg, rgba(56,189,248,0.16), rgba(15,23,42,0.55))",
+            border: "1px solid rgba(125,211,252,0.28)",
           }}
         >
-          <span style={{ fontSize: 7, color: "#7dd3fc", fontWeight: 600, letterSpacing: 0.2 }}>
-            GĐ đang xem
-          </span>
-          <span
-            style={{
-              fontSize: 7.6,
-              fontWeight: 700,
-              color: "#e0f2fe",
-              overflow: "hidden",
-              textOverflow: "ellipsis",
-              whiteSpace: "nowrap",
-              maxWidth: 112,
-            }}
-          >
+          <div className="flex items-center justify-between">
+            <span style={{ fontSize: 7, color: "#7dd3fc", fontWeight: 700, letterSpacing: 0.4 }}>
+              TIẾN TRÌNH DỰ ÁN
+            </span>
+            <span style={{ fontSize: 7.2, color: "#cbd5e1", fontFamily: "var(--font-mono), monospace" }}>
+              {(stageLabel.match(/\d{2}/) || ["01"])[0]}/07
+            </span>
+          </div>
+          <div style={{ fontSize: 10, fontWeight: 700, color: "#fff", marginTop: 4 }}>
             {stageLabel}
-          </span>
+          </div>
+          <div className="flex items-center" style={{ marginTop: 7, gap: 3 }}>
+            {[1, 2, 3, 4, 5, 6, 7].map((n) => {
+              const cur = Number((stageLabel.match(/\d{2}/) || ["01"])[0]) || 1;
+              const filled = n <= cur;
+              return (
+                <span
+                  key={n}
+                  style={{
+                    flex: 1,
+                    height: 3,
+                    borderRadius: 99,
+                    background: filled ? "#38bdf8" : "rgba(255,255,255,0.14)",
+                    transition: "background 260ms ease",
+                  }}
+                />
+              );
+            })}
+          </div>
         </div>
 
-        {/* Direct Interactive Channel Buttons */}
-        <div className="grid grid-cols-2" style={{ marginTop: 8, gap: 6 }}>
+        {/* Direct Channels */}
+        <div className="grid grid-cols-2" style={{ marginTop: 9, gap: 6 }}>
           <a
             href={liveZalo}
             target="_blank"
@@ -1724,10 +1725,10 @@ function PhoneContactApp({ contactStageTitle }: { contactStageTitle?: string }) 
               alignItems: "center",
               justifyContent: "center",
               gap: 5,
-              height: 30,
-              borderRadius: 10,
-              background: "linear-gradient(135deg, rgba(0,104,255,0.32), rgba(2,132,199,0.24))",
-              border: "1px solid rgba(96,165,250,0.42)",
+              height: 32,
+              borderRadius: 11,
+              background: "rgba(0,104,255,0.28)",
+              border: "1px solid rgba(96,165,250,0.4)",
               color: "#fff",
               fontSize: 8.5,
               fontWeight: 600,
@@ -1735,7 +1736,7 @@ function PhoneContactApp({ contactStageTitle }: { contactStageTitle?: string }) 
             }}
           >
             <ZaloIcon style={{ width: 12, height: 12, color: "#93c5fd" }} />
-            <span>Zalo Chat</span>
+            <span>Zalo</span>
           </a>
           <a
             href={liveWhatsapp}
@@ -1746,10 +1747,10 @@ function PhoneContactApp({ contactStageTitle }: { contactStageTitle?: string }) 
               alignItems: "center",
               justifyContent: "center",
               gap: 5,
-              height: 30,
-              borderRadius: 10,
-              background: "linear-gradient(135deg, rgba(22,163,74,0.32), rgba(16,185,129,0.22))",
-              border: "1px solid rgba(74,222,128,0.4)",
+              height: 32,
+              borderRadius: 11,
+              background: "rgba(22,163,74,0.28)",
+              border: "1px solid rgba(74,222,128,0.38)",
               color: "#fff",
               fontSize: 8.5,
               fontWeight: 600,
@@ -1766,14 +1767,14 @@ function PhoneContactApp({ contactStageTitle }: { contactStageTitle?: string }) 
           onClick={() => void handleCopyEmail()}
           className="flex items-center justify-between"
           style={{
-            marginTop: 6,
+            marginTop: 7,
             width: "100%",
-            padding: "6px 9px",
-            borderRadius: 10,
+            padding: "7px 10px",
+            borderRadius: 11,
             background: "rgba(255,255,255,0.06)",
-            border: "1px solid rgba(255,255,255,0.14)",
+            border: "1px solid rgba(255,255,255,0.12)",
             color: "#e2e8f0",
-            fontSize: 7.6,
+            fontSize: 7.5,
             fontFamily: "var(--font-mono), monospace",
             cursor: "pointer",
           }}
@@ -1781,20 +1782,20 @@ function PhoneContactApp({ contactStageTitle }: { contactStageTitle?: string }) 
           <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
             {liveEmail}
           </span>
-          <span className="inline-flex items-center" style={{ gap: 2.5, color: "#7dd3fc", flex: "none" }}>
+          <span className="inline-flex items-center" style={{ color: "#7dd3fc", flex: "none" }}>
             {copiedToast ? <Check size={9.5} /> : <Copy size={9.5} />}
           </span>
         </button>
 
-        {/* Interactive Quick-Inquiry Card */}
+        {/* Minimalist Quick Brief */}
         <div
           style={{
             marginTop: 9,
             flex: 1,
-            padding: "9px 9px 8px",
-            borderRadius: 13,
-            background: "rgba(255,255,255,0.05)",
-            border: "1px solid rgba(255,255,255,0.11)",
+            padding: "10px",
+            borderRadius: 14,
+            background: "rgba(255,255,255,0.04)",
+            border: "1px solid rgba(255,255,255,0.10)",
             display: "flex",
             flexDirection: "column",
           }}
@@ -1811,27 +1812,9 @@ function PhoneContactApp({ contactStageTitle }: { contactStageTitle?: string }) 
                 gap: 7,
               }}
             >
-              <span
-                style={{
-                  width: 30,
-                  height: 30,
-                  borderRadius: 15,
-                  background: "rgba(16,185,129,0.2)",
-                  border: "1px solid rgba(52,211,153,0.45)",
-                  display: "grid",
-                  placeItems: "center",
-                  color: "#34d399",
-                }}
-              >
-                <CheckCircle2 size={16} />
-              </span>
-              <div style={{ fontSize: 9.2, fontWeight: 700, lineHeight: 1.35, color: "#ecfdf5" }}>
-                Đã ghi nhận · PHD sẽ phản hồi trong 2h ✓
-              </div>
-              <div style={{ fontSize: 7.4, color: "#94a3b8", lineHeight: 1.35 }}>
-                Hạng mục: <strong style={{ color: "#bae6fd" }}>{scope}</strong>
-                <br />
-                {stageLabel}
+              <CheckCircle2 size={22} color="#34d399" />
+              <div style={{ fontSize: 9.5, fontWeight: 700, color: "#ecfdf5" }}>
+                Đã ghi nhận yêu cầu ✓
               </div>
               <button
                 type="button"
@@ -1841,7 +1824,7 @@ function PhoneContactApp({ contactStageTitle }: { contactStageTitle?: string }) 
                 }}
                 style={{
                   marginTop: 4,
-                  padding: "5px 11px",
+                  padding: "5px 12px",
                   borderRadius: 99,
                   border: "1px solid rgba(255,255,255,0.2)",
                   background: "rgba(255,255,255,0.08)",
@@ -1851,15 +1834,12 @@ function PhoneContactApp({ contactStageTitle }: { contactStageTitle?: string }) 
                   cursor: "pointer",
                 }}
               >
-                Gửi yêu cầu khác
+                Gửi tin khác
               </button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", flex: 1 }}>
-              <div style={{ fontSize: 8.2, fontWeight: 700, color: "#e2e8f0" }}>Gửi yêu cầu nhanh</div>
-
-              {/* Scope Chips */}
-              <div className="flex" style={{ marginTop: 6, gap: 3.5 }}>
+              <div className="flex" style={{ gap: 4 }}>
                 {CONTACT_SCOPES.map((sc) => {
                   const active = scope === sc;
                   return (
@@ -1869,15 +1849,14 @@ function PhoneContactApp({ contactStageTitle }: { contactStageTitle?: string }) 
                       onClick={() => setScope(sc)}
                       style={{
                         flex: 1,
-                        padding: "4px 2px",
-                        borderRadius: 7,
-                        border: active ? "1px solid #38bdf8" : "1px solid rgba(255,255,255,0.12)",
-                        background: active ? "rgba(2,132,199,0.34)" : "rgba(255,255,255,0.04)",
+                        padding: "5px 2px",
+                        borderRadius: 8,
+                        border: active ? "1px solid #38bdf8" : "1px solid rgba(255,255,255,0.10)",
+                        background: active ? "rgba(2,132,199,0.34)" : "transparent",
                         color: active ? "#fff" : "#94a3b8",
-                        fontSize: 6.9,
+                        fontSize: 7,
                         fontWeight: 600,
                         cursor: "pointer",
-                        whiteSpace: "nowrap",
                       }}
                     >
                       {sc}
@@ -1886,21 +1865,20 @@ function PhoneContactApp({ contactStageTitle }: { contactStageTitle?: string }) 
                 })}
               </div>
 
-              {/* Quick Input */}
               <input
                 type="text"
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
-                placeholder="Mô tả nhanh nhu cầu / SĐT…"
+                placeholder="Nhu cầu & SĐT của bạn…"
                 aria-label="Mô tả nhanh yêu cầu dự án"
                 style={{
-                  marginTop: 7,
+                  marginTop: 8,
                   width: "100%",
-                  height: 27,
-                  borderRadius: 8,
-                  border: "1px solid rgba(255,255,255,0.15)",
-                  background: "rgba(6,13,26,0.7)",
-                  padding: "0 8px",
+                  height: 30,
+                  borderRadius: 9,
+                  border: "1px solid rgba(255,255,255,0.14)",
+                  background: "rgba(6,13,26,0.65)",
+                  padding: "0 9px",
                   color: "#fff",
                   fontSize: 8,
                   outline: "none",
@@ -1908,50 +1886,27 @@ function PhoneContactApp({ contactStageTitle }: { contactStageTitle?: string }) 
                 }}
               />
 
-              {/* Quick preset pills */}
-              <div className="flex" style={{ marginTop: 5, gap: 4 }}>
-                {["Cần báo giá", "Trao đổi NDA"].map((preset) => (
-                  <button
-                    key={preset}
-                    type="button"
-                    onClick={() => setNote(preset)}
-                    style={{
-                      padding: "2.5px 6px",
-                      borderRadius: 6,
-                      border: "1px solid rgba(148,163,184,0.22)",
-                      background: "rgba(255,255,255,0.04)",
-                      color: "#cbd5e1",
-                      fontSize: 7,
-                      cursor: "pointer",
-                    }}
-                  >
-                    + {preset}
-                  </button>
-                ))}
-              </div>
-
               <button
                 type="submit"
                 style={{
                   marginTop: "auto",
-                  height: 29,
+                  height: 32,
                   width: "100%",
                   borderRadius: 11,
                   border: "none",
                   background: "linear-gradient(135deg,#0284c7,#38bdf8)",
                   color: "#fff",
-                  fontSize: 8.6,
+                  fontSize: 8.8,
                   fontWeight: 700,
                   cursor: "pointer",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
                   gap: 4,
-                  boxShadow: "0 8px 18px rgba(2,132,199,0.4)",
                 }}
               >
                 <Send size={9.5} />
-                <span>Gửi yêu cầu ngay</span>
+                <span>Gửi yêu cầu</span>
               </button>
             </form>
           )}
