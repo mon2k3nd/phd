@@ -5,18 +5,17 @@ import {
   useEffect,
   useRef,
   useState,
-  type CSSProperties,
   type MouseEvent,
 } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, Check, Copy, Mail, Plus } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Mail, MessageSquareText, Plus } from "lucide-react";
 import { useSiteConfig } from "@/components/providers/SiteConfigProvider";
 import {
   WhatsAppIcon,
   ZaloIcon,
 } from "@/components/ui/contact-channel-icons";
 import { triggerButtonPulse } from "@/components/ui/tactile-press";
-import { cn } from "@/components/ui/cn";
+import { scrollToSection } from "@/lib/scroll-to";
 
 interface FloatingContactHubProps {
   isHome: boolean;
@@ -37,7 +36,7 @@ export function FloatingContactHub({
   const openTimerRef = useRef<number | null>(null);
   const closeTimerRef = useRef<number | null>(null);
 
-  const emailDisplay = config.contact.email || "hello@phddeveloper.example";
+  const emailDisplay = config.contact.email || "mon2k3nd@gmail.com";
   const zaloHref = config.contact.zaloUrl || "https://zalo.me/phddeveloper";
   const whatsappHref =
     config.contact.whatsappUrl || "https://wa.me/84909000000";
@@ -93,7 +92,7 @@ export function FloatingContactHub({
     if (pinned) return;
     closeTimerRef.current = window.setTimeout(() => {
       setOpen(false);
-    }, 200);
+    }, 220);
   }, [clearTimers, pinned]);
 
   const handleTriggerClick = useCallback(
@@ -124,27 +123,20 @@ export function FloatingContactHub({
     [emailDisplay],
   );
 
-  const triggerStyle: CSSProperties = isHome
-    ? {
-        backgroundColor: "var(--sky-glass-cta-bg, #0B172A)",
-        color: "var(--sky-glass-cta-ink, #FFFFFF)",
+  const handleGoToForm = useCallback(() => {
+    setOpen(false);
+    setPinned(false);
+    if (isHome) {
+      const formEl = document.getElementById("contact-form");
+      if (formEl) {
+        formEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
       }
-    : {
-        backgroundColor: "#0B172A",
-        color: "#FFFFFF",
-      };
-
-  const pillStyle: CSSProperties = isHome
-    ? {
-        backgroundColor: "var(--sky-popover-bg, rgba(255, 255, 255, 0.92))",
-        borderColor: "var(--sky-glass-border, rgba(255, 255, 255, 0.85))",
-        color: "var(--sky-glass-ink, #0B172A)",
-      }
-    : {
-        backgroundColor: "rgba(255, 255, 255, 0.94)",
-        borderColor: "rgba(11, 23, 42, 0.12)",
-        color: "#0B172A",
-      };
+      scrollToSection("contact");
+    } else {
+      window.location.href = "/#contact-form";
+    }
+  }, [isHome]);
 
   if (hidden) return null;
 
@@ -154,139 +146,99 @@ export function FloatingContactHub({
       data-surface="content"
       onMouseEnter={handleContainerEnter}
       onMouseLeave={handleContainerLeave}
-      className="fixed right-4 bottom-4 z-45 flex flex-col items-end gap-2 sm:right-6 sm:bottom-5"
+      className="fixed right-4 bottom-4 z-45 flex flex-col items-end gap-2.5 sm:right-6 sm:bottom-6"
     >
-      {/* Minimalist Staggered Glass Pills — zero SaaS widget box, zero clutter */}
       <AnimatePresence>
         {open && (
-          <div
+          <motion.div
             role="region"
             aria-label="Kênh liên hệ trực tiếp"
-            className="flex flex-col items-end gap-1.5"
+            initial={{ opacity: 0, y: 12, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 8, scale: 0.95 }}
+            transition={{ type: "spring", stiffness: 420, damping: 30 }}
+            className="flex w-[256px] flex-col gap-1.5 rounded-[22px] border border-sky-950/12 bg-white/96 p-2 text-[#0B172A] shadow-[0_24px_54px_rgba(2,6,23,0.22)]"
           >
-            {/* 1. ZALO */}
-            <motion.a
-              key="pill-zalo"
-              href={zaloHref}
-              target={zaloHref.startsWith("http") ? "_blank" : undefined}
-              rel={
-                zaloHref.startsWith("http") ? "noopener noreferrer" : undefined
-              }
-              style={pillStyle}
-              initial={{ opacity: 0, y: 12, scale: 0.92 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 8, scale: 0.94 }}
-              transition={{
-                type: "spring",
-                stiffness: 420,
-                damping: 30,
-                delay: 0.06,
-              }}
-              className="group inline-flex h-10 items-center gap-2.5 rounded-full border px-4 text-[13px] font-medium shadow-[0_10px_28px_rgba(2,6,23,0.14)] transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-x-1"
+            <button
+              type="button"
+              onClick={handleGoToForm}
+              className="group flex w-full cursor-pointer items-center justify-between rounded-[14px] bg-[#0B172A] px-3.5 py-2.5 text-left text-[13px] font-semibold text-white transition-colors hover:bg-[#0284C7]"
             >
-              <ZaloIcon className="h-[15px] w-[15px] opacity-75 transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-115 group-hover:-rotate-6 group-hover:text-[#0068FF] group-hover:opacity-100" />
-              <span>Zalo</span>
-              <ArrowUpRight className="h-3.5 w-3.5 opacity-45 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
-            </motion.a>
+              <span className="inline-flex items-center gap-2.5">
+                <MessageSquareText className="h-4 w-4 text-sky-300" />
+                <span>Gửi form dự án</span>
+              </span>
+              <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </button>
 
-            {/* 2. WHATSAPP */}
-            <motion.a
-              key="pill-whatsapp"
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={pillStyle}
-              initial={{ opacity: 0, y: 12, scale: 0.92 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 8, scale: 0.94 }}
-              transition={{
-                type: "spring",
-                stiffness: 420,
-                damping: 30,
-                delay: 0.03,
-              }}
-              className="group inline-flex h-10 items-center gap-2.5 rounded-full border px-4 text-[13px] font-medium shadow-[0_10px_28px_rgba(2,6,23,0.14)] transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-x-1"
-            >
-              <WhatsAppIcon className="h-[15px] w-[15px] opacity-75 transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-115 group-hover:rotate-6 group-hover:text-[#16A34A] group-hover:opacity-100" />
-              <span>WhatsApp</span>
-              <ArrowUpRight className="h-3.5 w-3.5 opacity-45 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
-            </motion.a>
-
-            {/* 3. EMAIL + subtle inline copy action */}
-            <motion.div
-              key="pill-email"
-              style={pillStyle}
-              initial={{ opacity: 0, y: 12, scale: 0.92 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 8, scale: 0.94 }}
-              transition={{
-                type: "spring",
-                stiffness: 420,
-                damping: 30,
-                delay: 0,
-              }}
-              className="group inline-flex h-10 items-center rounded-full border pl-4 pr-1.5 text-[13px] font-medium shadow-[0_10px_28px_rgba(2,6,23,0.14)] transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-x-1"
-            >
+            <div className="flex items-center justify-between rounded-[14px] border border-sky-950/[0.08] bg-slate-50/90 px-3.5 py-2 text-[12.5px]">
               <a
                 href={`mailto:${emailDisplay}`}
-                className="inline-flex items-center gap-2.5 pr-2.5 text-inherit"
+                className="inline-flex min-w-0 items-center gap-2 font-medium text-[#0B172A] hover:text-[#0284C7]"
               >
-                <Mail className="h-[14.5px] w-[14.5px] opacity-75 transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-115 group-hover:-translate-y-0.5 group-hover:text-[#0284C7] group-hover:opacity-100" />
-                <span>Email</span>
+                <Mail className="h-3.5 w-3.5 shrink-0 text-[#0284C7]" />
+                <span className="truncate font-mono text-[11.5px]">
+                  {emailDisplay}
+                </span>
               </a>
-              <span
-                aria-hidden="true"
-                className="h-3.5 w-px bg-current opacity-15"
-              />
               <button
                 type="button"
                 onClick={handleCopyEmail}
                 aria-label="Sao chép email"
-                title={copied ? "Đã sao chép" : "Sao chép địa chỉ email"}
-                className="ml-1 inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full transition-colors duration-200 hover:bg-current/[0.08]"
+                className="ml-1.5 inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full text-slate-600 transition-colors hover:bg-sky-100 hover:text-[#0284C7]"
               >
                 {copied ? (
-                  <Check className="h-3.5 w-3.5 text-[#0284C7]" />
+                  <Check className="h-3.5 w-3.5 text-emerald-600" />
                 ) : (
-                  <Copy className="h-3 w-3 opacity-65" />
+                  <Copy className="h-3 w-3" />
                 )}
               </button>
-            </motion.div>
-          </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-1.5">
+              <a
+                href={zaloHref}
+                target={zaloHref.startsWith("http") ? "_blank" : undefined}
+                rel={
+                  zaloHref.startsWith("http") ? "noopener noreferrer" : undefined
+                }
+                className="inline-flex h-9 items-center justify-center gap-1.5 rounded-[12px] border border-sky-950/[0.08] bg-white text-[12.5px] font-semibold text-[#0B172A] transition-colors hover:border-[#0068FF]/40 hover:bg-sky-50"
+              >
+                <ZaloIcon className="h-3.5 w-3.5 text-[#0068FF]" />
+                <span>Zalo</span>
+              </a>
+
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-9 items-center justify-center gap-1.5 rounded-[12px] border border-sky-950/[0.08] bg-white text-[12.5px] font-semibold text-[#0B172A] transition-colors hover:border-[#16A34A]/40 hover:bg-emerald-50"
+              >
+                <WhatsAppIcon className="h-3.5 w-3.5 text-[#16A34A]" />
+                <span>WhatsApp</span>
+              </a>
+            </div>
+          </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Pure Editorial Trigger Pill (Liên hệ +) */}
+      {/* Modern Floating Pill Trigger */}
       <button
         type="button"
         onClick={handleTriggerClick}
         aria-expanded={open}
-        aria-haspopup="true"
-        aria-label={
-          open ? "Đóng kênh liên hệ" : "Mở kênh liên hệ Zalo, WhatsApp, Email"
-        }
-        style={triggerStyle}
-        className="group relative inline-flex h-10.5 cursor-pointer items-center gap-2.5 overflow-hidden rounded-full px-4.5 text-[13.5px] font-medium tracking-[-0.01em] shadow-[0_12px_30px_rgba(11,23,42,0.22)] transition-[transform,box-shadow,background-color,color] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-[0_16px_38px_rgba(2,132,199,0.24)] active:scale-[0.97]"
+        aria-label={open ? "Đóng menu liên hệ" : "Mở kênh liên hệ nhanh"}
+        className="group inline-flex h-11 cursor-pointer items-center gap-2.5 rounded-full border border-white/25 bg-[#0B172A] pl-4 pr-1.5 text-[13.5px] font-semibold text-white shadow-[0_14px_34px_rgba(2,6,23,0.28)] transition-[transform,background-color] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:bg-[#0F2342] active:scale-[0.97]"
       >
-        <span className="phd-sheen" aria-hidden="true" />
-        <span className="relative z-10 inline-grid overflow-hidden py-[2px] -my-[2px] leading-[1.3]">
-          <span className="col-start-1 row-start-1 block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-[120%]">
-            Liên hệ
-          </span>
-          <span
-            aria-hidden="true"
-            className="col-start-1 row-start-1 block translate-y-[120%] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0"
-          >
-            Liên hệ
-          </span>
+        <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
+        <span>Liên hệ</span>
+        <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/14 transition-colors group-hover:bg-[#0284C7]">
+          <Plus
+            className={`h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              open ? "rotate-45" : "rotate-0"
+            }`}
+          />
         </span>
-        <Plus
-          aria-hidden="true"
-          className={cn(
-            "relative z-10 h-3.5 w-3.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
-            open ? "rotate-45" : "group-hover:rotate-90",
-          )}
-        />
       </button>
     </div>
   );

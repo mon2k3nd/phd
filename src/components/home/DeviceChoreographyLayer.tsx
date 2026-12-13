@@ -315,25 +315,35 @@ export function DeviceChoreographyLayer() {
           (!validWork || wr.bottom < 90);
 
         if (contactActive && cr) {
-          syncPhoneMode("contact");
-          ensureSize(phoneRt, cr.width, cr.height);
-
           const cT = smootherstep((vh * 1.15 - cr.top) / Math.max(1, vh * 0.58));
           const cExit = smootherstep((84 - cr.bottom) / Math.max(1, vh * 0.4));
 
-          const x = cr.left + (1 - cT) * 165 + cExit * 160;
-          const yy = cr.top + (1 - cT) * 48 - cExit * vh * 0.14;
+          // Rotate smoothly from portrait into landscape as it arrives at Quy trình hợp tác
+          const settled = cT >= 0.68;
+          syncPhoneMode(settled ? "contact" : "work");
+          ensureSize(
+            phoneRt,
+            settled ? cr.width : Math.round(cr.height * 0.49),
+            settled ? cr.height : Math.round(cr.height * 1.02),
+          );
+
+          const x = settled
+            ? cr.left + (1 - cT) * 90 + cExit * 110
+            : cr.left + cr.width * 0.35 + (1 - cT) * 140;
+          const yy = cr.top + (1 - cT) * 44 - cExit * vh * 0.14;
           const s = 1 - (1 - cT) * 0.045 - cExit * 0.06;
 
-          const ry = -6 - (1 - cT) * 26 - cExit * 30;
-          const rx = 1 + (1 - cT) * 5 + phoneRt.sv * 5;
-          const rz = (1 - cT) * 5.5 + cExit * 8.5 - phoneRt.sv * 2.4;
+          const ry = (1 - cT) * -22 - cExit * 24;
+          const rx = (1 - cT) * 6 + phoneRt.sv * 4;
+          const rz = settled
+            ? (1 - cT) * 28 + cExit * 8.5 - phoneRt.sv * 2.0
+            : -cT * 90;
 
-          const arriveOp = smootherstep(cT / 0.45);
+          const arriveOp = smootherstep(cT / 0.38);
           const exitOp = clamp(1 - cExit * 1.08, 0, 1);
           const opacity = Math.min(arriveOp, exitOp);
 
-          commitPose(phoneRt, x, yy, s, rx, ry, rz, opacity);
+          commitPose(phoneRt, x, yy, s, rx, ry, rz, opacity, cExit < 0.45);
         } else if (validHero && validWork && hr && wr) {
           // Leg 1: Smooth continuous C2 S-arc flight `hero-phone` -> `work-phone` -> Transit fade-out
           ensureSize(phoneRt, wr.width, wr.height);

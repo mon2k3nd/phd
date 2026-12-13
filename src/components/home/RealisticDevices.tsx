@@ -18,13 +18,16 @@ import {
   ArrowUpRight,
   BarChart3,
   Bell,
+  Calculator,
   Check,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Code2,
+  Compass,
   Copy,
   CreditCard,
+  FileSearch,
   FileText,
   Hand,
   Heart,
@@ -33,6 +36,7 @@ import {
   MessageSquare,
   RefreshCw,
   Repeat,
+  Rocket,
   Search,
   Send,
   Share,
@@ -2274,6 +2278,341 @@ function SideButton({
   return <span className="pointer-events-none" style={style} />;
 }
 
+const LANDSCAPE_W = 680;
+const LANDSCAPE_H = 334;
+const LANDSCAPE_INSET = 8;
+
+const PROCESS_CARDS = [
+  { step: "01", short: "Phân tích", title: "Phân tích yêu cầu", output: "Tài liệu đặc tả SRS & danh sách tính năng", Icon: FileSearch },
+  { step: "02", short: "Báo giá", title: "Kế hoạch & Báo giá", output: "Timeline triển khai & báo giá minh bạch", Icon: Calculator },
+  { step: "03", short: "Thiết kế", title: "Thiết kế UI/UX", output: "Bản vẽ giao diện & kiến trúc hệ thống", Icon: Compass },
+  { step: "04", short: "Phát triển", title: "Phát triển sản phẩm", output: "Các bản build hoàn chỉnh theo từng Sprint", Icon: Code2 },
+  { step: "05", short: "Kiểm thử", title: "Kiểm thử & UAT", output: "Báo cáo QA & nghiệm thu thực tế", Icon: ShieldCheck },
+  { step: "06", short: "Triển khai", title: "Triển khai & Bàn giao", output: "Hệ thống chạy Production & mã nguồn", Icon: Rocket },
+  { step: "07", short: "Bảo trì", title: "Bảo trì & Nâng cấp", output: "Vận hành ổn định theo SLA dài hạn", Icon: RefreshCw },
+] as const;
+
+function PhoneLandscapeProcessFrame() {
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused) return;
+    const t = window.setInterval(() => {
+      setActiveIdx((prev) => (prev + 1) % PROCESS_CARDS.length);
+    }, 4800);
+    return () => window.clearInterval(t);
+  }, [paused]);
+
+  const current = PROCESS_CARDS[activeIdx] ?? PROCESS_CARDS[0];
+
+  const handleGoContact = () => {
+    const el = document.getElementById("contact-form");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  };
+
+  return (
+    <ScaledStage refW={LANDSCAPE_W} refH={LANDSCAPE_H}>
+      {/* Soft ambient shadow */}
+      <span
+        className="pointer-events-none"
+        style={{
+          position: "absolute",
+          inset: 8,
+          borderRadius: 40,
+          boxShadow:
+            "0 40px 64px -18px rgba(7,18,38,0.42), 0 16px 28px -10px rgba(7,18,38,0.24)",
+        }}
+      />
+
+      {/* Titanium Landscape Frame */}
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          borderRadius: 40,
+          background: TITANIUM,
+          boxShadow:
+            "inset 0 0 0 1px rgba(255,255,255,0.46), inset 0 2px 1.5px rgba(255,255,255,0.82), inset 0 -2px 2.5px rgba(55,36,12,0.48), 0 0 0 0.7px rgba(55,40,20,0.58)",
+        }}
+      >
+        {/* Dark PVD inner bezel */}
+        <div
+          className="pointer-events-none"
+          style={{
+            position: "absolute",
+            inset: 3,
+            borderRadius: 37.2,
+            background: "linear-gradient(160deg,#443a2e 0%,#0b0a08 42%,#211c16 100%)",
+          }}
+        >
+          <div style={{ position: "absolute", inset: 1.6, borderRadius: 35.6, background: "#000" }} />
+        </div>
+
+        {/* Landscape OLED Screen */}
+        <div
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          style={{
+            position: "absolute",
+            left: LANDSCAPE_INSET,
+            top: LANDSCAPE_INSET,
+            width: LANDSCAPE_W - LANDSCAPE_INSET * 2,
+            height: LANDSCAPE_H - LANDSCAPE_INSET * 2,
+            borderRadius: 32,
+            overflow: "hidden",
+            background: "linear-gradient(180deg,#F8FBFF 0%,#EAF4FF 100%)",
+            fontFamily: SF_FONT,
+            color: "#0B172A",
+          }}
+        >
+          {/* Left-side Dynamic Island */}
+          <div
+            className="pointer-events-none"
+            style={{
+              position: "absolute",
+              left: 10,
+              top: "50%",
+              transform: "translateY(-50%)",
+              width: 17,
+              height: 64,
+              borderRadius: 99,
+              background: "#050608",
+              boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.08)",
+              zIndex: 20,
+            }}
+          />
+
+          <div
+            style={{
+              height: "100%",
+              padding: "18px 24px 16px 38px",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "space-between",
+              boxSizing: "border-box",
+            }}
+          >
+            {/* Top Bar inside Landscape Phone */}
+            <div className="flex items-center justify-between">
+              <div className="flex items-center" style={{ gap: 8 }}>
+                <span style={{ fontSize: 13.5, fontWeight: 800, letterSpacing: -0.3 }}>
+                  Quy trình hợp tác
+                </span>
+                <span
+                  style={{
+                    fontSize: 9.5,
+                    fontWeight: 700,
+                    fontFamily: "var(--font-mono), monospace",
+                    color: "#0284C7",
+                    background: "rgba(2,132,199,0.1)",
+                    padding: "2px 8px",
+                    borderRadius: 99,
+                  }}
+                >
+                  {current.step}/07
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleGoContact}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 4,
+                  padding: "5px 12px",
+                  borderRadius: 99,
+                  border: "none",
+                  background: "#0B172A",
+                  color: "#fff",
+                  fontSize: 10,
+                  fontWeight: 600,
+                  cursor: "pointer",
+                }}
+              >
+                <span>Liên hệ ngay</span>
+                <ArrowUpRight size={11} />
+              </button>
+            </div>
+
+            {/* Horizontal Wire + 7 Hanging Cards */}
+            <div style={{ position: "relative", paddingTop: 4 }}>
+              {/* Horizontal Wire */}
+              <div
+                aria-hidden="true"
+                style={{
+                  position: "relative",
+                  height: 2,
+                  width: "100%",
+                  background:
+                    "linear-gradient(90deg, rgba(11,23,42,0.12), rgba(11,23,42,0.5), rgba(11,23,42,0.12))",
+                }}
+              >
+                <span
+                  style={{
+                    position: "absolute",
+                    left: 0,
+                    top: -2.5,
+                    width: 6,
+                    height: 6,
+                    borderRadius: 99,
+                    background: "#0B172A",
+                    opacity: 0.5,
+                  }}
+                />
+                <span
+                  style={{
+                    position: "absolute",
+                    right: 0,
+                    top: -2.5,
+                    width: 6,
+                    height: 6,
+                    borderRadius: 99,
+                    background: "#0B172A",
+                    opacity: 0.5,
+                  }}
+                />
+              </div>
+
+              {/* 7 Hanging Cards */}
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(7, minmax(0, 1fr))",
+                  gap: 8,
+                }}
+              >
+                {PROCESS_CARDS.map((card, idx) => {
+                  const isActive = idx === activeIdx;
+                  const Icon = card.Icon;
+                  const restTilt = (idx % 2 === 0 ? -1 : 1) * 1.1;
+                  return (
+                    <div
+                      key={card.step}
+                      style={{ display: "flex", flexDirection: "column", alignItems: "center" }}
+                    >
+                      {/* Pin + Vertical String */}
+                      <span
+                        style={{
+                          marginTop: -4,
+                          width: 7,
+                          height: 7,
+                          borderRadius: 99,
+                          background: isActive ? "#0284C7" : "#475569",
+                          border: "1.5px solid #fff",
+                          transition: "background 220ms ease",
+                        }}
+                      />
+                      <span
+                        style={{
+                          width: 1.5,
+                          height: isActive ? 18 : idx % 2 === 0 ? 12 : 15,
+                          background: isActive ? "#0284C7" : "rgba(11,23,42,0.28)",
+                          transition: "all 260ms ease",
+                        }}
+                      />
+
+                      {/* Hanging Card */}
+                      <button
+                        type="button"
+                        onClick={() => setActiveIdx(idx)}
+                        onMouseEnter={() => setActiveIdx(idx)}
+                        style={{
+                          width: "100%",
+                          padding: "10px 4px 11px",
+                          borderRadius: 13,
+                          border: isActive
+                            ? "1px solid #0B172A"
+                            : "1px solid rgba(11,23,42,0.1)",
+                          background: isActive ? "#0B172A" : "rgba(255,255,255,0.92)",
+                          color: isActive ? "#fff" : "#0B172A",
+                          boxShadow: isActive
+                            ? "0 12px 24px rgba(11,23,42,0.24)"
+                            : "0 6px 14px rgba(12,24,48,0.08)",
+                          display: "flex",
+                          flexDirection: "column",
+                          alignItems: "center",
+                          gap: 6,
+                          cursor: "pointer",
+                          transformOrigin: "top center",
+                          transform: isActive
+                            ? "rotate(0deg) translateY(-2px) scale(1.04)"
+                            : `rotate(${restTilt}deg)`,
+                          transition:
+                            "transform 340ms cubic-bezier(0.22,1,0.36,1), background-color 220ms ease, box-shadow 220ms ease",
+                        }}
+                      >
+                        <span
+                          style={{
+                            fontSize: 8.5,
+                            fontWeight: 700,
+                            fontFamily: "var(--font-mono), monospace",
+                            color: isActive ? "#38BDF8" : "#0284C7",
+                          }}
+                        >
+                          {card.step}
+                        </span>
+                        <span
+                          style={{
+                            width: 26,
+                            height: 26,
+                            borderRadius: 8,
+                            background: isActive ? "rgba(255,255,255,0.12)" : "#EFF6FF",
+                            color: isActive ? "#fff" : "#0284C7",
+                            display: "grid",
+                            placeItems: "center",
+                          }}
+                        >
+                          <Icon size={13} />
+                        </span>
+                        <span style={{ fontSize: 9.8, fontWeight: 700, lineHeight: 1.15 }}>
+                          {card.short}
+                        </span>
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Bottom 1-line Deliverable Strip */}
+            <div
+              style={{
+                borderRadius: 11,
+                background: "rgba(255,255,255,0.88)",
+                border: "1px solid rgba(11,23,42,0.08)",
+                padding: "8px 12px",
+                display: "flex",
+                alignItems: "center",
+                gap: 8,
+                fontSize: 10.5,
+              }}
+            >
+              <span
+                style={{
+                  fontFamily: "var(--font-mono), monospace",
+                  fontWeight: 700,
+                  color: "#0284C7",
+                  flexShrink: 0,
+                }}
+              >
+                {current.step} · {current.title}
+              </span>
+              <span style={{ color: "#CBD5E1" }}>—</span>
+              <span style={{ color: "#475569", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                {current.output}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ScaledStage>
+  );
+}
+
 export function IPhone18ProMax({
   activeCategory,
   activeProjectId,
@@ -2329,6 +2668,24 @@ export function IPhone18ProMax({
 
   const isLightScreen = !useCustomPhoneMedia && mode !== "contact" && scene === "stayhub";
   const contentTopOffset = 42;
+
+  if (mode === "contact") {
+    return (
+      <div
+        className={className}
+        style={{
+          position: "relative",
+          width: "100%",
+          height: "100%",
+          transformStyle: "flat",
+        }}
+        data-device="iphone-18-pro-max"
+        data-device-mode="contact"
+      >
+        <PhoneLandscapeProcessFrame />
+      </div>
+    );
+  }
 
   return (
     <div
@@ -2452,15 +2809,13 @@ export function IPhone18ProMax({
               transformStyle: "flat",
             }}
           >
-            {/* Display screen: interactive only in contact mode, pure display in hero/work */}
+            {/* Display screen: pure display in hero/work (contact mode uses PhoneLandscapeProcessFrame) */}
             <div
               ref={fade}
-              className={mode === "contact" ? "pointer-events-auto absolute inset-0" : "pointer-events-none absolute inset-0"}
+              className="pointer-events-none absolute inset-0"
               style={{ zIndex: 2 }}
             >
-              {mode === "contact" ? (
-                <PhoneContactApp contactStageTitle={contactStageTitle} />
-              ) : useCustomPhoneMedia && resolvedPhoneProject ? (
+              {useCustomPhoneMedia && resolvedPhoneProject ? (
                 <div className="relative h-full w-full bg-[#070b14]">
                   <DeviceMediaViewer
                     project={resolvedPhoneProject}

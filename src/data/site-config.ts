@@ -270,7 +270,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     },
   ],
   contact: {
-    email: "hello@phddeveloper.example",
+    email: "mon2k3nd@gmail.com",
     zaloUrl: "https://zalo.me/phddeveloper",
     whatsappUrl: "https://wa.me/84909000000",
     location: "Quận 1, TP. Hồ Chí Minh",
