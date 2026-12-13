@@ -296,7 +296,6 @@ function ScaledStage({
     <div
       ref={outer}
       className="absolute inset-0"
-      style={{ transformStyle: "preserve-3d" }}
     >
       <div
         ref={inner}
@@ -2383,7 +2382,7 @@ export function IPhone18ProMax({
         position: "relative",
         width: "100%",
         height: "100%",
-        transformStyle: mode === "work" ? "flat" : "preserve-3d",
+        transformStyle: "flat",
       }}
       data-device="iphone-18-pro-max"
       data-device-mode={mode}
@@ -2494,6 +2493,8 @@ export function IPhone18ProMax({
               borderRadius: 32.5,
               overflow: "hidden",
               background: "#000",
+              transform: "translateZ(2px)",
+              transformStyle: "flat",
             }}
           >
             {/* Display screen: interactive only in contact mode, pure display in hero/work */}

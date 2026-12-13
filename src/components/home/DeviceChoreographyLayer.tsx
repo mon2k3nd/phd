@@ -486,7 +486,6 @@ export function DeviceChoreographyLayer() {
   const innerStyle: CSSProperties = {
     width: "100%",
     height: "100%",
-    transformStyle: "preserve-3d",
   };
 
   return (
