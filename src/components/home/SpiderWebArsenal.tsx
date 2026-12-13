@@ -16,174 +16,124 @@ interface ProjectRef {
 interface TechNode {
   id: string;
   name: string;
-  layer: string;
-  accentHex: string;
   iconSrc?: string;
   customLogo?: "flutter" | "kotlin";
-  summary: string;
   projects: readonly ProjectRef[];
-  /** Coordinates in the 1200x520 architectural SVG canvas */
+  /** Coordinates in the 1200x520 schematic canvas */
   x: number;
   y: number;
 }
-
-const LAYERS = [
-  { label: "01 · Mobile", xPct: 11.67 },
-  { label: "02 · Frontend", xPct: 37.08 },
-  { label: "03 · Backend", xPct: 62.92 },
-  { label: "04 · Data & Edge", xPct: 88.33 },
-] as const;
 
 const TECH_NODES: readonly TechNode[] = [
   {
     id: "flutter",
     name: "Flutter",
-    layer: "Mobile",
-    accentHex: "#38BDF8",
     customLogo: "flutter",
-    summary:
-      "Ứng dụng di động đa nền tảng iOS & Android với Riverpod, GoRouter và xử lý media mượt mà.",
     projects: [
       { name: "Fulook", href: "/fulook", icon: "/images/fulook/icon.png" },
       { name: "StayHub", href: "/p/stayhub", icon: "/images/stayhub/icon.png" },
       { name: "StayNews", href: "/p/staynews", icon: "/images/staynews/icon.png" },
     ],
-    x: 140,
-    y: 175,
+    x: 130,
+    y: 170,
   },
   {
     id: "kotlin",
     name: "Kotlin",
-    layer: "Mobile",
-    accentHex: "#A78BFA",
     customLogo: "kotlin",
-    summary:
-      "Native Android, Camera2, Media3 và đóng dấu GPS/thời gian thực địa độ chính xác cao.",
     projects: [
       { name: "Fulook", href: "/fulook", icon: "/images/fulook/icon.png" },
     ],
-    x: 140,
-    y: 345,
+    x: 130,
+    y: 350,
   },
   {
     id: "nextjs",
     name: "Next.js",
-    layer: "Frontend",
-    accentHex: "#F8FAFC",
     iconSrc: "/assets/icons/nextjs.svg",
-    summary:
-      "App Router, Static SSG tối ưu SEO, tải trang tức thì và chuyển cảnh mượt chuẩn 120Hz.",
     projects: [
       { name: "PHD Developer", href: "/#work" },
       { name: "PHD Pulse", href: "/#work" },
     ],
-    x: 445,
-    y: 115,
+    x: 440,
+    y: 110,
   },
   {
     id: "react",
     name: "React",
-    layer: "Frontend",
-    accentHex: "#38BDF8",
     iconSrc: "/assets/icons/react.svg",
-    summary:
-      "Kiến trúc component mô-đun, tối ưu render và tương tác trực tiếp trên mọi kích thước màn hình.",
     projects: [
       { name: "PHD Developer", href: "/#work" },
       { name: "DocuMind AI", href: "/#work" },
     ],
-    x: 445,
+    x: 440,
     y: 260,
   },
   {
     id: "typescript",
     name: "TypeScript",
-    layer: "Frontend",
-    accentHex: "#60A5FA",
     iconSrc: "/assets/icons/typescript.svg",
-    summary:
-      "Kiểm soát kiểu dữ liệu chặt chẽ từ giao diện đến API và toàn bộ cấu trúc mã nguồn.",
     projects: [
       { name: "PHD Developer", href: "/#work" },
       { name: "DocuMind AI", href: "/#work" },
     ],
-    x: 445,
-    y: 405,
+    x: 440,
+    y: 410,
   },
   {
     id: "nodejs",
     name: "Node.js",
-    layer: "Backend",
-    accentHex: "#34D399",
     iconSrc: "/assets/icons/nodejs.svg",
-    summary:
-      "Dịch vụ API hiệu năng cao, WebSocket/SSE thời gian thực, hóa đơn và thông báo đẩy.",
     projects: [
       { name: "StayHub", href: "/p/stayhub", icon: "/images/stayhub/icon.png" },
       { name: "LedgerX", href: "/#work" },
     ],
-    x: 755,
-    y: 175,
+    x: 760,
+    y: 170,
   },
   {
     id: "redis",
     name: "Redis",
-    layer: "Backend",
-    accentHex: "#F87171",
     iconSrc: "/assets/icons/redis.svg",
-    summary:
-      "Bộ nhớ đệm độ trễ dưới mili-giây, hàng đợi tác vụ và đồng bộ phiên theo thời gian thực.",
     projects: [
       { name: "StayHub", href: "/p/stayhub", icon: "/images/stayhub/icon.png" },
       { name: "StayNews", href: "/p/staynews", icon: "/images/staynews/icon.png" },
     ],
-    x: 755,
-    y: 345,
+    x: 760,
+    y: 350,
   },
   {
     id: "postgres",
     name: "PostgreSQL",
-    layer: "Data & Edge",
-    accentHex: "#38BDF8",
     iconSrc: "/assets/icons/postgres.svg",
-    summary:
-      "Cơ sở dữ liệu quan hệ chuẩn ACID, tối ưu chỉ mục và toàn vẹn dữ liệu nghiệp vụ.",
     projects: [
       { name: "StayHub", href: "/p/stayhub", icon: "/images/stayhub/icon.png" },
       { name: "OmniERP", href: "/#work" },
     ],
-    x: 1060,
-    y: 115,
+    x: 1070,
+    y: 110,
   },
   {
     id: "docker",
     name: "Docker",
-    layer: "Data & Edge",
-    accentHex: "#38BDF8",
     iconSrc: "/assets/icons/docker.svg",
-    summary:
-      "Đóng gói hạ tầng đồng nhất, triển khai tự động và cô lập dịch vụ an toàn.",
     projects: [
       { name: "PHD Developer", href: "/#work" },
       { name: "OmniERP", href: "/#work" },
     ],
-    x: 1060,
+    x: 1070,
     y: 260,
   },
   {
     id: "cloudflare",
     name: "Cloudflare",
-    layer: "Data & Edge",
-    accentHex: "#FB923C",
     iconSrc: "/assets/icons/cloudflare.svg",
-    summary:
-      "Phân phối CDN toàn cầu, bảo mật lớp biên và tối ưu tốc độ truy cập tại Việt Nam & quốc tế.",
     projects: [
       { name: "PHD Developer", href: "/#work" },
       { name: "Fulook", href: "/fulook", icon: "/images/fulook/icon.png" },
     ],
-    x: 1060,
-    y: 405,
+    x: 1070,
+    y: 410,
   },
 ];
 
@@ -210,7 +160,7 @@ const EDGES: readonly [string, string][] = [
 
 function PlatformLogo({
   node,
-  size = 38,
+  size = 54,
 }: {
   node: TechNode;
   size?: number;
@@ -267,17 +217,19 @@ function PlatformLogo({
   );
 }
 
-function buildCurvePath(a: TechNode, b: TechNode) {
+/** Orthogonal + 45-degree precision circuit trace (hardware schematic style) */
+function buildSchematicPath(a: TechNode, b: TechNode) {
   const dx = b.x - a.x;
   const dy = b.y - a.y;
-  // Vertical column link vs horizontal cross-layer link
   if (Math.abs(dx) < 20) {
-    const curveOffset = dy > 0 ? 44 : -44;
-    return `M ${a.x} ${a.y} C ${a.x + curveOffset} ${a.y + dy * 0.35}, ${b.x + curveOffset} ${b.y - dy * 0.35}, ${b.x} ${b.y}`;
+    return `M ${a.x} ${a.y} L ${b.x} ${b.y}`;
   }
-  const c1x = a.x + dx * 0.48;
-  const c2x = b.x - dx * 0.48;
-  return `M ${a.x} ${a.y} C ${c1x} ${a.y}, ${c2x} ${b.y}, ${b.x} ${b.y}`;
+  if (Math.abs(dy) < 10) {
+    return `M ${a.x} ${a.y} L ${b.x} ${b.y}`;
+  }
+  const midX = a.x + dx * 0.5;
+  const chamfer = Math.min(Math.abs(dx) * 0.22, Math.abs(dy) * 0.5, 56);
+  return `M ${a.x} ${a.y} L ${midX - chamfer} ${a.y} L ${midX + chamfer} ${b.y} L ${b.x} ${b.y}`;
 }
 
 export function SpiderWebArsenal() {
@@ -307,53 +259,24 @@ export function SpiderWebArsenal() {
         data-scene="arsenal"
         aria-labelledby="arsenal-heading"
         style={{ contain: "layout style" }}
-        className="relative flex min-h-screen w-full flex-col justify-between bg-transparent py-20 sm:py-24 lg:py-24"
+        className="relative flex min-h-screen w-full flex-col justify-between bg-transparent py-16 sm:py-20 lg:py-24"
       >
         <span id="ky-thuat" aria-hidden="true" className="sr-only" />
 
-        <style>{`
-          @keyframes arsenalSignalFlow {
-            from { stroke-dashoffset: 64; }
-            to { stroke-dashoffset: 0; }
-          }
-          .arsenal-signal-active {
-            animation: arsenalSignalFlow 1.8s linear infinite;
-          }
-        `}</style>
-
         <div className="mx-auto flex w-full max-w-[1720px] flex-1 flex-col justify-between px-6 sm:px-10 lg:px-14 xl:px-20">
-          {/* Top Heading */}
-          <div className="border-t border-white/14 pt-8 sm:pt-10">
-            <div data-surface="content" className="flex flex-wrap items-end justify-between gap-4">
-              <h2
-                id="arsenal-heading"
-                className="text-4xl leading-[1.03] font-semibold tracking-[-0.035em] text-white [text-shadow:0_4px_24px_rgba(2,6,23,0.55)] sm:text-5xl xl:text-[56px]"
-              >
-                Kiến trúc &amp; Kỹ thuật.
-              </h2>
-              <span className="font-mono text-[11.5px] uppercase tracking-[0.2em] text-sky-300/75">
-                System Topology · 10 Core Platforms
-              </span>
-            </div>
+          {/* Clean Title Only */}
+          <div className="border-t border-white/12 pt-8 sm:pt-10">
+            <h2
+              id="arsenal-heading"
+              className="text-4xl leading-[1.03] font-semibold tracking-[-0.035em] text-white [text-shadow:0_4px_24px_rgba(2,6,23,0.55)] sm:text-5xl xl:text-[56px]"
+            >
+              Kiến trúc &amp; Kỹ thuật.
+            </h2>
           </div>
 
-          {/* Centerpiece: Full-Screen World-Class Logo Architecture Diagram (Desktop / Tablet) */}
+          {/* Full-Screen Pure-Logo Schematic Diagram (Desktop / Tablet) */}
           <div className="relative my-auto hidden w-full py-6 md:block">
-            {/* Layer Labels */}
-            <div className="relative mb-3 h-5 w-full">
-              {LAYERS.map((layer) => (
-                <span
-                  key={layer.label}
-                  style={{ left: `${layer.xPct}%` }}
-                  className="absolute -translate-x-1/2 whitespace-nowrap font-mono text-[10.5px] font-medium uppercase tracking-[0.18em] text-slate-400/80"
-                >
-                  {layer.label}
-                </span>
-              ))}
-            </div>
-
-            {/* Interactive SVG + Pure Logo Nodes Stage */}
-            <div className="relative mx-auto aspect-[1200/520] w-full max-h-[58vh]">
+            <div className="relative mx-auto aspect-[1200/520] w-full max-h-[62vh]">
               <svg
                 viewBox="0 0 1200 520"
                 fill="none"
@@ -361,66 +284,41 @@ export function SpiderWebArsenal() {
                 className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
               >
                 <defs>
-                  <linearGradient id="arsenal-edge-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.95" />
-                    <stop offset="50%" stopColor="#E0F2FE" stopOpacity="1" />
-                    <stop offset="100%" stopColor="#818CF8" stopOpacity="0.95" />
-                  </linearGradient>
+                  <mask id="arsenal-node-cutout">
+                    <rect x="-100" y="-100" width="1400" height="720" fill="white" />
+                    {TECH_NODES.map((n) => (
+                      <circle key={n.id} cx={n.x} cy={n.y} r="46" fill="black" />
+                    ))}
+                  </mask>
                 </defs>
-
-                {/* Subtle architectural guide columns */}
-                {LAYERS.map((layer) => {
-                  const cx = (layer.xPct / 100) * 1200;
-                  return (
-                    <line
-                      key={layer.label}
-                      x1={cx}
-                      y1={36}
-                      x2={cx}
-                      y2={484}
-                      stroke="rgba(255,255,255,0.06)"
-                      strokeWidth="1"
-                      strokeDasharray="4 6"
-                    />
-                  );
-                })}
-
-                {/* Base inactive connections */}
-                {EDGES.map(([fromId, toId]) => {
-                  const a = nodeMap.get(fromId);
-                  const b = nodeMap.get(toId);
-                  if (!a || !b) return null;
-                  const isActiveEdge =
-                    fromId === activeTech.id || toId === activeTech.id;
-                  const pathD = buildCurvePath(a, b);
-                  return (
-                    <g key={`${fromId}-${toId}`}>
+                <g mask="url(#arsenal-node-cutout)">
+                  {EDGES.map(([fromId, toId]) => {
+                    const a = nodeMap.get(fromId);
+                    const b = nodeMap.get(toId);
+                    if (!a || !b) return null;
+                    const isActive =
+                      fromId === activeTech.id || toId === activeTech.id;
+                    const d = buildSchematicPath(a, b);
+                    return (
                       <path
-                        d={pathD}
+                        key={`${fromId}-${toId}`}
+                        d={d}
                         stroke={
-                          isActiveEdge
-                            ? "rgba(56, 189, 248, 0.34)"
-                            : "rgba(148, 163, 184, 0.16)"
+                          isActive
+                            ? "rgba(224, 242, 254, 0.85)"
+                            : "rgba(255, 255, 255, 0.14)"
                         }
-                        strokeWidth={isActiveEdge ? 2.2 : 1.15}
+                        strokeWidth={isActive ? 1.8 : 1}
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
                         className="transition-all duration-300"
                       />
-                      {isActiveEdge && (
-                        <path
-                          d={pathD}
-                          stroke="url(#arsenal-edge-grad)"
-                          strokeWidth="2.4"
-                          strokeLinecap="round"
-                          strokeDasharray="10 54"
-                          className="arsenal-signal-active"
-                        />
-                      )}
-                    </g>
-                  );
-                })}
+                    );
+                  })}
+                </g>
               </svg>
 
-              {/* Pure Platform Logo Nodes (Zero text inside nodes) */}
+              {/* Pure Floating Platform Logos (Zero cards, zero boxes, zero text inside nodes) */}
               {TECH_NODES.map((node) => {
                 const isSelected = node.id === activeTech.id;
                 const isConnected = connectedIds.has(node.id);
@@ -431,7 +329,7 @@ export function SpiderWebArsenal() {
                   <motion.button
                     key={node.id}
                     type="button"
-                    aria-label={`${node.name} (${node.layer})`}
+                    aria-label={node.name}
                     title={node.name}
                     onMouseEnter={() => setSelectedId(node.id)}
                     onFocus={() => setSelectedId(node.id)}
@@ -444,88 +342,70 @@ export function SpiderWebArsenal() {
                       top: `${topPct}%`,
                       transform: "translate(-50%, -50%)",
                     }}
-                    whileHover={{ scale: 1.12 }}
-                    whileTap={{ scale: 0.96 }}
-                    transition={{ type: "spring", stiffness: 400, damping: 26 }}
+                    whileHover={{ scale: 1.18 }}
+                    whileTap={{ scale: 0.94 }}
+                    transition={{ type: "spring", stiffness: 420, damping: 26 }}
                     className={cn(
-                      "group absolute flex h-18 w-18 cursor-pointer items-center justify-center rounded-2xl border transition-all duration-300 lg:h-22 lg:w-22 xl:h-24 xl:w-24",
+                      "group absolute flex h-20 w-20 cursor-pointer items-center justify-center rounded-full transition-all duration-300 lg:h-24 lg:w-24",
                       isSelected
-                        ? "z-20 border-sky-300/80 bg-[#0A1D3D]/95 shadow-[0_0_42px_rgba(56,189,248,0.38),inset_0_1px_0_rgba(255,255,255,0.28)]"
+                        ? "z-20 scale-115 opacity-100 drop-shadow-[0_0_28px_rgba(125,211,252,0.55)]"
                         : isConnected
-                          ? "z-10 border-white/30 bg-[#081733]/90 opacity-100 shadow-[0_12px_32px_rgba(2,6,23,0.45)]"
-                          : "z-10 border-white/12 bg-[#07132B]/75 opacity-45 hover:border-white/35 hover:opacity-100",
+                          ? "z-10 opacity-100 drop-shadow-[0_6px_18px_rgba(2,6,23,0.45)]"
+                          : "z-10 opacity-32 hover:opacity-100",
                     )}
                   >
-                    {isSelected && (
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute -inset-2 rounded-[22px] border border-sky-300/35"
-                      />
-                    )}
-                    <PlatformLogo node={node} size={40} />
+                    <PlatformLogo node={node} size={54} />
                   </motion.button>
                 );
               })}
             </div>
           </div>
 
-          {/* Mobile (< md) Clean Pure-Logo Grid (Zero horizontal overflow) */}
-          <div className="my-8 grid grid-cols-2 gap-3.5 sm:grid-cols-5 md:hidden">
+          {/* Mobile (< md) Pure-Logo Grid */}
+          <div className="my-10 grid grid-cols-2 gap-6 sm:grid-cols-5 md:hidden">
             {TECH_NODES.map((node) => {
               const isSelected = node.id === activeTech.id;
               return (
                 <button
                   key={node.id}
                   type="button"
-                  aria-label={`${node.name} (${node.layer})`}
+                  aria-label={node.name}
                   title={node.name}
                   onClick={(e) => {
                     triggerButtonPulse(e, "accent");
                     setSelectedId(node.id);
                   }}
                   className={cn(
-                    "flex h-20 cursor-pointer items-center justify-center rounded-2xl border transition-all duration-200",
+                    "flex h-20 cursor-pointer items-center justify-center transition-all duration-200",
                     isSelected
-                      ? "border-sky-300/80 bg-[#0A1D3D]/95 shadow-[0_0_28px_rgba(56,189,248,0.3)]"
-                      : "border-white/14 bg-[#07132B]/80 opacity-75 hover:opacity-100",
+                      ? "scale-115 opacity-100 drop-shadow-[0_0_20px_rgba(125,211,252,0.5)]"
+                      : "opacity-60 hover:opacity-100",
                   )}
                 >
-                  <PlatformLogo node={node} size={34} />
+                  <PlatformLogo node={node} size={46} />
                 </button>
               );
             })}
           </div>
 
-          {/* Bottom Minimal Architectural Readout Bar */}
+          {/* Minimal Bottom Line: Selected Logo + Name + Project Links Only */}
           <div
             data-surface="content"
-            className="flex flex-col gap-4 border-t border-white/12 pt-5 sm:flex-row sm:items-center sm:justify-between sm:pr-36"
+            className="flex flex-wrap items-center justify-between gap-4 border-t border-white/12 pt-5 sm:pr-36"
           >
-            <div className="flex items-center gap-4">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-[#081733]/90">
-                <PlatformLogo node={activeTech} size={24} />
-              </div>
-              <div className="min-w-0">
-                <div className="flex items-center gap-2.5">
-                  <span className="text-[17px] font-semibold tracking-[-0.02em] text-white">
-                    {activeTech.name}
-                  </span>
-                  <span className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-sky-300/85">
-                    {activeTech.layer}
-                  </span>
-                </div>
-                <p className="mt-0.5 text-[13.5px] leading-relaxed text-slate-300">
-                  {activeTech.summary}
-                </p>
-              </div>
+            <div className="flex items-center gap-3.5">
+              <PlatformLogo node={activeTech} size={26} />
+              <span className="text-[18px] font-semibold tracking-[-0.02em] text-white">
+                {activeTech.name}
+              </span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 sm:shrink-0">
+            <div className="flex flex-wrap items-center gap-2">
               {activeTech.projects.map((proj) => (
                 <Link
                   key={`${activeTech.id}-${proj.name}`}
                   href={proj.href}
-                  className="group inline-flex items-center gap-2 rounded-full border border-white/16 bg-white/[0.06] px-3.5 py-1.5 text-[12.5px] font-medium text-white transition-all hover:border-sky-300/60 hover:bg-white hover:text-[#07132B]"
+                  className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-[12.5px] font-medium text-white transition-all hover:border-white hover:bg-white hover:text-[#07132B]"
                 >
                   {proj.icon && (
                     /* eslint-disable-next-line @next/next/no-img-element */
