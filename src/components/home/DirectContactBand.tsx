@@ -15,22 +15,22 @@ export function DirectContactBand() {
 
       <div
         id="contact-form"
-        className="mx-auto flex min-h-screen w-full max-w-[1680px] flex-col items-center justify-center px-6 py-24 sm:px-10 lg:px-14 xl:px-20"
+        className="mx-auto flex min-h-screen w-full max-w-[1680px] flex-col items-center justify-center px-6 pt-28 pb-16 sm:px-10 lg:px-14 xl:px-20"
       >
         <div data-surface="content" className="text-center">
           <h2
             id="contact-heading"
-            className="text-3xl leading-[1.06] font-semibold tracking-[-0.035em] text-[#0B172A] [text-shadow:0_2px_22px_rgba(255,255,255,0.72)] sm:text-5xl xl:text-[54px]"
+            className="text-3xl leading-[1.06] font-semibold tracking-[-0.035em] text-[#0B172A] [text-shadow:0_2px_22px_rgba(255,255,255,0.72)] sm:text-5xl xl:text-[52px]"
           >
             Liên hệ hợp tác.
           </h2>
         </div>
 
         {/* Desktop (lg+): Giant Centered iPad Pro Landscape docks here from above */}
-        <div className="mt-10 flex w-full justify-center lg:mt-12">
+        <div className="mt-8 flex w-full justify-center lg:mt-10">
           <div
             data-device-slot="contact-tablet"
-            className="mx-auto hidden h-[528px] w-[760px] max-w-full lg:block xl:h-[612px] xl:w-[880px] 2xl:h-[667px] 2xl:w-[960px]"
+            className="mx-auto hidden h-[514px] w-[740px] max-w-full lg:block xl:h-[569px] xl:w-[820px] 2xl:h-[610px] 2xl:w-[880px]"
           />
 
           {/* Mobile (< lg): Clean Tablet-Framed Minimalist Form */}

@@ -3779,7 +3779,7 @@ export function IPadProLandscape({
               style={{ zIndex: 2 }}
             >
               {mode === "contact" ? (
-                <ContactTabletForm />
+                <ContactTabletForm inTablet />
               ) : useCustomTabletMedia && resolvedTabletProject ? (
                 <div className="relative h-full w-full bg-[#091121]">
                   <SafariChrome
