@@ -1,21 +1,14 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { MotionConfig, motion } from "motion/react";
+import { MotionConfig } from "motion/react";
 import {
   AlertCircle,
-  Calculator,
   Check,
   CheckCircle2,
-  Code2,
-  Compass,
   Copy,
-  FileSearch,
   Mail,
-  RefreshCw,
-  Rocket,
   Send,
-  ShieldCheck,
 } from "lucide-react";
 import { useSiteConfig } from "@/components/providers/SiteConfigProvider";
 import {
@@ -26,16 +19,6 @@ import { triggerButtonPulse } from "@/components/ui/tactile-press";
 import { cn } from "@/components/ui/cn";
 
 const TARGET_EMAIL = "mon2k3nd@gmail.com";
-
-const MOBILE_STAGES = [
-  { step: "01", short: "Phân tích", Icon: FileSearch },
-  { step: "02", short: "Báo giá", Icon: Calculator },
-  { step: "03", short: "Thiết kế", Icon: Compass },
-  { step: "04", short: "Phát triển", Icon: Code2 },
-  { step: "05", short: "Kiểm thử", Icon: ShieldCheck },
-  { step: "06", short: "Triển khai", Icon: Rocket },
-  { step: "07", short: "Bảo trì", Icon: RefreshCw },
-] as const;
 
 const SCOPES = [
   "Ứng dụng di động (iOS / Android)",
@@ -58,7 +41,6 @@ export function DirectContactBand() {
     config.contact.whatsappUrl || "https://wa.me/84909000000";
 
   const [copied, setCopied] = useState(false);
-  const [mobileStep, setMobileStep] = useState(0);
 
   // Contact form state
   const [name, setName] = useState("");
@@ -142,74 +124,13 @@ export function DirectContactBand() {
       <section
         id="contact"
         data-scene="contact"
-        aria-labelledby="process-heading"
+        aria-labelledby="contact-heading"
         style={{ contain: "layout style" }}
         className="relative bg-transparent"
       >
         <span id="lien-he" aria-hidden="true" className="sr-only" />
 
-        {/* ═══════════════ BAND 1: QUY TRÌNH HỢP TÁC (LANDSCAPE PHONE) ═══════════════ */}
-        <div className="mx-auto flex min-h-[82vh] w-full max-w-[1560px] flex-col items-center justify-center px-6 py-24 sm:px-10 lg:px-14 lg:py-28 xl:px-16">
-          <div data-surface="content" className="text-center">
-            <h2
-              id="process-heading"
-              className="text-3xl leading-[1.06] font-semibold tracking-[-0.035em] text-[#0B172A] [text-shadow:0_2px_22px_rgba(255,255,255,0.72)] sm:text-5xl xl:text-[54px]"
-            >
-              Quy trình hợp tác.
-            </h2>
-          </div>
-
-          {/* Desktop (lg+): Landscape iPhone 18 Pro Max docks here with all 7 hanging cards inside */}
-          <div className="mt-10 flex w-full justify-center lg:mt-12">
-            <div
-              data-device-slot="contact-phone"
-              className="mx-auto hidden h-[324px] w-[660px] max-w-full lg:block xl:h-[364px] xl:w-[740px] 2xl:h-[396px] 2xl:w-[806px]"
-            />
-
-            {/* Mobile (< lg): Compact Horizontal Wire + 7 Hanging Cards */}
-            <div className="w-full lg:hidden">
-              <div
-                aria-hidden="true"
-                className="relative hidden h-[2px] w-full bg-[#0B172A]/25 sm:block"
-              />
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                {MOBILE_STAGES.map((s, idx) => {
-                  const active = idx === mobileStep;
-                  const Icon = s.Icon;
-                  return (
-                    <motion.button
-                      key={s.step}
-                      type="button"
-                      onClick={() => setMobileStep(idx)}
-                      whileTap={{ scale: 0.96 }}
-                      className={cn(
-                        "flex cursor-pointer flex-col items-center rounded-2xl border p-3.5 text-center transition-colors",
-                        active
-                          ? "border-[#0B172A] bg-[#0B172A] text-white shadow-lg"
-                          : "border-sky-950/10 bg-white/92 text-[#0B172A] shadow-sm",
-                      )}
-                    >
-                      <span
-                        className={cn(
-                          "font-mono text-[10px] font-bold",
-                          active ? "text-[#38BDF8]" : "text-[#0284C7]",
-                        )}
-                      >
-                        {s.step}
-                      </span>
-                      <Icon className="my-2 h-4.5 w-4.5" />
-                      <span className="text-[12.5px] font-semibold">
-                        {s.short}
-                      </span>
-                    </motion.button>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* ═══════════════ BAND 2: LIÊN HỆ HỢP TÁC (VALIDATED EMAIL FORM) ═══════════════ */}
+        {/* ═══════════════ LIÊN HỆ HỢP TÁC (VALIDATED EMAIL FORM) ═══════════════ */}
         <div
           id="contact-form"
           className="mx-auto flex min-h-[78vh] w-full max-w-[1560px] items-center border-t border-sky-950/[0.08] px-6 py-24 sm:px-10 lg:px-14 lg:py-28 xl:px-16"

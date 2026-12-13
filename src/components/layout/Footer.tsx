@@ -22,7 +22,6 @@ const SECTION_LINKS = [
   { id: "hero", label: "Trang chủ" },
   { id: "work", label: "Dự án" },
   { id: "contact", label: "Liên hệ" },
-  { id: "arsenal", label: "Kỹ thuật" },
 ] as const;
 
 function FooterRollLink({ text }: { text: string }) {

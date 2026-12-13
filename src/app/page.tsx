@@ -1,7 +1,6 @@
 import { HeroIntro } from "@/components/home/HeroIntro";
 import { SelectedWorkShowcase } from "@/components/home/SelectedWorkShowcase";
 import { DirectContactBand } from "@/components/home/DirectContactBand";
-import { SpiderWebArsenal } from "@/components/home/SpiderWebArsenal";
 import { DeviceChoreographyLayer } from "@/components/home/DeviceChoreographyLayer";
 
 export default function HomePage() {
@@ -12,7 +11,6 @@ export default function HomePage() {
         <HeroIntro />
         <SelectedWorkShowcase />
         <DirectContactBand />
-        <SpiderWebArsenal />
       </div>
     </div>
   );

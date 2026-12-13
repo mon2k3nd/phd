@@ -26,7 +26,6 @@ const NAV_ITEMS = [
   { id: "hero", label: "Trang chủ" },
   { id: "work", label: "Dự án" },
   { id: "contact", label: "Liên hệ" },
-  { id: "arsenal", label: "Kỹ thuật" },
 ] as const;
 
 type SectionId = (typeof NAV_ITEMS)[number]["id"];

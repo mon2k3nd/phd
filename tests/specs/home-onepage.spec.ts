@@ -38,7 +38,7 @@ test.describe("MOD-01 & MOD-02: One-Page Navigation & Sunlit Sky Hero", () => {
     await home.assertNoRuntimeErrors();
   });
 
-  test("PHD_NAV_TC_001: Header one-page links smooth-scroll to #work, #arsenal, #contact without route change", async ({
+  test("PHD_NAV_TC_001: Header one-page links smooth-scroll to #work and #contact without route change", async ({
     page,
   }) => {
     const home = new HomePage(page);
@@ -50,13 +50,6 @@ test.describe("MOD-01 & MOD-02: One-Page Navigation & Sunlit Sky Hero", () => {
     await home.waitForSectionNearViewport("work");
     expect(new URL(page.url()).pathname, "Pathname must stay / on one-page nav").toBe("/");
     expect(new URL(page.url()).hash).toBe("#work");
-
-    // Re-reveal header cleanly if hidden by scroll-down before clicking next item
-    await page.mouse.wheel(0, -160);
-    await home.clickHeaderNav("Kỹ thuật");
-    await home.waitForSectionNearViewport("arsenal");
-    expect(new URL(page.url()).pathname).toBe("/");
-    expect(new URL(page.url()).hash).toBe("#arsenal");
 
     await page.mouse.wheel(0, -160);
     await home.clickHeaderNav("Liên hệ");
