@@ -1312,6 +1312,7 @@ export function SkyAtmosphereCanvas() {
     const stepFrame = (now: number) => {
       if (isDisposed || document.hidden) return;
 
+      if (document.documentElement.dataset.phdStorm === "1") return;
       const rawDeltaMs = now - lastNow;
       lastNow = now;
       const dt = Math.min(0.05, Math.max(0.001, rawDeltaMs * 0.001));

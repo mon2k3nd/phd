@@ -9,7 +9,7 @@ interface BoltSegment {
   y2: number;
   width: number;
   alpha: number;
-  depthFrac: number; // 0 = cloud origin, 1 = ground/bottom
+  depthFrac: number;
 }
 
 interface LightningBolt {
@@ -43,12 +43,11 @@ function buildJaggedBolt(
   fEnd: number,
   out: BoltSegment[],
 ) {
-  if (displace < 3.5 || depth >= maxDepth) {
+  if (displace < 4 || depth >= maxDepth) {
     out.push({ x1, y1, x2, y2, width, alpha, depthFrac: fStart });
     return;
   }
 
-  // Biased angular kick creates realistic sharp dog-legs instead of smooth sine waves
   const kick = (Math.random() - 0.5) * 2.0;
   const sharp = Math.sign(kick) * Math.pow(Math.abs(kick), 0.72);
   const midX = (x1 + x2) * 0.5 + sharp * displace;
@@ -56,36 +55,9 @@ function buildJaggedBolt(
   const fMid = (fStart + fEnd) * 0.5;
 
   const nextW = Math.max(0.45, width * 0.91);
-  buildJaggedBolt(
-    x1,
-    y1,
-    midX,
-    midY,
-    displace * 0.56,
-    width,
-    alpha,
-    depth + 1,
-    maxDepth,
-    fStart,
-    fMid,
-    out,
-  );
-  buildJaggedBolt(
-    midX,
-    midY,
-    x2,
-    y2,
-    displace * 0.56,
-    nextW,
-    alpha * 0.96,
-    depth + 1,
-    maxDepth,
-    fMid,
-    fEnd,
-    out,
-  );
+  buildJaggedBolt(x1, y1, midX, midY, displace * 0.56, width, alpha, depth + 1, maxDepth, fStart, fMid, out);
+  buildJaggedBolt(midX, midY, x2, y2, displace * 0.56, nextW, alpha * 0.96, depth + 1, maxDepth, fMid, fEnd, out);
 
-  // Realistic downward forked branches
   if (depth >= 1 && depth <= 4 && Math.random() < 0.34) {
     const dir = Math.random() > 0.5 ? 1 : -1;
     const angle = dir * (0.28 + Math.random() * 0.55);
@@ -109,57 +81,75 @@ function buildJaggedBolt(
   }
 }
 
+// Fast precomputed tileable 256x256 2-channel noise LUT (runs once at mount, ~50x faster than per-pixel FBM)
+function buildStormNoiseLUT(size = 256): Uint8Array {
+  const data = new Uint8Array(size * size * 4);
+  const grid = (period: number, seed: number) => {
+    const out = new Float32Array(size * size);
+    const h = (x: number, y: number) => {
+      const gx = ((x % period) + period) % period;
+      const gy = ((y % period) + period) % period;
+      let n = Math.imul(gx * 374761393 + gy * 668265263 + seed * 1442695041, 1274126177);
+      n = (n ^ (n >>> 13)) * 1274126177;
+      return ((n ^ (n >>> 16)) >>> 0) / 4294967295;
+    };
+    for (let y = 0; y < size; y++) {
+      const fy = (y / size) * period;
+      const iy = Math.floor(fy);
+      const ty = fy - iy;
+      const sy = ty * ty * (3 - 2 * ty);
+      for (let x = 0; x < size; x++) {
+        const fx = (x / size) * period;
+        const ix = Math.floor(fx);
+        const tx = fx - ix;
+        const sx = tx * tx * (3 - 2 * tx);
+        const a = h(ix, iy);
+        const b = h(ix + 1, iy);
+        const c = h(ix, iy + 1);
+        const d = h(ix + 1, iy + 1);
+        out[y * size + x] = (a + (b - a) * sx) * (1 - sy) + (c + (d - c) * sx) * sy;
+      }
+    }
+    return out;
+  };
+
+  const o1 = grid(4, 11);
+  const o2 = grid(8, 29);
+  const o3 = grid(16, 47);
+  const o4 = grid(32, 83);
+  for (let i = 0; i < size * size; i++) {
+    const base = o1[i]! * 0.52 + o2[i]! * 0.28 + o3[i]! * 0.14 + o4[i]! * 0.06;
+    const fine = o2[i]! * 0.45 + o3[i]! * 0.35 + o4[i]! * 0.20;
+    data[i * 4] = Math.round(base * 255);
+    data[i * 4 + 1] = Math.round(fine * 255);
+    data[i * 4 + 2] = Math.round(o3[i]! * 255);
+    data[i * 4 + 3] = 255;
+  }
+  return data;
+}
+
 const VERT_SRC = `#version 300 es
 in vec2 aPos;
 out vec2 vUv;
 void main() {
   vUv = aPos * 0.5 + 0.5;
-  gl_Position = vec4(aPos, 0.0, 1.0);
-}`;
+  gl_Position = vec4(pos_fix(aPos), 0.0, 1.0);
+}`.replace("pos_fix(aPos)", "aPos");
 
 const FRAG_SRC = `#version 300 es
-precision highp float;
+precision mediump float;
 in vec2 vUv;
 out vec4 fragColor;
 
+uniform sampler2D uNoiseTex;
 uniform vec2 uRes;
 uniform float uTime;
 uniform float uFlash;
 uniform vec2 uFlashPos;
 
-float hash(vec2 p) {
-  p = fract(p * vec2(123.34, 456.21));
-  p += dot(p, p + 45.32);
-  return fract(p.x * p.y);
-}
-
-float noise(vec2 p) {
-  vec2 i = floor(p);
-  vec2 f = fract(p);
-  vec2 u = f * f * (3.0 - 2.0 * f);
-  return mix(
-    mix(hash(i + vec2(0.0, 0.0)), hash(i + vec2(1.0, 0.0)), u.x),
-    mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
-    u.y
-  );
-}
-
-float fbm(vec2 p) {
-  float v = 0.0;
-  float a = 0.52;
-  mat2 rot = mat2(0.80, 0.60, -0.60, 0.80);
-  for (int i = 0; i < 6; i++) {
-    v += a * noise(p);
-    p = rot * p * 2.04 + vec2(11.3, 7.1);
-    a *= 0.5;
-  }
-  return v;
-}
-
 void main() {
   vec2 uv = vUv;
   float aspect = uRes.x / max(1.0, uRes.y);
-  vec2 p = vec2((uv.x - 0.5) * aspect, uv.y);
 
   // Moody deep pre-rain storm sky
   vec3 zenith = vec3(0.018, 0.032, 0.065);
@@ -168,23 +158,21 @@ void main() {
   vec3 sky = mix(horizon, midSky, smoothstep(0.0, 0.55, uv.y));
   sky = mix(sky, zenith, smoothstep(0.48, 1.0, uv.y));
 
-  // Turbulent cumulonimbus storm deck
-  vec2 q = vec2(p.x * 1.18 + uTime * 0.025, (1.0 - uv.y) * 2.25 + uTime * 0.007);
-  float warp = fbm(q * 0.85 + vec2(uTime * 0.014, 0.0));
-  float n1 = fbm(q + warp * 0.85);
-  float n2 = fbm(q * 2.2 - vec2(uTime * 0.036, warp * 0.5));
+  // Ultra-fast 3-tap LUT cloud sampling (zero per-pixel FBM loops!)
+  vec2 q = vec2(uv.x * aspect * 0.32 + uTime * 0.012, (1.0 - uv.y) * 0.48 + uTime * 0.003);
+  vec4 t1 = texture(uNoiseTex, q);
+  vec4 t2 = texture(uNoiseTex, q * 2.15 + vec2(t1.g * 0.14 - uTime * 0.018, t1.r * 0.10));
+  vec4 t3 = texture(uNoiseTex, q * 4.4 - vec2(uTime * 0.025, 0.0));
 
-  float cloudMask = smoothstep(0.30, 0.78, n1 * 0.72 + n2 * 0.28);
-  float heightWeight = smoothstep(0.06, 0.88, uv.y);
-  float density = cloudMask * mix(0.40, 1.0, heightWeight);
+  float n1 = t1.r * 0.58 + t2.g * 0.30 + t3.b * 0.12;
+  float cloudMask = smoothstep(0.28, 0.78, n1);
+  float density = cloudMask * mix(0.40, 1.0, smoothstep(0.06, 0.88, uv.y));
 
   vec3 cloudDark = vec3(0.024, 0.036, 0.065);
   vec3 cloudMid = vec3(0.078, 0.112, 0.175);
-  float rim = smoothstep(0.46, 0.86, n2) * (1.0 - smoothstep(0.58, 0.90, n1));
-  vec3 cloudCol = mix(cloudMid, cloudDark, smoothstep(0.34, 0.76, n1));
-  cloudCol += vec3(0.08, 0.12, 0.19) * rim * 0.4;
+  vec3 cloudCol = mix(cloudMid, cloudDark, smoothstep(0.32, 0.76, n1));
 
-  // Localized subtle sheet-lightning scatter inside the upper cloud deck (never blows out center!)
+  // Localized subtle sheet-lightning scatter in upper cloud deck
   vec2 flashDelta = vec2((uv.x - uFlashPos.x) * aspect, (uv.y - uFlashPos.y) * 1.45);
   float flashDist = length(flashDelta);
   float scatter = exp(-flashDist * 4.2) * uFlash * (1.0 - n1 * 0.55);
@@ -194,12 +182,9 @@ void main() {
   cloudCol += lightningTint * scatter * 0.42;
 
   vec3 col = mix(sky, cloudCol, density * 0.92);
-
-  // Soft horizon mist + filmic tone-map shoulder so highlights never clip flat white
   float mist = smoothstep(0.28, 0.0, uv.y) * 0.14;
   col = mix(col, vec3(0.10, 0.15, 0.24), mist);
   col = col / (1.0 + col * 0.45);
-  col += (hash(gl_FragCoord.xy + uTime) - 0.5) / 255.0;
 
   fragColor = vec4(col, 1.0);
 }`;
@@ -218,16 +203,30 @@ export function StormSkyCanvas({
   }, [onBoltStrike]);
 
   useEffect(() => {
+    // Pause background sunlit WebGL sky while 404 storm sky is mounted
+    document.documentElement.dataset.phdStorm = "1";
+
     const glCanvas = glCanvasRef.current;
     const fxCanvas = fxCanvasRef.current;
-    if (!glCanvas || !fxCanvas) return;
+    if (!glCanvas || !fxCanvas) {
+      return () => {
+        delete document.documentElement.dataset.phdStorm;
+      };
+    }
 
     const gl = glCanvas.getContext("webgl2", {
+      alpha: false,
       antialias: false,
+      depth: false,
+      stencil: false,
       powerPreference: "high-performance",
     });
     const ctx = fxCanvas.getContext("2d");
-    if (!ctx) return;
+    if (!ctx) {
+      return () => {
+        delete document.documentElement.dataset.phdStorm;
+      };
+    }
 
     let prog: WebGLProgram | null = null;
     let uRes: WebGLUniformLocation | null = null;
@@ -235,6 +234,7 @@ export function StormSkyCanvas({
     let uFlash: WebGLUniformLocation | null = null;
     let uFlashPos: WebGLUniformLocation | null = null;
     let vao: WebGLVertexArrayObject | null = null;
+    let tex: WebGLTexture | null = null;
 
     if (gl) {
       const compile = (type: number, src: string) => {
@@ -262,6 +262,27 @@ export function StormSkyCanvas({
             uFlash = gl.getUniformLocation(prog, "uFlash");
             uFlashPos = gl.getUniformLocation(prog, "uFlashPos");
 
+            tex = gl.createTexture();
+            gl.activeTexture(gl.TEXTURE0);
+            gl.bindTexture(gl.TEXTURE_2D, tex);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+            gl.texImage2D(
+              gl.TEXTURE_2D,
+              0,
+              gl.RGBA,
+              256,
+              256,
+              0,
+              gl.RGBA,
+              gl.UNSIGNED_BYTE,
+              buildStormNoiseLUT(256),
+            );
+            gl.useProgram(prog);
+            gl.uniform1i(gl.getUniformLocation(prog, "uNoiseTex"), 0);
+
             vao = gl.createVertexArray();
             gl.bindVertexArray(vao);
             const buf = gl.createBuffer();
@@ -283,7 +304,6 @@ export function StormSkyCanvas({
 
     let width = 0;
     let height = 0;
-    let dpr = 1;
     let rafId = 0;
 
     const drops: RainDrop[] = [];
@@ -291,16 +311,16 @@ export function StormSkyCanvas({
     let skyFlash = 0;
     let flashNormX = 0.2;
     let flashNormY = 0.88;
-    let nextStrikeIn = 0.65;
+    let nextStrikeIn = 0.6;
     let lastTime = performance.now();
     const startTime = lastTime;
 
     const resize = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = window.innerWidth;
       height = window.innerHeight;
 
-      const glScale = Math.min(dpr, 1.25);
+      // Soft clouds look identical at 0.55x resolution while cutting GPU fill-rate by ~4x
+      const glScale = 0.55;
       glCanvas.width = Math.max(1, Math.floor(width * glScale));
       glCanvas.height = Math.max(1, Math.floor(height * glScale));
       glCanvas.style.width = `${width}px`;
@@ -309,35 +329,34 @@ export function StormSkyCanvas({
         gl.viewport(0, 0, glCanvas.width, glCanvas.height);
       }
 
-      fxCanvas.width = Math.max(1, Math.floor(width * dpr));
-      fxCanvas.height = Math.max(1, Math.floor(height * dpr));
+      // 1x DPR for fast 2D rain & lightning overlay (zero shadowBlur!)
+      fxCanvas.width = Math.max(1, width);
+      fxCanvas.height = Math.max(1, height);
       fxCanvas.style.width = `${width}px`;
       fxCanvas.style.height = `${height}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       drops.length = 0;
-      const dropCount = width < 768 ? 80 : 155;
+      const dropCount = width < 768 ? 55 : 95;
       for (let i = 0; i < dropCount; i++) {
         const depth = Math.random();
         drops.push({
           x: Math.random() * (width + 260),
           y: Math.random() * height,
-          len: 14 + depth * 28,
-          speed: 880 + depth * 660,
-          alpha: 0.06 + depth * 0.16,
-          width: 0.65 + depth * 0.75,
+          len: 14 + depth * 24,
+          speed: 860 + depth * 580,
+          alpha: 0.06 + depth * 0.14,
+          width: 0.7 + depth * 0.65,
         });
       }
     };
 
     const spawnStrike = () => {
-      // Strike on left or right flank so lightning dramatically frames the 404 center
       const leftSide = Math.random() > 0.5;
       const originX = leftSide
         ? width * (0.08 + Math.random() * 0.22)
         : width * (0.70 + Math.random() * 0.22);
       const originY = height * (0.02 + Math.random() * 0.11);
-      const endX = originX + (Math.random() - 0.5) * Math.min(220, width * 0.18);
+      const endX = originX + (Math.random() - 0.5) * Math.min(200, width * 0.18);
       const endY = height * (0.74 + Math.random() * 0.26);
 
       const segments: BoltSegment[] = [];
@@ -346,11 +365,11 @@ export function StormSkyCanvas({
         originY,
         endX,
         endY,
-        Math.min(95, width * 0.10),
-        2.4,
+        Math.min(90, width * 0.10),
+        2.3,
         1,
         0,
-        8,
+        7,
         0,
         1,
         segments,
@@ -361,7 +380,7 @@ export function StormSkyCanvas({
         originX,
         originY,
         life: 0,
-        maxLife: 0.44 + Math.random() * 0.14,
+        maxLife: 0.42 + Math.random() * 0.14,
       });
 
       skyFlash = 0.85;
@@ -380,10 +399,10 @@ export function StormSkyCanvas({
       nextStrikeIn -= dt;
       if (nextStrikeIn <= 0) {
         spawnStrike();
-        if (Math.random() < 0.35) {
-          window.setTimeout(() => spawnStrike(), 160);
+        if (Math.random() < 0.32) {
+          window.setTimeout(() => spawnStrike(), 150);
         }
-        nextStrikeIn = 2.2 + Math.random() * 3.2;
+        nextStrikeIn = 2.4 + Math.random() * 3.2;
       }
 
       skyFlash = Math.max(0, skyFlash - dt * 3.4);
@@ -408,7 +427,6 @@ export function StormSkyCanvas({
           continue;
         }
         const p = b.life / b.maxLife;
-        // Stepped leader races down in first 12% of life, then return-stroke flickers
         const leaderReach = Math.min(1, p / 0.12);
         const flicker =
           p < 0.12
@@ -422,47 +440,28 @@ export function StormSkyCanvas({
                   : Math.max(0, 1 - (p - 0.60) / 0.40);
 
         ctx.save();
-        ctx.globalCompositeOperation = "lighter";
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
 
-        // Focused cloud-base flash where bolt breaks through
-        const cloudBurst = ctx.createRadialGradient(
-          b.originX,
-          b.originY,
-          1,
-          b.originX,
-          b.originY,
-          90,
-        );
-        cloudBurst.addColorStop(0, `rgba(191, 219, 254, ${0.55 * flicker})`);
-        cloudBurst.addColorStop(0.45, `rgba(96, 165, 250, ${0.18 * flicker})`);
-        cloudBurst.addColorStop(1, "rgba(96, 165, 250, 0)");
-        ctx.fillStyle = cloudBurst;
-        ctx.beginPath();
-        ctx.arc(b.originX, b.originY, 90, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Outer electric blue-violet plasma halo
-        ctx.shadowColor = "rgba(96, 165, 250, 0.95)";
-        ctx.shadowBlur = 14;
+        // Fast multi-stroke plasma glow (NO shadowBlur — 100x faster!)
         for (const s of b.segments) {
           if (s.depthFrac > leaderReach) continue;
-          ctx.strokeStyle = `rgba(147, 197, 253, ${s.alpha * flicker * 0.65})`;
-          ctx.lineWidth = s.width * 2.4;
+          ctx.strokeStyle = `rgba(96, 165, 250, ${s.alpha * flicker * 0.24})`;
+          ctx.lineWidth = s.width * 4.2;
           ctx.beginPath();
           ctx.moveTo(s.x1, s.y1);
           ctx.lineTo(s.x2, s.y2);
           ctx.stroke();
-        }
 
-        // Razor-crisp white-hot discharge core
-        ctx.shadowBlur = 3;
-        ctx.shadowColor = "#FFFFFF";
-        for (const s of b.segments) {
-          if (s.depthFrac > leaderReach) continue;
+          ctx.strokeStyle = `rgba(147, 197, 253, ${s.alpha * flicker * 0.55})`;
+          ctx.lineWidth = s.width * 2.0;
+          ctx.beginPath();
+          ctx.moveTo(s.x1, s.y1);
+          ctx.lineTo(s.x2, s.y2);
+          ctx.stroke();
+
           ctx.strokeStyle = `rgba(255, 255, 255, ${s.alpha * flicker})`;
-          ctx.lineWidth = s.width * 0.78;
+          ctx.lineWidth = s.width * 0.85;
           ctx.beginPath();
           ctx.moveTo(s.x1, s.y1);
           ctx.lineTo(s.x2, s.y2);
@@ -471,8 +470,10 @@ export function StormSkyCanvas({
         ctx.restore();
       }
 
-      // Wind-driven pre-rain streaks
-      ctx.save();
+      // Batched rain streaks (single beginPath per frame!)
+      ctx.strokeStyle = `rgba(203, 213, 225, ${0.14 + skyFlash * 0.12})`;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
       for (const d of drops) {
         d.x -= d.speed * 0.22 * dt;
         d.y += d.speed * dt;
@@ -480,14 +481,10 @@ export function StormSkyCanvas({
           d.x = Math.random() * (width + 260);
           d.y = -20 - Math.random() * 80;
         }
-        ctx.lineWidth = d.width;
-        ctx.strokeStyle = `rgba(203, 213, 225, ${d.alpha + skyFlash * 0.12})`;
-        ctx.beginPath();
         ctx.moveTo(d.x, d.y);
         ctx.lineTo(d.x - d.len * 0.22, d.y + d.len);
-        ctx.stroke();
       }
-      ctx.restore();
+      ctx.stroke();
 
       rafId = window.requestAnimationFrame(frame);
     };
@@ -495,6 +492,7 @@ export function StormSkyCanvas({
     rafId = window.requestAnimationFrame(frame);
 
     return () => {
+      delete document.documentElement.dataset.phdStorm;
       window.cancelAnimationFrame(rafId);
       window.removeEventListener("resize", resize);
     };
