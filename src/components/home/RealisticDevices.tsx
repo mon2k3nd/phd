@@ -913,9 +913,9 @@ const SF_FONT =
 
 const PHONE_W = 220;
 const PHONE_H = 450;
-const SCREEN_INSET = 7.5;
-const PSCREEN_W = PHONE_W - SCREEN_INSET * 2; // 205
-const PSCREEN_H = PHONE_H - SCREEN_INSET * 2; // 435
+const SCREEN_INSET = 5.8;
+const PSCREEN_W = PHONE_W - SCREEN_INSET * 2; // 208.4
+const PSCREEN_H = PHONE_H - SCREEN_INSET * 2; // 438.4
 
 function PhoneStatusBar({ light }: { light: boolean }) {
   const c = light ? "#fff" : "#0b0b0f";
@@ -2777,22 +2777,39 @@ export function IPhone18ProMax({
             <span key={`b${x}`} className="pointer-events-none" style={{ position: "absolute", left: x, bottom: 0, width: 1.6, height: 3.4, background: "rgba(40,28,12,0.5)", pointerEvents: "none" }} />
           ))}
 
-          {/* Chamfered dark PVD inner bezel + ultra-thin OLED frame */}
+          {/* Real iPhone micro earpiece speaker grille slit along top bezel seam */}
+          <span
+            className="pointer-events-none"
+            style={{
+              position: "absolute",
+              left: "50%",
+              top: 2.3,
+              width: 28,
+              height: 1.5,
+              marginLeft: -14,
+              borderRadius: 1,
+              background: "#0d0d10",
+              boxShadow: "inset 0 0.5px 0 rgba(255,255,255,0.16)",
+              zIndex: 5,
+            }}
+          />
+
+          {/* Chamfered PVD inner titanium gasket + Ceramic Shield micro-bezel */}
           <div
             className="pointer-events-none"
             style={{
               position: "absolute",
-              inset: 3,
-              borderRadius: 37.2,
+              inset: 2.4,
+              borderRadius: 37.6,
               background: "linear-gradient(160deg,#443a2e 0%,#0b0a08 42%,#211c16 100%)",
-              boxShadow: "inset 0 0 0 0.8px rgba(255,255,255,0.16), inset 0 0 3px rgba(0,0,0,0.92)",
+              boxShadow: "inset 0 0 0 0.7px rgba(255,255,255,0.18), inset 0 0 3px rgba(0,0,0,0.92)",
               pointerEvents: "none",
             }}
           >
-            <div className="pointer-events-none" style={{ position: "absolute", inset: 1.6, borderRadius: 35.6, background: "#000", pointerEvents: "none" }} />
+            <div className="pointer-events-none" style={{ position: "absolute", inset: 1.4, borderRadius: 36.2, background: "#000", pointerEvents: "none" }} />
           </div>
 
-          {/* OLED screen */}
+          {/* Super Retina XDR OLED screen (true concentric radius, crisp zIndex above bezel at any 3D angle) */}
           <div
             style={{
               position: "absolute",
@@ -2800,13 +2817,47 @@ export function IPhone18ProMax({
               top: SCREEN_INSET,
               width: PSCREEN_W,
               height: PSCREEN_H,
-              borderRadius: 32.5,
+              borderRadius: 34.2,
               overflow: "hidden",
               background: "#000",
+              zIndex: 6,
+              transform: "translateZ(0.6px)",
               transformStyle: "flat",
               isolation: "isolate",
             }}
           >
+            {/* Precision Hardware Dynamic Island (TrueDepth IR + Sapphire Selfie Lens) */}
+            <div
+              className="pointer-events-none absolute left-1/2 -translate-x-1/2 flex items-center justify-between"
+              style={{
+                top: 6.5,
+                width: 58,
+                height: 16.5,
+                padding: "0 5.5px",
+                borderRadius: 99,
+                background: "#050507",
+                boxShadow: "inset 0 0 0 0.5px rgba(255,255,255,0.09), 0 1px 3px rgba(0,0,0,0.45)",
+                zIndex: 12,
+              }}
+            >
+              <span
+                style={{
+                  width: 4,
+                  height: 4,
+                  borderRadius: 3,
+                  background: "radial-gradient(circle at 40% 40%, #3a2347 0%, #140b1c 75%)",
+                }}
+              />
+              <span
+                style={{
+                  width: 6.5,
+                  height: 6.5,
+                  borderRadius: 4,
+                  background: "radial-gradient(circle at 35% 32%, #9eb8ff 0%, #313ea8 36%, #08091b 78%)",
+                  boxShadow: "0 0 0 0.6px rgba(130,155,255,0.28)",
+                }}
+              />
+            </div>
             {/* Display screen: pure display in hero/work (contact mode uses PhoneLandscapeProcessFrame) */}
             <div
               ref={fade}
@@ -2854,7 +2905,7 @@ export function IPhone18ProMax({
             />
             <div
               className="pointer-events-none absolute inset-0"
-              style={{ zIndex: 11, borderRadius: 32.5, boxShadow: "inset 0 0 0 0.6px rgba(255,255,255,0.12), inset 0 0 12px rgba(0,0,0,0.32)" }}
+              style={{ zIndex: 11, borderRadius: 34.2, boxShadow: "inset 0 0 0 0.6px rgba(255,255,255,0.12), inset 0 0 12px rgba(0,0,0,0.32)" }}
             />
 
             {/* Mode capture overlay: active in hero mode for X-ray code reveal */}
@@ -3725,27 +3776,43 @@ export function IPadProLandscape({
             <div className="pointer-events-none" style={{ position: "absolute", inset: 1.5, borderRadius: 24, background: "#000", pointerEvents: "none" }} />
           </div>
 
-          {/* Landscape FaceID sensor bar + sapphire camera dot */}
+          {/* M4 iPad Pro Top Magnetic Apple Pencil Pro Inductive Dock */}
+          <span
+            className="pointer-events-none"
+            style={{
+              position: "absolute",
+              left: "64%",
+              top: -0.4,
+              width: 82,
+              height: 1.8,
+              borderRadius: 2,
+              background: "linear-gradient(90deg, rgba(64,68,78,0.65), rgba(88,92,104,0.85), rgba(64,68,78,0.65))",
+              zIndex: 4,
+            }}
+          />
+
+          {/* Landscape 4-sensor TrueDepth & Ultra Wide Center Stage Camera Array */}
           <span
             className="pointer-events-none"
             style={{
               position: "absolute",
               left: "50%",
-              top: 3.5,
-              width: 34,
-              height: 5.5,
-              marginLeft: -17,
+              top: 3.4,
+              width: 44,
+              height: 5.2,
+              marginLeft: -22,
               borderRadius: 3,
-              background: "rgba(18,19,24,0.92)",
+              background: "rgba(14,15,19,0.94)",
               boxShadow: "0 0 0 0.6px rgba(255,255,255,0.06)",
               zIndex: 4,
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              gap: 6,
+              gap: 5.5,
             }}
           >
-            <span style={{ width: 3.2, height: 3.2, borderRadius: 2, background: "#23192b" }} />
+            <span style={{ width: 2.2, height: 2.2, borderRadius: 2, background: "#1b1c22" }} />
+            <span style={{ width: 3.2, height: 3.2, borderRadius: 2, background: "#2a1b34" }} />
             <span
               style={{
                 width: 4.8,
@@ -3755,6 +3822,7 @@ export function IPadProLandscape({
                 boxShadow: "0 0 0 0.6px rgba(140,160,255,0.28)",
               }}
             />
+            <span style={{ width: 2.2, height: 2.2, borderRadius: 2, background: "#23192b" }} />
           </span>
 
           {/* Tandem OLED screen */}
@@ -3768,6 +3836,8 @@ export function IPadProLandscape({
               borderRadius: 14,
               overflow: "hidden",
               background: "#000",
+              zIndex: 6,
+              transform: "translateZ(0.6px)",
               transformStyle: "flat",
               isolation: "isolate",
             }}
@@ -4442,38 +4512,36 @@ export function StudioDisplayPC({
                 </linearGradient>
               </defs>
 
-              {/* Tapered brushed aluminum neck with true transparent oval cable cutout */}
+              {/* Authentic Apple Studio Display CNC Tapered Blade Stand + Thin Flat Base Plate */}
               <path
                 fillRule="evenodd"
                 clipRule="evenodd"
-                d="M52 0 H152 L159 80 H45 L52 0 Z M102 25 C95.5 25 91 30 91 37 V49 C91 56 95.5 61 102 61 C108.5 61 113 56 113 49 V37 C113 30 108.5 25 102 25 Z"
+                d="M54 0 H150 L156 84 H48 L54 0 Z M102 36 C95 36 90 41 90 48 C90 55 95 60 102 60 C109 60 114 55 114 48 C114 41 109 36 102 36 Z"
                 fill="url(#pc-neck-alu)"
               />
               <path
                 fillRule="evenodd"
                 clipRule="evenodd"
-                d="M52 0 H152 L159 80 H45 L52 0 Z M102 25 C95.5 25 91 30 91 37 V49 C91 56 95.5 61 102 61 C108.5 61 113 56 113 49 V37 C113 30 108.5 25 102 25 Z"
+                d="M54 0 H150 L156 84 H48 L54 0 Z M102 36 C95 36 90 41 90 48 C90 55 95 60 102 60 C109 60 114 55 114 48 C114 41 109 36 102 36 Z"
                 fill="url(#pc-neck-shade)"
               />
-              {/* Inner machined bevel of the oval cable cutout */}
-              <rect
-                x="91"
-                y="25"
-                width="22"
-                height="36"
-                rx="11"
+              {/* Precision circular cable grommet inner bevel + hinge joint hairline */}
+              <circle
+                cx="102"
+                cy="48"
+                r="12"
                 stroke="rgba(15,23,42,0.34)"
                 strokeWidth="1.2"
               />
+              <line x1="51" y1="74" x2="153" y2="74" stroke="rgba(15,23,42,0.2)" strokeWidth="0.9" />
 
-              {/* Angled machined L-Stand Foot */}
+              {/* Ultra-thin precision-milled 4mm aluminum L-Base Plate */}
               <path
-                d="M14 78 H190 L200 88 C201 89.2 200.2 91 198.5 91 H5.5 C3.8 91 3 89.2 4 88 L14 78 Z"
+                d="M6 84 H198 L202 88.5 C202.5 89.6 201.8 91 200.2 91 H3.8 C2.2 91 1.5 89.6 2 88.5 L6 84 Z"
                 fill="url(#pc-foot-alu)"
               />
-              {/* Bright specular top lip + bottom contact edge */}
-              <rect x="4" y="88.5" width="196" height="2.6" rx="1.3" fill="#6b7482" />
-              <line x1="16" y1="79" x2="188" y2="79" stroke="rgba(255,255,255,0.72)" strokeWidth="1" />
+              <rect x="2" y="89.4" width="200" height="2" rx="1" fill="#5e6775" />
+              <line x1="7" y1="84.5" x2="197" y2="84.5" stroke="rgba(255,255,255,0.78)" strokeWidth="0.9" />
             </svg>
           </div>
 
@@ -4529,13 +4597,13 @@ export function StudioDisplayPC({
                 "inset 0 1.2px 0 rgba(255,255,255,0.9), inset 0 -1px 1.5px rgba(15,23,42,0.35), 0 0 0 0.7px rgba(15,23,42,0.28)",
             }}
           >
-            {/* Slim matte-black glass bezel */}
+            {/* Slim edge-to-edge black glass bezel inside razor-thin aluminum outer chamfer */}
             <div
               className="pointer-events-none"
               style={{
                 position: "absolute",
-                inset: 2,
-                borderRadius: 12,
+                inset: 1.4,
+                borderRadius: 12.6,
                 background: "linear-gradient(160deg,#1a1c21 0%,#050608 48%,#111318 100%)",
                 boxShadow: "inset 0 0 0 0.7px rgba(255,255,255,0.1)",
               }}

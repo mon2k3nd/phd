@@ -26,16 +26,16 @@ export function DirectContactBand() {
           </h2>
         </div>
 
-        {/* Desktop (lg+): Giant Centered iPad Pro Landscape docks here from above */}
+        {/* Desktop (lg+): Giant Centered iPad Pro M4 Landscape docks smoothly from above, viewport-safe for smaller laptops too */}
         <div className="mt-8 flex w-full justify-center lg:mt-10">
           <div
             data-device-slot="contact-tablet"
-            className="mx-auto hidden h-[514px] w-[740px] max-w-full lg:block xl:h-[569px] xl:w-[820px] 2xl:h-[610px] 2xl:w-[880px]"
+            className="mx-auto hidden aspect-[568/400] max-w-full lg:block lg:w-[min(740px,calc(66vh*1.42))] xl:w-[min(820px,calc(68vh*1.42))] 2xl:w-[min(880px,calc(70vh*1.42))]"
           />
 
-          {/* Mobile (< lg): Clean Tablet-Framed Minimalist Form */}
-          <div className="w-full max-w-lg overflow-hidden rounded-[26px] border-[8px] border-[#1c1d20] bg-[#1c1d20] shadow-[0_28px_60px_rgba(7,18,38,0.28)] lg:hidden">
-            <div className="overflow-hidden rounded-[18px] bg-[#FAFCFF]">
+          {/* Mobile (< lg): Space Black iPad Pro M4 Framed Minimalist Form */}
+          <div className="w-full max-w-lg overflow-hidden rounded-[26px] border-[8px] border-[#1c1d20] bg-[#1c1d20] ring-1 ring-white/15 shadow-[0_28px_60px_rgba(7,18,38,0.28)] lg:hidden">
+            <div className="overflow-hidden rounded-[18px] bg-[#F1F5F9]">
               <ContactTabletForm compact />
             </div>
           </div>
