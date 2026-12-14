@@ -1,0 +1,8 @@
+# app-ads.txt — Authorized Digital Sellers for Mobile Apps (IAB Tech Lab)
+# Domain: phddeveloper.vn | App: Fulook (PHD Developer)
+#
+# Setup instructions for Google AdMob verification:
+# 1. Open Google AdMob Console -> Apps -> View all apps -> app-ads.txt -> How to set up app-ads.txt.
+# 2. Replace the placeholder publisher ID (pub-0000000000000000) below with your actual AdMob Publisher ID.
+# 3. Keep Google's TAG Certification Authority ID (f08c47fec0942fa0) unchanged.
+google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

@@ -10,7 +10,15 @@ const TARGET_EMAIL = "mon2k3nd@gmail.com";
 const SCOPES = [
   "Mobile App",
   "Web & SaaS",
-  "Hệ thống Doanh nghiệp",
+  "Hệ thống DN",
+  "MVP / Tư vấn",
+] as const;
+
+const BUDGETS = [
+  "Trao đổi thêm",
+  "Dưới 30tr",
+  "30 – 80tr",
+  "80tr+",
 ] as const;
 
 interface FormErrors {
@@ -30,6 +38,7 @@ export function ContactTabletForm({
   const [name, setName] = useState("");
   const [replyTo, setReplyTo] = useState("");
   const [scope, setScope] = useState<string>(SCOPES[0]);
+  const [budget, setBudget] = useState<string>(BUDGETS[0]);
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState(false);
@@ -76,6 +85,7 @@ export function ContactTabletForm({
       `Họ tên / Đơn vị: ${cleanName}`,
       `Email / SĐT liên hệ: ${cleanReply}`,
       `Hạng mục: ${scope}`,
+      `Ngân sách dự kiến: ${budget}`,
       "",
       "Nội dung chi tiết:",
       cleanMsg,
@@ -96,8 +106,8 @@ export function ContactTabletForm({
       {/* Balanced White Elevated Sheet filling the tablet screen evenly */}
       <div
         className={cn(
-          "flex flex-1 flex-col justify-between border border-slate-200/90 bg-white shadow-[0_2px_12px_rgba(15,23,42,0.04)]",
-          inTablet ? "rounded-[14px] px-5 py-4" : "rounded-2xl p-5",
+          "flex flex-1 flex-col justify-between overflow-y-auto border border-slate-200/90 bg-white shadow-[0_2px_12px_rgba(15,23,42,0.04)]",
+          inTablet ? "rounded-[14px] px-4 py-3" : "rounded-2xl p-5",
         )}
       >
         {/* Top Brand Header */}
@@ -151,7 +161,7 @@ export function ContactTabletForm({
         <div
           className={cn(
             "flex flex-1 flex-col justify-between",
-            inTablet ? "gap-2.5 py-3" : "gap-3.5 py-4",
+            inTablet ? "gap-2 py-2" : "gap-3.5 py-4",
           )}
         >
           {/* Row 1: 2 Equal Columns */}
@@ -250,38 +260,74 @@ export function ContactTabletForm({
             </div>
           </div>
 
-          {/* Row 2: Balanced Equal 3-Column Scope Selector */}
-          <div>
-            <span
-              className={cn(
-                "block font-medium text-slate-700",
-                inTablet ? "mb-1 text-[8.8px]" : "mb-1.5 text-[12px]",
-              )}
-            >
-              Hạng mục
-            </span>
-            <div className={cn("grid grid-cols-3", inTablet ? "gap-2" : "gap-2.5")}>
-              {SCOPES.map((item) => {
-                const active = scope === item;
-                return (
-                  <button
-                    key={item}
-                    type="button"
-                    onClick={() => setScope(item)}
-                    className={cn(
-                      "cursor-pointer border text-center font-medium transition-colors",
-                      inTablet
-                        ? "h-7 rounded-lg px-2 text-[8.8px]"
-                        : "h-9.5 rounded-xl px-3 text-[12.5px]",
-                      active
-                        ? "border-[#0B172A] bg-[#0B172A] text-white"
-                        : "border-slate-200 bg-[#F8FAFC] text-slate-600 hover:border-slate-300 hover:text-[#0B172A]",
-                    )}
-                  >
-                    {item}
-                  </button>
-                );
-              })}
+          {/* Row 2: Scope & Budget Selectors */}
+          <div className={cn("grid grid-cols-1", inTablet ? "gap-2" : "gap-3")}>
+            <div>
+              <span
+                className={cn(
+                  "block font-medium text-slate-700",
+                  inTablet ? "mb-1 text-[8.8px]" : "mb-1.5 text-[12px]",
+                )}
+              >
+                Hạng mục
+              </span>
+              <div className={cn("grid grid-cols-2 sm:grid-cols-4", inTablet ? "gap-1.5" : "gap-2")}>
+                {SCOPES.map((item) => {
+                  const active = scope === item;
+                  return (
+                    <button
+                      key={item}
+                      type="button"
+                      onClick={() => setScope(item)}
+                      className={cn(
+                        "cursor-pointer border text-center font-medium transition-colors",
+                        inTablet
+                          ? "h-6.5 rounded-lg px-1.5 text-[8.2px]"
+                          : "h-9 rounded-xl px-2.5 text-[12px]",
+                        active
+                          ? "border-[#0B172A] bg-[#0B172A] text-white"
+                          : "border-slate-200 bg-[#F8FAFC] text-slate-600 hover:border-slate-300 hover:text-[#0B172A]",
+                      )}
+                    >
+                      {item}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div>
+              <span
+                className={cn(
+                  "block font-medium text-slate-700",
+                  inTablet ? "mb-1 text-[8.8px]" : "mb-1.5 text-[12px]",
+                )}
+              >
+                Ngân sách dự kiến
+              </span>
+              <div className={cn("grid grid-cols-2 sm:grid-cols-4", inTablet ? "gap-1.5" : "gap-2")}>
+                {BUDGETS.map((item) => {
+                  const active = budget === item;
+                  return (
+                    <button
+                      key={item}
+                      type="button"
+                      onClick={() => setBudget(item)}
+                      className={cn(
+                        "cursor-pointer border text-center font-medium transition-colors",
+                        inTablet
+                          ? "h-6.5 rounded-lg px-1.5 text-[8.2px]"
+                          : "h-8.5 rounded-xl px-2.5 text-[12px]",
+                        active
+                          ? "border-[#0284C7] bg-sky-50 text-[#0284C7]"
+                          : "border-slate-200 bg-[#F8FAFC] text-slate-600 hover:border-slate-300 hover:text-[#0B172A]",
+                      )}
+                    >
+                      {item}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
 
@@ -299,7 +345,7 @@ export function ContactTabletForm({
             <textarea
               id={`${uid}-message`}
               name="message"
-              rows={inTablet ? 3 : 4}
+              rows={inTablet ? 2 : 4}
               value={message}
               onChange={(e) => {
                 setMessage(e.target.value);
@@ -310,7 +356,7 @@ export function ContactTabletForm({
               className={cn(
                 "w-full flex-1 resize-none border bg-[#F8FAFC] leading-relaxed text-[#0B172A] outline-none transition-colors placeholder:text-slate-400 focus:bg-white",
                 inTablet
-                  ? "min-h-[72px] rounded-lg px-2.5 py-1.5 text-[9.5px]"
+                  ? "min-h-[48px] rounded-lg px-2.5 py-1.5 text-[9.5px]"
                   : "min-h-[104px] rounded-xl px-3.5 py-2.5 text-[13.5px]",
                 errors.message
                   ? "border-rose-400 focus:border-rose-500"

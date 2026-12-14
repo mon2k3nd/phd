@@ -191,6 +191,13 @@ export function getProjectPrivacyPath(project: ShowcaseProject): string {
     : `/p/${slug}/privacy-policy`;
 }
 
+export function getProjectTermsPath(project: ShowcaseProject): string {
+  const slug = slugifyProjectSlug(
+    project.landing?.slug || project.title || project.id,
+  );
+  return slug === "fulook" ? "/fulook/terms" : `/p/${slug}/terms`;
+}
+
 export function mergeRuntimeConfig(
   runtime: Record<string, unknown> | null,
 ): SiteConfig {

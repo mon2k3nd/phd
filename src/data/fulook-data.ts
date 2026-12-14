@@ -41,9 +41,6 @@ export const FULOOK_META = {
   effectiveDateVi: "12 tháng 12, 2026",
   effectiveDateEn: "December 12, 2026",
   iconPath: "/images/fulook/icon.png",
-  logoColorPath: "/images/fulook/logo-color.png",
-  wordmarkPath: "/images/fulook/wordmark.png",
-  iconWhitePath: "/images/fulook/icon-white.png",
 } as const;
 
 export const FULOOK_STAMP_STYLES = [
@@ -288,5 +285,149 @@ export const FULOOK_DATA_SAFETY_ROWS: FulookDataSafetyRow[] = [
     shared: "Không yêu cầu đăng ký tài khoản & không thu thập",
     purposeVi: "Ứng dụng dùng ngay không cần đăng nhập (tên dự án/người giám sát trên tem do bạn tự nhập và chỉ lưu trên máy)",
     ephemeralOrLocal: "Không có hệ thống tài khoản máy chủ",
+  },
+];
+
+export const FULOOK_SUPPORT = {
+  email: "mon2k3nd@gmail.com",
+  supportPath: "/fulook#ho-tro",
+  privacyPath: "/fulook/privacy-policy",
+  privacyShortPath: "/fulook/privacy",
+  termsPath: "/fulook/terms",
+  responseTimeVi: "Phản hồi trong 24 giờ làm việc",
+  responseTimeEn: "Within 24 business hours",
+} as const;
+
+export interface FulookFaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+export const FULOOK_FAQS: FulookFaqItem[] = [
+  {
+    id: "offline-gps",
+    question: "Fulook có hoạt động khi không có Internet hoặc ở vùng mất sóng không?",
+    answer:
+      "Có. Fulook sử dụng trực tiếp chip vệ tinh GNSS trên thiết bị và cơ sở dữ liệu địa danh cục bộ để lấy tọa độ, cao độ MSL, hướng la bàn và đóng dấu thời gian hoàn toàn ngoại tuyến. Bạn chỉ cần mạng khi bật tra cứu tên đường chi tiết qua OpenStreetMap hoặc tải ô bản đồ mới.",
+  },
+  {
+    id: "integrity-sha256",
+    question: "Chữ ký SHA-256 và kiểm tra Fake GPS hoạt động như thế nào?",
+    answer:
+      "Mỗi ảnh/video chụp trong Fulook được tính mã băm SHA-256 cục bộ trên thiết bị để phát hiện chỉnh sửa tệp sau khi chụp, đồng thời kiểm tra tín hiệu vị trí giả lập (mock location) từ hệ điều hành nhằm tăng tính minh bạch cho hồ sơ nghiệm thu. Mọi kiểm tra diễn ra ngay trên máy, không gửi ảnh lên máy chủ.",
+  },
+  {
+    id: "ads-vs-pro",
+    question: "Phiên bản miễn phí có quảng cáo gì và Fulook Pro khác gì?",
+    answer:
+      "Phiên bản miễn phí hiển thị quảng cáo qua Google AdMob (có sử dụng mã định danh quảng cáo thiết bị theo chính sách của Google) để duy trì phát triển ứng dụng. Khi nâng cấp lên gói Fulook Pro, toàn bộ quảng cáo AdMob được tắt hoàn toàn và mở khóa đầy đủ các tính năng chuyên sâu.",
+  },
+  {
+    id: "billing-restore",
+    question: "Thanh toán gói Fulook Pro và khôi phục giao dịch thực hiện ra sao?",
+    answer:
+      "Mọi giao dịch nâng cấp được xử lý bảo mật trực tiếp qua Google Play Billing (Android) hoặc Apple App Store In-App Purchase (iOS); Fulook không thu thập hay lưu thông tin thẻ thanh toán. Nếu đổi thiết bị hoặc cài lại ứng dụng, bạn chỉ cần đăng nhập đúng tài khoản Google/Apple đã mua và nhấn Khôi phục giao dịch trong ứng dụng.",
+  },
+  {
+    id: "account-local-storage",
+    question: "Ứng dụng có yêu cầu đăng ký tài khoản hay đồng bộ ảnh lên cloud không?",
+    answer:
+      "Không. Fulook dùng ngay không cần tạo tài khoản. Ảnh, video, ghi chú dự án, chữ ký logo và tệp PDF xuất ra được lưu 100% cục bộ trên thiết bị của bạn và chỉ rời khỏi máy khi bạn chủ động nhấn Chia sẻ.",
+  },
+  {
+    id: "delete-data-support",
+    question: "Làm thế nào để xóa toàn bộ dữ liệu cục bộ hoặc liên hệ hỗ trợ?",
+    answer:
+      "Vì dữ liệu lưu hoàn toàn trên thiết bị, bạn có thể xóa từng ảnh/dự án trong Thư viện Fulook hoặc gỡ cài đặt ứng dụng / xóa bộ nhớ ứng dụng trong Cài đặt hệ thống để xóa sạch dữ liệu. Nếu cần hỗ trợ kỹ thuật hoặc hoàn tiền, hãy gửi email tới mon2k3nd@gmail.com (phản hồi trong 24 giờ làm việc).",
+  },
+];
+
+export interface FulookTermsSection {
+  id: string;
+  titleVi: string;
+  titleEn: string;
+  paragraphsVi: string[];
+  paragraphsEn: string[];
+}
+
+export const FULOOK_TERMS_SECTIONS: FulookTermsSection[] = [
+  {
+    id: "acceptance-scope",
+    titleVi: "1. Chấp nhận điều khoản & Phạm vi áp dụng",
+    titleEn: "1. Acceptance of Terms & Scope",
+    paragraphsVi: [
+      "Khi tải xuống, cài đặt hoặc sử dụng ứng dụng di động Fulook (trên Android và iOS) do PHD Developer phát triển, bạn xác nhận đã đọc, hiểu và đồng ý tuân thủ các Điều khoản Sử dụng này cùng Chính sách Quyền riêng tư tại /fulook/privacy-policy.",
+      "Fulook là công cụ hỗ trợ chụp ảnh, quay video đóng dấu thời gian/GPS, quét tài liệu PDF và lập hồ sơ hiện trường. Nếu bạn không đồng ý với bất kỳ nội dung nào trong điều khoản này, vui lòng ngừng sử dụng và gỡ cài đặt ứng dụng khỏi thiết bị.",
+    ],
+    paragraphsEn: [
+      "By downloading, installing, or using the Fulook mobile application (for Android and iOS) developed by PHD Developer, you agree to be bound by these Terms of Use and our Privacy Policy available at /fulook/privacy-policy.",
+      "Fulook is a utility designed for GPS-stamped field photography, video recording, document scanning, and offline PDF reporting. If you do not agree with these terms, please discontinue use and uninstall the application.",
+    ],
+  },
+  {
+    id: "ownership-local-storage",
+    titleVi: "2. Quyền sở hữu nội dung & Lưu trữ cục bộ",
+    titleEn: "2. Content Ownership & Local Storage",
+    paragraphsVi: [
+      "Bạn giữ 100% quyền sở hữu hợp pháp đối với toàn bộ ảnh, video, tài liệu PDF, logo thương hiệu và ghi chú công trình do bạn tạo ra bằng Fulook. Nhà phát triển không thu thập, lưu trữ hay tuyên bố bất kỳ quyền nào đối với tệp phương tiện của bạn.",
+      "Mọi dữ liệu ứng dụng được lưu trữ cục bộ trên thiết bị của bạn. Bạn tự chịu trách nhiệm sao lưu các tệp quan trọng trước khi xóa dữ liệu ứng dụng, khôi phục cài đặt gốc hoặc gỡ cài đặt Fulook.",
+    ],
+    paragraphsEn: [
+      "You retain 100% ownership and legal rights to all photos, videos, PDF documents, custom logos, and project notes you capture or generate with Fulook. PHD Developer does not collect, host, or claim any rights over your media files.",
+      "All app content is stored locally on your device. You are solely responsible for backing up important files before clearing app storage, resetting your device, or uninstalling Fulook.",
+    ],
+  },
+  {
+    id: "gps-sensor-limits",
+    titleVi: "3. Giới hạn độ chính xác GPS, Cảm biến & SHA-256",
+    titleEn: "3. GPS, Sensor & Integrity Check Limitations",
+    paragraphsVi: [
+      "Tọa độ GPS, cao độ MSL, hướng la bàn, thời gian thiết bị và thông số môi trường phụ thuộc vào phần cứng điện thoại, điều kiện thu sóng vệ tinh GNSS, nhiễu từ trường và cài đặt hệ thống tại thời điểm ghi hình.",
+      "Tính năng kiểm tra vị trí giả lập (Fake GPS) và mã băm SHA-256 chỉ mang tính hỗ trợ đối chiếu kỹ thuật trên thiết bị; Fulook không thay thế thiết bị đo đạc trắc địa chuyên dụng hay chứng thư pháp lý chính thức trừ khi được tổ chức của bạn chấp thuận.",
+    ],
+    paragraphsEn: [
+      "GPS coordinates, MSL altitude, compass heading, device timestamps, and environmental readings depend on your device hardware, GNSS satellite visibility, magnetic interference, and system clock settings at capture time.",
+      "Mock-location checks and local SHA-256 hashes are provided as technical verification aids only. Fulook is not a certified surveying instrument and does not constitute standalone legal certification unless accepted by your organization.",
+    ],
+  },
+  {
+    id: "free-tier-and-pro",
+    titleVi: "4. Bản miễn phí (AdMob) & Gói Fulook Pro (IAP/Billing)",
+    titleEn: "4. Free Tier (AdMob) & Fulook Pro (In-App Purchases)",
+    paragraphsVi: [
+      "Phiên bản Fulook miễn phí được tài trợ bằng quảng cáo từ mạng Google AdMob. Bạn có quyền lựa chọn nâng cấp lên gói Fulook Pro thông qua Google Play Billing (Android) hoặc Apple App Store In-App Purchase (iOS) để tắt hoàn toàn quảng cáo và sử dụng các tính năng mở rộng.",
+      "Mọi khoản thanh toán, gia hạn tự động (nếu là gói thuê bao), hủy gói và yêu cầu hoàn tiền đều tuân theo quy định và quy trình xử lý độc lập của Google Play hoặc Apple App Store. Bạn có thể khôi phục gói đã mua trên cùng tài khoản cửa hàng ứng dụng thông qua nút Khôi phục giao dịch.",
+    ],
+    paragraphsEn: [
+      "The free tier of Fulook is supported by advertisements served via Google AdMob. You may optionally upgrade to Fulook Pro via Google Play Billing (Android) or Apple App Store In-App Purchase (iOS) to remove all ads and unlock Pro capabilities.",
+      "All billing, auto-renewal management (where applicable), cancellations, and refund requests are processed directly by Google Play or the Apple App Store under their respective terms. Eligible purchases can be restored on the same store account using the in-app Restore Purchases option.",
+    ],
+  },
+  {
+    id: "third-party-liability",
+    titleVi: "5. Dịch vụ bên thứ ba & Giới hạn trách nhiệm",
+    titleEn: "5. Third-Party Services & Limitation of Liability",
+    paragraphsVi: [
+      "Khi bạn chủ động bật tính năng trực tuyến, Fulook có thể kết nối tới các dịch vụ bên thứ ba gồm Google AdMob, Google Play / App Store Billing, OpenStreetMap/Nominatim và Open-Meteo. Việc sử dụng các dịch vụ này chịu sự điều chỉnh từ chính sách riêng của từng nhà cung cấp tương ứng.",
+      "Trong phạm vi tối đa pháp luật cho phép, ứng dụng được cung cấp theo nguyên trạng ('AS IS'). PHD Developer không chịu trách nhiệm đối với thiệt hại gián tiếp, mất dữ liệu thiết bị, sai lệch tín hiệu GPS ngoài tầm kiểm soát hoặc gián đoạn mạng từ bên thứ ba.",
+    ],
+    paragraphsEn: [
+      "When online features or free-tier monetization are active, Fulook interacts with third-party services including Google AdMob, Google Play / App Store Billing, OpenStreetMap/Nominatim, and Open-Meteo, each governed by its own terms and privacy policy.",
+      "To the maximum extent permitted by applicable law, Fulook is provided on an 'AS IS' basis. PHD Developer shall not be liable for indirect or consequential damages, local device data loss, external GNSS/sensor inaccuracies, or third-party service outages.",
+    ],
+  },
+  {
+    id: "modifications-contact",
+    titleVi: "6. Sửa đổi điều khoản & Liên hệ hỗ trợ",
+    titleEn: "6. Modifications & Support Contact",
+    paragraphsVi: [
+      "PHD Developer có thể cập nhật Điều khoản Sử dụng này khi ứng dụng bổ sung tính năng mới hoặc theo yêu cầu của Google Play, Apple App Store và pháp luật hiện hành. Phiên bản mới có hiệu lực ngay khi được công bố trên trang /fulook/terms.",
+      "Mọi câu hỏi về điều khoản, hỗ trợ kỹ thuật, khiếu nại bản quyền hoặc yêu cầu hỗ trợ giao dịch xin gửi về email mon2k3nd@gmail.com hoặc trang hỗ trợ /fulook#ho-tro (thời gian phản hồi trong 24 giờ làm việc).",
+    ],
+    paragraphsEn: [
+      "PHD Developer may update these Terms of Use to reflect new app capabilities, Google Play / Apple App Store requirements, or legal updates. Revised terms take effect upon publication at /fulook/terms.",
+      "For questions regarding these terms, technical support, or purchase inquiries, please contact mon2k3nd@gmail.com or visit /fulook#ho-tro (typical response within 24 business hours).",
+    ],
   },
 ];

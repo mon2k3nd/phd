@@ -1,6 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
-  <rect width="24" height="24" rx="4" fill="#161c1a"/>
-  <rect x="4" y="4.5" width="16" height="4" rx="2" fill="#9fc7b8"/>
-  <rect x="4" y="10" width="11.5" height="4" rx="2" fill="#e3e2da"/>
-  <rect x="4" y="15.5" width="7" height="4" rx="2" fill="#9fc7b8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none">
+  <style>
+    :root { --p: #0B172A; --a: #0284C7; }
+    @media (prefers-color-scheme: dark) {
+      :root { --p: #F8FAFC; --a: #38BDF8; }
+    }
+  </style>
+  <path
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    d="M3 3.25H10.8C13.85 3.25 16 5.1 16 7.85C16 10.6 13.85 12.45 10.8 12.45H6.2V16.75H3V3.25ZM6.2 6.1V9.6H10.45C11.85 9.6 12.75 8.9 12.75 7.85C12.75 6.8 11.85 6.1 10.45 6.1H6.2Z"
+    fill="var(--p)"
+  />
+  <path
+    d="M11.15 13.95H16.85L15.1 16.75H9.4L11.15 13.95Z"
+    fill="var(--a)"
+  />
 </svg>

@@ -27,6 +27,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `Chính sách Quyền riêng tư — ${project.title}`,
     description: `Chính sách Quyền riêng tư & Khai báo An toàn Dữ liệu Google Play (CH Play) cho ứng dụng ${project.title}.`,
+    icons: project.appIcon
+      ? {
+          icon: [{ url: project.appIcon, type: "image/png" }],
+          shortcut: project.appIcon,
+          apple: project.appIcon,
+        }
+      : undefined,
     robots: { index: true, follow: true },
   };
 }

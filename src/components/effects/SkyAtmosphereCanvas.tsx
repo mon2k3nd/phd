@@ -34,6 +34,7 @@ uniform sampler2D uNoiseTex; // R = cumulus islands, G = billow puffs, B = silk 
 uniform vec2 uResolution;
 uniform float uTime;
 uniform float uTimeOfDay;
+uniform float uMobileMode;
 
 // Pre-evaluated per-frame atmospheric uniforms (hoisted off GPU -> cuts ~45% fragment ALU for true 120Hz+ headroom!)
 uniform vec3 uZenith;
@@ -121,20 +122,27 @@ void main() {
   vec2 wUv = cloudUv + (macroWarp.rg - 0.5) * 0.09;
   float macro  = texture(uNoiseTex, wUv * 0.78).r;
   float billow = texture(uNoiseTex, wUv * 1.95 + vec2(evolve * 0.42, -evolve * 0.22)).g;
-  float wisp   = texture(uNoiseTex, wUv * 4.60 + vec2(evolve * 0.65,  evolve * 0.28)).g;
+  float wisp   = (uMobileMode > 0.5)
+    ? 0.88
+    : texture(uNoiseTex, wUv * 4.60 + vec2(evolve * 0.65,  evolve * 0.28)).g;
 
   float cEnv  = smoothstep(-0.02, 0.14, y) * smoothstep(0.96, 0.68, y);
   float cDens = smoothstep(cov, cov + 0.26, (macro * 0.68 + billow * 0.32) - (1.0 - wisp) * 0.19) * cEnv;
 
   vec3 col = sky;
   if (cDens > 0.004) {
-    vec2 probeShift = normalize(lightDir * 0.75 + vec2(0.0, 0.38)) * 0.030;
-    vec2 pUv = wUv - probeShift;
-    float pMacro  = texture(uNoiseTex, pUv * 0.78).r;
-    float pBillow = texture(uNoiseTex, pUv * 1.95 + vec2(evolve * 0.42, -evolve * 0.22)).g;
-    float cToward = smoothstep(cov, cov + 0.26, (pMacro * 0.68 + pBillow * 0.32) - (1.0 - wisp) * 0.15) * cEnv;
+    float litCurve;
+    if (uMobileMode > 0.5) {
+      litCurve = smoothstep(0.15, 0.85, clamp(cDens * 0.55 + 0.45, 0.0, 1.0));
+    } else {
+      vec2 probeShift = normalize(lightDir * 0.75 + vec2(0.0, 0.38)) * 0.030;
+      vec2 pUv = wUv - probeShift;
+      float pMacro  = texture(uNoiseTex, pUv * 0.78).r;
+      float pBillow = texture(uNoiseTex, pUv * 1.95 + vec2(evolve * 0.42, -evolve * 0.22)).g;
+      float cToward = smoothstep(cov, cov + 0.26, (pMacro * 0.68 + pBillow * 0.32) - (1.0 - wisp) * 0.15) * cEnv;
 
-    float litCurve = smoothstep(0.12, 0.88, clamp((cDens - cToward) * 1.45 + 0.64, 0.0, 1.0));
+      litCurve = smoothstep(0.12, 0.88, clamp((cDens - cToward) * 1.45 + 0.64, 0.0, 1.0));
+    }
     vec3 cloudCol = mix(uCloudShade, uCloudBright, litCurve);
 
     float rimMask = cDens * (1.0 - cDens * 0.62);
@@ -488,60 +496,6 @@ function buildMoonSprite(): HTMLCanvasElement {
   return c;
 }
 
-function buildLeafSprites(
-  palettes: readonly (readonly [string, string])[],
-): HTMLCanvasElement[] {
-  return palettes.map(([colorTop, colorEdge]) => {
-    const size = 40;
-    const c = document.createElement("canvas");
-    c.width = size;
-    c.height = size;
-    const ctx = c.getContext("2d");
-    if (!ctx) return c;
-
-    const half = size * 0.5;
-    const r = size * 0.42;
-    ctx.translate(half, half);
-
-    const g = ctx.createLinearGradient(-r, 0, r, 0);
-    g.addColorStop(0, colorEdge);
-    g.addColorStop(0.55, colorTop);
-    g.addColorStop(1, "#FCD34D");
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.moveTo(-r, 0);
-    ctx.quadraticCurveTo(-r * 0.2, -r * 0.62, r, 0);
-    ctx.quadraticCurveTo(-r * 0.2, r * 0.62, -r, 0);
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.strokeStyle = "rgba(255, 245, 225, 0.46)";
-    ctx.lineWidth = 1.1;
-    ctx.beginPath();
-    ctx.moveTo(-r * 0.88, 0);
-    ctx.lineTo(r * 0.72, 0);
-    ctx.stroke();
-
-    return c;
-  });
-}
-
-function getTimeLabel(t: number): { clock: string; label: string; phase: SkyPhase } {
-  // 5-minute smooth cadence keeps the HUD readable & avoids 120Hz text-node churn during wheel scroll
-  const rawMins = 360 + clamp(t, 0, 1) * 1050;
-  const totalMins = Math.round(rawMins / 5) * 5;
-  const hh = Math.floor(totalMins / 60) % 24;
-  const mm = totalMins % 60;
-  const clock = `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
-
-  if (totalMins < 480) return { clock, label: "Bình minh", phase: "day" };
-  if (totalMins < 660) return { clock, label: "Buổi sáng", phase: "day" };
-  if (totalMins < 870) return { clock, label: "Giữa trưa", phase: "day" };
-  if (totalMins < 1020) return { clock, label: "Chiều tà", phase: "dusk" };
-  if (totalMins < 1155) return { clock, label: "Hoàng hôn", phase: "dusk" };
-  return { clock, label: "Đêm sao", phase: "night" };
-}
-
 interface StarNode {
   x: number;
   y: number;
@@ -550,21 +504,6 @@ interface StarNode {
   speed: number;
   color: string;
   glint: boolean;
-}
-
-interface LeafParticle {
-  x: number;
-  y: number;
-  vx: number;
-  vy: number;
-  size: number;
-  rot: number;
-  rotSpeed: number;
-  flip: number;
-  flipSpeed: number;
-  swayPhase: number;
-  spriteIdx: number;
-  marginSide: -1 | 1;
 }
 
 interface ShootingStar {
@@ -603,18 +542,8 @@ export function SkyAtmosphereCanvas() {
     let smoothScroll = 0;
     let smoothColorScroll = 0;
 
-    // Smart Sky-vs-Content Isolation ONLY for autumn leaves & night star constellations (NEVER touches clouds!)
-    let skyEngagedTarget = 0;
-    let skyEngaged = 0;
-
-    let curPxX = -9999;
-    let curPxY = -9999;
-    let smoothPxX = window.innerWidth * 0.5;
-    let smoothPxY = window.innerHeight * 0.4;
-    let mouseVelX = 0;
-    let mouseVelY = 0;
-
     let compactTier = false;
+    let isMobileViewport = window.innerWidth < 768;
     let frameCount = 0;
     let rollingFrameMs = 8.3;
     let minObservedMs = 16.6;
@@ -632,12 +561,14 @@ export function SkyAtmosphereCanvas() {
     const computeSizes = () => {
       const vw = Math.max(1, window.innerWidth);
       const vh = Math.max(1, window.innerHeight);
+      isMobileViewport = vw < 768;
 
-      // 120Hz-budgeted sky buffers: soft photographic clouds upscale seamlessly via GPU bilinear filter at < 1.8ms/frame!
-      const capW = compactTier ? 480 : 640;
-      const capH = compactTier ? 300 : 400;
-      let w = Math.round(vw * (compactTier ? 0.34 : 0.46));
-      let h = Math.round(vh * (compactTier ? 0.34 : 0.46));
+      // 120Hz-budgeted sky buffers (lightweight DPR<=1 pass on mobile < 768px for crisp FPS & battery)
+      const capW = isMobileViewport ? 280 : compactTier ? 420 : 560;
+      const capH = isMobileViewport ? 380 : compactTier ? 260 : 350;
+      const glScale = isMobileViewport ? 0.30 : compactTier ? 0.34 : 0.46;
+      let w = Math.round(vw * glScale);
+      let h = Math.round(vh * glScale);
       if (w > capW || h > capH) {
         const fit = Math.min(capW / w, capH / h);
         w = Math.max(1, Math.round(w * fit));
@@ -648,10 +579,11 @@ export function SkyAtmosphereCanvas() {
       if (glCanvas.width !== w) glCanvas.width = w;
       if (glCanvas.height !== h) glCanvas.height = h;
 
-      const fxCapW = compactTier ? 680 : 900;
-      const fxCapH = compactTier ? 425 : 562;
-      let bw = Math.round(vw * 0.62);
-      let bh = Math.round(vh * 0.62);
+      const fxCapW = isMobileViewport ? 390 : compactTier ? 680 : 900;
+      const fxCapH = isMobileViewport ? 560 : compactTier ? 425 : 562;
+      const fxScale = isMobileViewport ? 0.50 : 0.62;
+      let bw = Math.round(vw * fxScale);
+      let bh = Math.round(vh * fxScale);
       if (bw > fxCapW || bh > fxCapH) {
         const fit = Math.min(fxCapW / bw, fxCapH / bh);
         bw = Math.max(1, Math.round(bw * fit));
@@ -659,7 +591,7 @@ export function SkyAtmosphereCanvas() {
       }
       fxW = vw;
       fxH = vh;
-      fxDpr = bw / vw;
+      fxDpr = Math.min(1, bw / vw);
       if (fxCanvas.width !== bw) fxCanvas.width = bw;
       if (fxCanvas.height !== bh) fxCanvas.height = bh;
     };
@@ -711,6 +643,7 @@ export function SkyAtmosphereCanvas() {
     let uResolutionLoc: WebGLUniformLocation | null = null;
     let uTimeLoc: WebGLUniformLocation | null = null;
     let uTimeOfDayLoc: WebGLUniformLocation | null = null;
+    let uMobileModeLoc: WebGLUniformLocation | null = null;
     let uZenithLoc: WebGLUniformLocation | null = null;
     let uMidSkyLoc: WebGLUniformLocation | null = null;
     let uHorizLoc: WebGLUniformLocation | null = null;
@@ -754,6 +687,7 @@ export function SkyAtmosphereCanvas() {
       uResolutionLoc = gl.getUniformLocation(program, "uResolution");
       uTimeLoc = gl.getUniformLocation(program, "uTime");
       uTimeOfDayLoc = gl.getUniformLocation(program, "uTimeOfDay");
+      uMobileModeLoc = gl.getUniformLocation(program, "uMobileMode");
       uZenithLoc = gl.getUniformLocation(program, "uZenith");
       uMidSkyLoc = gl.getUniformLocation(program, "uMidSky");
       uHorizLoc = gl.getUniformLocation(program, "uHoriz");
@@ -768,6 +702,7 @@ export function SkyAtmosphereCanvas() {
       gl.bindVertexArray(vao);
       gl.uniform1i(gl.getUniformLocation(program, "uNoiseTex"), 0);
       gl.uniform2f(uResolutionLoc, glW, glH);
+      gl.uniform1f(uMobileModeLoc, isMobileViewport ? 1.0 : 0.0);
       gl.viewport(0, 0, glW, glH);
       return true;
     };
@@ -807,44 +742,15 @@ export function SkyAtmosphereCanvas() {
       };
     });
 
-    const LEAF_PALETTES: readonly (readonly [string, string])[] = [
-      ["#EA7B35", "#C2410C"],
-      ["#F59E0B", "#B45309"],
-      ["#E15B44", "#9F2B2B"],
-      ["#F6AD55", "#C05621"],
-    ];
-    const leafSprites = buildLeafSprites(LEAF_PALETTES);
-
-    // Pre-upload offscreen moon & autumn-leaf sprites to GPU texture cache at mount
-    // so the first scroll into Sunset or Night has ZERO 36ms texture-upload hitch at 120Hz!
+    // Pre-upload offscreen moon sprite to GPU texture cache at mount
+    // so the first scroll into Night has ZERO texture-upload hitch at 120Hz!
     if (fxCtx) {
       fxCtx.save();
       fxCtx.globalAlpha = 0.01;
       fxCtx.drawImage(moonSprite, 0, 0, 2, 2);
-      for (let i = 0; i < leafSprites.length; i++) {
-        fxCtx.drawImage(leafSprites[i], 2 + i * 2, 0, 2, 2);
-      }
       fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
       fxCtx.restore();
     }
-
-    const leaves: LeafParticle[] = Array.from({ length: 16 }, (_, idx) => {
-      const side: -1 | 1 = idx % 2 === 0 ? -1 : 1;
-      return {
-        x: side < 0 ? 0.02 + rng() * 0.22 : 0.76 + rng() * 0.22,
-        y: rng(),
-        vx: -0.012 - rng() * 0.014,
-        vy: 0.016 + rng() * 0.018,
-        size: 8.5 + rng() * 6.5,
-        rot: rng() * Math.PI * 2,
-        rotSpeed: (rng() - 0.5) * 1.4,
-        flip: rng() * Math.PI * 2,
-        flipSpeed: 1.3 + rng() * 1.6,
-        swayPhase: rng() * Math.PI * 2,
-        spriteIdx: idx % leafSprites.length,
-        marginSide: side,
-      };
-    });
 
     const shootingStar: ShootingStar = {
       active: false,
@@ -889,68 +795,165 @@ export function SkyAtmosphereCanvas() {
         : `rgba(${r}, ${g}, ${b}, ${a.toFixed(3)})`;
     };
 
-    // Continuously synchronizes optical glass CSS tokens with the damped sky curve (ZERO discrete jumps, ZERO React re-renders!)
+    // Continuously synchronizes optical glass & surface CSS tokens with the damped sky curve (ZERO muddy mid-grey zones!)
     const syncOpticalGlassVars = (tod: number) => {
+      window.__phdColorTod = tod;
       if (Math.abs(tod - lastCssTod) < 0.002 && lastCssTod >= 0) return;
       lastCssTod = tod;
 
       const warmW =
-        smootherstep(0.42, 0.66, tod) * (1 - smootherstep(0.70, 0.88, tod));
-      const nightW = smootherstep(0.70, 0.88, tod);
-      const inkW = smootherstep(0.40, 0.60, nightW);
+        smootherstep(0.38, 0.58, tod) * (1 - smootherstep(0.76, 0.90, tod));
+      const nightTintW = smootherstep(0.76, 0.92, tod);
+      // Crisp binary switch for Header dark glass (CSS transition-duration handles smooth visual crossfade, never lingering at grey!)
+      const isNightGlass = tod >= 0.79;
+      // Narrow switch for open-sky headings so text never gets stuck at 50% grey
+      const sceneLightInkW = smootherstep(0.62, 0.65, tod);
 
-      // Crystal white -> warm champagne pearl -> deep obsidian night glass
-      let glassRgb = mixRgbLinear([1, 1, 1], [1, 0.976, 0.956], warmW);
-      glassRgb = mixRgbLinear(glassRgb, [0.016, 0.034, 0.078], nightW);
-      const glassAlpha = 0.74 + warmW * 0.05 + nightW * 0.06;
+      // Header glass: crystal white -> warm champagne pearl (for tod < 0.79), or deep obsidian sapphire at night
+      const warmGlassRgb = mixRgbLinear([1, 1, 1], [1, 0.976, 0.952], warmW);
+      const glassRgb: Rgb3 = isNightGlass
+        ? [0.031, 0.067, 0.149]
+        : warmGlassRgb;
+      const glassAlpha = isNightGlass ? 0.86 : 0.84 + warmW * 0.04;
 
-      let borderRgb = mixRgbLinear([0.043, 0.09, 0.165], [0.45, 0.25, 0.12], warmW);
-      borderRgb = mixRgbLinear(borderRgb, [1, 1, 1], nightW);
-      const borderAlpha = 0.09 * (1 - nightW) + 0.15 * nightW;
-
-      const inkRgb = mixRgbLinear([0.043, 0.09, 0.165], [1, 1, 1], inkW);
-      const mutedRgb = mixRgbLinear(
-        [0.118, 0.16, 0.231],
-        [0.886, 0.91, 0.941],
-        inkW,
-      );
-      const mutedAlpha = 0.82;
-
-      const pillAlpha = 0.88 * (1 - nightW) + 0.15 * nightW;
-      const hoverAlpha = 0.48 * (1 - nightW) + 0.09 * nightW;
-
-      let accentRgb = mixRgbLinear(
-        [0.008, 0.518, 0.78],
-        [0.76, 0.255, 0.047],
+      const warmBorderRgb = mixRgbLinear(
+        [0.043, 0.09, 0.165],
+        [0.47, 0.24, 0.09],
         warmW,
       );
-      accentRgb = mixRgbLinear(accentRgb, [0.49, 0.827, 0.988], nightW);
+      const glassBorderRgb: Rgb3 = isNightGlass
+        ? [0.58, 0.78, 1.0]
+        : warmBorderRgb;
+      const glassBorderAlpha = isNightGlass ? 0.20 : 0.10 + warmW * 0.03;
 
-      let ctaBg = mixRgbLinear([0.043, 0.09, 0.165], [0.11, 0.098, 0.09], warmW);
-      ctaBg = mixRgbLinear(ctaBg, [1, 1, 1], inkW);
-      const ctaInk = mixRgbLinear([1, 1, 1], [0.024, 0.055, 0.122], inkW);
+      const glassInkRgb: Rgb3 = isNightGlass
+        ? [0.973, 0.980, 0.988]
+        : [0.043, 0.09, 0.165];
+      const glassMutedRgb: Rgb3 = isNightGlass
+        ? [0.886, 0.91, 0.941]
+        : [0.118, 0.16, 0.231];
 
-      const dividerAlpha = 0.12 * (1 - nightW) + 0.18 * nightW;
-      const dividerRgb: Rgb3 = nightW > 0.5 ? [1, 1, 1] : [0.043, 0.09, 0.165];
-      const rimGlow =
-        nightW > 0.5
-          ? `rgba(125, 211, 252, ${(0.55 + 0.2 * nightW).toFixed(2)})`
-          : "rgba(255, 255, 255, 0.96)";
+      const pillAlpha = isNightGlass ? 0.16 : 0.88;
+      const hoverAlpha = isNightGlass ? 0.10 : 0.48;
+
+      const warmAccentRgb = mixRgbLinear(
+        [0.012, 0.412, 0.631],
+        [0.706, 0.325, 0.035],
+        warmW,
+      );
+      const glassAccentRgb: Rgb3 = isNightGlass
+        ? [0.49, 0.827, 0.988]
+        : warmAccentRgb;
+
+      const glassCtaBg: Rgb3 = isNightGlass
+        ? [0.973, 0.980, 0.988]
+        : mixRgbLinear([0.043, 0.09, 0.165], [0.16, 0.105, 0.085], warmW);
+      const glassCtaInk: Rgb3 = isNightGlass
+        ? [0.043, 0.09, 0.165]
+        : [1, 1, 1];
+
+      const glassDividerRgb: Rgb3 = isNightGlass
+        ? [1, 1, 1]
+        : warmW > 0.4
+          ? [0.47, 0.24, 0.09]
+          : [0.043, 0.09, 0.165];
+      const glassDividerAlpha = isNightGlass ? 0.18 : 0.12;
+      const rimGlow = isNightGlass
+        ? "rgba(125, 211, 252, 0.68)"
+        : "rgba(255, 255, 255, 0.96)";
+
+      // Content cards ALWAYS stay high-contrast luminous surfaces (pure white -> warm ivory -> moonlight ice-pearl)
+      // so text & accents never drop into unreadable grey at any scroll position!
+      let cardRgb = mixRgbLinear([1, 1, 1], [1, 0.980, 0.953], warmW);
+      cardRgb = mixRgbLinear(cardRgb, [0.949, 0.969, 1.0], nightTintW);
+
+      let cardBorderRgb = mixRgbLinear(
+        [0.043, 0.09, 0.165],
+        [0.47, 0.24, 0.09],
+        warmW,
+      );
+      cardBorderRgb = mixRgbLinear(
+        cardBorderRgb,
+        [0.58, 0.78, 1.0],
+        nightTintW,
+      );
+      const cardBorderAlpha = 0.10 + warmW * 0.03 + nightTintW * 0.22;
+
+      let hoverBorderRgb = mixRgbLinear(
+        [0.008, 0.518, 0.78],
+        [0.76, 0.34, 0.08],
+        warmW,
+      );
+      hoverBorderRgb = mixRgbLinear(
+        hoverBorderRgb,
+        [0.22, 0.74, 0.97],
+        nightTintW,
+      );
+
+      const cardInkRgb: Rgb3 = [0.043, 0.09, 0.165];
+      const cardMutedRgb = mixRgbLinear(
+        [0.200, 0.255, 0.333],
+        [0.255, 0.212, 0.192],
+        warmW,
+      );
+
+      let cardPillRgb = mixRgbLinear(
+        [0.941, 0.976, 1.0],
+        [1.0, 0.949, 0.894],
+        warmW,
+      );
+      cardPillRgb = mixRgbLinear(cardPillRgb, [0.894, 0.937, 1.0], nightTintW);
+
+      let cardAccentRgb = mixRgbLinear(
+        [0.012, 0.412, 0.631],
+        [0.706, 0.325, 0.035],
+        warmW,
+      );
+      cardAccentRgb = mixRgbLinear(
+        cardAccentRgb,
+        [0.012, 0.412, 0.631],
+        nightTintW,
+      );
+
+      const cardCtaBg = mixRgbLinear(
+        [0.043, 0.09, 0.165],
+        [0.16, 0.105, 0.085],
+        warmW,
+      );
+      const cardCtaInk: Rgb3 = [1, 1, 1];
+      const cardDividerRgb: Rgb3 =
+        warmW > 0.4 ? [0.47, 0.24, 0.09] : [0.043, 0.09, 0.165];
+
+      // Open-sky typography (clean dark ink over bright sky, crisp white ink over twilight/night sky)
+      const sceneInkRgb = mixRgbLinear(
+        [0.043, 0.09, 0.165],
+        [0.980, 0.988, 1.0],
+        sceneLightInkW,
+      );
+      const sceneMutedRgb = mixRgbLinear(
+        [0.118, 0.16, 0.231],
+        [0.910, 0.937, 0.973],
+        sceneLightInkW,
+      );
+      const sceneShadow =
+        sceneLightInkW > 0.4
+          ? "0 2px 18px rgba(4, 10, 26, 0.68)"
+          : "0 2px 20px rgba(255, 255, 255, 0.78)";
 
       const rootStyle = document.documentElement.style;
       rootStyle.setProperty("--sky-glass-bg", rgbCss(glassRgb, glassAlpha));
       rootStyle.setProperty(
         "--sky-popover-bg",
-        rgbCss(glassRgb, 0.91 + nightW * 0.04),
+        rgbCss(glassRgb, isNightGlass ? 0.94 : 0.95),
       );
       rootStyle.setProperty(
         "--sky-glass-border",
-        rgbCss(borderRgb, borderAlpha),
+        rgbCss(glassBorderRgb, glassBorderAlpha),
       );
-      rootStyle.setProperty("--sky-glass-ink", rgbCss(inkRgb));
+      rootStyle.setProperty("--sky-glass-ink", rgbCss(glassInkRgb));
       rootStyle.setProperty(
         "--sky-glass-muted",
-        rgbCss(mutedRgb, mutedAlpha),
+        rgbCss(glassMutedRgb, 0.88),
       );
       rootStyle.setProperty(
         "--sky-glass-pill",
@@ -960,25 +963,61 @@ export function SkyAtmosphereCanvas() {
         "--sky-glass-hover",
         `rgba(255, 255, 255, ${hoverAlpha.toFixed(3)})`,
       );
-      rootStyle.setProperty("--sky-glass-accent", rgbCss(accentRgb));
-      rootStyle.setProperty("--sky-glass-cta-bg", rgbCss(ctaBg));
-      rootStyle.setProperty("--sky-glass-cta-ink", rgbCss(ctaInk));
+      rootStyle.setProperty("--sky-glass-accent", rgbCss(glassAccentRgb));
+      rootStyle.setProperty("--sky-glass-cta-bg", rgbCss(glassCtaBg));
+      rootStyle.setProperty("--sky-glass-cta-ink", rgbCss(glassCtaInk));
       rootStyle.setProperty(
         "--sky-glass-divider",
-        rgbCss(dividerRgb, dividerAlpha),
+        rgbCss(glassDividerRgb, glassDividerAlpha),
       );
       rootStyle.setProperty("--sky-glass-rim", rimGlow);
+
+      // Full-page adaptive surface & typography tokens
+      rootStyle.setProperty("--sky-scene-ink", rgbCss(sceneInkRgb));
+      rootStyle.setProperty(
+        "--sky-scene-muted",
+        rgbCss(sceneMutedRgb, 0.92),
+      );
+      rootStyle.setProperty("--sky-scene-shadow", sceneShadow);
+      rootStyle.setProperty("--sky-card-bg", rgbCss(cardRgb, 0.94));
+      rootStyle.setProperty("--sky-card-bg-hover", rgbCss(cardRgb, 0.99));
+      rootStyle.setProperty(
+        "--sky-card-border",
+        rgbCss(cardBorderRgb, cardBorderAlpha),
+      );
+      rootStyle.setProperty(
+        "--sky-card-border-hover",
+        rgbCss(hoverBorderRgb, 0.45),
+      );
+      rootStyle.setProperty("--sky-card-ink", rgbCss(cardInkRgb));
+      rootStyle.setProperty("--sky-card-muted", rgbCss(cardMutedRgb));
+      rootStyle.setProperty("--sky-card-accent", rgbCss(cardAccentRgb));
+      rootStyle.setProperty("--sky-card-pill", rgbCss(cardPillRgb, 0.92));
+      rootStyle.setProperty(
+        "--sky-card-divider",
+        rgbCss(cardDividerRgb, 0.10),
+      );
+      rootStyle.setProperty("--sky-card-cta-bg", rgbCss(cardCtaBg));
+      rootStyle.setProperty("--sky-card-cta-ink", rgbCss(cardCtaInk));
+    };
+
+    const getTimePhase = (t: number): SkyPhase => {
+      const rawMins = 360 + clamp(t, 0, 1) * 1050;
+      const totalMins = Math.round(rawMins / 5) * 5;
+      if (totalMins < 870) return "day";
+      if (totalMins < 1155) return "dusk";
+      return "night";
     };
 
     const syncPhaseAndHud = (tod: number) => {
       syncOpticalGlassVars(tod);
 
-      const info = getTimeLabel(tod);
-      if (info.phase !== lastPhase) {
-        lastPhase = info.phase;
-        document.documentElement.dataset.skyPhase = info.phase;
+      const phase = getTimePhase(tod);
+      if (phase !== lastPhase) {
+        lastPhase = phase;
+        document.documentElement.dataset.skyPhase = phase;
         window.dispatchEvent(
-          new CustomEvent("phd:sky-phase", { detail: { phase: info.phase } }),
+          new CustomEvent("phd:sky-phase", { detail: { phase } }),
         );
       }
     };
@@ -1000,18 +1039,14 @@ export function SkyAtmosphereCanvas() {
       glFallbackCtx.fillRect(0, 0, glW, glH);
     };
 
-    const activeStars: { x: number; y: number; dist: number; prox: number }[] = [];
-
     const drawCelestialOverlay = (dt: number, tod: number) => {
       if (!fxCtx) return;
 
-      const leafAlpha =
-        smootherstep(0.46, 0.64, tod) * (1 - smootherstep(0.76, 0.92, tod));
       const starAlpha = smootherstep(0.68, 0.94, tod);
       const moonAlpha = smootherstep(0.72, 0.96, tod);
 
-      // Zero-cost fast path during Dawn & Noon (0.00ms 2D canvas bandwidth while scrolling Hero & Work at 120Hz!)
-      if (leafAlpha <= 0.02 && starAlpha <= 0.01 && moonAlpha <= 0.01) {
+      // Zero-cost fast path during Day & Sunset (0.00ms 2D canvas bandwidth while scrolling!)
+      if (starAlpha <= 0.01 && moonAlpha <= 0.01) {
         if (fxHasPaint) {
           fxCtx.setTransform(1, 0, 0, 1, 0, 0);
           fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
@@ -1024,70 +1059,10 @@ export function SkyAtmosphereCanvas() {
       fxCtx.setTransform(fxDpr, 0, 0, fxDpr, 0, 0);
       fxCtx.clearRect(0, 0, fxW, fxH);
 
-      // 1) Sunset Tumbling Autumn Leaves — gently swept by cursor breeze ONLY over open sky
-      if (leafAlpha > 0.02) {
-        for (let i = 0; i < leaves.length; i++) {
-          const lf = leaves[i];
-          const sway = Math.sin(elapsedTime * 1.35 + lf.swayPhase) * 0.014;
-          lf.x += (lf.vx + sway) * dt;
-          lf.y += lf.vy * dt;
-          lf.rot += lf.rotSpeed * dt;
-          lf.flip += lf.flipSpeed * dt;
-
-          if (skyEngaged > 0.05) {
-            const lx = lf.x * fxW;
-            const ly = lf.y * fxH;
-            const dx = lx - smoothPxX;
-            const dy = ly - smoothPxY;
-            const dist2 = dx * dx + dy * dy;
-            if (dist2 < 52000 && dist2 > 1) {
-              const dist = Math.sqrt(dist2);
-              const gust = (1 - dist / 228) * skyEngaged;
-              lf.x +=
-                ((dx / dist) * gust * 0.10 + mouseVelX * 0.0005 * gust) * dt * 14;
-              lf.y +=
-                ((dy / dist) * gust * 0.08 + mouseVelY * 0.0004 * gust) * dt * 14;
-              lf.rot += gust * 5.2 * dt;
-            }
-          }
-
-          if (lf.y > 1.06) {
-            lf.y = -0.05;
-            lf.x =
-              lf.marginSide < 0
-                ? 0.03 + ((i * 0.067) % 0.22)
-                : 0.75 + ((i * 0.061) % 0.22);
-          }
-          if (lf.x < -0.06) lf.x = 1.04;
-          if (lf.x > 1.06) lf.x = -0.04;
-
-          const px = lf.x * fxW;
-          const py = lf.y * fxH;
-          const flipScale = 0.28 + 0.72 * Math.abs(Math.cos(lf.flip));
-          const drawSize = lf.size * 2.25;
-
-          fxCtx.save();
-          fxCtx.translate(px, py);
-          fxCtx.rotate(lf.rot);
-          fxCtx.scale(1, flipScale);
-          fxCtx.globalAlpha = leafAlpha * 0.90;
-          fxCtx.drawImage(
-            leafSprites[lf.spriteIdx],
-            -drawSize * 0.5,
-            -drawSize * 0.5,
-            drawSize,
-            drawSize,
-          );
-          fxCtx.restore();
-        }
-        fxCtx.globalAlpha = 1;
-      }
-
-      // 3) Crisp Twinkling Starfield + Graceful Curved Constellation Arcs around Cursor (ONLY over open night sky)
+      // Twinkling Starfield + Occasional Shooting Star (lightened on mobile < 768px)
       if (starAlpha > 0.01) {
-        activeStars.length = 0;
-
-        for (let i = 0; i < stars.length; i++) {
+        const starStep = isMobileViewport ? 2 : 1;
+        for (let i = 0; i < stars.length; i += starStep) {
           const st = stars[i];
           const px = st.x * fxW;
           const py = st.y * fxH;
@@ -1095,76 +1070,23 @@ export function SkyAtmosphereCanvas() {
             0.48 + 0.52 * Math.sin(elapsedTime * st.speed + st.phase);
           const horizonFade = smoothstep(0.86, 0.52, st.y);
 
-          let flare = 0;
-          if (skyEngaged > 0.05) {
-            const dx = px - smoothPxX;
-            const dy = py - smoothPxY;
-            const d2 = dx * dx + dy * dy;
-            if (d2 < 46000) {
-              const dist = Math.sqrt(d2);
-              const prox = 1 - dist / 215;
-              flare = prox * skyEngaged;
-              if (horizonFade > 0.25) {
-                activeStars.push({ x: px, y: py, dist, prox });
-              }
-            }
-          }
-
-          const a = Math.min(
-            1,
-            starAlpha * (twinkle * 0.88 + flare * 0.75) * horizonFade,
-          );
+          const a = Math.min(1, starAlpha * (twinkle * 0.88) * horizonFade);
           if (a < 0.02) continue;
 
           fxCtx.globalAlpha = a;
           fxCtx.fillStyle = st.color;
-          const d = st.r * (1.8 + flare * 1.15);
+          const d = st.r * 1.8;
           fxCtx.fillRect(px - d * 0.5, py - d * 0.5, d, d);
 
-          if ((st.glint && twinkle > 0.72) || flare > 0.35) {
-            const ray = st.r * (3.8 * twinkle + flare * 4.4);
+          if (!isMobileViewport && st.glint && twinkle > 0.72) {
+            const ray = st.r * 3.8 * twinkle;
             fxCtx.fillRect(px - ray, py - 0.45, ray * 2, 0.9);
             fxCtx.fillRect(px - 0.45, py - ray, 0.9, ray * 2);
           }
         }
-
-        if (activeStars.length >= 2 && skyEngaged > 0.08) {
-          activeStars.sort((a, b) => a.dist - b.dist);
-          const chain = activeStars.slice(0, Math.min(6, activeStars.length));
-          chain.sort(
-            (a, b) =>
-              Math.atan2(a.y - smoothPxY, a.x - smoothPxX) -
-              Math.atan2(b.y - smoothPxY, b.x - smoothPxX),
-          );
-
-          fxCtx.strokeStyle = "#BAE6FD";
-          fxCtx.lineWidth = 0.85;
-          for (let i = 0; i < chain.length - 1; i++) {
-            const a = chain[i];
-            const b = chain[i + 1];
-            const segLen = Math.hypot(b.x - a.x, b.y - a.y);
-            if (segLen < 210) {
-              const alpha =
-                starAlpha *
-                skyEngaged *
-                Math.min(a.prox, b.prox) *
-                (1 - segLen / 220) *
-                0.72;
-              fxCtx.globalAlpha = alpha;
-              const mx =
-                (a.x + b.x) * 0.5 + (smoothPxX - (a.x + b.x) * 0.5) * 0.14;
-              const my =
-                (a.y + b.y) * 0.5 + (smoothPxY - (a.y + b.y) * 0.5) * 0.14;
-              fxCtx.beginPath();
-              fxCtx.moveTo(a.x, a.y);
-              fxCtx.quadraticCurveTo(mx, my, b.x, b.y);
-              fxCtx.stroke();
-            }
-          }
-        }
         fxCtx.globalAlpha = 1;
 
-        if (starAlpha > 0.55) {
+        if (!isMobileViewport && starAlpha > 0.55) {
           if (!shootingStar.active) {
             nextMeteorIn -= dt;
             if (nextMeteorIn <= 0) launchMeteor();
@@ -1209,7 +1131,7 @@ export function SkyAtmosphereCanvas() {
         }
       }
 
-      // 4) True Rising Photorealistic Glowing Moon (1:1 synced with WebGL uMoonUv!)
+      // True Rising Photorealistic Glowing Moon (1:1 synced with WebGL uMoonUv!)
       if (moonAlpha > 0.01) {
         const moonX = fxW * 0.81;
         const moonY = fxH * (0.46 - smootherstep(0.70, 0.98, tod) * 0.27);
@@ -1226,9 +1148,6 @@ export function SkyAtmosphereCanvas() {
         );
         fxCtx.restore();
       }
-
-      mouseVelX *= 0.85;
-      mouseVelY *= 0.85;
     };
 
     let lastUniformTod = -1;
@@ -1308,6 +1227,7 @@ export function SkyAtmosphereCanvas() {
     };
 
     let subscribedToMaster = false;
+    let lastDrawNow = 0;
 
     const stepFrame = (now: number) => {
       if (isDisposed || document.hidden) return;
@@ -1345,20 +1265,21 @@ export function SkyAtmosphereCanvas() {
       syncTargetScroll();
 
       // Smooth celestial motion + velvety cinema LUT color damper (prevents jarring color flashes on fast flicks!)
-      const scrollLerp = 1 - Math.pow(1 - 0.14, dt * 60);
-      const colorLerp = 1 - Math.pow(1 - 0.068, dt * 60);
-      const engageLerp = 1 - Math.pow(1 - 0.12, dt * 60);
-      const pxLerp = 1 - Math.pow(1 - 0.20, dt * 60);
+      const scrollLerp = 1 - Math.pow(1 - 0.16, dt * 60);
+      const colorLerp = 1 - Math.pow(1 - 0.085, dt * 60);
 
       smoothScroll += (targetScroll - smoothScroll) * scrollLerp;
       smoothColorScroll += (targetScroll - smoothColorScroll) * colorLerp;
-      skyEngaged += (skyEngagedTarget - skyEngaged) * engageLerp;
-      if (curPxX > -9000) {
-        smoothPxX += (curPxX - smoothPxX) * pxLerp;
-        smoothPxY += (curPxY - smoothPxY) * pxLerp;
-      }
 
-      drawFrame(dt);
+      const minIntervalMs = window.__phdScrolling
+        ? 24
+        : isMobileViewport
+          ? 33
+          : 0;
+      if (minIntervalMs === 0 || now - lastDrawNow >= minIntervalMs) {
+        lastDrawNow = now;
+        drawFrame(dt);
+      }
     };
 
     const standaloneLoop = (now: number) => {
@@ -1395,48 +1316,13 @@ export function SkyAtmosphereCanvas() {
       }
     };
 
-    const isTargetContent = (target: EventTarget | null): boolean => {
-      if (!(target instanceof Element)) return false;
-      return Boolean(
-        target.closest(
-          '[data-surface="content"], a, button, input, textarea, select, [role="dialog"], [role="tablist"]',
-        ),
-      );
-    };
-
-    const onPointerMove = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse" && e.pointerType !== "pen") return;
-
-      const overContent = isTargetContent(e.target);
-      skyEngagedTarget = overContent ? 0 : 1;
-
-      if (curPxX > -9000 && !overContent) {
-        mouseVelX = clamp(e.clientX - curPxX, -48, 48);
-        mouseVelY = clamp(e.clientY - curPxY, -48, 48);
-      }
-
-      curPxX = e.clientX;
-      curPxY = e.clientY;
-    };
-
-    const onPointerDown = (e: PointerEvent) => {
-      if (isTargetContent(e.target)) return;
-      const tod = computeTimeOfDay(smoothScroll);
-      if (tod > 0.72) {
-        launchMeteor(e.clientX, e.clientY);
-      }
-    };
-
-    const onMouseLeave = () => {
-      skyEngagedTarget = 0;
-    };
-
     const onResize = () => {
       computeSizes();
       refreshScrollBounds();
       if (useWebGL && gl) {
         gl.viewport(0, 0, glW, glH);
         gl.uniform2f(uResolutionLoc, glW, glH);
+        gl.uniform1f(uMobileModeLoc, isMobileViewport ? 1.0 : 0.0);
       }
       drawFrame(0.016);
     };
@@ -1469,9 +1355,6 @@ export function SkyAtmosphereCanvas() {
     resizeObserver?.observe(document.body);
 
     window.addEventListener("resize", onResize, { passive: true });
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
-    window.addEventListener("pointerdown", onPointerDown, { passive: true });
-    document.documentElement.addEventListener("mouseleave", onMouseLeave);
     document.addEventListener("visibilitychange", onVisibilityChange);
     glCanvas.addEventListener("webglcontextlost", onContextLost);
     glCanvas.addEventListener("webglcontextrestored", onContextRestored);
@@ -1484,9 +1367,6 @@ export function SkyAtmosphereCanvas() {
       stopLoop();
       resizeObserver?.disconnect();
       window.removeEventListener("resize", onResize);
-      window.removeEventListener("pointermove", onPointerMove);
-      window.removeEventListener("pointerdown", onPointerDown);
-      document.documentElement.removeEventListener("mouseleave", onMouseLeave);
       document.removeEventListener("visibilitychange", onVisibilityChange);
       glCanvas.removeEventListener("webglcontextlost", onContextLost);
       glCanvas.removeEventListener("webglcontextrestored", onContextRestored);
@@ -1508,7 +1388,7 @@ export function SkyAtmosphereCanvas() {
         className="pointer-events-none fixed inset-0 z-0 block h-full w-full"
       />
 
-      {/* Layer 1: Rising Photorealistic Moon, Twinkling Stars + Constellation Arcs, Shooting Stars & Sunset Leaves */}
+      {/* Layer 1: Rising Photorealistic Moon, Twinkling Stars & Shooting Stars */}
       <canvas
         ref={fxCanvasRef}
         aria-hidden="true"

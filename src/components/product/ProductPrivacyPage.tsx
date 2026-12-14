@@ -1,22 +1,15 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import {
-  ArrowLeft,
-  CheckCircle2,
-  ExternalLink,
-  Globe,
-  Lock,
-  Mail,
-  ShieldCheck,
-  Trash2,
-} from "lucide-react";
+import { ArrowLeft, ChevronDown, ExternalLink, FileText } from "lucide-react";
 import type { ShowcaseProject } from "@/data/showcase-projects";
 import {
   PERMISSION_CATALOG,
   SDK_CATALOG,
   getProjectLandingPath,
   getProjectPrivacyPath,
+  getProjectTermsPath,
 } from "@/lib/project-landing";
 import { ProductFooter, ProductHeader } from "@/components/product/ProductChrome";
 
@@ -34,7 +27,8 @@ const TOC_ITEMS = [
   { id: "muc-4", label: "4. Dịch vụ bên thứ ba" },
   { id: "muc-5", label: "5. Google Play Data Safety" },
   { id: "muc-6", label: "6. Xóa dữ liệu & Trẻ em" },
-  { id: "muc-7", label: "7. Liên hệ & English Version" },
+  { id: "muc-7", label: "7. Liên hệ" },
+  { id: "english-policy", label: "English Summary" },
 ] as const;
 
 export function ProductPrivacyPage({
@@ -45,6 +39,9 @@ export function ProductPrivacyPage({
 }: DynamicPrivacyProps) {
   const basePath = getProjectLandingPath(project) ?? `/p/${project.id}`;
   const privacyPath = getProjectPrivacyPath(project);
+  const termsPath = getProjectTermsPath(project);
+  const privacyEnabled = project.landing?.privacyEnabled !== false;
+  const termsEnabled = project.landing?.termsEnabled !== false;
   const version = project.landing?.appVersion || "1.0.0";
 
   const activePermKeys = new Set(
@@ -65,203 +62,138 @@ export function ProductPrivacyPage({
   );
   const sdks = SDK_CATALOG.filter((s) => activeSdkKeys.has(s.key));
 
+  const [expandedPerms, setExpandedPerms] = useState<Record<string, boolean>>({});
+  const [expandedSdks, setExpandedSdks] = useState<Record<string, boolean>>({});
+
+  const togglePerm = (key: string) => {
+    setExpandedPerms((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  const toggleSdk = (key: string) => {
+    setExpandedSdks((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
+
   return (
-    <div className="relative min-h-screen bg-transparent text-[#0B172A]">
+    <div className="relative overflow-x-clip bg-transparent text-[#0B172A]">
       <ProductHeader
         appName={project.title}
         appIcon={project.appIcon}
         tagline={project.tagline}
         basePath={basePath}
         privacyPath={privacyPath}
+        termsPath={termsPath}
+        showPrivacyLink={privacyEnabled}
+        showTermsLink={termsEnabled}
         developerName={developerName}
         version={version}
       />
 
-      <main className="relative z-10 pt-24 pb-24 sm:pt-28 lg:pb-32">
-        <div className="mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10">
-          <div className="flex items-center print:hidden">
-            <Link
-              href={basePath}
-              className="inline-flex items-center gap-2 rounded-full border border-sky-950/[0.10] bg-white/88 px-4 py-2 text-[13px] font-semibold text-[#0B172A] shadow-[0_8px_22px_rgba(12,74,110,0.08)] backdrop-blur-xl transition-colors hover:bg-white"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              <span>Quay lại trang {project.title}</span>
-            </Link>
+      <main className="relative z-10 pt-24 pb-12 sm:pt-28 lg:pt-32 lg:pb-16">
+        <div className="mx-auto w-full max-w-[1440px] px-[clamp(16px,4vw,64px)]">
+          {/* Open-sky Editorial Header matching "/" sections */}
+          <div className="max-w-3xl">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+              <Link
+                href={basePath}
+                className="inline-flex min-h-[44px] items-center gap-1.5 text-[13.5px] font-medium text-[#142642] [text-shadow:0_1px_14px_rgba(255,255,255,0.75)] transition-colors hover:text-[#0284C7]"
+              >
+                <ArrowLeft className="h-4 w-4" />
+                <span>Quay lại {project.title}</span>
+              </Link>
+              {termsEnabled && (
+                <Link
+                  href={termsPath}
+                  className="inline-flex min-h-[44px] items-center gap-1.5 text-[13.5px] font-semibold text-[#0369A1] [text-shadow:0_1px_14px_rgba(255,255,255,0.75)] transition-colors hover:text-[#0284C7]"
+                >
+                  <FileText className="h-3.5 w-3.5" />
+                  <span>Điều khoản sử dụng</span>
+                </Link>
+              )}
+            </div>
+
+            <h1 className="mt-3 text-[clamp(26px,4.2vw,52px)] leading-[1.08] font-semibold tracking-[-0.035em] text-[#0B172A] [text-shadow:0_2px_20px_rgba(255,255,255,0.75)]">
+              Chính sách Quyền riêng tư — {project.title}
+            </h1>
+
+            <p className="mt-3.5 text-[clamp(14.5px,1.5vw,16px)] leading-relaxed font-medium text-[#142642] [text-shadow:0_1px_14px_rgba(255,255,255,0.75)]">
+              Privacy Policy for <strong>{project.title}</strong> (Android &amp; iOS) · Phiên bản {version} · Hiệu lực 12/12/2026 · {developerName}
+            </p>
           </div>
 
-          <div className="mt-7 grid grid-cols-1 items-start gap-7 lg:grid-cols-12">
-            {/* Sticky TOC */}
-            <aside className="hidden lg:sticky lg:top-24 lg:col-span-3 lg:block print:hidden">
+          <div className="mt-6 grid grid-cols-1 items-start gap-7 lg:mt-10 lg:grid-cols-12">
+            {/* Single Responsive TOC: Swipeable Pills (< lg) & Sticky Sidebar (lg+) */}
+            <aside className="min-w-0 lg:sticky lg:top-24 lg:col-span-3 print:hidden">
               <nav
+                data-surface="content"
                 aria-label="Mục lục Chính sách Quyền riêng tư"
-                className="rounded-[24px] border border-sky-950/[0.10] bg-white/90 p-5 shadow-[0_14px_38px_rgba(12,74,110,0.08)] backdrop-blur-xl"
+                className="lg:rounded-[24px] lg:border lg:border-[var(--sky-card-border)] lg:bg-[var(--sky-card-bg)] lg:p-5 lg:shadow-[0_14px_38px_rgba(12,74,110,0.09)]"
               >
-                <div className="flex items-center gap-2.5 border-b border-slate-900/[0.08] pb-3.5">
-                  {project.appIcon && (
-                    /* eslint-disable-next-line @next/next/no-img-element */
-                    <img
-                      src={project.appIcon}
-                      alt={project.title}
-                      className="h-9 w-9 rounded-[10px] border border-black/10 object-cover"
-                    />
-                  )}
-                  <div>
-                    <div className="text-[13.5px] font-bold text-[#0B172A]">
-                      {project.title} Privacy
-                    </div>
-                    <div className="text-[11px] text-slate-500">
-                      Google Play Compliance
-                    </div>
-                  </div>
+                <div className="hidden text-[13px] font-semibold text-slate-500 lg:block">
+                  Mục lục
                 </div>
-
-                <ul className="mt-3.5 space-y-1">
+                <ul className="flex snap-x gap-2 overflow-x-auto pb-2 no-scrollbar lg:mt-3.5 lg:block lg:space-y-1.5 lg:overflow-visible lg:pb-0">
                   {TOC_ITEMS.map((item) => (
-                    <li key={item.id}>
+                    <li key={item.id} className="shrink-0 snap-start lg:shrink">
                       <a
                         href={`#${item.id}`}
-                        className="block rounded-lg px-2.5 py-1.5 text-[12.5px] font-medium text-slate-600 transition-colors hover:bg-sky-50 hover:text-[#0284C7]"
+                        className="inline-flex min-h-[44px] items-center rounded-full border border-[var(--sky-card-border)] bg-[var(--sky-card-bg)] px-4 text-[13.5px] font-medium text-[#142642] shadow-[0_6px_18px_rgba(12,74,110,0.06)] transition-colors hover:text-[#0369A1] lg:block lg:min-h-0 lg:rounded-lg lg:border-0 lg:bg-transparent lg:px-2.5 lg:py-1.5 lg:text-[13px] lg:text-[#334155] lg:shadow-none lg:hover:bg-sky-50/90 lg:hover:text-[#0369A1]"
                       >
                         {item.label}
                       </a>
                     </li>
                   ))}
                 </ul>
-
-                <div className="mt-4 border-t border-slate-900/[0.08] pt-3.5">
-                  <a
-                    href="#english-policy"
-                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-3 py-2 text-[12px] font-semibold text-white transition-colors hover:bg-[#0284C7]"
-                  >
-                    <Globe className="h-3.5 w-3.5" />
-                    <span>English Version</span>
-                  </a>
-                </div>
               </nav>
             </aside>
 
-            {/* Legal Paper */}
-            <article className="min-w-0 rounded-[30px] border border-sky-950/[0.10] bg-white/[0.97] p-6 shadow-[0_24px_68px_rgba(12,74,110,0.11)] ring-1 ring-inset ring-white sm:p-9 lg:col-span-9 lg:p-11">
-              <header className="border-b border-slate-900/[0.10] pb-7">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 font-mono text-[11px] font-semibold text-emerald-800">
-                    <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
-                    GOOGLE PLAY (CH PLAY) · DATA SAFETY · NĐ 13/2023/NĐ-CP · GDPR
-                  </span>
-                </div>
-
-                <h1 className="mt-4 text-[30px] leading-[1.12] font-bold tracking-[-0.03em] text-[#0B172A] sm:text-[38px]">
-                  Chính sách Quyền riêng tư — {project.title}
-                </h1>
-                <p className="mt-2 text-[15px] text-slate-600">
-                  Privacy Policy for <strong>{project.title}</strong> (Android &amp; iOS Mobile Application)
-                </p>
-
-                <div className="mt-5 grid grid-cols-1 gap-3 rounded-2xl border border-slate-900/[0.08] bg-[#F8FAFC] p-4 sm:grid-cols-2 lg:grid-cols-4">
-                  <div>
-                    <div className="font-mono text-[10.5px] uppercase tracking-wider text-slate-500">
-                      Ứng dụng
-                    </div>
-                    <div className="mt-0.5 text-[14px] font-bold text-[#0B172A]">
-                      {project.title} (v{version})
-                    </div>
-                  </div>
-                  <div>
-                    <div className="font-mono text-[10.5px] uppercase tracking-wider text-slate-500">
-                      Nền tảng phát hành
-                    </div>
-                    <div className="mt-0.5 text-[13.5px] font-semibold text-[#0284C7]">
-                      Google Play &amp; App Store
-                    </div>
-                  </div>
-                  <div>
-                    <div className="font-mono text-[10.5px] uppercase tracking-wider text-slate-500">
-                      Đơn vị phát triển
-                    </div>
-                    <div className="mt-0.5 text-[14px] font-bold text-[#0B172A]">
-                      {developerName}
-                    </div>
-                  </div>
-                  <div>
-                    <div className="font-mono text-[10.5px] uppercase tracking-wider text-slate-500">
-                      Ngày hiệu lực
-                    </div>
-                    <div className="mt-0.5 text-[13.5px] font-semibold text-[#0B172A]">
-                      12 tháng 12, 2026
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-5 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 sm:p-5">
-                  <div className="flex items-center gap-2 text-[14px] font-bold text-emerald-950">
-                    <Lock className="h-4 w-4 text-emerald-700" />
-                    <span>Cam kết bảo vệ quyền riêng tư của {project.title}</span>
-                  </div>
-                  <ul className="mt-2.5 grid grid-cols-1 gap-2 text-[13.5px] leading-[1.6] text-emerald-950/90 sm:grid-cols-2">
-                    <li className="flex items-start gap-2">
-                      <CheckCircle2 className="mt-1 h-3.5 w-3.5 shrink-0 text-emerald-700" />
-                      <span>
-                        <strong>Lưu trữ cục bộ trên máy:</strong> nội dung do bạn tạo ra được lưu trực tiếp trên thiết bị, không tự động tải lên máy chủ bên ngoài.
-                      </span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <CheckCircle2 className="mt-1 h-3.5 w-3.5 shrink-0 text-emerald-700" />
-                      <span>
-                        <strong>Không theo dõi nền:</strong> chỉ dùng quyền thiết bị khi bạn chủ động thao tác trong ứng dụng.
-                      </span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <CheckCircle2 className="mt-1 h-3.5 w-3.5 shrink-0 text-emerald-700" />
-                      <span>
-                        <strong>Không bán dữ liệu cá nhân:</strong> tuyệt đối không bán, cho thuê hay trao đổi dữ liệu người dùng.
-                      </span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <CheckCircle2 className="mt-1 h-3.5 w-3.5 shrink-0 text-emerald-700" />
-                      <span>
-                        <strong>Toàn quyền xóa dữ liệu:</strong> bạn có thể xóa toàn bộ dữ liệu ứng dụng bất kỳ lúc nào ngay trên thiết bị.
-                      </span>
-                    </li>
-                  </ul>
-                </div>
-              </header>
-
-              <div className="mt-8 space-y-10 text-[14.5px] leading-[1.78] text-slate-700">
-                <section id="muc-1" className="scroll-mt-28">
-                  <h2 className="text-[20px] font-bold tracking-[-0.02em] text-[#0B172A]">
+            {/* Clean Sky-Matched Legal Surface Card (same radius/surface tokens as "/") */}
+            <article
+              data-surface="content"
+              style={{
+                backgroundColor: "var(--sky-card-bg)",
+                borderColor: "var(--sky-card-border)",
+              }}
+              className="min-w-0 rounded-[24px] border p-5 shadow-[0_14px_38px_rgba(12,74,110,0.09)] sm:p-7 md:p-8 lg:col-span-9 lg:p-11"
+            >
+              <div className="max-w-[74ch] space-y-10 text-[15px] leading-[1.78] text-[#334155]">
+                <section id="muc-1" className="scroll-mt-24">
+                  <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-[#0B172A]">
                     1. Thông tin chung &amp; Phạm vi áp dụng
                   </h2>
                   <p className="mt-3">
                     Chính sách Quyền riêng tư này mô tả cách{" "}
-                    <strong>{developerName}</strong> (&ldquo;chúng tôi&rdquo;,
+                    <strong className="text-[#0B172A]">{developerName}</strong> (&ldquo;chúng tôi&rdquo;,
                     &ldquo;Nhà phát triển&rdquo;) xử lý thông tin khi bạn tải xuống và sử
-                    dụng ứng dụng di động <strong>{project.title}</strong> trên Google Play
+                    dụng ứng dụng di động{" "}
+                    <strong className="text-[#0B172A]">{project.title}</strong> trên Google Play
                     (CH Play), App Store và các nền tảng được hỗ trợ.
                   </p>
                   <p className="mt-2.5">
                     Tài liệu tuân thủ Chính sách Dữ liệu Người dùng Google Play (User Data
                     Policy &amp; Data Safety),{" "}
-                    <strong>Nghị định 13/2023/NĐ-CP</strong> của Việt Nam về Bảo vệ Dữ
-                    liệu Cá nhân, <strong>GDPR</strong>, <strong>CCPA/CPRA</strong> và{" "}
-                    <strong>COPPA</strong>.
+                    <strong className="text-[#0B172A]">Nghị định 13/2023/NĐ-CP</strong> của Việt Nam về Bảo vệ Dữ
+                    liệu Cá nhân, <strong className="text-[#0B172A]">GDPR</strong>,{" "}
+                    <strong className="text-[#0B172A]">CCPA/CPRA</strong> và{" "}
+                    <strong className="text-[#0B172A]">COPPA</strong>.
                   </p>
                 </section>
 
-                <section id="muc-2" className="scroll-mt-28">
-                  <h2 className="text-[20px] font-bold tracking-[-0.02em] text-[#0B172A]">
+                <section id="muc-2" className="scroll-mt-24">
+                  <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-[#0B172A]">
                     2. Nguyên tắc lưu trữ cục bộ &amp; Dữ liệu xử lý
                   </h2>
                   <p className="mt-3">
-                    <strong>{project.title}</strong> hoạt động theo nguyên tắc ưu tiên lưu
-                    trữ cục bộ trên thiết bị của người dùng. Ảnh, video, tài liệu, cấu hình
-                    cá nhân và lịch sử thao tác do bạn tạo ra được lưu trực tiếp trong bộ nhớ
-                    thiết bị và chỉ được chia sẻ ra ngoài khi chính bạn chủ động nhấn nút
-                    Chia sẻ của hệ điều hành.
+                    <strong className="text-[#0B172A]">{project.title}</strong> hoạt động theo nguyên tắc lưu trữ cục
+                    bộ trên thiết bị của người dùng. Ảnh, video, tài liệu, cấu hình cá
+                    nhân và lịch sử thao tác do bạn tạo ra được lưu trực tiếp trong bộ nhớ
+                    máy, không tự động tải lên máy chủ bên ngoài và chỉ được chia sẻ ra
+                    ngoài khi chính bạn chủ động thao tác chia sẻ. Chúng tôi không bán, cho
+                    thuê hay trao đổi dữ liệu cá nhân của người dùng.
                   </p>
                 </section>
 
-                <section id="muc-3" className="scroll-mt-28">
-                  <h2 className="text-[20px] font-bold tracking-[-0.02em] text-[#0B172A]">
+                <section id="muc-3" className="scroll-mt-24">
+                  <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-[#0B172A]">
                     3. Giải trình Quyền truy cập Android &amp; Thiết bị
                   </h2>
                   <p className="mt-2.5">
@@ -271,86 +203,211 @@ export function ProductPrivacyPage({
                   </p>
 
                   {permissions.length > 0 ? (
-                    <div className="mt-4 overflow-x-auto rounded-2xl border border-slate-900/[0.10]">
-                      <table className="w-full min-w-[640px] border-collapse text-left text-[13px]">
-                        <thead>
-                          <tr className="border-b border-slate-900/[0.10] bg-slate-100/90 text-[11.5px] font-bold uppercase tracking-wider text-slate-700">
-                            <th className="px-4 py-3">Quyền hệ thống</th>
-                            <th className="px-4 py-3">Mục đích sử dụng</th>
-                            <th className="px-4 py-3">Chia sẻ bên thứ ba</th>
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y divide-slate-900/[0.07] bg-white">
-                          {permissions.map((row) => (
-                            <tr key={row.key} className="align-top">
-                              <td className="px-4 py-3.5">
-                                <div className="font-semibold text-[#0B172A]">
+                    <>
+                      {/* Tablet & Desktop structured table */}
+                      <div className="mt-4 hidden overflow-x-auto border-y border-sky-950/[0.10] md:block">
+                        <table className="w-full min-w-[600px] border-collapse text-left text-[13.5px]">
+                          <thead>
+                            <tr className="border-b border-sky-950/[0.10] text-[13px] font-semibold text-slate-500">
+                              <th className="py-3 pr-4">Quyền hệ thống</th>
+                              <th className="px-4 py-3">Mục đích sử dụng</th>
+                              <th className="py-3 pl-4">Chia sẻ bên thứ ba</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-sky-950/[0.08]">
+                            {permissions.map((row) => (
+                              <tr key={row.key} className="align-top">
+                                <td className="py-3.5 pr-4">
+                                  <div className="font-semibold text-[#0B172A]">
+                                    {row.category}
+                                  </div>
+                                  <code className="mt-1 block break-all font-mono text-[11.5px] text-[#0369A1]">
+                                    {row.permission}
+                                  </code>
+                                </td>
+                                <td className="px-4 py-3.5 leading-[1.6] text-[#334155]">
+                                  {row.purposeVi}
+                                </td>
+                                <td className="py-3.5 pl-4 leading-[1.55] text-slate-600">
+                                  {row.sharedWithThirdParty}
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+
+                      {/* Mobile Horizontal Swipe Carousel */}
+                      <div className="mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 no-scrollbar md:hidden">
+                        {permissions.map((row) => {
+                          const isExpanded = Boolean(expandedPerms[row.key]);
+                          return (
+                            <div
+                              key={row.key}
+                              className="flex w-[85vw] max-w-[330px] shrink-0 snap-center flex-col justify-between rounded-[20px] border border-sky-950/10 bg-white/75 p-4"
+                            >
+                              <div>
+                                <div className="text-[15px] font-semibold text-[#0B172A]">
                                   {row.category}
                                 </div>
-                                <code className="mt-1 block break-all font-mono text-[11px] text-[#0284C7]">
+                                <code className="mt-1 block break-all font-mono text-[11.5px] text-[#0369A1]">
                                   {row.permission}
                                 </code>
-                              </td>
-                              <td className="px-4 py-3.5 leading-[1.6] text-slate-700">
-                                {row.purposeVi}
-                              </td>
-                              <td className="px-4 py-3.5 leading-[1.55] text-slate-600">
-                                {row.sharedWithThirdParty}
-                              </td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
+                                <p
+                                  className={
+                                    isExpanded
+                                      ? "mt-2.5 text-[13.5px] leading-[1.6] text-[#334155]"
+                                      : "mt-2.5 line-clamp-3 text-[13.5px] leading-[1.6] text-[#334155]"
+                                  }
+                                >
+                                  {row.purposeVi}
+                                </p>
+                                {isExpanded && (
+                                  <p className="mt-2 border-t border-sky-950/[0.08] pt-2 text-[13px] leading-[1.55] text-slate-600">
+                                    <strong className="text-[#0B172A]">
+                                      Chia sẻ bên thứ ba:
+                                    </strong>{" "}
+                                    {row.sharedWithThirdParty}
+                                  </p>
+                                )}
+                              </div>
+                              <button
+                                type="button"
+                                aria-expanded={isExpanded}
+                                onClick={() => togglePerm(row.key)}
+                                className="mt-2 inline-flex min-h-[44px] items-center gap-1 text-[13px] font-semibold text-[#0369A1]"
+                              >
+                                <span>{isExpanded ? "Thu gọn" : "Xem thêm"}</span>
+                                <ChevronDown
+                                  className={`h-4 w-4 transition-transform duration-200 ${
+                                    isExpanded ? "rotate-180" : ""
+                                  }`}
+                                  aria-hidden="true"
+                                />
+                              </button>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </>
                   ) : (
-                    <p className="mt-3 text-[13.5px] text-slate-600">
+                    <p className="mt-3 text-[14px] text-slate-600">
                       Ứng dụng không yêu cầu quyền nhạy cảm đặc biệt nào trên thiết bị.
                     </p>
                   )}
                 </section>
 
-                <section id="muc-4" className="scroll-mt-28">
-                  <h2 className="text-[20px] font-bold tracking-[-0.02em] text-[#0B172A]">
+                <section id="muc-4" className="scroll-mt-24">
+                  <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-[#0B172A]">
                     4. Dịch vụ &amp; SDK bên thứ ba
                   </h2>
                   {sdks.length > 0 ? (
-                    <div className="mt-4 space-y-3.5">
-                      {sdks.map((sdk) => (
-                        <div
-                          key={sdk.key}
-                          className="rounded-2xl border border-slate-900/[0.09] bg-[#F8FAFC] p-4 sm:p-5"
-                        >
-                          <div className="flex flex-wrap items-start justify-between gap-2">
-                            <div>
-                              <h3 className="text-[15.5px] font-bold text-[#0B172A]">
-                                {sdk.name}
-                              </h3>
-                              <p className="text-[12px] text-slate-500">
-                                {sdk.packageName}
-                              </p>
+                    <>
+                      {/* Tablet & Desktop SDK dossier */}
+                      <div className="mt-4 hidden divide-y divide-sky-950/[0.08] border-y border-sky-950/[0.10] md:block">
+                        {sdks.map((sdk) => (
+                          <div key={sdk.key} className="py-4">
+                            <div className="flex flex-wrap items-baseline justify-between gap-2">
+                              <div>
+                                <h3 className="inline text-[15.5px] font-semibold text-[#0B172A]">
+                                  {sdk.name}
+                                </h3>
+                                <span className="ml-2 text-[13px] text-slate-500">
+                                  {sdk.packageName}
+                                </span>
+                              </div>
+                              <span className="text-[13px] font-medium text-[#0369A1]">
+                                {sdk.scope}
+                              </span>
                             </div>
-                            <span className="rounded-full bg-sky-100/80 px-2.5 py-0.5 text-[11px] font-semibold text-sky-900">
-                              {sdk.scope}
-                            </span>
+                            <p className="mt-2 text-[14px] leading-[1.65] text-[#334155]">
+                              <strong className="text-[#0B172A]">Dữ liệu liên quan:</strong>{" "}
+                              {sdk.dataProcessedVi}
+                            </p>
+                            <p className="mt-1 text-[13.5px] leading-[1.6] text-slate-600">
+                              <strong className="text-[#0B172A]">Quyền kiểm soát:</strong>{" "}
+                              {sdk.optOutVi}
+                            </p>
+                            <a
+                              href={sdk.policyUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="mt-2 inline-flex min-h-[44px] items-center gap-1 text-[13px] font-semibold text-[#0369A1] hover:underline"
+                            >
+                              <span>{sdk.policyLabel}</span>
+                              <ExternalLink className="h-3.5 w-3.5" />
+                            </a>
                           </div>
-                          <p className="mt-2.5 text-[13.5px] leading-[1.65] text-slate-700">
-                            <strong>Dữ liệu liên quan:</strong> {sdk.dataProcessedVi}
-                          </p>
-                          <p className="mt-1.5 text-[13px] leading-[1.6] text-slate-600">
-                            <strong>Quyền kiểm soát:</strong> {sdk.optOutVi}
-                          </p>
-                          <a
-                            href={sdk.policyUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="mt-2.5 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#0284C7] hover:underline"
-                          >
-                            <span>{sdk.policyLabel}</span>
-                            <ExternalLink className="h-3.5 w-3.5" />
-                          </a>
-                        </div>
-                      ))}
-                    </div>
+                        ))}
+                      </div>
+
+                      {/* Mobile Horizontal Swipe Carousel */}
+                      <div className="mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 no-scrollbar md:hidden">
+                        {sdks.map((sdk) => {
+                          const isExpanded = Boolean(expandedSdks[sdk.key]);
+                          return (
+                            <div
+                              key={sdk.key}
+                              className="flex w-[85vw] max-w-[330px] shrink-0 snap-center flex-col justify-between rounded-[20px] border border-sky-950/10 bg-white/75 p-4"
+                            >
+                              <div>
+                                <h3 className="text-[15.5px] font-semibold text-[#0B172A]">
+                                  {sdk.name}
+                                </h3>
+                                <div className="mt-0.5 text-[12.5px] font-medium text-[#0369A1]">
+                                  {sdk.scope}
+                                </div>
+                                <p
+                                  className={
+                                    isExpanded
+                                      ? "mt-2.5 text-[13.5px] leading-[1.6] text-[#334155]"
+                                      : "mt-2.5 line-clamp-3 text-[13.5px] leading-[1.6] text-[#334155]"
+                                  }
+                                >
+                                  <strong className="text-[#0B172A]">
+                                    Dữ liệu liên quan:
+                                  </strong>{" "}
+                                  {sdk.dataProcessedVi}
+                                </p>
+                                {isExpanded && (
+                                  <p className="mt-2 border-t border-sky-950/[0.08] pt-2 text-[13px] leading-[1.55] text-slate-600">
+                                    <strong className="text-[#0B172A]">
+                                      Quyền kiểm soát:
+                                    </strong>{" "}
+                                    {sdk.optOutVi}
+                                  </p>
+                                )}
+                              </div>
+                              <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+                                <button
+                                  type="button"
+                                  aria-expanded={isExpanded}
+                                  onClick={() => toggleSdk(sdk.key)}
+                                  className="inline-flex min-h-[44px] items-center gap-1 text-[13px] font-semibold text-[#0369A1]"
+                                >
+                                  <span>{isExpanded ? "Thu gọn" : "Xem thêm"}</span>
+                                  <ChevronDown
+                                    className={`h-4 w-4 transition-transform duration-200 ${
+                                      isExpanded ? "rotate-180" : ""
+                                    }`}
+                                    aria-hidden="true"
+                                  />
+                                </button>
+                                <a
+                                  href={sdk.policyUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex min-h-[44px] items-center gap-1 text-[12.5px] font-semibold text-[#0369A1] hover:underline"
+                                >
+                                  <span>Chính sách</span>
+                                  <ExternalLink className="h-3.5 w-3.5" />
+                                </a>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </>
                   ) : (
                     <p className="mt-3 text-[14px] text-slate-600">
                       Ứng dụng không tích hợp SDK quảng cáo hay phân tích theo dõi của bên
@@ -359,13 +416,13 @@ export function ProductPrivacyPage({
                   )}
                 </section>
 
-                <section id="muc-5" className="scroll-mt-28">
-                  <h2 className="text-[20px] font-bold tracking-[-0.02em] text-[#0B172A]">
+                <section id="muc-5" className="scroll-mt-24">
+                  <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-[#0B172A]">
                     5. Tóm tắt Khai báo An toàn Dữ liệu (Google Play Data Safety)
                   </h2>
                   <p className="mt-2.5">
                     Toàn bộ kết nối mạng (nếu có) đều được mã hóa bằng{" "}
-                    <strong>HTTPS/TLS</strong>. Nhà phát triển không thu thập tên, email, số
+                    <strong className="text-[#0B172A]">HTTPS/TLS</strong>. Nhà phát triển không thu thập tên, email, số
                     điện thoại hay ảnh cá nhân của người dùng lên máy chủ riêng. Dữ liệu
                     quảng cáo/thanh toán (nếu bật trên phiên bản miễn phí/trả phí) được xử
                     lý trực tiếp bởi Google AdMob và Google Play Billing theo chính sách của
@@ -373,19 +430,13 @@ export function ProductPrivacyPage({
                   </p>
                 </section>
 
-                <section id="muc-6" className="scroll-mt-28">
-                  <div
-                    id="data-deletion"
-                    className="rounded-2xl border border-rose-200/80 bg-rose-50/40 p-5 sm:p-6"
-                  >
-                    <div className="flex items-center gap-2 text-[#0B172A]">
-                      <Trash2 className="h-5 w-5 text-rose-700" />
-                      <h2 className="text-[20px] font-bold tracking-[-0.02em]">
-                        6. Hướng dẫn Xóa dữ liệu &amp; Quyền riêng tư trẻ em (COPPA)
-                      </h2>
-                    </div>
+                <section id="muc-6" className="scroll-mt-24">
+                  <div id="data-deletion">
+                    <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-[#0B172A]">
+                      6. Hướng dẫn Xóa dữ liệu &amp; Quyền riêng tư trẻ em (COPPA)
+                    </h2>
                     <p className="mt-3">
-                      <strong>Cách xóa 100% dữ liệu của {project.title}:</strong> Vào{" "}
+                      <strong className="text-[#0B172A]">Cách xóa 100% dữ liệu của {project.title}:</strong> Vào{" "}
                       <em>
                         Cài đặt thiết bị → Ứng dụng → {project.title} → Bộ nhớ → Xóa dữ liệu
                       </em>{" "}
@@ -394,65 +445,73 @@ export function ProductPrivacyPage({
                       liệu hoặc câu hỏi bảo mật, liên hệ{" "}
                       <a
                         href={`mailto:${contactEmail}`}
-                        className="font-semibold text-[#0284C7] underline"
+                        className="font-semibold text-[#0369A1] underline underline-offset-2"
                       >
                         {contactEmail}
                       </a>
                       .
                     </p>
                     <p className="mt-2.5">
-                      <strong>Quyền riêng tư của trẻ em:</strong> {project.title} không hướng
+                      <strong className="text-[#0B172A]">Quyền riêng tư của trẻ em:</strong> {project.title} không hướng
                       tới trẻ em dưới 13 tuổi và không cố ý thu thập dữ liệu cá nhân từ trẻ
                       em.
                     </p>
                   </div>
                 </section>
 
-                <section id="muc-7" className="scroll-mt-28">
-                  <h2 className="text-[20px] font-bold tracking-[-0.02em] text-[#0B172A]">
+                <section id="muc-7" className="scroll-mt-24">
+                  <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-[#0B172A]">
                     7. Liên hệ Nhà phát triển
                   </h2>
-                  <div className="mt-3 rounded-2xl border border-sky-950/[0.10] bg-[#F5FAFF] p-5">
-                    <div className="grid grid-cols-1 gap-2.5 text-[14px] sm:grid-cols-2">
-                      <div>
-                        <span className="text-slate-500">Đơn vị phát triển: </span>
-                        <strong className="text-[#0B172A]">{developerName}</strong>
-                      </div>
-                      <div>
-                        <span className="text-slate-500">Ứng dụng: </span>
-                        <strong className="text-[#0B172A]">{project.title}</strong>
-                      </div>
-                      <div>
-                        <span className="text-slate-500">Email bảo mật: </span>
+                  <dl className="mt-3 grid grid-cols-1 gap-y-2.5 border-t border-sky-950/[0.10] pt-4 text-[14px] md:grid-cols-2 md:gap-x-8">
+                    <div>
+                      <dt className="inline text-slate-500">Đơn vị phát triển: </dt>
+                      <dd className="inline font-semibold text-[#0B172A]">{developerName}</dd>
+                    </div>
+                    <div>
+                      <dt className="inline text-slate-500">Ứng dụng: </dt>
+                      <dd className="inline font-semibold text-[#0B172A]">{project.title}</dd>
+                    </div>
+                    <div>
+                      <dt className="inline text-slate-500">Email: </dt>
+                      <dd className="inline">
                         <a
                           href={`mailto:${contactEmail}`}
-                          className="inline-flex items-center gap-1 font-semibold text-[#0284C7] hover:underline"
+                          className="inline-flex min-h-[44px] items-center break-all font-semibold text-[#0369A1] hover:underline md:min-h-0"
                         >
-                          <Mail className="h-3.5 w-3.5" />
-                          <span>{contactEmail}</span>
+                          {contactEmail}
                         </a>
-                      </div>
-                      <div>
-                        <span className="text-slate-500">Địa chỉ: </span>
-                        <span className="font-medium text-[#0B172A]">{location}</span>
-                      </div>
+                      </dd>
                     </div>
-                  </div>
+                    <div>
+                      <dt className="inline text-slate-500">Địa chỉ: </dt>
+                      <dd className="inline font-medium text-[#0B172A]">{location}</dd>
+                    </div>
+                    {termsEnabled && (
+                      <div className="md:col-span-2">
+                        <dt className="inline text-slate-500">Điều khoản sử dụng: </dt>
+                        <dd className="inline">
+                          <Link
+                            href={termsPath}
+                            className="inline-flex min-h-[44px] items-center font-semibold text-[#0369A1] hover:underline md:min-h-0"
+                          >
+                            Điều khoản Sử dụng — {project.title}
+                          </Link>
+                        </dd>
+                      </div>
+                    )}
+                  </dl>
 
                   <div
                     id="english-policy"
-                    className="mt-8 border-t border-slate-900/[0.12] pt-6"
+                    className="mt-10 scroll-mt-24 border-t border-sky-950/[0.10] pt-8"
                   >
-                    <div className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-3 py-1 font-mono text-[11px] font-semibold text-white">
-                      <Globe className="h-3.5 w-3.5" />
-                      ENGLISH SUMMARY · GOOGLE PLAY REVIEW
-                    </div>
-                    <h3 className="mt-3 text-[20px] font-bold text-[#0B172A]">
+                    <h3 className="text-[19px] font-semibold tracking-[-0.015em] text-[#0B172A]">
                       Privacy Policy — {project.title}
                     </h3>
-                    <p className="mt-2 text-[13.5px] leading-[1.7] text-slate-700">
-                      <strong>{project.title}</strong>, developed by{" "}
-                      <strong>{developerName}</strong>, stores user-created media and
+                    <p className="mt-2.5 text-[14px] leading-[1.75] text-[#334155]">
+                      <strong className="text-[#0B172A]">{project.title}</strong>, developed by{" "}
+                      <strong className="text-[#0B172A]">{developerName}</strong>, stores user-created media and
                       preferences locally on the device and does not sell personal data.
                       Permissions ({permissions.map((p) => p.permission).join(", ") || "standard network"})
                       are requested strictly when using corresponding features.
@@ -469,7 +528,7 @@ export function ProductPrivacyPage({
                       Contact:{" "}
                       <a
                         href={`mailto:${contactEmail}`}
-                        className="font-semibold text-[#0284C7] underline"
+                        className="font-semibold text-[#0369A1] underline underline-offset-2"
                       >
                         {contactEmail}
                       </a>
@@ -489,6 +548,9 @@ export function ProductPrivacyPage({
         tagline={project.tagline}
         basePath={basePath}
         privacyPath={privacyPath}
+        termsPath={termsPath}
+        showPrivacyLink={privacyEnabled}
+        showTermsLink={termsEnabled}
         developerName={developerName}
         version={version}
       />

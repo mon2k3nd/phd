@@ -17,6 +17,7 @@ declare global {
     __phdLenis?: Lenis;
     __phdFrameSubs?: Set<(now: number) => void>;
     __phdScrolling?: boolean;
+    __phdColorTod?: number;
   }
 }
 
@@ -34,10 +35,10 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     if (typeof window === "undefined") return;
 
     const lenis = new Lenis({
-      // 120Hz/144Hz liquid-smooth exponential damping (frame-rate independent via Lenis 1.3 damp())
-      lerp: 0.13,
+      // Crisp 120Hz exponential damping without sluggish lag
+      lerp: 0.18,
       smoothWheel: true,
-      wheelMultiplier: 1.0,
+      wheelMultiplier: 1.05,
       touchMultiplier: 1.4,
       syncTouch: false,
       autoRaf: false,

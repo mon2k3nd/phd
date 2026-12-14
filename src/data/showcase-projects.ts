@@ -93,6 +93,8 @@ export interface ProjectLandingConfig {
   appStoreUrl?: string;
   highlights: ProjectHighlightItem[];
   privacyEnabled: boolean;
+  termsEnabled?: boolean;
+  supportEmail?: string;
   appVersion?: string;
   permissions: AppPermissionKey[];
   sdks: AppThirdPartySdkKey[];
@@ -172,7 +174,7 @@ export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
       heroSubtitle:
         "Chụp ảnh, quay video đóng dấu thời gian và địa chỉ GPS tự động — vận hành ổn định ngay cả khi không có sóng mạng.",
       playStoreUrl: "https://play.google.com/store/apps",
-      appStoreUrl: "",
+      appStoreUrl: "https://apps.apple.com",
       highlights: [
         {
           title: "Đóng dấu tự động khi chụp",
@@ -188,6 +190,8 @@ export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
         },
       ],
       privacyEnabled: true,
+      termsEnabled: true,
+      supportEmail: "mon2k3nd@gmail.com",
       appVersion: "1.0.0",
       permissions: ["camera", "microphone", "location", "photos", "internet"],
       sdks: ["admob", "play_billing", "openstreetmap", "open_meteo"],

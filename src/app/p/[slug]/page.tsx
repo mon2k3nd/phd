@@ -22,6 +22,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${project.title} — ${project.tagline || project.platform}`,
     description: project.landing?.heroSubtitle || project.summary,
+    icons: project.appIcon
+      ? {
+          icon: [{ url: project.appIcon, type: "image/png" }],
+          shortcut: project.appIcon,
+          apple: project.appIcon,
+        }
+      : undefined,
     openGraph: project.appIcon
       ? {
           title: project.title,

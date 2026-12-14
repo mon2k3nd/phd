@@ -16,80 +16,34 @@ import {
   MotionConfig,
   motion,
 } from "motion/react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  FolderKanban,
+  GitBranch,
+  Home,
+  Layers,
+  Menu,
+  MessageSquare,
+  X,
+} from "lucide-react";
 import { useSiteConfig } from "@/components/providers/SiteConfigProvider";
 import { cn } from "@/components/ui/cn";
 import { FloatingContactHub } from "@/components/layout/FloatingContactHub";
+import {
+  ArchitecturalMark,
+  HeaderNavLinkContent,
+} from "@/components/layout/NavChromePrimitives";
 import { scrollToSection } from "@/lib/scroll-to";
 
 const NAV_ITEMS = [
   { id: "hero", label: "Trang chủ" },
   { id: "work", label: "Dự án" },
+  { id: "services", label: "Dịch vụ" },
+  { id: "process", label: "Quy trình" },
   { id: "contact", label: "Liên hệ" },
 ] as const;
 
 type SectionId = (typeof NAV_ITEMS)[number]["id"];
-
-/**
- * Restrained GPU vertical typography roll on hover.
- * Extra vertical padding keeps Vietnamese diacritics (ủ, ự, ỹ, ệ, á) completely unclipped.
- */
-function KineticRollText({
-  text,
-  accentStyle,
-}: {
-  text: string;
-  accentStyle?: CSSProperties;
-}) {
-  return (
-    <span className="relative inline-grid overflow-hidden py-[2px] -my-[2px] leading-[1.3]">
-      <span className="col-start-1 row-start-1 block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-[120%]">
-        {text}
-      </span>
-      <span
-        aria-hidden="true"
-        style={accentStyle}
-        className="col-start-1 row-start-1 block translate-y-[120%] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0"
-      >
-        {text}
-      </span>
-    </span>
-  );
-}
-
-/**
- * Bespoke geometric brand monogram (pure vector planes, zero app-icon square box).
- */
-function ArchitecturalMark({
-  accentColor,
-  size = 19,
-}: {
-  accentColor: string;
-  size?: number;
-}) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 20 20"
-      fill="none"
-      aria-hidden="true"
-      className="shrink-0 overflow-visible"
-    >
-      <path
-        fillRule="evenodd"
-        clipRule="evenodd"
-        d="M3 3.25H10.8C13.85 3.25 16 5.1 16 7.85C16 10.6 13.85 12.45 10.8 12.45H6.2V16.75H3V3.25ZM6.2 6.1V9.6H10.45C11.85 9.6 12.75 8.9 12.75 7.85C12.75 6.8 11.85 6.1 10.45 6.1H6.2Z"
-        fill="currentColor"
-      />
-      <path
-        d="M11.15 13.95H16.85L15.1 16.75H9.4L11.15 13.95Z"
-        style={{ fill: accentColor }}
-        className="transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[1.8px]"
-      />
-    </svg>
-  );
-}
 
 export function Header() {
   const pathname = usePathname();
@@ -105,6 +59,7 @@ export function Header() {
   const [hidden, setHidden] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeId, setActiveId] = useState<SectionId>("hero");
+  const [hoveredId, setHoveredId] = useState<SectionId | null>(null);
 
   const progressThreadRef = useRef<HTMLDivElement | null>(null);
 
@@ -322,6 +277,13 @@ export function Header() {
     [isHome, setHiddenSafe],
   );
 
+  const handleTabBarClick = useCallback(
+    (id: SectionId, e: MouseEvent<HTMLAnchorElement>) => {
+      handleHomeNav(id, e, false);
+    },
+    [handleHomeNav],
+  );
+
   if (isDedicatedProduct) return null;
 
   const useLiveSkyGlass = isHome && !mobileOpen;
@@ -356,8 +318,6 @@ export function Header() {
     ? "var(--sky-glass-accent, #0284C7)"
     : "#0284C7";
 
-  const accentColorStyle: CSSProperties = { color: accentToken };
-
   const dividerStyle: CSSProperties = {
     backgroundColor: useLiveSkyGlass
       ? "var(--sky-glass-divider, rgba(11, 23, 42, 0.14))"
@@ -374,14 +334,11 @@ export function Header() {
       <ArchitecturalMark accentColor={accentToken} />
       <span
         className={cn(
-          "font-semibold tracking-[-0.028em]",
+          "font-semibold tracking-[-0.028em] transition-opacity duration-200 group-hover:opacity-85",
           isDock ? "text-[14px]" : "text-[15px]",
         )}
       >
-        <KineticRollText
-          text={config.brand.name}
-          accentStyle={accentColorStyle}
-        />
+        {config.brand.name}
       </span>
     </>
   );
@@ -420,14 +377,14 @@ export function Header() {
           hoveringHeaderRef.current = false;
         }}
         className={cn(
-          "pointer-events-none fixed inset-x-0 top-0 z-50 px-4 pt-3.5 transition-[transform,opacity] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform sm:px-10 sm:pt-4 lg:px-14 xl:px-16",
+          "pointer-events-none fixed inset-x-0 top-0 z-50 px-[clamp(16px,4vw,64px)] pt-3.5 transition-[transform,opacity] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform sm:pt-4",
           isHidden
             ? "-translate-y-[calc(100%+24px)] opacity-0"
             : "translate-y-0 opacity-100",
         )}
       >
         <LayoutGroup id="phd-smart-header">
-          <div className="mx-auto flex w-full max-w-[1560px] justify-center">
+          <div className="mx-auto flex w-full max-w-[1440px] justify-center">
             <div
               style={shellStyle}
               className={cn(
@@ -496,54 +453,45 @@ export function Header() {
                       isDock ? "gap-4 lg:gap-5" : "gap-4 lg:gap-5",
                     )}
                   >
-                    {/* PRIMARY NAVIGATION — Pure crisp typography + single 2px sliding optical hairline (ZERO grey blobs!) */}
+                    {/* PRIMARY NAVIGATION — Gliding glass hover highlight + 2px active hairline */}
                     <nav
                       aria-label="Điều hướng chính"
-                      className="hidden items-center gap-1 md:flex lg:gap-1.5"
+                      onMouseLeave={() => setHoveredId(null)}
+                      className="hidden items-center gap-0.5 md:flex lg:gap-1"
                     >
                       {NAV_ITEMS.map((item) => {
                         const active = isHome && activeId === item.id;
+                        const hovered = hoveredId === item.id;
 
                         const itemClass = cn(
-                          "group relative inline-flex h-9 items-center px-3 text-[13.5px] tracking-[-0.012em] transition-opacity duration-200",
+                          "relative inline-flex h-9 items-center rounded-full px-3.5 text-[13.5px] tracking-[-0.012em] transition-opacity duration-200",
                           active
                             ? "font-semibold opacity-100"
-                            : "font-medium opacity-68 hover:opacity-100",
+                            : hovered
+                              ? "font-medium opacity-100"
+                              : "font-medium opacity-72",
                           !isDock && skyLegibilityShadow,
                         );
 
                         const inner = (
-                          <>
-                            <KineticRollText
-                              text={item.label}
-                              accentStyle={accentColorStyle}
-                            />
-
-                            {/* Single razor-sharp 2px sliding active optical hairline (never a clunky grey pill!) */}
-                            {active && (
-                              <motion.span
-                                layoutId="phd-nav-indicator"
-                                transition={{
-                                  type: "spring",
-                                  stiffness: 400,
-                                  damping: 32,
-                                }}
-                                style={{ backgroundColor: accentToken }}
-                                className={cn(
-                                  "pointer-events-none absolute rounded-full",
-                                  isDock
-                                    ? "inset-x-3 bottom-1 h-[2px]"
-                                    : "inset-x-3 bottom-1 h-[2px]",
-                                )}
-                              />
-                            )}
-                          </>
+                          <HeaderNavLinkContent
+                            label={item.label}
+                            active={active}
+                            hovered={hovered}
+                            isDock={isDock}
+                            hoverLayoutId="phd-nav-hover"
+                            activeLayoutId="phd-nav-indicator"
+                            accentColor={accentToken}
+                          />
                         );
 
                         return isHome ? (
                           <a
                             key={item.id}
                             href={`#${item.id}`}
+                            onMouseEnter={() => setHoveredId(item.id)}
+                            onFocus={() => setHoveredId(item.id)}
+                            onBlur={() => setHoveredId(null)}
                             onClick={(e) => handleHomeNav(item.id, e)}
                             aria-current={active ? "page" : undefined}
                             className={itemClass}
@@ -555,6 +503,9 @@ export function Header() {
                             key={item.id}
                             href={`/#${item.id}`}
                             prefetch={false}
+                            onMouseEnter={() => setHoveredId(item.id)}
+                            onFocus={() => setHoveredId(item.id)}
+                            onBlur={() => setHoveredId(null)}
                             className={itemClass}
                           >
                             {inner}
@@ -570,7 +521,7 @@ export function Header() {
                       aria-label={mobileOpen ? "Đóng menu" : "Mở menu"}
                       aria-expanded={mobileOpen}
                       className={cn(
-                        "flex h-9 w-9 cursor-pointer items-center justify-center rounded-full transition-colors duration-200 md:hidden",
+                        "flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-full transition-colors duration-200 md:hidden",
                         isDock
                           ? "bg-current/[0.08] hover:bg-current/[0.14]"
                           : "border border-white/75 bg-white/85 shadow-[0_6px_18px_rgba(12,74,110,0.10)] hover:bg-white",
@@ -588,8 +539,53 @@ export function Header() {
         </LayoutGroup>
       </header>
 
-      {/* BOTTOM-RIGHT MINIMAL FLOATING CONTACT PILLS (Zalo · WhatsApp · Email) */}
+      {/* BOTTOM-RIGHT MINIMAL FLOATING CONTACT PILL (Tablet & Desktop only) */}
       <FloatingContactHub isHome={isHome} hidden={mobileOpen} />
+
+      {/* Mobile Floating Bottom Tab Bar (< 768px on Home) */}
+      {isHome && !mobileOpen && (
+        <nav
+          data-surface="content"
+          aria-label="Điều hướng nhanh di động"
+          className="fixed inset-x-3 bottom-3 z-45 pb-[env(safe-area-inset-bottom)] md:hidden"
+        >
+          <div
+            style={glassStyle}
+            className="mx-auto grid max-w-md grid-cols-5 items-center rounded-2xl border px-1 py-1 shadow-[0_14px_34px_rgba(2,6,23,0.22)] backdrop-blur-md"
+          >
+            {NAV_ITEMS.map((item) => {
+              const active = activeId === item.id;
+              const Icon =
+                item.id === "hero"
+                  ? Home
+                  : item.id === "work"
+                    ? FolderKanban
+                    : item.id === "services"
+                      ? Layers
+                      : item.id === "process"
+                        ? GitBranch
+                        : MessageSquare;
+              return (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  onClick={(e) => handleTabBarClick(item.id, e)}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "flex min-h-[44px] flex-col items-center justify-center gap-0.5 rounded-xl px-1 text-[10.5px] font-medium transition-colors",
+                    active
+                      ? "bg-sky-500/15 font-semibold text-[#0284C7]"
+                      : "opacity-75 hover:opacity-100",
+                  )}
+                >
+                  <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span className="truncate">{item.label}</span>
+                </a>
+              );
+            })}
+          </div>
+        </nav>
+      )}
 
       {/* Clean Minimalist Mobile Sheet */}
       <AnimatePresence>
@@ -643,7 +639,7 @@ export function Header() {
             </div>
 
             <div className="space-y-4 border-t border-[#0B172A]/[0.08] pt-6">
-              <p className="font-mono text-[13px] text-slate-600">
+              <p className="text-[13px] text-slate-600">
                 {config.contact.email}
               </p>
               {isHome ? (

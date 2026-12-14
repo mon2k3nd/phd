@@ -36,6 +36,7 @@ function ProjectCard({
   const thumbSrc = getProjectThumbnailSrc(item);
   const [thumbFailed, setThumbFailed] = useState(false);
   const [iconFailed, setIconFailed] = useState(false);
+  const [showMoreSummary, setShowMoreSummary] = useState(false);
 
   useEffect(() => {
     setThumbFailed(false);
@@ -55,16 +56,22 @@ function ProjectCard({
         firstSlide.height > firstSlide.width * 1.05,
     );
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 12, scale: 0.985 }}
-      animate={{ opacity: isDimmed ? 0.74 : 1, y: 0, scale: isDimmed ? 0.992 : 1 }}
-      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-      className={cn("h-full min-w-0", featuredWide && wideSpanClass)}
+    <div
+      data-surface="content"
+      onMouseMove={trackSurfaceEdge}
+      style={{
+        ["--edge-glow" as string]: item.accentHex,
+        backgroundColor: "var(--sky-card-bg)",
+        borderColor: "var(--sky-card-border)",
+      }}
+      className={cn(
+        "phd-surface-card group relative flex h-full w-[85vw] max-w-[340px] shrink-0 snap-center flex-col overflow-hidden rounded-[24px] border p-2.5 text-left shadow-[0_14px_38px_rgba(12,74,110,0.09)] transition-[opacity,transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:shadow-[0_26px_60px_rgba(12,74,110,0.18)] sm:p-3 md:w-auto md:max-w-none md:shrink",
+        isDimmed ? "scale-[0.992] opacity-75" : "scale-100 opacity-100",
+        featuredWide && wideSpanClass,
+      )}
     >
       <button
         type="button"
-        data-surface="content"
-        onMouseMove={trackSurfaceEdge}
         onMouseEnter={() => {
           if (!window.__phdScrolling) onHoverChange(true);
         }}
@@ -75,10 +82,9 @@ function ProjectCard({
           triggerButtonPulse(e, "dark");
           onOpen();
         }}
-        style={{ ["--edge-glow" as string]: item.accentHex }}
         className={cn(
-          "phd-surface-card group relative flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-[24px] border border-sky-950/[0.10] bg-white/92 p-2.5 text-left shadow-[0_14px_38px_rgba(12,74,110,0.09)] ring-1 ring-inset ring-white/95 transition-[transform,border-color,box-shadow,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-sky-400/50 hover:bg-white hover:shadow-[0_26px_60px_rgba(12,74,110,0.18)] active:translate-y-0 active:scale-[0.988] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0284C7] sm:p-3",
-          featuredWide && "sm:grid sm:grid-cols-12 sm:items-center sm:gap-5",
+          "flex h-full w-full flex-1 cursor-pointer flex-col text-left active:scale-[0.988] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0284C7]",
+          featuredWide && "md:grid md:grid-cols-12 md:items-center md:gap-5",
         )}
       >
         <div
@@ -102,13 +108,13 @@ function ProjectCard({
 
                 {/* Left editorial copy inside card stage */}
                 <div className="relative z-10 flex min-w-0 flex-1 flex-col justify-center pb-4">
-                  <span className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.14em] text-[#0284C7]">
+                  <span className="text-[11.5px] font-medium text-[#0284C7]">
                     {item.domain}
                   </span>
                   <p className="mt-1.5 line-clamp-2 text-[14px] leading-[1.35] font-bold tracking-[-0.02em] text-[#0B172A]">
                     {item.tagline}
                   </p>
-                  <div className="mt-3 inline-flex w-fit items-center rounded-full border border-sky-950/[0.08] bg-white/90 px-2.5 py-1 font-mono text-[10px] font-semibold text-[#0B172A] shadow-xs">
+                  <div className="mt-3 inline-flex w-fit items-center rounded-full border border-sky-950/[0.08] bg-white/90 px-2.5 py-1 text-[11px] font-medium text-[#0B172A] shadow-xs">
                     {item.metric}
                   </div>
                 </div>
@@ -167,52 +173,104 @@ function ProjectCard({
                 decoding="async"
                 draggable={false}
                 onError={() => setIconFailed(true)}
-                className="h-11 w-11 shrink-0 rounded-[12px] border border-sky-950/[0.10] bg-white object-cover shadow-[0_6px_16px_rgba(12,74,110,0.12)]"
+                className={cn(
+                  "h-11 w-11 shrink-0",
+                  item.id === "fulook-app"
+                    ? "object-contain drop-shadow-[0_4px_12px_rgba(12,74,110,0.16)]"
+                    : "rounded-[12px] border border-sky-950/[0.10] bg-white object-cover shadow-[0_6px_16px_rgba(12,74,110,0.12)]",
+                )}
               />
             )}
             <div className="min-w-0">
-              <h3 className="truncate text-[16.5px] font-semibold tracking-[-0.022em] text-[#0B172A] transition-colors duration-200 group-hover:text-[#0284C7] 2xl:text-[18px]">
+              <h3
+                style={{ color: "var(--sky-card-ink)" }}
+                className="truncate text-[16.5px] font-semibold tracking-[-0.022em] transition-opacity duration-200 group-hover:opacity-85 2xl:text-[18px]"
+              >
                 {item.title}
               </h3>
-              <div className="mt-0.5 flex items-center gap-1.5 truncate font-mono text-[11px] text-slate-500">
+              <div
+                style={{ color: "var(--sky-card-muted)" }}
+                className="mt-0.5 flex items-center gap-1.5 truncate text-[12.5px]"
+              >
                 <span>{item.category}</span>
                 <span className="opacity-40">·</span>
                 <span className="truncate">{item.stack.slice(0, 2).join(" / ")}</span>
                 <span className="opacity-40">·</span>
                 <span>{item.year}</span>
               </div>
-              <div className="mt-1 truncate font-mono text-[10.5px] font-medium uppercase tracking-[0.08em] text-[#0284C7]/85">
+              <div
+                style={{ color: "var(--sky-card-accent)" }}
+                className="mt-1 truncate text-[12px] font-medium"
+              >
                 {item.platform}
               </div>
             </div>
           </div>
 
           {featuredWide && (
-            <p className="hidden line-clamp-2 text-[13px] leading-[1.55] text-slate-600 sm:block">
+            <p
+              style={{ color: "var(--sky-card-muted)" }}
+              className="hidden line-clamp-2 text-[13px] leading-[1.55] sm:block"
+            >
               {item.summary}
             </p>
           )}
 
-          <div className={cn("flex shrink-0 items-center", featuredWide && "sm:w-full sm:justify-between sm:pt-1")}>
+          <div className={cn("flex shrink-0 items-center", featuredWide && "md:w-full md:justify-between md:pt-1")}>
             {featuredWide && (
-              <span className="hidden text-[12px] font-semibold text-[#0284C7] sm:inline">
+              <span
+                style={{ color: "var(--sky-card-accent)" }}
+                className="hidden text-[12px] font-semibold md:inline"
+              >
                 Xem chi tiết
               </span>
             )}
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-sky-950/[0.10] bg-sky-50/80 text-[#0B172A] transition-[background-color,color,border-color,transform] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:border-[#0B172A] group-hover:bg-[#0B172A] group-hover:text-white">
+            <span
+              style={{
+                backgroundColor: "var(--sky-card-pill)",
+                borderColor: "var(--sky-card-border)",
+                color: "var(--sky-card-ink)",
+              }}
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 md:h-9 md:w-9"
+            >
               <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </span>
           </div>
         </div>
       </button>
-    </motion.div>
+
+      {/* Mobile concise summary + Xem thêm toggle (kept outside main button for valid HTML) */}
+      <div className="px-2 pb-1.5 md:hidden">
+        {showMoreSummary && (
+          <p
+            style={{ color: "var(--sky-card-muted)" }}
+            className="mb-1 text-[13px] leading-relaxed"
+          >
+            {item.summary}
+          </p>
+        )}
+        <button
+          type="button"
+          onClick={() => setShowMoreSummary((prev) => !prev)}
+          className="inline-flex min-h-[44px] cursor-pointer items-center text-[12.5px] font-semibold text-[#0284C7]"
+        >
+          {showMoreSummary ? "Thu gọn" : "Xem thêm"}
+        </button>
+      </div>
+    </div>
   );
 }
 
 function BandHeader({ title }: { title: string }) {
   return (
     <div>
-      <p className="text-[28px] leading-[1.1] font-semibold tracking-[-0.03em] text-[#0B172A] [text-shadow:0_2px_18px_rgba(255,255,255,0.78)] sm:text-[34px] xl:text-[38px]">
+      <p
+        style={{
+          color: "var(--sky-scene-ink)",
+          textShadow: "var(--sky-scene-shadow)",
+        }}
+        className="text-[clamp(22px,2.8vw,34px)] leading-[1.1] font-semibold tracking-[-0.03em]"
+      >
         {title}
       </p>
     </div>
@@ -341,15 +399,19 @@ export function SelectedWorkShowcase() {
         data-scene="work"
         aria-labelledby="work-heading"
         style={{ contain: "layout style" }}
-        className="relative flex min-h-screen flex-col justify-center bg-transparent py-24 sm:py-32 lg:py-36"
+        className="relative flex min-h-screen flex-col justify-center bg-transparent py-[clamp(48px,6.5vw,120px)]"
       >
         <span id="portfolio" aria-hidden="true" className="sr-only" />
 
-        <div className="mx-auto w-full max-w-[1560px] px-6 sm:px-10 lg:px-14 xl:px-16">
+        <div className="mx-auto w-full max-w-[1440px] px-[clamp(16px,4vw,64px)]">
           <div>
             <h2
               id="work-heading"
-              className="text-4xl leading-[1.03] font-semibold tracking-[-0.035em] text-[#0B172A] [text-shadow:0_2px_20px_rgba(255,255,255,0.75)] sm:text-5xl xl:text-[56px]"
+              style={{
+                color: "var(--sky-scene-ink)",
+                textShadow: "var(--sky-scene-shadow)",
+              }}
+              className="text-[clamp(28px,4vw,52px)] leading-[1.03] font-semibold tracking-[-0.035em]"
             >
               Dự án tiêu biểu.
             </h2>
@@ -358,7 +420,7 @@ export function SelectedWorkShowcase() {
           <div className="mt-6 lg:mt-8">
             {/* Band 1 — Mobile App: Bare floating iPhone 18 Pro Max (LEFT) + Mobile projects (RIGHT) */}
             {hasBand1 && (
-              <div className="grid grid-cols-1 items-center gap-10 py-16 lg:min-h-[82vh] lg:grid-cols-12 lg:gap-14 lg:py-28">
+              <div className="grid grid-cols-1 items-center gap-8 py-10 md:py-14 lg:min-h-[80vh] lg:grid-cols-12 lg:gap-14 lg:py-24">
                 <div className="hidden min-w-0 flex-col items-center lg:col-span-5 lg:flex">
                   <div
                     data-device-slot="work-phone"
@@ -371,10 +433,10 @@ export function SelectedWorkShowcase() {
 
                   <div
                     className={cn(
-                      "mt-7 grid grid-cols-1 gap-6",
+                      "no-scrollbar mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:mt-7 md:grid md:gap-6 md:overflow-visible md:pb-0",
                       band1Projects.length > 1
-                        ? "sm:grid-cols-2"
-                        : "sm:max-w-[440px]",
+                        ? "md:grid-cols-2"
+                        : "md:max-w-[440px]",
                     )}
                   >
                     {band1Projects.map((item, idx) => (
@@ -406,7 +468,7 @@ export function SelectedWorkShowcase() {
             {hasBand2 && (
               <div
                 className={cn(
-                  "grid grid-cols-1 items-center gap-10 py-16 lg:mt-12 lg:min-h-[82vh] lg:grid-cols-12 lg:gap-14 lg:py-28",
+                  "grid grid-cols-1 items-center gap-8 py-10 md:py-14 lg:mt-12 lg:min-h-[80vh] lg:grid-cols-12 lg:gap-14 lg:py-24",
                   hasBand1 && "border-t border-sky-950/[0.08]",
                 )}
               >
@@ -415,10 +477,10 @@ export function SelectedWorkShowcase() {
 
                   <div
                     className={cn(
-                      "mt-7 grid grid-cols-1 gap-6",
+                      "no-scrollbar mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:mt-7 md:grid md:gap-6 md:overflow-visible md:pb-0",
                       band2Projects.length > 1
-                        ? "sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2"
-                        : "sm:max-w-[440px]",
+                        ? "md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2"
+                        : "md:max-w-[440px]",
                     )}
                   >
                     {band2Projects.map((item, idx) => (
@@ -430,7 +492,7 @@ export function SelectedWorkShowcase() {
                           band2Projects.length >= 3 &&
                           band2Projects.length % 2 === 1
                         }
-                        wideSpanClass="sm:col-span-2 lg:col-span-1 xl:col-span-2"
+                        wideSpanClass="md:col-span-2 lg:col-span-1 xl:col-span-2"
                         isDimmed={
                           hoveredProjectId !== null &&
                           hoveredProjectId !== item.id
@@ -458,7 +520,7 @@ export function SelectedWorkShowcase() {
             {hasBand3 && (
               <div
                 className={cn(
-                  "grid grid-cols-1 items-center gap-10 py-16 lg:mt-12 lg:min-h-[82vh] lg:grid-cols-12 lg:gap-14 lg:py-28",
+                  "grid grid-cols-1 items-center gap-8 py-10 md:py-14 lg:mt-12 lg:min-h-[80vh] lg:grid-cols-12 lg:gap-14 lg:py-24",
                   (hasBand1 || hasBand2) && "border-t border-sky-950/[0.08]",
                 )}
               >
@@ -479,10 +541,10 @@ export function SelectedWorkShowcase() {
 
                   <div
                     className={cn(
-                      "mt-7 grid grid-cols-1 gap-6",
+                      "no-scrollbar mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:mt-7 md:grid md:gap-6 md:overflow-visible md:pb-0",
                       band3Projects.length > 1
-                        ? "sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2"
-                        : "sm:max-w-[440px]",
+                        ? "md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2"
+                        : "md:max-w-[440px]",
                     )}
                   >
                     {band3Projects.map((item, idx) => (
@@ -494,7 +556,7 @@ export function SelectedWorkShowcase() {
                           band3Projects.length >= 3 &&
                           band3Projects.length % 2 === 1
                         }
-                        wideSpanClass="sm:col-span-2 lg:col-span-1 xl:col-span-2"
+                        wideSpanClass="md:col-span-2 lg:col-span-1 xl:col-span-2"
                         isDimmed={
                           hoveredProjectId !== null &&
                           hoveredProjectId !== item.id
@@ -542,7 +604,7 @@ export function SelectedWorkShowcase() {
                     <div className="flex items-center gap-2.5 text-[13px] font-medium text-slate-600">
                       <span className="text-[#0B172A]">{activeProject.category}</span>
                       <span>·</span>
-                      <span className="font-mono">{activeProject.year}</span>
+                      <span>{activeProject.year}</span>
                     </div>
                     <button
                       type="button"
@@ -600,7 +662,7 @@ export function SelectedWorkShowcase() {
 
                     <div>
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="inline-flex items-center gap-1.5 font-mono text-[12px] font-medium text-[#0284C7]">
+                        <div className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#0284C7]">
                           <Globe className="h-3.5 w-3.5" />
                           <span>{activeProject.domain}</span>
                         </div>
@@ -623,7 +685,12 @@ export function SelectedWorkShowcase() {
                             src={activeProject.appIcon}
                             alt={`Icon ${activeProject.title}`}
                             onError={() => setDrawerIconFailed(true)}
-                            className="h-13 w-13 shrink-0 rounded-[14px] border border-sky-950/[0.10] bg-white object-cover shadow-[0_8px_20px_rgba(12,74,110,0.12)]"
+                            className={cn(
+                              "h-13 w-13 shrink-0",
+                              activeProject.id === "fulook-app"
+                                ? "object-contain drop-shadow-[0_6px_14px_rgba(12,74,110,0.16)]"
+                                : "rounded-[14px] border border-sky-950/[0.10] bg-white object-cover shadow-[0_8px_20px_rgba(12,74,110,0.12)]",
+                            )}
                           />
                         )}
                         <h3 className="text-[26px] font-semibold tracking-[-0.025em] text-[#0B172A]">
@@ -650,7 +717,7 @@ export function SelectedWorkShowcase() {
                         <p className="text-[12px] font-medium text-slate-500">
                           Chỉ số vận hành
                         </p>
-                        <p className="mt-1.5 font-mono text-[15px] font-semibold text-[#0284C7]">
+                        <p className="mt-1.5 text-[15px] font-semibold text-[#0284C7]">
                           {activeProject.metric}
                         </p>
                       </div>
@@ -672,7 +739,7 @@ export function SelectedWorkShowcase() {
                         {activeProject.stack.map((tech) => (
                           <span
                             key={tech}
-                            className="inline-flex items-center gap-1.5 rounded-full border border-sky-950/[0.09] bg-sky-50/70 px-3 py-1 font-mono text-[12px] font-medium text-[#0B172A]"
+                            className="inline-flex items-center gap-1.5 rounded-full border border-sky-950/[0.09] bg-sky-50/70 px-3 py-1 text-[12.5px] font-medium text-[#0B172A]"
                           >
                             <CheckCircle2 className="h-3 w-3 text-[#0284C7]" />
                             {tech}

@@ -2,18 +2,12 @@
 
 import {
   useCallback,
-  useEffect,
   useRef,
-  useState,
   type MouseEvent,
 } from "react";
 import { usePathname } from "next/navigation";
 import { ArrowUp, Mail } from "lucide-react";
 import { useSiteConfig } from "@/components/providers/SiteConfigProvider";
-import {
-  WhatsAppIcon,
-  ZaloIcon,
-} from "@/components/ui/contact-channel-icons";
 import { cn } from "@/components/ui/cn";
 import { scrollToSection } from "@/lib/scroll-to";
 
@@ -43,29 +37,7 @@ export function Footer() {
   const isHome = pathname === "/";
   const { config } = useSiteConfig();
 
-  const [localTime, setLocalTime] = useState<string>("");
   const spotlightLayerRef = useRef<HTMLSpanElement | null>(null);
-
-  // Client-only live Ho Chi Minh City studio clock (zero hydration mismatch)
-  useEffect(() => {
-    if (isDedicatedProduct) return;
-    const updateClock = () => {
-      try {
-        const formatted = new Intl.DateTimeFormat("vi-VN", {
-          timeZone: "Asia/Ho_Chi_Minh",
-          hour: "2-digit",
-          minute: "2-digit",
-          hour12: false,
-        }).format(new Date());
-        setLocalTime(formatted);
-      } catch {
-        setLocalTime("GMT+7");
-      }
-    };
-    updateClock();
-    const timer = window.setInterval(updateClock, 30000);
-    return () => window.clearInterval(timer);
-  }, [isDedicatedProduct]);
 
   // 120Hz pure GPU radial moonlight spotlight sweeping across the monumental wordmark (0 React re-renders)
   const handleWordmarkMove = useCallback((e: MouseEvent<HTMLButtonElement>) => {
@@ -89,31 +61,35 @@ export function Footer() {
   if (isDedicatedProduct) return null;
 
   const isNight = isHome;
-  const zaloHref = config.contact.zaloUrl || "https://zalo.me/phddeveloper";
-  const whatsappHref =
-    config.contact.whatsappUrl || "https://wa.me/84909000000";
   const emailDisplay = config.contact.email || "hello@phddeveloper.example";
 
-  const iconBtnClass = cn(
-    "group inline-flex h-11 w-11 items-center justify-center rounded-full border transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5",
+  const dockClass = cn(
+    "inline-flex flex-wrap items-center gap-0.5 rounded-full border p-1 transition-colors duration-200",
     isNight
-      ? "border-white/15 bg-white/[0.04] text-white/80 hover:border-white/50 hover:bg-white hover:text-[#07132B]"
-      : "border-sky-950/12 bg-white/80 text-slate-700 hover:border-[#0B172A] hover:bg-[#0B172A] hover:text-white",
+      ? "border-white/16 bg-[#081126]/82 shadow-[0_12px_32px_rgba(2,6,23,0.28)]"
+      : "border-sky-950/12 bg-white/86 shadow-[0_8px_24px_rgba(12,74,110,0.08)]",
+  );
+
+  const iconBtnClass = cn(
+    "inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full transition-colors duration-200 md:h-9 md:w-9 md:min-h-0 md:min-w-0",
+    isNight
+      ? "text-white/75 hover:bg-white/12 hover:text-white"
+      : "text-slate-600 hover:bg-sky-950/[0.07] hover:text-[#0B172A]",
   );
 
   return (
     <footer
       className={cn(
-        "relative overflow-hidden bg-transparent px-6 sm:px-10 lg:px-14 xl:px-20",
+        "relative overflow-hidden bg-transparent px-[clamp(16px,4vw,64px)]",
         isHome
-          ? "flex min-h-screen flex-col justify-between pt-20 pb-10 sm:pt-28 sm:pb-12"
-          : "pt-14 pb-12",
+          ? "flex min-h-screen flex-col justify-between pt-[clamp(56px,8vw,112px)] pb-28 md:pb-12"
+          : "pt-14 pb-28 md:pb-12",
       )}
     >
       <div
         data-surface="content"
         className={cn(
-          "mx-auto w-full max-w-[1720px] border-t pt-12 sm:pt-16",
+          "mx-auto w-full max-w-[1440px] border-t pt-10 sm:pt-14",
           isHome && "flex flex-1 flex-col justify-between",
           isNight
             ? "border-white/14 text-white/85"
@@ -150,19 +126,9 @@ export function Footer() {
             >
               {config.brand.name}
             </span>
-            <span
-              className={cn(
-                "inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[11.5px] tabular-nums",
-                isNight
-                  ? "border-white/15 bg-white/[0.04] text-white/75"
-                  : "border-sky-950/12 bg-white/75 text-slate-700",
-              )}
-            >
-              Hà Nội{localTime ? ` · ${localTime} ICT` : " · GMT+7"}
-            </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className={dockClass}>
             <a
               href={config.socials.github}
               target="_blank"
@@ -184,50 +150,39 @@ export function Footer() {
               <LinkedInGlyph />
             </a>
             <a
-              href={zaloHref}
-              target={zaloHref.startsWith("http") ? "_blank" : undefined}
-              rel={zaloHref.startsWith("http") ? "noopener noreferrer" : undefined}
-              aria-label="Zalo"
-              title="Zalo"
-              className={iconBtnClass}
-            >
-              <ZaloIcon className="h-4.5 w-4.5" />
-            </a>
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="WhatsApp"
-              title="WhatsApp"
-              className={iconBtnClass}
-            >
-              <WhatsAppIcon className="h-4.5 w-4.5" />
-            </a>
-            <a
               href={`mailto:${emailDisplay}`}
               aria-label="Email"
               title={emailDisplay}
               className={iconBtnClass}
             >
-              <Mail className="h-4.5 w-4.5" />
+              <Mail className="h-4 w-4" />
             </a>
 
             {isHome && (
-              <button
-                type="button"
-                onClick={() => scrollToSection("hero")}
-                aria-label="Cuộn lên đầu trang"
-                title="Lên đầu trang"
-                className={cn(
-                  "group ml-1 inline-flex h-11 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border px-4.5 text-[13.5px] font-medium transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5",
-                  isNight
-                    ? "border-white/20 bg-white/[0.06] text-white/90 hover:border-white hover:bg-white hover:text-[#07132B]"
-                    : "border-sky-950/12 bg-white/80 text-[#0B172A] hover:border-[#0B172A] hover:bg-[#0B172A] hover:text-white",
-                )}
-              >
-                <ArrowUp className="h-4 w-4 transition-transform duration-250 group-hover:-translate-y-0.5" />
-                <span>Đầu trang</span>
-              </button>
+              <>
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "mx-1 h-4 w-px",
+                    isNight ? "bg-white/14" : "bg-sky-950/12",
+                  )}
+                />
+                <button
+                  type="button"
+                  onClick={() => scrollToSection("hero")}
+                  aria-label="Cuộn lên đầu trang"
+                  title="Lên đầu trang"
+                  className={cn(
+                    "group inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-[13px] font-medium transition-colors duration-200 md:h-9 md:min-h-0",
+                    isNight
+                      ? "bg-white text-[#07132B] hover:bg-sky-100"
+                      : "bg-[#0B172A] text-white hover:bg-[#0284C7]",
+                  )}
+                >
+                  <ArrowUp className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5" />
+                  <span>Đầu trang</span>
+                </button>
+              </>
             )}
           </div>
         </div>
@@ -275,14 +230,14 @@ export function Footer() {
         {/* 3. WHISPER LEGAL BAR (padded cleanly clear of bottom-right floating Contact pill) */}
         <div
           className={cn(
-            "flex flex-col gap-2 border-t pt-5 text-[13px] sm:flex-row sm:items-center sm:justify-between sm:pr-40",
+            "flex flex-col gap-2 border-t pt-5 text-[13px] sm:flex-row sm:items-center sm:justify-between md:pr-40",
             isNight
               ? "border-white/10 text-white/55"
               : "border-sky-950/10 text-slate-500",
           )}
         >
           <span>© 2026 PHD Developer</span>
-          <span className="font-mono text-[12px]">
+          <span className="text-[13px]">
             Kiến trúc &amp; Sản phẩm số · Hà Nội, Việt Nam
           </span>
         </div>

@@ -1,7 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useRef } from "react";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ArrowDown, ArrowUpRight, ChevronDown } from "lucide-react";
 import { scrollToSection } from "@/lib/scroll-to";
 import { triggerButtonPulse } from "@/components/ui/tactile-press";
 import { useSiteConfig } from "@/components/providers/SiteConfigProvider";
@@ -9,6 +9,7 @@ import { useSiteConfig } from "@/components/providers/SiteConfigProvider";
 export function HeroIntro() {
   const { config } = useSiteConfig();
   const hh = config.homeHero;
+  const [showMoreBio, setShowMoreBio] = useState(false);
   const cyberSrc = hh?.cyberPortrait || "/images/hero-cyber.png";
   const suitSrc = hh?.suitPortrait || "/images/hero-suit.png";
   const sectionRef = useRef<HTMLElement>(null);
@@ -327,10 +328,10 @@ export function HeroIntro() {
       style={{ contain: "layout style" }}
       className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden bg-transparent pt-20 text-[#0B172A]"
     >
-      {/* Steady soft dawn sky warmth behind typography (zero mouse wobble) */}
+      {/* Steady soft dawn sky warmth behind typography (hidden on mobile < 768px to stay light) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 flex items-start justify-center overflow-hidden"
+        className="pointer-events-none absolute inset-0 z-0 hidden items-start justify-center overflow-hidden md:flex"
       >
         <div
           className="mt-[-120px] h-[540px] w-[760px] rounded-full"
@@ -344,23 +345,42 @@ export function HeroIntro() {
       {/* Crisp Editorial Statement */}
       <div
         ref={headlineRef}
-        className="relative z-10 mx-auto flex w-full max-w-[1560px] flex-1 flex-col items-center justify-center px-6 pt-5 pb-2 text-center will-change-transform sm:flex-none sm:px-10 sm:pt-6 lg:px-14 lg:pt-8 xl:px-16"
+        className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col items-center justify-center px-[clamp(16px,4vw,64px)] pt-5 pb-2 text-center will-change-transform sm:flex-none sm:pt-6 lg:pt-8"
       >
-        <h1 className="max-w-[1320px] text-balance text-[clamp(38px,5.1vw,78px)] font-semibold leading-[1.02] tracking-[-0.035em] text-[#0B172A] [text-shadow:0_2px_22px_rgba(255,255,255,0.65)]">
+        <h1 className="max-w-[1280px] text-balance text-[clamp(30px,5vw,66px)] font-semibold leading-[1.04] tracking-[-0.035em] text-[#0B172A] [text-shadow:0_2px_22px_rgba(255,255,255,0.65)]">
           {hh?.headlinePrefix || "Kiến tạo sản phẩm số"}{" "}
           <span className="text-[#0284C7]">
             {hh?.headlineHighlight || "chuẩn mực."}
           </span>
         </h1>
 
-        <p className="mx-auto mt-3.5 max-w-[780px] text-balance text-[15.5px] font-medium leading-relaxed text-[#142642] [text-shadow:0_1px_16px_rgba(255,255,255,0.75)] sm:text-[17px]">
+        <p className="mx-auto mt-3.5 max-w-[740px] text-balance text-[15px] font-medium leading-relaxed text-[#142642] [text-shadow:0_1px_16px_rgba(255,255,255,0.75)] sm:text-[17px]">
           {hh?.subtitle ||
             "Thiết kế và trực tiếp lập trình Web App, SaaS và hệ thống doanh nghiệp hiệu năng cao."}
         </p>
 
+        <div className="mt-1.5 md:hidden">
+          {showMoreBio && (
+            <p className="mx-auto mb-1 max-w-md text-[13.5px] leading-relaxed text-[#334155]">
+              Bàn giao 100% mã nguồn Git, thiết kế UI/UX trực tiếp và đồng hành vận hành production.
+            </p>
+          )}
+          <button
+            type="button"
+            onClick={() => setShowMoreBio((prev) => !prev)}
+            className="inline-flex min-h-[44px] cursor-pointer items-center gap-1 px-3 text-[13px] font-semibold text-[#0284C7]"
+          >
+            <span>{showMoreBio ? "Thu gọn" : "Xem thêm"}</span>
+            <ChevronDown
+              className={`h-3.5 w-3.5 transition-transform duration-200 ${showMoreBio ? "rotate-180" : ""}`}
+              aria-hidden="true"
+            />
+          </button>
+        </div>
+
         <div
           data-surface="content"
-          className="mt-5 flex flex-wrap items-center justify-center gap-3"
+          className="mt-4 flex w-full max-w-md flex-col items-stretch justify-center gap-3 md:mt-5 md:w-auto md:max-w-none md:flex-row md:items-center"
         >
           <button
             type="button"
@@ -368,7 +388,7 @@ export function HeroIntro() {
               triggerButtonPulse(e, "light");
               scrollToSection("work");
             }}
-            className="relative inline-flex h-11 cursor-pointer items-center gap-2 overflow-hidden rounded-full bg-[#0B172A] px-6 text-sm font-medium text-white shadow-[0_10px_28px_rgba(11,23,42,0.18)] transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-[#0284C7] hover:shadow-[0_14px_32px_rgba(2,132,199,0.28)] active:translate-y-0 active:scale-[0.97]"
+            className="relative inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-full bg-[#0B172A] px-6 text-sm font-medium text-white shadow-[0_10px_28px_rgba(11,23,42,0.18)] transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-[#0284C7] hover:shadow-[0_14px_32px_rgba(2,132,199,0.28)] active:translate-y-0 active:scale-[0.97] md:w-auto"
           >
             <span className="relative z-10">{hh?.primaryCtaLabel || "Xem dự án"}</span>
             <ArrowDown className="relative z-10 h-4 w-4" aria-hidden="true" />
@@ -380,7 +400,7 @@ export function HeroIntro() {
               triggerButtonPulse(e, "dark");
               scrollToSection("contact");
             }}
-            className="relative inline-flex h-11 cursor-pointer items-center gap-2 overflow-hidden rounded-full border border-sky-950/15 bg-white/80 px-6 text-sm font-medium text-[#0B172A] shadow-[0_6px_20px_rgba(12,74,110,0.08)] transition-[background-color,border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-sky-500/45 hover:bg-white hover:shadow-[0_10px_26px_rgba(2,132,199,0.14)] active:translate-y-0 active:scale-[0.97]"
+            className="relative inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-full border border-sky-950/15 bg-white/80 px-6 text-sm font-medium text-[#0B172A] shadow-[0_6px_20px_rgba(12,74,110,0.08)] transition-[background-color,border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-sky-500/45 hover:bg-white hover:shadow-[0_10px_26px_rgba(2,132,199,0.14)] active:translate-y-0 active:scale-[0.97] md:w-auto"
           >
             <span className="relative z-10">
               {hh?.secondaryCtaLabel || "Liên hệ hợp tác"}
@@ -393,13 +413,13 @@ export function HeroIntro() {
         </div>
       </div>
 
-      {/* Rock-Solid Dual-Identity Waist-Up Portrait Stage — widescreen 1560px balanced composition */}
-      <div className="relative z-10 mx-auto flex w-full max-w-[1560px] flex-none items-end justify-center px-4 pt-1 sm:flex-1 sm:px-10 sm:pt-2 lg:px-14 xl:px-16">
+      {/* Rock-Solid Dual-Identity Waist-Up Portrait Stage */}
+      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-none items-end justify-center px-[clamp(16px,4vw,64px)] pt-1 sm:flex-1 sm:pt-2">
         <div className="relative flex w-full items-end justify-center">
-          {/* Calm Atmospheric Backlight behind portrait (steady daylight depth) */}
+          {/* Calm Atmospheric Backlight behind portrait (hidden on mobile < 768px) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-[4%] top-[4%] z-0 flex justify-center"
+            className="pointer-events-none absolute inset-x-0 bottom-[4%] top-[4%] z-0 hidden justify-center md:flex"
           >
             <div
               className="h-full w-[min(92vw,920px)]"

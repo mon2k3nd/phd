@@ -33,6 +33,7 @@ import {
   Heart,
   LayoutGrid,
   Lock,
+  Mail,
   MessageSquare,
   RefreshCw,
   Repeat,
@@ -47,10 +48,6 @@ import {
   Wallet,
   Wifi,
 } from "lucide-react";
-import {
-  WhatsAppIcon,
-  ZaloIcon,
-} from "@/components/ui/contact-channel-icons";
 import { DeviceMediaViewer } from "@/components/home/DeviceMediaViewer";
 import {
   SHOWCASE_PROJECTS,
@@ -487,7 +484,7 @@ const PHONE_CODE: Record<DeviceScene, Snippet> = {
   fun signEvidence(msg: String): String? {
     val ks = KeyStore.getInstance("AndroidKeyStore")
     ks.load(null)
-    val key = ks.getKey("fulook_evidence_hmac_v1", null)
+    val key = ks.getKey("demo_keystore_alias", null)
     val mac = Mac.getInstance("HmacSHA256")
     mac.init(key as SecretKey)
     return mac.doFinal(msg.toByteArray()).toHex()
@@ -1581,8 +1578,6 @@ function PhoneContactApp({ contactStageTitle }: { contactStageTitle?: string }) 
 
   const stageLabel = contactStageTitle || "01 · Tiếp nhận & Phân tích";
   const liveEmail = config.contact.email || CONTACT_EMAIL;
-  const liveZalo = config.contact.zaloUrl || "https://zalo.me/phddeveloper";
-  const liveWhatsapp = config.contact.whatsappUrl || "https://wa.me/84909000000";
 
   const handleCopyEmail = async () => {
     try {
@@ -1718,50 +1713,26 @@ function PhoneContactApp({ contactStageTitle }: { contactStageTitle?: string }) 
         </div>
 
         {/* Direct Channels */}
-        <div className="grid grid-cols-2" style={{ marginTop: 9, gap: 6 }}>
+        <div style={{ marginTop: 9 }}>
           <a
-            href={liveZalo}
-            target="_blank"
-            rel="noreferrer"
+            href={`mailto:${liveEmail}`}
             style={{
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              gap: 5,
+              gap: 6,
               height: 32,
               borderRadius: 11,
-              background: "rgba(0,104,255,0.28)",
-              border: "1px solid rgba(96,165,250,0.4)",
+              background: "rgba(56,189,248,0.22)",
+              border: "1px solid rgba(125,211,252,0.42)",
               color: "#fff",
-              fontSize: 8.5,
+              fontSize: 8.8,
               fontWeight: 600,
               textDecoration: "none",
             }}
           >
-            <ZaloIcon style={{ width: 12, height: 12, color: "#93c5fd" }} />
-            <span>Zalo</span>
-          </a>
-          <a
-            href={liveWhatsapp}
-            target="_blank"
-            rel="noreferrer"
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: 5,
-              height: 32,
-              borderRadius: 11,
-              background: "rgba(22,163,74,0.28)",
-              border: "1px solid rgba(74,222,128,0.38)",
-              color: "#fff",
-              fontSize: 8.5,
-              fontWeight: 600,
-              textDecoration: "none",
-            }}
-          >
-            <WhatsAppIcon style={{ width: 12, height: 12, color: "#86efac" }} />
-            <span>WhatsApp</span>
+            <Mail style={{ width: 12, height: 12, color: "#7dd3fc" }} aria-hidden="true" />
+            <span>Gửi qua Email</span>
           </a>
         </div>
 
