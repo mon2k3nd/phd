@@ -41,17 +41,17 @@ export function HeroIntro() {
 
       const headEl = headlineRef.current;
       if (headEl) {
-        const hy = Math.min(1, p / 0.72) * -40;
+        const hy = Math.round(Math.min(1, p / 0.72) * -40);
         const hop = Math.max(0, 1 - p / 0.58);
-        headEl.style.transform = `translate3d(0, ${hy.toFixed(2)}px, 0)`;
+        headEl.style.transform = `translate3d(0, ${hy}px, 0)`;
         headEl.style.opacity = hop.toFixed(3);
       }
 
       const portEl = portraitWrapRef.current;
       if (portEl) {
-        // Pure translate3d only (NO scale!) so the waist-fade CSS mask stays 100% GPU-cached at 120Hz
-        const py = p * 28;
-        portEl.style.transform = `translate3d(0, ${py.toFixed(2)}px, 0)`;
+        // Snap Y to integer pixels so the portrait image never blurs on fractional subpixels while scrolling
+        const py = Math.round(p * 28);
+        portEl.style.transform = `translate3d(0, ${py}px, 0)`;
       }
     };
 

@@ -290,7 +290,7 @@ function ScaledStage({
       const h = o.clientHeight;
       if (w <= 0 || h <= 0) return;
       const k = Math.min(w / refW, h / refH);
-      i.style.transform = `translate(${((w - refW * k) / 2).toFixed(2)}px, ${((h - refH * k) / 2).toFixed(2)}px) scale(${k.toFixed(5)})`;
+      i.style.transform = `translate(${Math.round((w - refW * k) / 2)}px, ${Math.round((h - refH * k) / 2)}px) scale(${k.toFixed(5)})`;
     };
     apply();
     const ro = new ResizeObserver(apply);
@@ -330,7 +330,7 @@ function ModeTogglePill({
   dark?: boolean;
   compact?: boolean;
 }) {
-  const bg = dark ? "rgba(8,14,26,0.84)" : "rgba(255,255,255,0.88)";
+  const bg = dark ? "rgba(8,14,26,0.92)" : "rgba(255,255,255,0.94)";
   const border = dark ? "rgba(148,163,184,0.24)" : "rgba(15,23,42,0.14)";
   const idleText = dark ? "#94a3b8" : "#475569";
   const fontSize = compact ? 7.2 : 8.2;
@@ -350,7 +350,6 @@ function ModeTogglePill({
         borderRadius: 999,
         background: bg,
         border: `1px solid ${border}`,
-        backdropFilter: "blur(10px)",
         boxShadow: dark
           ? "0 4px 12px rgba(0,0,0,0.42)"
           : "0 4px 12px rgba(15,23,42,0.12)",
@@ -962,8 +961,7 @@ function PhoneTabBar({
       className="absolute bottom-0 left-0 right-0"
       style={{
         height: 44,
-        background: dark ? "rgba(12,17,28,0.92)" : "rgba(252,250,246,0.94)",
-        backdropFilter: "blur(14px)",
+        background: dark ? "rgba(12,17,28,0.96)" : "rgba(252,250,246,0.97)",
         borderTop: `1px solid ${dark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.08)"}`,
         zIndex: 4,
       }}
@@ -2103,10 +2101,9 @@ function PhoneFulook({ topOffset }: { topOffset: number }) {
             position: "relative",
             zIndex: 2,
             borderLeft: `3px solid ${cur.accent}`,
-            background: "rgba(9,13,20,0.68)",
+            background: "rgba(9,13,20,0.82)",
             borderRadius: 8,
             padding: "7px 8px",
-            backdropFilter: "blur(8px)",
           }}
         >
           <div
@@ -2806,8 +2803,8 @@ export function IPhone18ProMax({
               borderRadius: 32.5,
               overflow: "hidden",
               background: "#000",
-              transform: "translateZ(2px)",
               transformStyle: "flat",
+              isolation: "isolate",
             }}
           >
             {/* Display screen: pure display in hero/work (contact mode uses PhoneLandscapeProcessFrame) */}
@@ -3771,6 +3768,8 @@ export function IPadProLandscape({
               borderRadius: 14,
               overflow: "hidden",
               background: "#000",
+              transformStyle: "flat",
+              isolation: "isolate",
             }}
           >
             <div
@@ -4313,14 +4312,21 @@ export function StudioDisplayPC({
       const center = rTop + cachedHeight * 0.5;
       const rawNorm = (center - vh * 0.52) / Math.max(1, vh * 0.62);
       const norm = rawNorm < -1 ? -1 : rawNorm > 1 ? 1 : rawNorm;
-      const targetRY = 3 - norm * 8.5;
-      const targetRX = norm * 4.8;
-      curRY += (targetRY - curRY) * 0.14;
-      curRX += (targetRX - curRX) * 0.14;
-      const key = `${curRY.toFixed(2)}|${curRX.toFixed(2)}`;
+      // Deadzone around viewport center keeps Studio Display 100% flat & razor-sharp when reading
+      const absNorm = Math.abs(norm);
+      const shaped = absNorm < 0.36 ? 0 : ((absNorm - 0.36) / 0.64) * Math.sign(norm);
+      const targetRY = -shaped * 7.5;
+      const targetRX = shaped * 4.2;
+      curRY += (targetRY - curRY) * 0.18;
+      curRX += (targetRX - curRX) * 0.18;
+      const isFlat = Math.abs(curRY) < 0.08 && Math.abs(curRX) < 0.08;
+      const key = isFlat ? "flat" : `${curRY.toFixed(2)}|${curRX.toFixed(2)}`;
       if (key === lastKey) return;
       lastKey = key;
-      tilt.style.transform = `perspective(1800px) rotateX(${curRX.toFixed(2)}deg) rotateY(${curRY.toFixed(2)}deg)`;
+      tilt.style.transformStyle = isFlat ? "flat" : "preserve-3d";
+      tilt.style.transform = isFlat
+        ? "none"
+        : `perspective(1800px) rotateX(${curRX.toFixed(2)}deg) rotateY(${curRY.toFixed(2)}deg)`;
     };
 
     let attached = false;
@@ -4582,8 +4588,7 @@ export function StudioDisplayPC({
                 style={{
                   height: 20,
                   padding: "0 10px",
-                  background: "rgba(9,15,28,0.72)",
-                  backdropFilter: "blur(10px)",
+                  background: "rgba(9,15,28,0.88)",
                   borderBottom: "1px solid rgba(255,255,255,0.08)",
                   fontSize: 8.2,
                   color: "#e2e8f0",
@@ -4729,9 +4734,8 @@ export function StudioDisplayPC({
                   gap: 8,
                   padding: "4px 10px",
                   borderRadius: 13,
-                  background: "rgba(15,23,42,0.68)",
+                  background: "rgba(15,23,42,0.88)",
                   border: "1px solid rgba(255,255,255,0.18)",
-                  backdropFilter: "blur(14px)",
                   boxShadow: "0 8px 20px rgba(0,0,0,0.4)",
                   fontFamily: SF_FONT,
                 }}

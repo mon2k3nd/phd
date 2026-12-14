@@ -254,18 +254,23 @@ export function DeviceChoreographyLayer() {
       const live = opacity > 0.04;
       const flat =
         Math.abs(rx) < 0.08 && Math.abs(ry) < 0.08 && Math.abs(rz) < 0.08;
-      const unitScale = Math.abs(s - 1) < 0.002;
-      const key = `${x.toFixed(2)}|${yy.toFixed(2)}|${s.toFixed(4)}|${rx.toFixed(2)}|${ry.toFixed(2)}|${rz.toFixed(2)}|${opacity.toFixed(3)}|${rt.baseW.toFixed(1)}|${interactive ? 1 : 0}`;
+      const unitScale = Math.abs(s - 1) < 0.004;
+      const snapCoord = unitScale || flat;
+      const drawX = snapCoord ? Math.round(x) : Number(x.toFixed(2));
+      const drawY = snapCoord ? Math.round(yy) : Number(yy.toFixed(2));
+      const key = `${drawX}|${drawY}|${unitScale ? 1 : s.toFixed(4)}|${flat ? 0 : rx.toFixed(2)}|${flat ? 0 : ry.toFixed(2)}|${flat ? 0 : rz.toFixed(2)}|${opacity.toFixed(3)}|${rt.baseW.toFixed(1)}|${interactive ? 1 : 0}`;
       if (key === rt.key) return;
       rt.key = key;
 
       rt.outer.style.transform = unitScale
         ? `translate3d(${Math.round(x)}px, ${Math.round(yy)}px, 0)`
-        : `translate3d(${x.toFixed(2)}px, ${yy.toFixed(2)}px, 0) scale(${s.toFixed(5)})`;
+        : `translate3d(${drawX}px, ${drawY}px, 0) scale(${s.toFixed(5)})`;
       rt.outer.style.opacity = opacity.toFixed(3);
       rt.outer.style.visibility = live ? "visible" : "hidden";
       rt.outer.style.pointerEvents = live && interactive ? "auto" : "none";
       rt.visible = true;
+      // Dropping to flat removes 3D texture filtering blur so docked UI text/icons render crystal-clear
+      rt.inner.style.transformStyle = flat ? "flat" : "preserve-3d";
       rt.inner.style.transform = flat
         ? "none"
         : `perspective(${PERSPECTIVE}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg)`;
@@ -372,9 +377,11 @@ export function DeviceChoreographyLayer() {
           const x = left - (arc * 135 + u * 165);
           const yy = top - arc * 26 - u * vh * 0.14;
 
+          // Only apply scroll tilt while flying; keep docked Work phone completely flat & crisp!
+          const travel = Math.sin(t * Math.PI) + u;
           const ry = lerp(10, 0, t) - (arc * 15 + u * 34);
-          const rx = lerp(4, 0, t) - arc * 8 + phoneRt.sv * 6.5;
-          const rz = -(arc * 5.5 + u * 9) + phoneRt.sv * 2.8;
+          const rx = lerp(4, 0, t) - arc * 8 + phoneRt.sv * 4.5 * clamp(travel, 0, 1);
+          const rz = -(arc * 5.5 + u * 9) + phoneRt.sv * 2.0 * clamp(travel, 0, 1);
 
           const opacity = clamp(1 - u * 1.08, 0, 1);
 
@@ -428,14 +435,15 @@ export function DeviceChoreographyLayer() {
           const cT = smootherstep((vh * 1.32 - cr.top) / Math.max(1, vh * 0.78));
           const cExit = smootherstep((72 - cr.bottom) / Math.max(1, vh * 0.42));
 
-          // Smooth downward glide from above + scale up into the giant centered tablet
-          const x = cr.left + (1 - cT) * 90;
-          const yy = cr.top - (1 - cT) * 260 - cExit * vh * 0.14;
-          const s = lerp(0.72, 1, cT) - cExit * 0.06;
+          // Smooth downward glide from above + settle completely flat & crisp (0deg, scale 1) for reading/typing
+          const x = cr.left + (1 - cT) * 85;
+          const yy = cr.top - (1 - cT) * 240 - cExit * vh * 0.14;
+          const s = lerp(0.76, 1, cT) - cExit * 0.06;
 
+          const inFlight = clamp((1 - cT) * 1.15 + cExit * 1.2, 0, 1);
           const ry = (1 - cT) * -14 - cExit * 20;
-          const rx = (1 - cT) * 10 + tabletRt.sv * 4;
-          const rz = (1 - cT) * 4 + cExit * 6 - tabletRt.sv * 1.8;
+          const rx = (1 - cT) * 10 + tabletRt.sv * 3 * inFlight;
+          const rz = (1 - cT) * 4 + cExit * 6 - tabletRt.sv * 1.4 * inFlight;
 
           const arriveOp = smootherstep(cT / 0.35);
           const exitOp = clamp(1 - cExit * 1.08, 0, 1);
@@ -453,9 +461,10 @@ export function DeviceChoreographyLayer() {
           const yy = wr.top + (1 - wT) * 36 - wExit * vh * 0.14;
           const s = 1 - (1 - wT) * 0.045 - wExit * 0.06;
 
-          const ry = -4 - (1 - wT) * 24 - wExit * 30;
-          const rx = 1 + (1 - wT) * 4 + tabletRt.sv * 5;
-          const rz = (1 - wT) * 5 + wExit * 8.5 - tabletRt.sv * 2.4;
+          const inFlight = clamp((1 - wT) * 1.15 + wExit * 1.2, 0, 1);
+          const ry = (1 - wT) * -26 - wExit * 30;
+          const rx = (1 - wT) * 5 + tabletRt.sv * 3.5 * inFlight;
+          const rz = (1 - wT) * 5 + wExit * 8.5 - tabletRt.sv * 1.8 * inFlight;
 
           const arriveOp = smootherstep(wT / 0.42);
           const exitOp = clamp(1 - wExit * 1.08, 0, 1);
