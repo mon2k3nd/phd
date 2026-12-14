@@ -297,61 +297,23 @@ export function DeviceChoreographyLayer() {
         return;
       }
 
+      const vw = window.innerWidth || 1440;
       const vh = window.innerHeight || 900;
       const kin = window.__phdScroll;
       const y = kin ? kin.y : window.scrollY;
       const vel = kin ? kin.velocity : 0;
 
-      /* ══════════════════ 1. iPhone 18 Pro Max (3 Stops) ══════════════════ */
+      /* ══════════════════ 1. iPhone Pro Max (2 Stops: Hero → Work → 3D Off-Left Exit, ZERO Ghost Fade) ══════════════════ */
       if (phoneRt.outer && phoneRt.inner) {
         const hr = getViewportRect("hero-phone", y);
         const wr = getViewportRect("work-phone", y);
-        const cr = getViewportRect("contact-phone", y);
 
         const validHero = !!hr;
         const validWork = !!wr;
-        const validContact = !!cr;
 
         phoneRt.sv += (vel - phoneRt.sv) * 0.14;
 
-        // Leg 2: Approaching, docked at, or exiting `[data-device-slot="contact-phone"]`
-        const contactActive =
-          validContact &&
-          cr.top < vh * 1.15 &&
-          (!validWork || wr.bottom < 90);
-
-        if (contactActive && cr) {
-          const cT = smootherstep((vh * 1.15 - cr.top) / Math.max(1, vh * 0.58));
-          const cExit = smootherstep((84 - cr.bottom) / Math.max(1, vh * 0.4));
-
-          // Rotate smoothly from portrait into landscape as it arrives at Quy trình hợp tác
-          const settled = cT >= 0.68;
-          syncPhoneMode(settled ? "contact" : "work");
-          ensureSize(
-            phoneRt,
-            settled ? cr.width : Math.round(cr.height * 0.49),
-            settled ? cr.height : Math.round(cr.height * 1.02),
-          );
-
-          const x = settled
-            ? cr.left + (1 - cT) * 90 + cExit * 110
-            : cr.left + cr.width * 0.35 + (1 - cT) * 140;
-          const yy = cr.top + (1 - cT) * 44 - cExit * vh * 0.14;
-          const s = 1 - (1 - cT) * 0.045 - cExit * 0.06;
-
-          const ry = (1 - cT) * -22 - cExit * 24;
-          const rx = (1 - cT) * 6 + phoneRt.sv * 4;
-          const rz = settled
-            ? (1 - cT) * 28 + cExit * 8.5 - phoneRt.sv * 2.0
-            : -cT * 90;
-
-          const arriveOp = smootherstep(cT / 0.38);
-          const exitOp = clamp(1 - cExit * 1.08, 0, 1);
-          const opacity = Math.min(arriveOp, exitOp);
-
-          commitPose(phoneRt, x, yy, s, rx, ry, rz, opacity, cExit < 0.45);
-        } else if (validHero && validWork && hr && wr) {
-          // Leg 1: Smooth continuous C2 S-arc flight `hero-phone` -> `work-phone` -> Transit fade-out
+        if (validHero && validWork && hr && wr) {
           ensureSize(phoneRt, wr.width, wr.height);
 
           const workDoc = wr.top + y;
@@ -361,54 +323,58 @@ export function DeviceChoreographyLayer() {
           const t = smootherstep(raw);
           const arc = Math.sin(t * Math.PI);
 
-          // Discrete mode switch with hysteresis so screen stays crisp
           if (t > 0.72) syncPhoneMode("work");
           else if (t < 0.65) syncPhoneMode("hero");
 
-          // Transit fade-out past Band 1 (`wr.bottom < 90`) -> ZERO overlap on Band 2 & Band 3
-          const exitRaw = (90 - wr.bottom) / Math.max(1, vh * 0.35);
+          // Smooth 3D bank-out completely past the left viewport edge (opacity stays 1!)
+          const exitRaw = (vh * 0.18 - wr.bottom) / Math.max(1, vh * 0.36);
           const u = smootherstep(exitRaw);
 
-          const left = lerp(hr.left, wr.left, t);
-          const top = lerp(hr.top, wr.top, t);
-          const w = lerp(hr.width, wr.width, t);
-          const s = (w / wr.width) * (1 - 0.06 * u);
+          if (u >= 0.995) {
+            hide(phoneRt);
+          } else {
+            const left = lerp(hr.left, wr.left, t);
+            const top = lerp(hr.top, wr.top, t);
+            const w = lerp(hr.width, wr.width, t);
+            const exitDist = wr.left + wr.width + 160;
+            const s = (w / wr.width) * (1 - 0.14 * u);
 
-          const x = left - (arc * 135 + u * 165);
-          const yy = top - arc * 26 - u * vh * 0.14;
+            const x = left - (arc * 125 + u * exitDist);
+            const yy = top - arc * 24 - u * 110;
 
-          // Only apply scroll tilt while flying; keep docked Work phone completely flat & crisp!
-          const travel = Math.sin(t * Math.PI) + u;
-          const ry = lerp(10, 0, t) - (arc * 15 + u * 34);
-          const rx = lerp(4, 0, t) - arc * 8 + phoneRt.sv * 4.5 * clamp(travel, 0, 1);
-          const rz = -(arc * 5.5 + u * 9) + phoneRt.sv * 2.0 * clamp(travel, 0, 1);
+            const travel = clamp(arc + u, 0, 1);
+            const ry = lerp(10, 0, t) - (arc * 15 + u * 44);
+            const rx = lerp(4, 0, t) - arc * 8 + u * 12 + phoneRt.sv * 4.5 * travel;
+            const rz = -(arc * 5.5 + u * 16) + phoneRt.sv * 2.0 * travel;
 
-          const opacity = clamp(1 - u * 1.08, 0, 1);
-
-          commitPose(phoneRt, x, yy, s, rx, ry, rz, opacity, t < 0.72);
+            commitPose(phoneRt, x, yy, s, rx, ry, rz, 1, t < 0.72 && u < 0.05);
+          }
         } else if (validHero && hr) {
-          // Band 1 temporarily hidden by a category filter (e.g. "SaaS" / "FinTech" / "AI")
           syncPhoneMode("hero");
           ensureSize(phoneRt, hr.width, hr.height);
 
           const heroExit =
-            y <= 8 ? 0 : smootherstep((y - 8) / Math.max(1, vh * 0.36));
+            y <= 8 ? 0 : smootherstep((y - 8) / Math.max(1, vh * 0.42));
 
-          const x = hr.left - heroExit * 170;
-          const yy = hr.top - heroExit * vh * 0.12;
-          const s = 1 - heroExit * 0.05;
-          const ry = 10 - heroExit * 26;
-          const rx = 4 + phoneRt.sv * 5;
-          const rz = -heroExit * 7.5;
-          const opacity = clamp(1 - heroExit * 1.15, 0, 1);
+          if (heroExit >= 0.995) {
+            hide(phoneRt);
+          } else {
+            const exitDist = hr.left + hr.width + 160;
+            const x = hr.left - heroExit * exitDist;
+            const yy = hr.top - heroExit * vh * 0.16;
+            const s = 1 - heroExit * 0.14;
+            const ry = 10 - heroExit * 38;
+            const rx = 4 + heroExit * 10 + phoneRt.sv * 4 * heroExit;
+            const rz = -heroExit * 14;
 
-          commitPose(phoneRt, x, yy, s, rx, ry, rz, opacity);
+            commitPose(phoneRt, x, yy, s, rx, ry, rz, 1, heroExit < 0.05);
+          }
         } else {
           hide(phoneRt);
         }
       }
 
-      /* ═══════════════ 2. iPad Pro Landscape (3 Stops: Hero → Work → Giant Centered Contact) ═══════════════ */
+      /* ═══════════════ 2. ONE Continuous iPad Pro M4 (Hero → Work → Contact → 3D Off-Top/Right Exit, ZERO Ghost Fade) ═══════════════ */
       if (tabletRt.outer && tabletRt.inner) {
         const hr = getViewportRect("hero-tablet", y);
         const wr = getViewportRect("work-tablet", y);
@@ -420,74 +386,89 @@ export function DeviceChoreographyLayer() {
 
         tabletRt.sv += (vel - tabletRt.sv) * 0.14;
 
+        const wrExitRaw = wr
+          ? (vh * 0.18 - wr.bottom) / Math.max(1, vh * 0.36)
+          : 1;
+        const wExit = validWork ? smootherstep(wrExitRaw) : 1;
+
         const contactActive =
           validContact &&
-          cr.top < vh * 1.32 &&
-          (!validWork || wr.bottom < 84);
+          cr.top < vh * 1.24 &&
+          (!validWork || wExit >= 0.96 || wr.bottom < -40);
 
-        // Band 2 arrival: swoop cleanly from right sky as `work-tablet` enters `vh * 1.12`
-        const workActive = validWork && y > 8 && wr.top < vh * 1.12 && !contactActive;
+        const workActive =
+          validWork &&
+          y > 8 &&
+          wr.top < vh * 1.18 &&
+          !contactActive;
 
         if (contactActive && cr) {
           syncTabletMode("contact");
           ensureSize(tabletRt, cr.width, cr.height);
 
-          const cT = smootherstep((vh * 1.32 - cr.top) / Math.max(1, vh * 0.78));
-          const cExit = smootherstep((72 - cr.bottom) / Math.max(1, vh * 0.42));
+          const cT = smootherstep((vh * 1.24 - cr.top) / Math.max(1, vh * 0.68));
+          const cExit = smootherstep((vh * 0.16 - cr.bottom) / Math.max(1, vh * 0.42));
 
-          // Smooth downward glide from above + settle completely flat & crisp (0deg, scale 1) for reading/typing
-          const x = cr.left + (1 - cT) * 85;
-          const yy = cr.top - (1 - cT) * 240 - cExit * vh * 0.14;
-          const s = lerp(0.76, 1, cT) - cExit * 0.06;
+          if (cExit >= 0.995) {
+            hide(tabletRt);
+          } else {
+            // Sweeps smoothly down from the right sky (where Work exited) into giant centered Contact slot, then banks smoothly out up-right before Footer
+            const enterDistX = Math.max(260, vw - cr.left + 140);
+            const exitDistX = Math.max(180, (vw - cr.left) * 0.48 + 140);
+            const exitDistY = cr.top + cr.height + 160;
 
-          const inFlight = clamp((1 - cT) * 1.15 + cExit * 1.2, 0, 1);
-          const ry = (1 - cT) * -14 - cExit * 20;
-          const rx = (1 - cT) * 10 + tabletRt.sv * 3 * inFlight;
-          const rz = (1 - cT) * 4 + cExit * 6 - tabletRt.sv * 1.4 * inFlight;
+            const x = cr.left + (1 - cT) * enterDistX + cExit * exitDistX;
+            const yy = cr.top - (1 - cT) * vh * 0.24 - cExit * exitDistY;
+            const s = lerp(0.7, 1, cT) - cExit * 0.16;
 
-          const arriveOp = smootherstep(cT / 0.35);
-          const exitOp = clamp(1 - cExit * 1.08, 0, 1);
-          const opacity = Math.min(arriveOp, exitOp);
+            const inFlight = clamp((1 - cT) * 1.15 + cExit * 1.2, 0, 1);
+            const ry = (1 - cT) * -40 - cExit * 34;
+            const rx = (1 - cT) * 14 + cExit * 16 + tabletRt.sv * 3 * inFlight;
+            const rz = (1 - cT) * 10 + cExit * 12 - tabletRt.sv * 1.4 * inFlight;
 
-          commitPose(tabletRt, x, yy, s, rx, ry, rz, opacity, cExit < 0.45);
+            commitPose(tabletRt, x, yy, s, rx, ry, rz, 1, cT > 0.85 && cExit < 0.08);
+          }
         } else if (workActive && wr) {
           syncTabletMode("work");
           ensureSize(tabletRt, wr.width, wr.height);
 
-          const wT = smootherstep((vh * 1.12 - wr.top) / Math.max(1, vh * 0.56));
-          const wExit = smootherstep((84 - wr.bottom) / Math.max(1, vh * 0.38));
+          const wT = smootherstep((vh * 1.18 - wr.top) / Math.max(1, vh * 0.58));
 
-          const x = wr.left + (1 - wT) * 180 + wExit * 170;
-          const yy = wr.top + (1 - wT) * 36 - wExit * vh * 0.14;
-          const s = 1 - (1 - wT) * 0.045 - wExit * 0.06;
+          if (wExit >= 0.995) {
+            hide(tabletRt);
+          } else {
+            const offRightX = Math.max(220, vw - wr.left + 160);
+            const x = wr.left + (1 - wT) * offRightX + wExit * offRightX;
+            const yy = wr.top + (1 - wT) * 70 - wExit * vh * 0.18;
+            const s = 1 - (1 - wT) * 0.14 - wExit * 0.14;
 
-          const inFlight = clamp((1 - wT) * 1.15 + wExit * 1.2, 0, 1);
-          const ry = (1 - wT) * -26 - wExit * 30;
-          const rx = (1 - wT) * 5 + tabletRt.sv * 3.5 * inFlight;
-          const rz = (1 - wT) * 5 + wExit * 8.5 - tabletRt.sv * 1.8 * inFlight;
+            const inFlight = clamp((1 - wT) * 1.15 + wExit * 1.2, 0, 1);
+            const ry = (1 - wT) * -42 - wExit * 44;
+            const rx = (1 - wT) * 12 + wExit * 14 + tabletRt.sv * 3.5 * inFlight;
+            const rz = (1 - wT) * 10 + wExit * 14 - tabletRt.sv * 1.8 * inFlight;
 
-          const arriveOp = smootherstep(wT / 0.42);
-          const exitOp = clamp(1 - wExit * 1.08, 0, 1);
-          const opacity = Math.min(arriveOp, exitOp);
-
-          commitPose(tabletRt, x, yy, s, rx, ry, rz, opacity);
+            commitPose(tabletRt, x, yy, s, rx, ry, rz, 1, wT > 0.85 && wExit < 0.08);
+          }
         } else if (validHero && hr) {
-          // Hero resting (`y <= 8`) → smooth right-side sky bank-out while Band 1 is in view
           syncTabletMode("hero");
           ensureSize(tabletRt, hr.width, hr.height);
 
           const heroExit =
-            y <= 8 ? 0 : smootherstep((y - 8) / Math.max(1, vh * 0.34));
+            y <= 8 ? 0 : smootherstep((y - 8) / Math.max(1, vh * 0.42));
 
-          const x = hr.left + heroExit * 170;
-          const yy = hr.top - heroExit * vh * 0.12;
-          const s = 1 - heroExit * 0.05;
-          const ry = -10 - heroExit * 16; // -10deg at rest -> -26deg banked out
-          const rx = 4 + tabletRt.sv * 5;
-          const rz = heroExit * 6.5 - tabletRt.sv * 2.4;
-          const opacity = clamp(1 - heroExit * 1.16, 0, 1);
+          if (heroExit >= 0.995) {
+            hide(tabletRt);
+          } else {
+            const exitDist = Math.max(200, vw - hr.left + 160);
+            const x = hr.left + heroExit * exitDist;
+            const yy = hr.top - heroExit * vh * 0.16;
+            const s = 1 - heroExit * 0.14;
+            const ry = -10 - heroExit * 38;
+            const rx = 4 + heroExit * 12 + tabletRt.sv * 4 * heroExit;
+            const rz = heroExit * 14 - tabletRt.sv * 2 * heroExit;
 
-          commitPose(tabletRt, x, yy, s, rx, ry, rz, opacity);
+            commitPose(tabletRt, x, yy, s, rx, ry, rz, 1, heroExit < 0.05);
+          }
         } else {
           hide(tabletRt);
         }
