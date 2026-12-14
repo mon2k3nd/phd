@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState, type FormEvent } from "react";
-import { AlertCircle, CheckCircle2, Send, Wifi } from "lucide-react";
+import { AlertCircle, CheckCircle2, Send } from "lucide-react";
 import { triggerButtonPulse } from "@/components/ui/tactile-press";
 import { cn } from "@/components/ui/cn";
 
@@ -9,7 +9,7 @@ const TARGET_EMAIL = "mon2k3nd@gmail.com";
 
 const SCOPES = [
   "Mobile App",
-  "Web / SaaS",
+  "Web & SaaS",
   "Hệ thống Doanh nghiệp",
 ] as const;
 
@@ -84,70 +84,89 @@ export function ContactTabletForm({
     window.location.href = `mailto:${TARGET_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
-  // Authored natively at PSCR_W=546 x PSCR_H=378 (no CSS double-scaling!) so ScaledStage scales crisply once
   return (
     <form
       onSubmit={handleSubmit}
       noValidate
       className={cn(
-        "flex h-full w-full flex-col justify-between bg-[#F8FAFC] text-[#0B172A]",
-        inTablet ? "px-6 pt-2.5 pb-2" : compact ? "p-5" : "p-6",
+        "flex h-full w-full flex-col bg-[#F1F5F9] text-[#0B172A]",
+        inTablet ? "p-3.5" : compact ? "p-4" : "p-5",
       )}
     >
-      {/* iPadOS Status Bar */}
-      {!compact && (
-        <div className="flex items-center justify-between text-[8.5px] font-semibold tracking-tight text-slate-700 select-none">
-          <span>9:41</span>
-          <div className="flex items-center gap-1.5 text-slate-600">
-            <Wifi className="h-2.5 w-2.5" />
-            <div className="flex items-center gap-0.5">
-              <div className="flex h-[8px] w-3.5 items-center rounded-[2px] border border-slate-400 p-[1px]">
-                <div className="h-full w-full rounded-[1px] bg-slate-700" />
-              </div>
-              <div className="h-[3.5px] w-[1px] rounded-r bg-slate-400" />
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Centered Sheet */}
-      <div className={cn("mx-auto w-full", inTablet && "my-auto max-w-[440px]")}>
+      {/* Balanced White Elevated Sheet filling the tablet screen evenly */}
+      <div
+        className={cn(
+          "flex flex-1 flex-col justify-between border border-slate-200/90 bg-white shadow-[0_2px_12px_rgba(15,23,42,0.04)]",
+          inTablet ? "rounded-[14px] px-5 py-4" : "rounded-2xl p-5",
+        )}
+      >
+        {/* Top Brand Header */}
         <div
           className={cn(
-            "flex items-center justify-between border-b border-slate-200/80",
-            inTablet ? "mb-3 pb-2" : "mb-4 pb-2.5",
+            "flex items-center justify-between border-b border-slate-100",
+            inTablet ? "pb-2.5" : "pb-3",
           )}
         >
           <div className="flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+            <svg
+              width={inTablet ? 14 : 18}
+              height={inTablet ? 14 : 18}
+              viewBox="0 0 20 20"
+              fill="none"
+              aria-hidden="true"
+              className="shrink-0 text-[#0B172A]"
+            >
+              <path
+                fillRule="evenodd"
+                clipRule="evenodd"
+                d="M3 3.25H10.8C13.85 3.25 16 5.1 16 7.85C16 10.6 13.85 12.45 10.8 12.45H6.2V16.75H3V3.25ZM6.2 6.1V9.6H10.45C11.85 9.6 12.75 8.9 12.75 7.85C12.75 6.8 11.85 6.1 10.45 6.1H6.2Z"
+                fill="currentColor"
+              />
+              <path
+                d="M11.15 13.95H16.85L15.1 16.75H9.4L11.15 13.95Z"
+                fill="#0284C7"
+              />
+            </svg>
             <span
               className={cn(
-                "font-semibold tracking-[-0.015em] text-[#0B172A]",
-                inTablet ? "text-[10.5px]" : "text-[13px]",
+                "font-semibold tracking-[-0.02em] text-[#0B172A]",
+                inTablet ? "text-[11px]" : "text-[14px]",
               )}
             >
-              Yêu cầu hợp tác
+              PHD Developer
             </span>
           </div>
+
           <span
             className={cn(
-              "font-mono uppercase tracking-[0.16em] text-slate-400",
-              inTablet ? "text-[7.5px]" : "text-[10px]",
+              "font-medium text-slate-400",
+              inTablet ? "text-[9px]" : "text-[12px]",
             )}
           >
-            PHD Studio
+            Hà Nội, Việt Nam
           </span>
         </div>
 
-        <div className={inTablet ? "space-y-2.5" : "space-y-3.5"}>
-          {/* Name + Reply Contact */}
-          <div className={cn("grid grid-cols-1 sm:grid-cols-2", inTablet ? "gap-2.5" : "gap-3")}>
+        {/* Form Body — Full Width & Evenly Distributed */}
+        <div
+          className={cn(
+            "flex flex-1 flex-col justify-between",
+            inTablet ? "gap-2.5 py-3" : "gap-3.5 py-4",
+          )}
+        >
+          {/* Row 1: 2 Equal Columns */}
+          <div
+            className={cn(
+              "grid grid-cols-1 sm:grid-cols-2",
+              inTablet ? "gap-3" : "gap-3.5",
+            )}
+          >
             <div>
               <label
                 htmlFor={`${uid}-name`}
                 className={cn(
-                  "block font-medium text-slate-600",
-                  inTablet ? "mb-1 text-[8.5px]" : "mb-1 text-[11.5px]",
+                  "block font-medium text-slate-700",
+                  inTablet ? "mb-1 text-[8.8px]" : "mb-1.5 text-[12px]",
                 )}
               >
                 Họ tên / Doanh nghiệp <span className="text-rose-500">*</span>
@@ -162,25 +181,25 @@ export function ContactTabletForm({
                   if (errors.name)
                     setErrors((prev) => ({ ...prev, name: undefined }));
                 }}
-                placeholder="Nguyễn Văn A"
+                placeholder="Nhập tên hoặc đơn vị"
                 className={cn(
-                  "w-full border bg-white text-[#0B172A] outline-none transition-colors placeholder:text-slate-400",
+                  "w-full border bg-[#F8FAFC] text-[#0B172A] outline-none transition-colors placeholder:text-slate-400 focus:bg-white",
                   inTablet
-                    ? "h-7 rounded-lg px-2.5 text-[9.5px]"
-                    : "h-9.5 rounded-xl px-3 text-[13px]",
+                    ? "h-7.5 rounded-lg px-2.5 text-[9.5px]"
+                    : "h-10 rounded-xl px-3.5 text-[13.5px]",
                   errors.name
                     ? "border-rose-400 focus:border-rose-500"
-                    : "border-slate-200/90 focus:border-[#0284C7]",
+                    : "border-slate-200 focus:border-[#0284C7]",
                 )}
               />
               {errors.name && (
                 <p
                   className={cn(
                     "mt-0.5 flex items-center gap-1 font-medium text-rose-600",
-                    inTablet ? "text-[7.5px]" : "text-[10.5px]",
+                    inTablet ? "text-[7.8px]" : "text-[11px]",
                   )}
                 >
-                  <AlertCircle className={cn("shrink-0", inTablet ? "h-2 w-2" : "h-3 w-3")} />
+                  <AlertCircle className={cn("shrink-0", inTablet ? "h-2.5 w-2.5" : "h-3 w-3")} />
                   {errors.name}
                 </p>
               )}
@@ -190,8 +209,8 @@ export function ContactTabletForm({
               <label
                 htmlFor={`${uid}-reply`}
                 className={cn(
-                  "block font-medium text-slate-600",
-                  inTablet ? "mb-1 text-[8.5px]" : "mb-1 text-[11.5px]",
+                  "block font-medium text-slate-700",
+                  inTablet ? "mb-1 text-[8.8px]" : "mb-1.5 text-[12px]",
                 )}
               >
                 Email hoặc Số điện thoại <span className="text-rose-500">*</span>
@@ -206,47 +225,42 @@ export function ContactTabletForm({
                   if (errors.replyTo)
                     setErrors((prev) => ({ ...prev, replyTo: undefined }));
                 }}
-                placeholder="email@domain.com / 09xx..."
+                placeholder="Email hoặc SĐT liên hệ"
                 className={cn(
-                  "w-full border bg-white text-[#0B172A] outline-none transition-colors placeholder:text-slate-400",
+                  "w-full border bg-[#F8FAFC] text-[#0B172A] outline-none transition-colors placeholder:text-slate-400 focus:bg-white",
                   inTablet
-                    ? "h-7 rounded-lg px-2.5 text-[9.5px]"
-                    : "h-9.5 rounded-xl px-3 text-[13px]",
+                    ? "h-7.5 rounded-lg px-2.5 text-[9.5px]"
+                    : "h-10 rounded-xl px-3.5 text-[13.5px]",
                   errors.replyTo
                     ? "border-rose-400 focus:border-rose-500"
-                    : "border-slate-200/90 focus:border-[#0284C7]",
+                    : "border-slate-200 focus:border-[#0284C7]",
                 )}
               />
               {errors.replyTo && (
                 <p
                   className={cn(
                     "mt-0.5 flex items-center gap-1 font-medium text-rose-600",
-                    inTablet ? "text-[7.5px]" : "text-[10.5px]",
+                    inTablet ? "text-[7.8px]" : "text-[11px]",
                   )}
                 >
-                  <AlertCircle className={cn("shrink-0", inTablet ? "h-2 w-2" : "h-3 w-3")} />
+                  <AlertCircle className={cn("shrink-0", inTablet ? "h-2.5 w-2.5" : "h-3 w-3")} />
                   {errors.replyTo}
                 </p>
               )}
             </div>
           </div>
 
-          {/* iPadOS Segmented Control for Scope */}
+          {/* Row 2: Balanced Equal 3-Column Scope Selector */}
           <div>
             <span
               className={cn(
-                "block font-medium text-slate-600",
-                inTablet ? "mb-1 text-[8.5px]" : "mb-1 text-[11.5px]",
+                "block font-medium text-slate-700",
+                inTablet ? "mb-1 text-[8.8px]" : "mb-1.5 text-[12px]",
               )}
             >
               Hạng mục
             </span>
-            <div
-              className={cn(
-                "inline-flex w-full flex-wrap bg-slate-200/70 sm:w-auto",
-                inTablet ? "gap-0.5 rounded-lg p-[2.5px]" : "gap-1 rounded-xl p-1",
-              )}
-            >
+            <div className={cn("grid grid-cols-3", inTablet ? "gap-2" : "gap-2.5")}>
               {SCOPES.map((item) => {
                 const active = scope === item;
                 return (
@@ -255,13 +269,13 @@ export function ContactTabletForm({
                     type="button"
                     onClick={() => setScope(item)}
                     className={cn(
-                      "flex-1 cursor-pointer font-medium whitespace-nowrap transition-all sm:flex-initial",
+                      "cursor-pointer border text-center font-medium transition-colors",
                       inTablet
-                        ? "rounded-md px-2.5 py-1 text-[8.8px]"
-                        : "rounded-lg px-3 py-1.5 text-[12px]",
+                        ? "h-7 rounded-lg px-2 text-[8.8px]"
+                        : "h-9.5 rounded-xl px-3 text-[12.5px]",
                       active
-                        ? "bg-white text-[#0B172A] shadow-xs"
-                        : "text-slate-600 hover:text-[#0B172A]",
+                        ? "border-[#0B172A] bg-[#0B172A] text-white"
+                        : "border-slate-200 bg-[#F8FAFC] text-slate-600 hover:border-slate-300 hover:text-[#0B172A]",
                     )}
                   >
                     {item}
@@ -271,13 +285,13 @@ export function ContactTabletForm({
             </div>
           </div>
 
-          {/* Message */}
-          <div>
+          {/* Row 3: Flex-Fill Message Textarea */}
+          <div className="flex flex-1 flex-col">
             <label
               htmlFor={`${uid}-message`}
               className={cn(
-                "block font-medium text-slate-600",
-                inTablet ? "mb-1 text-[8.5px]" : "mb-1 text-[11.5px]",
+                "block font-medium text-slate-700",
+                inTablet ? "mb-1 text-[8.8px]" : "mb-1.5 text-[12px]",
               )}
             >
               Nội dung yêu cầu <span className="text-rose-500">*</span>
@@ -292,71 +306,67 @@ export function ContactTabletForm({
                 if (errors.message)
                   setErrors((prev) => ({ ...prev, message: undefined }));
               }}
-              placeholder="Mô tả ngắn mục tiêu sản phẩm hoặc thời gian dự kiến..."
+              placeholder="Mô tả ngắn yêu cầu và thời gian dự kiến"
               className={cn(
-                "w-full resize-none border bg-white leading-relaxed text-[#0B172A] outline-none transition-colors placeholder:text-slate-400",
+                "w-full flex-1 resize-none border bg-[#F8FAFC] leading-relaxed text-[#0B172A] outline-none transition-colors placeholder:text-slate-400 focus:bg-white",
                 inTablet
-                  ? "rounded-lg px-2.5 py-1.5 text-[9.5px]"
-                  : "rounded-xl px-3 py-2 text-[13px]",
+                  ? "min-h-[72px] rounded-lg px-2.5 py-1.5 text-[9.5px]"
+                  : "min-h-[104px] rounded-xl px-3.5 py-2.5 text-[13.5px]",
                 errors.message
                   ? "border-rose-400 focus:border-rose-500"
-                  : "border-slate-200/90 focus:border-[#0284C7]",
+                  : "border-slate-200 focus:border-[#0284C7]",
               )}
             />
             {errors.message && (
               <p
                 className={cn(
                   "mt-0.5 flex items-center gap-1 font-medium text-rose-600",
-                  inTablet ? "text-[7.5px]" : "text-[10.5px]",
+                  inTablet ? "text-[7.8px]" : "text-[11px]",
                 )}
               >
-                <AlertCircle className={cn("shrink-0", inTablet ? "h-2 w-2" : "h-3 w-3")} />
+                <AlertCircle className={cn("shrink-0", inTablet ? "h-2.5 w-2.5" : "h-3 w-3")} />
                 {errors.message}
               </p>
             )}
           </div>
+        </div>
 
-          {/* Submit Row */}
-          <div className="flex items-center justify-between gap-2 pt-0.5">
-            {submitted ? (
+        {/* Bottom Action Bar */}
+        <div
+          className={cn(
+            "flex items-center justify-between gap-3 border-t border-slate-100",
+            inTablet ? "pt-2.5" : "pt-3.5",
+          )}
+        >
+          <div className="min-w-0">
+            {submitted && (
               <p
                 className={cn(
-                  "inline-flex items-center gap-1 font-medium text-emerald-700",
-                  inTablet ? "text-[8.8px]" : "text-[12px]",
+                  "inline-flex items-center gap-1.5 font-medium text-emerald-700",
+                  inTablet ? "text-[8.8px]" : "text-[12.5px]",
                 )}
               >
-                <CheckCircle2 className={cn("shrink-0", inTablet ? "h-2.5 w-2.5" : "h-3.5 w-3.5")} />
-                Đã sẵn sàng gửi yêu cầu.
+                <CheckCircle2 className={cn("shrink-0", inTablet ? "h-3 w-3" : "h-4 w-4")} />
+                <span>Đã mở ứng dụng gửi thư.</span>
               </p>
-            ) : (
-              <span className={cn("text-slate-400", inTablet ? "text-[8.5px]" : "text-[11.5px]")}>
-                Phản hồi trong vòng 4 giờ
-              </span>
             )}
-
-            <button
-              type="submit"
-              onClick={(e) => triggerButtonPulse(e, "accent")}
-              className={cn(
-                "inline-flex cursor-pointer items-center gap-1.5 bg-[#0B172A] font-semibold text-white shadow-sm transition-transform hover:-translate-y-0.5 active:scale-[0.98]",
-                inTablet
-                  ? "h-7 rounded-lg px-3.5 text-[9.2px]"
-                  : "h-9.5 rounded-xl px-5 text-[12.5px]",
-              )}
-            >
-              <Send className={inTablet ? "h-2.5 w-2.5" : "h-3.5 w-3.5"} />
-              <span>Gửi yêu cầu</span>
-            </button>
           </div>
+
+          <button
+            type="submit"
+            onClick={(e) => triggerButtonPulse(e, "accent")}
+            className={cn(
+              "inline-flex shrink-0 cursor-pointer items-center gap-2 bg-[#0B172A] font-semibold text-white transition-transform hover:-translate-y-0.5 active:scale-[0.98]",
+              inTablet
+                ? "h-7.5 rounded-lg px-4 text-[9.2px]"
+                : "h-10 rounded-xl px-5 text-[13px]",
+            )}
+          >
+            <Send className={inTablet ? "h-2.5 w-2.5" : "h-3.5 w-3.5"} />
+            <span>Gửi yêu cầu</span>
+          </button>
         </div>
       </div>
-
-      {/* iPadOS Home Indicator */}
-      {!compact && (
-        <div className="pt-1">
-          <div className="mx-auto h-[3px] w-20 rounded-full bg-slate-900/18" />
-        </div>
-      )}
     </form>
   );
 }
