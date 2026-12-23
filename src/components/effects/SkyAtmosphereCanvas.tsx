@@ -558,10 +558,29 @@ export function SkyAtmosphereCanvas() {
 
     let lastPhase: SkyPhase | "" = "";
 
-    const computeSizes = () => {
+    let lastMeasuredVw = window.innerWidth;
+    let lastMeasuredVh = window.innerHeight;
+
+    const computeSizes = (force = false) => {
       const vw = Math.max(1, window.innerWidth);
       const vh = Math.max(1, window.innerHeight);
       isMobileViewport = vw < 768;
+
+      // Avoid reallocating WebGL/2D backing stores on Android/iOS URL-bar height shifts during touch scroll
+      if (
+        !force &&
+        isMobileViewport &&
+        Math.abs(vw - lastMeasuredVw) < 2 &&
+        Math.abs(vh - lastMeasuredVh) < 160 &&
+        glCanvas.width > 0 &&
+        fxCanvas.width > 0
+      ) {
+        fxW = vw;
+        fxH = vh;
+        return;
+      }
+      lastMeasuredVw = vw;
+      lastMeasuredVh = vh;
 
       // 120Hz-budgeted sky buffers (lightweight DPR<=1 pass on mobile < 768px for crisp FPS & battery)
       const capW = isMobileViewport ? 280 : compactTier ? 420 : 560;
@@ -622,7 +641,7 @@ export function SkyAtmosphereCanvas() {
       targetScroll = maxScroll > 1 ? clamp(y / maxScroll, 0, 1) : 0;
     };
 
-    computeSizes();
+    computeSizes(true);
     refreshScrollBounds();
     syncTargetScroll();
     smoothScroll = targetScroll;
@@ -1251,7 +1270,7 @@ export function SkyAtmosphereCanvas() {
           slowSampleStreak++;
           if (slowSampleStreak >= 10) {
             compactTier = true;
-            computeSizes();
+            computeSizes(true);
             if (useWebGL && gl) {
               gl.viewport(0, 0, glW, glH);
               gl.uniform2f(uResolutionLoc, glW, glH);
@@ -1385,7 +1404,7 @@ export function SkyAtmosphereCanvas() {
         ref={glCanvasRef}
         aria-hidden="true"
         style={{ contain: "strict", transform: "translate3d(0, 0, 0)" }}
-        className="pointer-events-none fixed inset-0 z-0 block h-full w-full"
+        className="pointer-events-none fixed inset-x-0 top-0 z-0 block h-[100lvh] min-h-full w-full"
       />
 
       {/* Layer 1: Rising Photorealistic Moon, Twinkling Stars & Shooting Stars */}
@@ -1393,7 +1412,7 @@ export function SkyAtmosphereCanvas() {
         ref={fxCanvasRef}
         aria-hidden="true"
         style={{ contain: "strict", transform: "translate3d(0, 0, 0)" }}
-        className="pointer-events-none fixed inset-0 z-[1] block h-full w-full"
+        className="pointer-events-none fixed inset-x-0 top-0 z-[1] block h-[100lvh] min-h-full w-full"
       />
     </>
   );

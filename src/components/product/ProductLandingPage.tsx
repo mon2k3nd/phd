@@ -926,7 +926,7 @@ export function ProductLandingPage({
                           aria-invalid={Boolean(supportErrors.name)}
                           placeholder="Nguyễn Văn A"
                           className={cn(
-                            "mt-1 h-9 w-full rounded-xl border bg-white/95 px-3 text-[13px] text-[#0B172A] placeholder:text-slate-400 focus:border-[#0284C7] focus:outline-none sm:mt-1.5 sm:h-11 sm:px-3.5 sm:text-[14px]",
+                            "mt-1 h-10 w-full rounded-xl border bg-white/95 px-3 text-[16px] text-[#0B172A] placeholder:text-slate-400 focus:border-[#0284C7] focus:outline-none sm:mt-1.5 sm:h-11 sm:px-3.5 sm:text-[14px]",
                             supportErrors.name
                               ? "border-rose-500"
                               : "border-sky-950/14",
@@ -964,7 +964,7 @@ export function ProductLandingPage({
                           aria-invalid={Boolean(supportErrors.email)}
                           placeholder="ban@email.com"
                           className={cn(
-                            "mt-1 h-9 w-full rounded-xl border bg-white/95 px-3 text-[13px] text-[#0B172A] placeholder:text-slate-400 focus:border-[#0284C7] focus:outline-none sm:mt-1.5 sm:h-11 sm:px-3.5 sm:text-[14px]",
+                            "mt-1 h-10 w-full rounded-xl border bg-white/95 px-3 text-[16px] text-[#0B172A] placeholder:text-slate-400 focus:border-[#0284C7] focus:outline-none sm:mt-1.5 sm:h-11 sm:px-3.5 sm:text-[14px]",
                             supportErrors.email
                               ? "border-rose-500"
                               : "border-sky-950/14",
@@ -1003,7 +1003,7 @@ export function ProductLandingPage({
                         aria-invalid={Boolean(supportErrors.message)}
                         placeholder="Mô tả vấn đề bạn gặp phải hoặc yêu cầu cần hỗ trợ..."
                         className={cn(
-                          "mt-1 w-full resize-y rounded-xl border bg-white/95 px-3 py-2 text-[13px] leading-[1.5] text-[#0B172A] placeholder:text-slate-400 focus:border-[#0284C7] focus:outline-none sm:mt-1.5 sm:px-3.5 sm:py-2.5 sm:text-[14px] sm:leading-[1.6]",
+                          "mt-1 w-full resize-y rounded-xl border bg-white/95 px-3 py-2 text-[16px] leading-[1.5] text-[#0B172A] placeholder:text-slate-400 focus:border-[#0284C7] focus:outline-none sm:mt-1.5 sm:px-3.5 sm:py-2.5 sm:text-[14px] sm:leading-[1.6]",
                           supportErrors.message
                             ? "border-rose-500"
                             : "border-sky-950/14",

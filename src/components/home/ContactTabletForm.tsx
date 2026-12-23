@@ -184,24 +184,23 @@ export function ContactTabletForm({
             inTablet ? "pb-2.5" : "pb-3",
           )}
         >
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
             <svg
-              width={inTablet ? 14 : 18}
-              height={inTablet ? 14 : 18}
-              viewBox="0 0 20 20"
+              width={inTablet ? 19 : 23}
+              height={inTablet ? 18 : 22}
+              viewBox="0 0 418 400"
               fill="none"
+              shapeRendering="geometricPrecision"
               aria-hidden="true"
-              className="shrink-0 text-[#0B172A]"
+              className="shrink-0 text-[#090F19]"
             >
               <path
-                fillRule="evenodd"
-                clipRule="evenodd"
-                d="M3 3.25H10.8C13.85 3.25 16 5.1 16 7.85C16 10.6 13.85 12.45 10.8 12.45H6.2V16.75H3V3.25ZM6.2 6.1V9.6H10.45C11.85 9.6 12.75 8.9 12.75 7.85C12.75 6.8 11.85 6.1 10.45 6.1H6.2Z"
+                d="M110 0H290L239.95 182H171.95L197.25 90H153.25L68 400H0Z"
                 fill="currentColor"
               />
               <path
-                d="M11.15 13.95H16.85L15.1 16.75H9.4L11.15 13.95Z"
-                fill="#0284C7"
+                d="M112 400L162.05 218H230.05L195.4 344H239.4L330.15 14C387 43 418 117 418 200C418 310 348 400 248 400Z"
+                fill="currentColor"
               />
             </svg>
             <span
@@ -263,7 +262,7 @@ export function ContactTabletForm({
                   "w-full border bg-[#F8FAFC] text-[#0B172A] outline-none transition-colors placeholder:text-slate-400 focus:bg-white",
                   inTablet
                     ? "h-7.5 rounded-lg px-2.5 text-[9.5px]"
-                    : "h-10 rounded-xl px-3.5 text-[13.5px]",
+                    : "h-10 rounded-xl px-3.5 text-[16px] sm:text-[14px]",
                   errors.name
                     ? "border-rose-400 focus:border-rose-500"
                     : "border-slate-200 focus:border-[#0284C7]",
@@ -307,7 +306,7 @@ export function ContactTabletForm({
                   "w-full border bg-[#F8FAFC] text-[#0B172A] outline-none transition-colors placeholder:text-slate-400 focus:bg-white",
                   inTablet
                     ? "h-7.5 rounded-lg px-2.5 text-[9.5px]"
-                    : "h-10 rounded-xl px-3.5 text-[13.5px]",
+                    : "h-10 rounded-xl px-3.5 text-[16px] sm:text-[14px]",
                   errors.replyTo
                     ? "border-rose-400 focus:border-rose-500"
                     : "border-slate-200 focus:border-[#0284C7]",
@@ -424,7 +423,7 @@ export function ContactTabletForm({
                 "w-full flex-1 resize-none border bg-[#F8FAFC] leading-relaxed text-[#0B172A] outline-none transition-colors placeholder:text-slate-400 focus:bg-white",
                 inTablet
                   ? "min-h-[48px] rounded-lg px-2.5 py-1.5 text-[9.5px]"
-                  : "min-h-[104px] rounded-xl px-3.5 py-2.5 text-[13.5px]",
+                  : "min-h-[104px] rounded-xl px-3.5 py-2.5 text-[16px] sm:text-[14px]",
                 errors.message
                   ? "border-rose-400 focus:border-rose-500"
                   : "border-slate-200 focus:border-[#0284C7]",

@@ -375,7 +375,7 @@ export function SelectedWorkShowcase() {
         data-scene="work"
         aria-labelledby="work-heading"
         style={{ contain: "layout style" }}
-        className="relative flex flex-col justify-center bg-transparent py-10 sm:min-h-screen sm:py-24 lg:py-32"
+        className="relative flex flex-col justify-center bg-transparent pt-14 pb-10 sm:min-h-screen sm:py-24 lg:py-32"
       >
         <span id="portfolio" aria-hidden="true" className="sr-only" />
 

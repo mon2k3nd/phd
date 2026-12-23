@@ -139,6 +139,7 @@ html[data-brand="pink"] {
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
@@ -146,6 +147,15 @@ html[data-brand="pink"] {
     background-color: #DFF0FF;
     color: var(--text);
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  button,
+  a,
+  [role="button"],
+  input,
+  textarea,
+  select {
+    touch-action: manipulation;
   }
 
   img,

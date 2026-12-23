@@ -228,7 +228,7 @@ export function ProductTermsPage({
                 <div className="hidden text-[13px] font-semibold text-slate-500 lg:block">
                   Mục lục
                 </div>
-                <ul className="flex flex-nowrap gap-1.5 overflow-x-auto pb-1 lg:mt-3.5 lg:block lg:space-y-1.5 lg:overflow-visible lg:pb-0">
+                <ul className="flex flex-wrap gap-1.5 lg:mt-3.5 lg:block lg:space-y-1.5">
                   {tocItems.map((item) => (
                     <li key={item.id} className="shrink-0">
                       <a

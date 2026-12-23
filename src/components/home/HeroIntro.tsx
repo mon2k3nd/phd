@@ -343,7 +343,7 @@ export function HeroIntro() {
       id="hero"
       data-scene="hero"
       style={{ contain: "layout style" }}
-      className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-transparent pt-16 text-[#0B172A] sm:pt-20 lg:min-h-screen"
+      className="relative flex min-h-[100lvh] w-full flex-col justify-between overflow-hidden bg-transparent pt-[max(4rem,calc(env(safe-area-inset-top)+3.25rem))] pb-[env(safe-area-inset-bottom)] text-[#0B172A] sm:pt-20 lg:min-h-screen lg:pb-0"
     >
       {/* Steady soft dawn sky warmth behind typography */}
       <div
@@ -365,21 +365,21 @@ export function HeroIntro() {
         className="relative z-10 mx-auto flex w-full max-w-[1560px] flex-1 flex-col items-center justify-center px-4 pt-5 pb-1 text-center will-change-transform sm:flex-none sm:px-10 sm:pt-8 sm:pb-2 lg:px-14 lg:pt-8 lg:pb-2 xl:px-16"
       >
         <motion.h1
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-[1280px] text-balance text-[38px] font-semibold leading-[1.05] tracking-[-0.036em] text-[#0B172A] [text-shadow:0_2px_22px_rgba(255,255,255,0.65)] sm:text-[52px] lg:text-[62px] xl:text-[68px]"
+          initial={false}
+          className="max-w-[1280px] text-[clamp(27px,7.5vw,38px)] font-semibold leading-[1.08] tracking-[-0.036em] text-[#0B172A] [text-shadow:0_2px_22px_rgba(255,255,255,0.65)] sm:text-[52px] sm:leading-[1.05] lg:text-[62px] xl:text-[68px]"
         >
-          {hh?.headlinePrefix || "Kiến tạo sản phẩm số"}{" "}
-          <span className="inline-flex min-h-[1.08em] items-baseline justify-center">
-            <AnimatePresence mode="wait">
+          <span className="whitespace-nowrap sm:whitespace-normal">
+            {hh?.headlinePrefix || "Kiến tạo sản phẩm số"}
+          </span>{" "}
+          <span className="relative mt-0.5 block min-h-[1.15em] w-full sm:mt-0 sm:inline-flex sm:w-auto sm:items-baseline sm:justify-center">
+            <AnimatePresence mode="popLayout" initial={false}>
               <motion.span
                 key={rotatingHighlights[highlightIdx]}
-                initial={{ opacity: 0, y: 10, scale: 0.96 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -10, scale: 0.96 }}
-                transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-                className="inline-block text-[#0284C7]"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                className="inline-block whitespace-nowrap text-[#0284C7]"
               >
                 {rotatingHighlights[highlightIdx]}
               </motion.span>
@@ -447,8 +447,8 @@ export function HeroIntro() {
               scale: { duration: 0.55, delay: 0.22 },
               y: { duration: 4.8, repeat: Infinity, ease: "easeInOut", delay: 0.5 },
             }}
-            style={{ rotate: "-5deg" }}
-            className="absolute bottom-[56%] left-2 z-20 h-[176px] w-[86px] sm:bottom-[50%] sm:left-10 sm:h-[256px] sm:w-[125px] lg:hidden"
+            style={{ rotate: "-4deg" }}
+            className="absolute bottom-[56%] left-3.5 z-20 h-[170px] w-[83px] sm:bottom-[50%] sm:left-10 sm:h-[256px] sm:w-[125px] lg:hidden"
           >
             <IPhone18ProMax
               activeCategory="Tất cả"
@@ -465,8 +465,8 @@ export function HeroIntro() {
               scale: { duration: 0.55, delay: 0.3 },
               y: { duration: 5.4, repeat: Infinity, ease: "easeInOut", delay: 0.9 },
             }}
-            style={{ rotate: "4deg" }}
-            className="absolute right-2 bottom-[67%] z-20 h-[96px] w-[136px] sm:right-10 sm:bottom-[58%] sm:h-[154px] sm:w-[218px] lg:hidden"
+            style={{ rotate: "3.5deg" }}
+            className="absolute right-3.5 bottom-[67%] z-20 h-[94px] w-[133px] sm:right-10 sm:bottom-[58%] sm:h-[154px] sm:w-[218px] lg:hidden"
           >
             <IPadProLandscape
               activeCategory="Tất cả"
@@ -475,13 +475,13 @@ export function HeroIntro() {
             />
           </motion.div>
 
-          {/* Grounded Bottom Glass Summary Bar (< lg) — compact safe shadow well inside #hero bounds */}
+          {/* Grounded Bottom Glass Summary Bar (< lg) — safe clear above iOS/Android bottom chrome */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
             data-surface="content"
-            className="absolute inset-x-4 bottom-5 z-25 mx-auto grid max-w-[348px] grid-cols-3 divide-x divide-sky-950/10 rounded-2xl border border-white/90 bg-white/88 py-2.5 text-center shadow-[0_4px_14px_rgba(12,74,110,0.06)] backdrop-blur-md sm:bottom-6 sm:max-w-[460px] sm:py-3 lg:hidden"
+            className="absolute inset-x-4 bottom-[max(1.25rem,calc(env(safe-area-inset-bottom)+1rem))] z-25 mx-auto grid max-w-[348px] grid-cols-3 divide-x divide-sky-950/10 rounded-2xl border border-white/90 bg-white/90 py-2.5 text-center shadow-[0_4px_14px_rgba(12,74,110,0.06)] backdrop-blur-md sm:bottom-6 sm:max-w-[460px] sm:py-3 lg:hidden"
           >
             <div className="px-2">
               <div className="text-[12.5px] font-semibold text-[#0B172A] sm:text-[14px]">Trực tiếp</div>
@@ -528,9 +528,9 @@ export function HeroIntro() {
             ref={portraitWrapRef}
             style={{
               maskImage:
-                "linear-gradient(to bottom, #000 0%, #000 54%, rgba(0,0,0,0.92) 63%, rgba(0,0,0,0.68) 72%, rgba(0,0,0,0.34) 81%, rgba(0,0,0,0.10) 88%, rgba(0,0,0,0.02) 92%, transparent 95%), radial-gradient(ellipse 74% 94% at 50% 38%, #000 0%, #000 68%, rgba(0,0,0,0.78) 80%, rgba(0,0,0,0.26) 91%, transparent 100%)",
+                "linear-gradient(to bottom, #000 0%, #000 44%, rgba(0,0,0,0.85) 57%, rgba(0,0,0,0.44) 71%, rgba(0,0,0,0.12) 82%, transparent 90%), radial-gradient(ellipse 68% 88% at 50% 40%, #000 0%, #000 62%, rgba(0,0,0,0.72) 76%, rgba(0,0,0,0.22) 88%, transparent 98%)",
               WebkitMaskImage:
-                "linear-gradient(to bottom, #000 0%, #000 54%, rgba(0,0,0,0.92) 63%, rgba(0,0,0,0.68) 72%, rgba(0,0,0,0.34) 81%, rgba(0,0,0,0.10) 88%, rgba(0,0,0,0.02) 92%, transparent 95%), radial-gradient(ellipse 74% 94% at 50% 38%, #000 0%, #000 68%, rgba(0,0,0,0.78) 80%, rgba(0,0,0,0.26) 91%, transparent 100%)",
+                "linear-gradient(to bottom, #000 0%, #000 44%, rgba(0,0,0,0.85) 57%, rgba(0,0,0,0.44) 71%, rgba(0,0,0,0.12) 82%, transparent 90%), radial-gradient(ellipse 68% 88% at 50% 40%, #000 0%, #000 62%, rgba(0,0,0,0.72) 76%, rgba(0,0,0,0.22) 88%, transparent 98%)",
               maskComposite: "intersect",
               WebkitMaskComposite: "source-in",
             }}
@@ -540,7 +540,7 @@ export function HeroIntro() {
               ref={portraitHitRef}
               data-surface="content"
               onClick={handlePortraitClick}
-              className="relative block w-[116vw] max-w-[540px] shrink-0 cursor-pointer select-none sm:inline-block sm:w-auto sm:max-w-none"
+              className="relative block w-[112vw] max-w-[520px] shrink-0 cursor-pointer select-none sm:inline-block sm:w-auto sm:max-w-none"
               style={{ contain: "layout style paint" }}
             >
               {/* BOTTOM LAYER (Image 2): Tailored Black Suit Founder */}
@@ -569,10 +569,10 @@ export function HeroIntro() {
                 className="relative z-10 block h-auto w-full select-none object-contain object-bottom will-change-[opacity] sm:h-[min(60vh,580px)] sm:w-auto sm:max-w-[90vw] lg:h-[min(64vh,675px)]"
               />
 
-              {/* Soft neutral atmospheric horizon mist kissing the lower waist without creating a warm stripe */}
+              {/* Soft neutral atmospheric horizon mist on tablet/desktop (removed on mobile so zero cream stripe) */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-[-8%] bottom-0 z-[15] h-[34%]"
+                className="pointer-events-none absolute inset-x-[-8%] bottom-0 z-[15] hidden h-[34%] sm:block"
                 style={{
                   background:
                     "radial-gradient(ellipse 68% 72% at 50% 98%, rgba(244, 249, 255, 0.42) 0%, rgba(240, 247, 255, 0.18) 50%, transparent 80%)",

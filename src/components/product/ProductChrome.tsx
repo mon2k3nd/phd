@@ -350,7 +350,7 @@ export function ProductHeader({
           hoveringHeaderRef.current = false;
         }}
         className={cn(
-          "pointer-events-none fixed inset-x-0 top-0 z-50 px-4 pt-3 transition-[transform,opacity] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform sm:px-10 sm:pt-4 lg:px-14 xl:px-16 print:hidden",
+          "pointer-events-none fixed inset-x-0 top-0 z-50 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] transition-[transform,opacity] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform sm:px-10 sm:pt-4 lg:px-14 xl:px-16 print:hidden",
           isHidden
             ? "-translate-y-[calc(100%+24px)] opacity-0"
             : "translate-y-0 opacity-100",
@@ -372,15 +372,19 @@ export function ProductHeader({
                 <Link
                   href="/"
                   className={cn(
-                    "group inline-flex items-center gap-2.5 whitespace-nowrap",
+                    "group inline-flex items-center whitespace-nowrap",
+                    isDock ? "gap-2.5" : "gap-2.5 sm:gap-3",
                     skyLegibilityShadow,
                   )}
                 >
-                  <ArchitecturalMark accentColor={accentToken} />
+                  <ArchitecturalMark
+                    accentColor={accentToken}
+                    size={isDock ? 22 : 26}
+                  />
                   <span
                     className={cn(
-                      "font-semibold tracking-[-0.028em] transition-opacity duration-200 group-hover:opacity-85",
-                      isDock ? "text-[14px]" : "text-[15px]",
+                      "font-semibold tracking-[-0.025em] transition-opacity duration-200 group-hover:opacity-85",
+                      isDock ? "text-[14.5px]" : "text-[15.5px] sm:text-[16px]",
                     )}
                   >
                     {brandName}
@@ -498,7 +502,7 @@ export function ProductHeader({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10, scale: 0.98 }}
               transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed inset-x-4 top-[66px] z-50 rounded-[22px] border border-sky-950/10 bg-white/97 p-2.5 text-[#0B172A] shadow-[0_24px_60px_-10px_rgba(7,18,38,0.28)] backdrop-blur-xl md:hidden"
+              className="fixed inset-x-4 top-[max(4.125rem,calc(env(safe-area-inset-top)+3.375rem))] z-50 max-h-[calc(100dvh-5.5rem)] overflow-y-auto rounded-[22px] border border-sky-950/10 bg-white/97 p-2.5 text-[#0B172A] shadow-[0_24px_60px_-10px_rgba(7,18,38,0.28)] backdrop-blur-xl md:hidden"
             >
               <nav
                 aria-label={`Menu di động ${appName}`}

@@ -4,34 +4,40 @@ import type { CSSProperties } from "react";
 import { motion } from "motion/react";
 
 /**
- * Geometric PHD Developer monogram (pure vector planes).
+ * Official geometric PHD Developer monogram (P + negative-space H + D),
+ * using the tight 418x400 viewBox for crisp optical sizing beside wordmarks.
  */
 export function ArchitecturalMark({
   accentColor,
-  size = 19,
+  size = 26,
 }: {
   accentColor: string;
   size?: number;
 }) {
+  const width = Math.round(size * (418 / 400));
+
   return (
     <svg
-      width={size}
+      width={width}
       height={size}
-      viewBox="0 0 20 20"
+      viewBox="0 0 418 400"
       fill="none"
+      shapeRendering="geometricPrecision"
       aria-hidden="true"
       className="shrink-0 overflow-visible"
     >
       <path
-        fillRule="evenodd"
-        clipRule="evenodd"
-        d="M3 3.25H10.8C13.85 3.25 16 5.1 16 7.85C16 10.6 13.85 12.45 10.8 12.45H6.2V16.75H3V3.25ZM6.2 6.1V9.6H10.45C11.85 9.6 12.75 8.9 12.75 7.85C12.75 6.8 11.85 6.1 10.45 6.1H6.2Z"
+        d="M153.25 90H197.25L171.95 182H239.95L290 0H334L239.4 344H195.4L230.05 218H162.05L112 400H68Z"
+        style={{ fill: accentColor }}
+        className="opacity-0 transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-90"
+      />
+      <path
+        d="M110 0H290L239.95 182H171.95L197.25 90H153.25L68 400H0Z"
         fill="currentColor"
       />
       <path
-        d="M11.15 13.95H16.85L15.1 16.75H9.4L11.15 13.95Z"
-        style={{ fill: accentColor }}
-        className="transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[1.8px]"
+        d="M112 400L162.05 218H230.05L195.4 344H239.4L330.15 14C387 43 418 117 418 200C418 310 348 400 248 400Z"
+        fill="currentColor"
       />
     </svg>
   );

@@ -429,8 +429,8 @@ export function TypeStudioWorkspace({
               aria-label="PHD Developer — Trang chủ"
               className="group inline-flex min-w-0 items-center gap-2 text-[#0B172A] transition-opacity hover:opacity-85 sm:gap-2.5"
             >
-              <ArchitecturalMark accentColor="#0284C7" size={19} />
-              <span className="truncate text-[14.5px] font-semibold tracking-[-0.025em] sm:text-[16px]">
+              <ArchitecturalMark accentColor="#0284C7" size={24} />
+              <span className="truncate text-[15px] font-semibold tracking-[-0.025em] sm:text-[16px]">
                 PHD Studio
               </span>
             </Link>
@@ -561,7 +561,7 @@ export function TypeStudioWorkspace({
                       if (authError) setAuthError(null);
                     }}
                     placeholder="Nhập tài khoản"
-                    className="h-11 w-full rounded-xl border border-sky-950/14 bg-white pr-3.5 pl-10 text-[14px] text-[#0B172A] outline-none transition-colors placeholder:text-slate-400 focus:border-[#0284C7] focus:ring-2 focus:ring-[#0284C7]/15"
+                    className="h-11 w-full rounded-xl border border-sky-950/14 bg-white pr-3.5 pl-10 text-[16px] text-[#0B172A] outline-none transition-colors placeholder:text-slate-400 focus:border-[#0284C7] focus:ring-2 focus:ring-[#0284C7]/15 sm:text-[14px]"
                   />
                 </div>
               </div>
@@ -589,7 +589,7 @@ export function TypeStudioWorkspace({
                       if (authError) setAuthError(null);
                     }}
                     placeholder="Nhập mật khẩu"
-                    className="h-11 w-full rounded-xl border border-sky-950/14 bg-white pr-11 pl-10 text-[14px] text-[#0B172A] outline-none transition-colors placeholder:text-slate-400 focus:border-[#0284C7] focus:ring-2 focus:ring-[#0284C7]/15"
+                    className="h-11 w-full rounded-xl border border-sky-950/14 bg-white pr-11 pl-10 text-[16px] text-[#0B172A] outline-none transition-colors placeholder:text-slate-400 focus:border-[#0284C7] focus:ring-2 focus:ring-[#0284C7]/15 sm:text-[14px]"
                   />
                   <button
                     type="button"
@@ -925,7 +925,7 @@ export function TypeStudioWorkspace({
                       step={0.5}
                       value={durInput}
                       onChange={(e) => setDurInput(e.target.value)}
-                      className="h-10 w-full rounded-xl border border-sky-950/14 bg-white px-2 text-center font-mono text-[13px] font-semibold text-[#0B172A] outline-none focus:border-[#0284C7]"
+                      className="h-10 w-full rounded-xl border border-sky-950/14 bg-white px-2 text-center font-mono text-[16px] font-semibold text-[#0B172A] outline-none focus:border-[#0284C7] sm:text-[13px]"
                     />
                   </div>
                 </div>

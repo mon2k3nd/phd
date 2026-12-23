@@ -758,7 +758,7 @@ export function ProcessAndProofBand() {
             {/* Step Tabs */}
             <div
               data-surface="content"
-              className="mt-4 flex flex-nowrap gap-1.5 overflow-x-auto pb-1 sm:mt-7 sm:flex-wrap sm:gap-2 sm:overflow-visible sm:pb-0"
+              className="mt-4 flex flex-wrap gap-1.5 sm:mt-7 sm:gap-2"
               role="tablist"
               aria-label="Các bước triển khai dự án"
             >
@@ -849,8 +849,8 @@ export function ProcessAndProofBand() {
           style={{ borderColor: "var(--sky-card-divider)" }}
           className="mt-6 grid grid-cols-1 gap-3 border-t pt-6 sm:mt-12 sm:gap-6 sm:pt-10 lg:mt-14 lg:grid-cols-12 lg:pt-12"
         >
-          <div className="grid min-w-0 grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4 lg:col-span-7">
-            {COOPERATION_MODELS.map((model, modelIdx) => {
+          <div className="grid min-w-0 grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-4 lg:col-span-7">
+            {COOPERATION_MODELS.map((model) => {
               return (
                 <div
                   key={model.title}
@@ -859,10 +859,7 @@ export function ProcessAndProofBand() {
                     backgroundColor: "var(--sky-card-bg)",
                     borderColor: "var(--sky-card-border)",
                   }}
-                  className={cn(
-                    "flex flex-col justify-between rounded-[16px] border p-3 shadow-[0_10px_28px_rgba(12,74,110,0.07)] sm:rounded-[22px] sm:p-5",
-                    modelIdx === 2 && "col-span-2 sm:col-span-1",
-                  )}
+                  className="flex flex-col justify-between rounded-[16px] border p-3.5 shadow-[0_10px_28px_rgba(12,74,110,0.07)] sm:rounded-[22px] sm:p-5"
                 >
                   <div>
                     <span

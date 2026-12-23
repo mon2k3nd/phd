@@ -54,8 +54,8 @@ export function Footer() {
       className={cn(
         "relative overflow-hidden bg-transparent px-4 sm:px-10 lg:px-14 xl:px-20",
         isHome
-          ? "flex min-h-[75vh] flex-col justify-between pt-14 pb-16 sm:min-h-screen sm:pt-28 sm:pb-12"
-          : "pt-10 pb-16 sm:pt-14 sm:pb-12",
+          ? "flex min-h-[48vh] flex-col justify-between pt-10 pb-[max(3.5rem,calc(env(safe-area-inset-bottom)+2.5rem))] sm:min-h-screen sm:pt-28 sm:pb-12"
+          : "pt-10 pb-[max(3.5rem,calc(env(safe-area-inset-bottom)+2.5rem))] sm:pt-14 sm:pb-12",
       )}
     >
       <div
@@ -72,22 +72,24 @@ export function Footer() {
         <div className="flex flex-wrap items-center justify-between gap-4 sm:gap-6">
           <div className="flex flex-wrap items-center gap-3.5">
             <svg
-              width="24"
-              height="24"
-              viewBox="0 0 20 20"
+              width="29"
+              height="28"
+              viewBox="0 0 418 400"
               fill="none"
+              shapeRendering="geometricPrecision"
               aria-hidden="true"
-              className="h-6 w-6 shrink-0"
+              className={cn(
+                "h-7 w-[29px] shrink-0",
+                isNight ? "text-white" : "text-[#090F19]",
+              )}
             >
               <path
-                fillRule="evenodd"
-                clipRule="evenodd"
-                d="M3 3.25H10.8C13.85 3.25 16 5.1 16 7.85C16 10.6 13.85 12.45 10.8 12.45H6.2V16.75H3V3.25ZM6.2 6.1V9.6H10.45C11.85 9.6 12.75 8.9 12.75 7.85C12.75 6.8 11.85 6.1 10.45 6.1H6.2Z"
+                d="M110 0H290L239.95 182H171.95L197.25 90H153.25L68 400H0Z"
                 fill="currentColor"
               />
               <path
-                d="M11.15 13.95H16.85L15.1 16.75H9.4L11.15 13.95Z"
-                fill={isNight ? "#7DD3FC" : "#0284C7"}
+                d="M112 400L162.05 218H230.05L195.4 344H239.4L330.15 14C387 43 418 117 418 200C418 310 348 400 248 400Z"
+                fill="currentColor"
               />
             </svg>
             <span

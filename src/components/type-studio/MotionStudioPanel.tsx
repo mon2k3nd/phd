@@ -712,7 +712,7 @@ export function MotionStudioPanel() {
             }}
             placeholder="Tìm theo tên hoặc số mẫu…"
             aria-label="Tìm mẫu"
-            className="h-10 w-full rounded-xl border border-sky-950/12 bg-white pr-3.5 pl-10 text-[13.5px] text-[#0B172A] outline-none transition-colors placeholder:text-slate-400 focus:border-[#0284C7]"
+            className="h-10 w-full rounded-xl border border-sky-950/12 bg-white pr-3.5 pl-10 text-[16px] text-[#0B172A] outline-none transition-colors placeholder:text-slate-400 focus:border-[#0284C7] sm:text-[13.5px]"
           />
         </div>
 
