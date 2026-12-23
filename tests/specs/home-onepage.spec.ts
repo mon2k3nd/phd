@@ -125,4 +125,35 @@ test.describe("MOD-01 & MOD-02: One-Page Navigation & Sunlit Sky Hero", () => {
     await expect(page.getByText("Vui lòng nhập Email hoặc SĐT.")).toBeVisible();
     await home.assertNoRuntimeErrors();
   });
+
+  test("PHD_NAV_TC_005: Service CTA pre-selects scope and submits contact form smoothly via /api/contact", async ({
+    page,
+  }) => {
+    const home = new HomePage(page);
+    home.attachErrorListeners();
+
+    await home.goto();
+    const saasCta = page.getByRole("button", { name: /Trao đổi Web & SaaS/i });
+    await saasCta.scrollIntoViewIfNeeded();
+    await saasCta.click();
+    await home.waitForSectionNearViewport("contact");
+
+    const form = page.locator("form:visible").first();
+    const saasTab = form.getByRole("button", { name: "Web & SaaS", exact: true });
+    await expect(saasTab).toHaveClass(/bg-\[#0B172A\]/);
+
+    await form.getByLabel(/Họ tên \/ Doanh nghiệp/i).fill("Công ty Minh Phát");
+    await form.getByLabel(/Email hoặc Số điện thoại/i).fill("lienhe@minhphat.example");
+    await form
+      .getByLabel(/Nội dung yêu cầu/i)
+      .fill("Cần thiết kế lại hệ thống SaaS quản lý kho đa chi nhánh trong 6 tuần.");
+
+    await form.getByRole("button", { name: "Gửi yêu cầu" }).click();
+    await expect(form.getByText("Đã tiếp nhận yêu cầu.")).toBeVisible();
+    await expect(form.getByRole("link", { name: "Gửi qua Email" })).toHaveAttribute(
+      "href",
+      /^mailto:contact@phddeveloper\.vn\?/,
+    );
+    await home.assertNoRuntimeErrors();
+  });
 });

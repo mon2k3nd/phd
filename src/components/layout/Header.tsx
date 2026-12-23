@@ -16,19 +16,9 @@ import {
   MotionConfig,
   motion,
 } from "motion/react";
-import {
-  ArrowUpRight,
-  FolderKanban,
-  GitBranch,
-  Home,
-  Layers,
-  Menu,
-  MessageSquare,
-  X,
-} from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useSiteConfig } from "@/components/providers/SiteConfigProvider";
 import { cn } from "@/components/ui/cn";
-import { FloatingContactHub } from "@/components/layout/FloatingContactHub";
 import {
   ArchitecturalMark,
   HeaderNavLinkContent,
@@ -51,7 +41,9 @@ export function Header() {
     pathname === "/fulook" ||
     pathname?.startsWith("/fulook/") ||
     pathname === "/p" ||
-    pathname?.startsWith("/p/");
+    pathname?.startsWith("/p/") ||
+    pathname === "/type-studio" ||
+    pathname?.startsWith("/type-studio/");
   const isHome = pathname === "/";
   const { config } = useSiteConfig();
 
@@ -277,13 +269,6 @@ export function Header() {
     [isHome, setHiddenSafe],
   );
 
-  const handleTabBarClick = useCallback(
-    (id: SectionId, e: MouseEvent<HTMLAnchorElement>) => {
-      handleHomeNav(id, e, false);
-    },
-    [handleHomeNav],
-  );
-
   if (isDedicatedProduct) return null;
 
   const useLiveSkyGlass = isHome && !mobileOpen;
@@ -296,13 +281,13 @@ export function Header() {
 
   const glassStyle: CSSProperties = useLiveSkyGlass
     ? {
-        backgroundColor: "var(--sky-glass-bg, rgba(255, 255, 255, 0.76))",
-        borderColor: "var(--sky-glass-border, rgba(11, 23, 42, 0.10))",
+        backgroundColor: "var(--sky-popover-bg, rgba(255, 255, 255, 0.95))",
+        borderColor: "var(--sky-glass-border, rgba(11, 23, 42, 0.12))",
         color: "var(--sky-glass-ink, #0B172A)",
       }
     : {
-        backgroundColor: "rgba(255, 255, 255, 0.92)",
-        borderColor: "rgba(11, 23, 42, 0.10)",
+        backgroundColor: "rgba(255, 255, 255, 0.96)",
+        borderColor: "rgba(11, 23, 42, 0.12)",
         color: "#0B172A",
       };
 
@@ -377,21 +362,21 @@ export function Header() {
           hoveringHeaderRef.current = false;
         }}
         className={cn(
-          "pointer-events-none fixed inset-x-0 top-0 z-50 px-[clamp(16px,4vw,64px)] pt-3.5 transition-[transform,opacity] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform sm:pt-4",
+          "pointer-events-none fixed inset-x-0 top-0 z-50 px-4 pt-3 transition-[transform,opacity] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform sm:px-10 sm:pt-4 lg:px-14 xl:px-16",
           isHidden
             ? "-translate-y-[calc(100%+24px)] opacity-0"
             : "translate-y-0 opacity-100",
         )}
       >
         <LayoutGroup id="phd-smart-header">
-          <div className="mx-auto flex w-full max-w-[1440px] justify-center">
+          <div className="mx-auto flex w-full max-w-[1560px] justify-center">
             <div
               style={shellStyle}
               className={cn(
                 "pointer-events-auto relative flex items-center rounded-full border transition-[background-color,border-color,box-shadow,padding,height] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]",
                 isDock
-                  ? "h-12 w-full justify-between px-4 shadow-[0_14px_38px_-6px_rgba(2,6,23,0.32),inset_0_1px_0_rgba(255,255,255,0.22)] md:h-[46px] md:w-auto md:gap-5 md:px-5 lg:gap-6"
-                  : "h-12 w-full justify-between px-0 shadow-none md:h-[60px]",
+                  ? "h-11 w-full justify-between px-3.5 shadow-[0_12px_32px_-6px_rgba(2,6,23,0.22),inset_0_1px_0_rgba(255,255,255,0.28)] backdrop-blur-xl backdrop-saturate-150 md:h-[46px] md:w-auto md:gap-5 md:px-5 lg:gap-6"
+                  : "h-11 w-full justify-between px-0 shadow-none md:h-[60px]",
               )}
             >
                   {/* LEFT: Architectural Brand Signature */}
@@ -521,7 +506,7 @@ export function Header() {
                       aria-label={mobileOpen ? "Đóng menu" : "Mở menu"}
                       aria-expanded={mobileOpen}
                       className={cn(
-                        "flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-full transition-colors duration-200 md:hidden",
+                        "flex h-9 w-9 cursor-pointer items-center justify-center rounded-full transition-colors duration-200 md:hidden",
                         isDock
                           ? "bg-current/[0.08] hover:bg-current/[0.14]"
                           : "border border-white/75 bg-white/85 shadow-[0_6px_18px_rgba(12,74,110,0.10)] hover:bg-white",
@@ -539,77 +524,38 @@ export function Header() {
         </LayoutGroup>
       </header>
 
-      {/* BOTTOM-RIGHT MINIMAL FLOATING CONTACT PILL (Tablet & Desktop only) */}
-      <FloatingContactHub isHome={isHome} hidden={mobileOpen} />
-
-      {/* Mobile Floating Bottom Tab Bar (< 768px on Home) */}
-      {isHome && !mobileOpen && (
-        <nav
-          data-surface="content"
-          aria-label="Điều hướng nhanh di động"
-          className="fixed inset-x-3 bottom-3 z-45 pb-[env(safe-area-inset-bottom)] md:hidden"
-        >
-          <div
-            style={glassStyle}
-            className="mx-auto grid max-w-md grid-cols-5 items-center rounded-2xl border px-1 py-1 shadow-[0_14px_34px_rgba(2,6,23,0.22)] backdrop-blur-md"
-          >
-            {NAV_ITEMS.map((item) => {
-              const active = activeId === item.id;
-              const Icon =
-                item.id === "hero"
-                  ? Home
-                  : item.id === "work"
-                    ? FolderKanban
-                    : item.id === "services"
-                      ? Layers
-                      : item.id === "process"
-                        ? GitBranch
-                        : MessageSquare;
-              return (
-                <a
-                  key={item.id}
-                  href={`#${item.id}`}
-                  onClick={(e) => handleTabBarClick(item.id, e)}
-                  aria-current={active ? "page" : undefined}
-                  className={cn(
-                    "flex min-h-[44px] flex-col items-center justify-center gap-0.5 rounded-xl px-1 text-[10.5px] font-medium transition-colors",
-                    active
-                      ? "bg-sky-500/15 font-semibold text-[#0284C7]"
-                      : "opacity-75 hover:opacity-100",
-                  )}
-                >
-                  <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span className="truncate">{item.label}</span>
-                </a>
-              );
-            })}
-          </div>
-        </nav>
-      )}
-
-      {/* Clean Minimalist Mobile Sheet */}
+      {/* Compact Floating Popover Mobile Menu */}
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div
-            data-surface="content"
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-40 flex flex-col justify-between bg-[#F8FBFF]/96 px-6 pt-24 pb-10 backdrop-blur-[18px] md:hidden"
-          >
-            <div>
+          <>
+            <motion.div
+              aria-hidden="true"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              onClick={() => setMobileOpen(false)}
+              className="fixed inset-0 z-40 bg-[#07132B]/25 backdrop-blur-[3px] md:hidden"
+            />
+            <motion.div
+              data-surface="content"
+              initial={{ opacity: 0, y: -10, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -10, scale: 0.98 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="fixed inset-x-4 top-[66px] z-50 rounded-[22px] border border-sky-950/10 bg-white/97 p-2.5 text-[#0B172A] shadow-[0_24px_60px_-10px_rgba(7,18,38,0.28)] backdrop-blur-xl md:hidden"
+            >
               <nav
                 aria-label="Menu di động"
-                className="flex flex-col divide-y divide-[#0B172A]/[0.08] border-y border-[#0B172A]/[0.08]"
+                className="flex flex-col gap-0.5"
               >
                 {NAV_ITEMS.map((item) => {
                   const active = isHome && activeId === item.id;
                   const rowClass = cn(
-                    "flex items-center justify-between py-5 text-[24px] font-semibold tracking-[-0.03em] transition-colors duration-200",
+                    "flex items-center justify-between rounded-xl px-3.5 py-2.5 text-[14.5px] font-medium transition-colors duration-150",
                     active
-                      ? "text-[#0284C7]"
-                      : "text-[#0B172A] hover:text-[#0284C7]",
+                      ? "bg-sky-50 font-semibold text-[#0284C7]"
+                      : "text-[#0B172A] hover:bg-slate-100/80 active:bg-slate-100",
                   );
 
                   return isHome ? (
@@ -620,7 +566,11 @@ export function Header() {
                       className={rowClass}
                     >
                       <span>{item.label}</span>
-                      <ArrowUpRight className="h-5 w-5 opacity-45" />
+                      {active ? (
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#0284C7]" />
+                      ) : (
+                        <ArrowUpRight className="h-4 w-4 opacity-35" />
+                      )}
                     </a>
                   ) : (
                     <Link
@@ -631,39 +581,36 @@ export function Header() {
                       className={rowClass}
                     >
                       <span>{item.label}</span>
-                      <ArrowUpRight className="h-5 w-5 opacity-45" />
+                      <ArrowUpRight className="h-4 w-4 opacity-35" />
                     </Link>
                   );
                 })}
               </nav>
-            </div>
 
-            <div className="space-y-4 border-t border-[#0B172A]/[0.08] pt-6">
-              <p className="text-[13px] text-slate-600">
-                {config.contact.email}
-              </p>
-              {isHome ? (
-                <a
-                  href="#contact"
-                  onClick={(e) => handleHomeNav("contact", e, true)}
-                  className="flex h-12 items-center justify-center gap-2 rounded-full bg-[#0B172A] text-[14px] font-medium text-white transition-colors hover:bg-[#0284C7]"
-                >
-                  <span>Liên hệ</span>
-                  <ArrowUpRight className="h-4 w-4" />
-                </a>
-              ) : (
-                <Link
-                  href="/#contact"
-                  prefetch={false}
-                  onClick={() => setMobileOpen(false)}
-                  className="flex h-12 items-center justify-center gap-2 rounded-full bg-[#0B172A] text-[14px] font-medium text-white transition-colors hover:bg-[#0284C7]"
-                >
-                  <span>Liên hệ</span>
-                  <ArrowUpRight className="h-4 w-4" />
-                </Link>
-              )}
-            </div>
-          </motion.div>
+              <div className="mt-2 border-t border-slate-200/80 pt-2">
+                {isHome ? (
+                  <a
+                    href="#contact"
+                    onClick={(e) => handleHomeNav("contact", e, true)}
+                    className="flex h-10 items-center justify-center gap-1.5 rounded-xl bg-[#0B172A] text-[13.5px] font-semibold text-white transition-colors hover:bg-[#0284C7]"
+                  >
+                    <span>Liên hệ hợp tác</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                ) : (
+                  <Link
+                    href="/#contact"
+                    prefetch={false}
+                    onClick={() => setMobileOpen(false)}
+                    className="flex h-10 items-center justify-center gap-1.5 rounded-xl bg-[#0B172A] text-[13.5px] font-semibold text-white transition-colors hover:bg-[#0284C7]"
+                  >
+                    <span>Liên hệ hợp tác</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </Link>
+                )}
+              </div>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </MotionConfig>

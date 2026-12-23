@@ -22,7 +22,10 @@ export interface FulookThirdPartySdk {
 export interface FulookDataSafetyRow {
   dataTypeVi: string;
   dataTypeEn: string;
-  collected: "Không thu thập lên máy chủ nhà phát triển" | "Chỉ SDK bên thứ ba (bản miễn phí)";
+  collected:
+    | "Không thu thập lên máy chủ nhà phát triển"
+    | "Chỉ SDK bên thứ ba (bản miễn phí)"
+    | "Google Play / App Store xử lý thanh toán";
   shared: string;
   purposeVi: string;
   ephemeralOrLocal: string;
@@ -265,10 +268,10 @@ export const FULOOK_DATA_SAFETY_ROWS: FulookDataSafetyRow[] = [
   {
     dataTypeVi: "Thông tin giao dịch mua hàng trong ứng dụng",
     dataTypeEn: "Purchase History (In-App Billing)",
-    collected: "Chỉ SDK bên thứ ba (bản miễn phí)",
-    shared: "Google Play Billing xử lý độc lập",
+    collected: "Google Play / App Store xử lý thanh toán",
+    shared: "Google Play Billing / App Store IAP xử lý độc lập",
     purposeVi: "Kích hoạt & khôi phục quyền sử dụng Fulook Pro",
-    ephemeralOrLocal: "Mã hóa qua Google Play · Fulook không lưu thông tin thẻ",
+    ephemeralOrLocal: "Mã hóa qua cửa hàng ứng dụng · Fulook không lưu thông tin thẻ",
   },
   {
     dataTypeVi: "Dữ liệu sự cố, hiệu năng & tương tác quảng cáo",
@@ -289,7 +292,7 @@ export const FULOOK_DATA_SAFETY_ROWS: FulookDataSafetyRow[] = [
 ];
 
 export const FULOOK_SUPPORT = {
-  email: "mon2k3nd@gmail.com",
+  email: "contact@phddeveloper.vn",
   supportPath: "/fulook#ho-tro",
   privacyPath: "/fulook/privacy-policy",
   privacyShortPath: "/fulook/privacy",
@@ -339,7 +342,7 @@ export const FULOOK_FAQS: FulookFaqItem[] = [
     id: "delete-data-support",
     question: "Làm thế nào để xóa toàn bộ dữ liệu cục bộ hoặc liên hệ hỗ trợ?",
     answer:
-      "Vì dữ liệu lưu hoàn toàn trên thiết bị, bạn có thể xóa từng ảnh/dự án trong Thư viện Fulook hoặc gỡ cài đặt ứng dụng / xóa bộ nhớ ứng dụng trong Cài đặt hệ thống để xóa sạch dữ liệu. Nếu cần hỗ trợ kỹ thuật hoặc hoàn tiền, hãy gửi email tới mon2k3nd@gmail.com (phản hồi trong 24 giờ làm việc).",
+      "Vì dữ liệu lưu hoàn toàn trên thiết bị, bạn có thể xóa từng ảnh/dự án trong Thư viện Fulook hoặc gỡ cài đặt ứng dụng / xóa bộ nhớ ứng dụng trong Cài đặt hệ thống để xóa sạch dữ liệu. Nếu cần hỗ trợ kỹ thuật hoặc hoàn tiền, hãy gửi email tới contact@phddeveloper.vn (phản hồi trong 24 giờ làm việc).",
   },
 ];
 
@@ -423,11 +426,11 @@ export const FULOOK_TERMS_SECTIONS: FulookTermsSection[] = [
     titleEn: "6. Modifications & Support Contact",
     paragraphsVi: [
       "PHD Developer có thể cập nhật Điều khoản Sử dụng này khi ứng dụng bổ sung tính năng mới hoặc theo yêu cầu của Google Play, Apple App Store và pháp luật hiện hành. Phiên bản mới có hiệu lực ngay khi được công bố trên trang /fulook/terms.",
-      "Mọi câu hỏi về điều khoản, hỗ trợ kỹ thuật, khiếu nại bản quyền hoặc yêu cầu hỗ trợ giao dịch xin gửi về email mon2k3nd@gmail.com hoặc trang hỗ trợ /fulook#ho-tro (thời gian phản hồi trong 24 giờ làm việc).",
+      "Mọi câu hỏi về điều khoản, hỗ trợ kỹ thuật, khiếu nại bản quyền hoặc yêu cầu hỗ trợ giao dịch xin gửi về email contact@phddeveloper.vn hoặc trang hỗ trợ /fulook#ho-tro (thời gian phản hồi trong 24 giờ làm việc).",
     ],
     paragraphsEn: [
       "PHD Developer may update these Terms of Use to reflect new app capabilities, Google Play / Apple App Store requirements, or legal updates. Revised terms take effect upon publication at /fulook/terms.",
-      "For questions regarding these terms, technical support, or purchase inquiries, please contact mon2k3nd@gmail.com or visit /fulook#ho-tro (typical response within 24 business hours).",
+      "For questions regarding these terms, technical support, or purchase inquiries, please contact contact@phddeveloper.vn or visit /fulook#ho-tro (typical response within 24 business hours).",
     ],
   },
 ];

@@ -1,11 +1,15 @@
 "use client";
 
-import { useId, useState, type FormEvent } from "react";
-import { AlertCircle, CheckCircle2, Send } from "lucide-react";
+import { useEffect, useId, useState, type FormEvent } from "react";
+import { AlertCircle, CheckCircle2, Copy, Mail, Send } from "lucide-react";
+import {
+  getLatestContactPreset,
+  type ContactPreset,
+} from "@/lib/contact-preset";
 import { triggerButtonPulse } from "@/components/ui/tactile-press";
 import { cn } from "@/components/ui/cn";
 
-const TARGET_EMAIL = "mon2k3nd@gmail.com";
+const TARGET_EMAIL = "contact@phddeveloper.vn";
 
 const SCOPES = [
   "Mobile App",
@@ -40,8 +44,42 @@ export function ContactTabletForm({
   const [scope, setScope] = useState<string>(SCOPES[0]);
   const [budget, setBudget] = useState<string>(BUDGETS[0]);
   const [message, setMessage] = useState("");
+  const [notePlaceholder, setNotePlaceholder] = useState(
+    "Mô tả ngắn yêu cầu và thời gian dự kiến",
+  );
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState(false);
+  const [mailtoUrl, setMailtoUrl] = useState("");
+  const [copiedSummary, setCopiedSummary] = useState(false);
+
+  useEffect(() => {
+    const applyPreset = (preset: ContactPreset | null) => {
+      if (!preset) return;
+      if (
+        preset.scope &&
+        (SCOPES as readonly string[]).includes(preset.scope)
+      ) {
+        setScope(preset.scope);
+      }
+      if (
+        preset.budget &&
+        (BUDGETS as readonly string[]).includes(preset.budget)
+      ) {
+        setBudget(preset.budget);
+      }
+      if (preset.noteHint) {
+        setNotePlaceholder(preset.noteHint);
+      }
+    };
+
+    applyPreset(getLatestContactPreset());
+
+    const handler = (event: Event) => {
+      applyPreset((event as CustomEvent<ContactPreset>).detail);
+    };
+    window.addEventListener("phd:select-contact", handler);
+    return () => window.removeEventListener("phd:select-contact", handler);
+  }, []);
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -91,7 +129,36 @@ export function ContactTabletForm({
       cleanMsg,
     ].join("\n");
 
-    window.location.href = `mailto:${TARGET_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setErrors({});
+    setMailtoUrl(
+      `mailto:${TARGET_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+    );
+    setSubmitted(true);
+    setCopiedSummary(false);
+
+    void fetch("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: cleanName,
+        replyTo: cleanReply,
+        scope,
+        budget,
+        message: cleanMsg,
+        source: "home",
+      }),
+    }).catch(() => {});
+  };
+
+  const handleCopySubmission = async () => {
+    const text = `Họ tên: ${name.trim()} | Liên hệ: ${replyTo.trim()} | Hạng mục: ${scope} | Ngân sách: ${budget}\n${message.trim()}`;
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedSummary(true);
+      window.setTimeout(() => setCopiedSummary(false), 2200);
+    } catch {
+      setCopiedSummary(false);
+    }
   };
 
   return (
@@ -352,7 +419,7 @@ export function ContactTabletForm({
                 if (errors.message)
                   setErrors((prev) => ({ ...prev, message: undefined }));
               }}
-              placeholder="Mô tả ngắn yêu cầu và thời gian dự kiến"
+              placeholder={notePlaceholder}
               className={cn(
                 "w-full flex-1 resize-none border bg-[#F8FAFC] leading-relaxed text-[#0B172A] outline-none transition-colors placeholder:text-slate-400 focus:bg-white",
                 inTablet
@@ -380,21 +447,46 @@ export function ContactTabletForm({
         {/* Bottom Action Bar */}
         <div
           className={cn(
-            "flex items-center justify-between gap-3 border-t border-slate-100",
+            "flex flex-wrap items-center justify-between gap-2 border-t border-slate-100",
             inTablet ? "pt-2.5" : "pt-3.5",
           )}
         >
-          <div className="min-w-0">
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
             {submitted && (
-              <p
-                className={cn(
-                  "inline-flex items-center gap-1.5 font-medium text-emerald-700",
-                  inTablet ? "text-[8.8px]" : "text-[12.5px]",
+              <>
+                <p
+                  className={cn(
+                    "inline-flex items-center gap-1.5 font-medium text-emerald-700",
+                    inTablet ? "text-[8.8px]" : "text-[12.5px]",
+                  )}
+                >
+                  <CheckCircle2 className={cn("shrink-0", inTablet ? "h-3 w-3" : "h-4 w-4")} />
+                  <span>Đã tiếp nhận yêu cầu.</span>
+                </p>
+                {mailtoUrl && (
+                  <a
+                    href={mailtoUrl}
+                    className={cn(
+                      "inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 font-medium text-slate-700 transition-colors hover:border-[#0284C7] hover:text-[#0284C7]",
+                      inTablet ? "px-2 py-0.5 text-[7.8px]" : "px-2.5 py-1 text-[11.5px]",
+                    )}
+                  >
+                    <Mail className={inTablet ? "h-2.5 w-2.5" : "h-3 w-3"} />
+                    <span>Gửi qua Email</span>
+                  </a>
                 )}
-              >
-                <CheckCircle2 className={cn("shrink-0", inTablet ? "h-3 w-3" : "h-4 w-4")} />
-                <span>Đã mở ứng dụng gửi thư.</span>
-              </p>
+                <button
+                  type="button"
+                  onClick={handleCopySubmission}
+                  className={cn(
+                    "inline-flex cursor-pointer items-center gap-1 rounded-full border border-slate-200 bg-slate-50 font-medium text-slate-700 transition-colors hover:border-[#0284C7] hover:text-[#0284C7]",
+                    inTablet ? "px-2 py-0.5 text-[7.8px]" : "px-2.5 py-1 text-[11.5px]",
+                  )}
+                >
+                  <Copy className={inTablet ? "h-2.5 w-2.5" : "h-3 w-3"} />
+                  <span>{copiedSummary ? "Đã chép" : "Sao chép"}</span>
+                </button>
+              </>
             )}
           </div>
 

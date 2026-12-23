@@ -1,15 +1,19 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowDown, ArrowUpRight, ChevronDown } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { scrollToSection } from "@/lib/scroll-to";
 import { triggerButtonPulse } from "@/components/ui/tactile-press";
 import { useSiteConfig } from "@/components/providers/SiteConfigProvider";
+import {
+  IPadProLandscape,
+  IPhone18ProMax,
+} from "@/components/home/RealisticDevices";
 
 export function HeroIntro() {
   const { config } = useSiteConfig();
   const hh = config.homeHero;
-  const [showMoreBio, setShowMoreBio] = useState(false);
   const cyberSrc = hh?.cyberPortrait || "/images/hero-cyber.png";
   const suitSrc = hh?.suitPortrait || "/images/hero-suit.png";
   const sectionRef = useRef<HTMLElement>(null);
@@ -22,6 +26,17 @@ export function HeroIntro() {
 
   const wipeTargetRef = useRef(0);
   const kickRafRef = useRef<(() => void) | null>(null);
+  const [highlightIdx, setHighlightIdx] = useState(0);
+
+  const primaryHighlight = hh?.headlineHighlight || "chuẩn mực.";
+  const rotatingHighlights = [primaryHighlight, "tốc độ cao.", "bền vững."];
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setHighlightIdx((prev) => (prev + 1) % 3);
+    }, 2800);
+    return () => window.clearInterval(timer);
+  }, []);
 
   // Lockstep 120Hz GPU scroll-exit choreography on the single master rAF (ZERO Framer Motion useScroll overhead!)
   useEffect(() => {
@@ -42,9 +57,11 @@ export function HeroIntro() {
 
       const headEl = headlineRef.current;
       if (headEl) {
-        const hy = Math.round(Math.min(1, p / 0.72) * -40);
+        const exitT = Math.min(1, p / 0.72);
+        const hy = Math.round(exitT * -40);
+        const hs = 1 - exitT * 0.08;
         const hop = Math.max(0, 1 - p / 0.58);
-        headEl.style.transform = `translate3d(0, ${hy}px, 0)`;
+        headEl.style.transform = `translate3d(0, ${hy}px, 0) scale(${hs.toFixed(4)})`;
         headEl.style.opacity = hop.toFixed(3);
       }
 
@@ -326,12 +343,12 @@ export function HeroIntro() {
       id="hero"
       data-scene="hero"
       style={{ contain: "layout style" }}
-      className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden bg-transparent pt-20 text-[#0B172A]"
+      className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-transparent pt-16 text-[#0B172A] sm:pt-20 lg:min-h-screen"
     >
-      {/* Steady soft dawn sky warmth behind typography (hidden on mobile < 768px to stay light) */}
+      {/* Steady soft dawn sky warmth behind typography */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 hidden items-start justify-center overflow-hidden md:flex"
+        className="pointer-events-none absolute inset-0 z-0 flex items-start justify-center overflow-hidden"
       >
         <div
           className="mt-[-120px] h-[540px] w-[760px] rounded-full"
@@ -342,45 +359,50 @@ export function HeroIntro() {
         />
       </div>
 
-      {/* Crisp Editorial Statement */}
+      {/* Crisp Editorial Statement — tight cohesive typography + CTA block */}
       <div
         ref={headlineRef}
-        className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col items-center justify-center px-[clamp(16px,4vw,64px)] pt-5 pb-2 text-center will-change-transform sm:flex-none sm:pt-6 lg:pt-8"
+        className="relative z-10 mx-auto flex w-full max-w-[1560px] flex-1 flex-col items-center justify-center px-4 pt-5 pb-1 text-center will-change-transform sm:flex-none sm:px-10 sm:pt-8 sm:pb-2 lg:px-14 lg:pt-8 lg:pb-2 xl:px-16"
       >
-        <h1 className="max-w-[1280px] text-balance text-[clamp(30px,5vw,66px)] font-semibold leading-[1.04] tracking-[-0.035em] text-[#0B172A] [text-shadow:0_2px_22px_rgba(255,255,255,0.65)]">
+        <motion.h1
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="max-w-[1280px] text-balance text-[38px] font-semibold leading-[1.05] tracking-[-0.036em] text-[#0B172A] [text-shadow:0_2px_22px_rgba(255,255,255,0.65)] sm:text-[52px] lg:text-[62px] xl:text-[68px]"
+        >
           {hh?.headlinePrefix || "Kiến tạo sản phẩm số"}{" "}
-          <span className="text-[#0284C7]">
-            {hh?.headlineHighlight || "chuẩn mực."}
+          <span className="inline-flex min-h-[1.08em] items-baseline justify-center">
+            <AnimatePresence mode="wait">
+              <motion.span
+                key={rotatingHighlights[highlightIdx]}
+                initial={{ opacity: 0, y: 10, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -10, scale: 0.96 }}
+                transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                className="inline-block text-[#0284C7]"
+              >
+                {rotatingHighlights[highlightIdx]}
+              </motion.span>
+            </AnimatePresence>
           </span>
-        </h1>
+        </motion.h1>
 
-        <p className="mx-auto mt-3.5 max-w-[740px] text-balance text-[15px] font-medium leading-relaxed text-[#142642] [text-shadow:0_1px_16px_rgba(255,255,255,0.75)] sm:text-[17px]">
+        <motion.p
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+          className="mx-auto mt-3.5 max-w-[740px] text-balance text-[15px] font-medium leading-[1.52] text-[#142642] [text-shadow:0_1px_16px_rgba(255,255,255,0.75)] sm:mt-3.5 sm:text-[17px] sm:leading-relaxed"
+        >
           {hh?.subtitle ||
             "Thiết kế và trực tiếp lập trình Web App, SaaS và hệ thống doanh nghiệp hiệu năng cao."}
-        </p>
+        </motion.p>
 
-        <div className="mt-1.5 md:hidden">
-          {showMoreBio && (
-            <p className="mx-auto mb-1 max-w-md text-[13.5px] leading-relaxed text-[#334155]">
-              Bàn giao 100% mã nguồn Git, thiết kế UI/UX trực tiếp và đồng hành vận hành production.
-            </p>
-          )}
-          <button
-            type="button"
-            onClick={() => setShowMoreBio((prev) => !prev)}
-            className="inline-flex min-h-[44px] cursor-pointer items-center gap-1 px-3 text-[13px] font-semibold text-[#0284C7]"
-          >
-            <span>{showMoreBio ? "Thu gọn" : "Xem thêm"}</span>
-            <ChevronDown
-              className={`h-3.5 w-3.5 transition-transform duration-200 ${showMoreBio ? "rotate-180" : ""}`}
-              aria-hidden="true"
-            />
-          </button>
-        </div>
-
-        <div
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
           data-surface="content"
-          className="mt-4 flex w-full max-w-md flex-col items-stretch justify-center gap-3 md:mt-5 md:w-auto md:max-w-none md:flex-row md:items-center"
+          className="mt-4.5 grid w-full max-w-[336px] grid-cols-2 gap-2.5 sm:mt-5 sm:flex sm:w-auto sm:max-w-none sm:flex-wrap sm:items-center sm:justify-center sm:gap-3"
         >
           <button
             type="button"
@@ -388,10 +410,10 @@ export function HeroIntro() {
               triggerButtonPulse(e, "light");
               scrollToSection("work");
             }}
-            className="relative inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-full bg-[#0B172A] px-6 text-sm font-medium text-white shadow-[0_10px_28px_rgba(11,23,42,0.18)] transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-[#0284C7] hover:shadow-[0_14px_32px_rgba(2,132,199,0.28)] active:translate-y-0 active:scale-[0.97] md:w-auto"
+            className="relative inline-flex h-11 w-full cursor-pointer items-center justify-center gap-1.5 overflow-hidden rounded-full bg-[#0B172A] px-3 text-[13.5px] font-medium text-white shadow-[0_10px_28px_rgba(11,23,42,0.18)] transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-[#0284C7] hover:shadow-[0_14px_32px_rgba(2,132,199,0.28)] active:translate-y-0 active:scale-[0.97] sm:w-auto sm:gap-2 sm:px-6 sm:text-sm"
           >
             <span className="relative z-10">{hh?.primaryCtaLabel || "Xem dự án"}</span>
-            <ArrowDown className="relative z-10 h-4 w-4" aria-hidden="true" />
+            <ArrowDown className="relative z-10 h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
           </button>
 
           <button
@@ -400,22 +422,80 @@ export function HeroIntro() {
               triggerButtonPulse(e, "dark");
               scrollToSection("contact");
             }}
-            className="relative inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-full border border-sky-950/15 bg-white/80 px-6 text-sm font-medium text-[#0B172A] shadow-[0_6px_20px_rgba(12,74,110,0.08)] transition-[background-color,border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-sky-500/45 hover:bg-white hover:shadow-[0_10px_26px_rgba(2,132,199,0.14)] active:translate-y-0 active:scale-[0.97] md:w-auto"
+            className="relative inline-flex h-11 w-full cursor-pointer items-center justify-center gap-1.5 overflow-hidden rounded-full border border-sky-950/15 bg-white/85 px-3 text-[13.5px] font-medium text-[#0B172A] shadow-[0_6px_20px_rgba(12,74,110,0.08)] transition-[background-color,border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-sky-500/45 hover:bg-white hover:shadow-[0_10px_26px_rgba(2,132,199,0.14)] active:translate-y-0 active:scale-[0.97] sm:w-auto sm:gap-2 sm:px-6 sm:text-sm"
           >
             <span className="relative z-10">
               {hh?.secondaryCtaLabel || "Liên hệ hợp tác"}
             </span>
             <ArrowUpRight
-              className="relative z-10 h-4 w-4 text-[#0284C7]"
+              className="relative z-10 h-3.5 w-3.5 text-[#0284C7] sm:h-4 sm:w-4"
               aria-hidden="true"
             />
           </button>
-        </div>
+        </motion.div>
       </div>
 
-      {/* Rock-Solid Dual-Identity Waist-Up Portrait Stage */}
-      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-none items-end justify-center px-[clamp(16px,4vw,64px)] pt-1 sm:flex-1 sm:pt-2">
-        <div className="relative flex w-full items-end justify-center">
+      {/* Unified Portrait + Devices Visual Stage + Grounded Bottom Info Dock (< lg) */}
+      <div className="relative z-10 mx-auto flex w-full max-w-[1560px] flex-none flex-col items-center justify-end px-0 pt-0 sm:flex-1 sm:px-10 lg:px-14 lg:pt-2 xl:px-16">
+        <div className="relative flex w-full items-end justify-center pb-0">
+          {/* Mobile & Tablet (< lg): Real IPhone18ProMax & IPadProLandscape bridging top CTAs to outstretched hands */}
+          <motion.div
+            initial={{ opacity: 0, y: 20, scale: 0.92 }}
+            animate={{ opacity: 1, y: [0, -5, 0], scale: 1 }}
+            transition={{
+              opacity: { duration: 0.55, delay: 0.22 },
+              scale: { duration: 0.55, delay: 0.22 },
+              y: { duration: 4.8, repeat: Infinity, ease: "easeInOut", delay: 0.5 },
+            }}
+            style={{ rotate: "-5deg" }}
+            className="absolute bottom-[56%] left-2 z-20 h-[176px] w-[86px] sm:bottom-[50%] sm:left-10 sm:h-[256px] sm:w-[125px] lg:hidden"
+          >
+            <IPhone18ProMax
+              activeCategory="Tất cả"
+              mode="hero"
+              onActivate={() => scrollToSection("work")}
+            />
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20, scale: 0.92 }}
+            animate={{ opacity: 1, y: [0, 5, 0], scale: 1 }}
+            transition={{
+              opacity: { duration: 0.55, delay: 0.3 },
+              scale: { duration: 0.55, delay: 0.3 },
+              y: { duration: 5.4, repeat: Infinity, ease: "easeInOut", delay: 0.9 },
+            }}
+            style={{ rotate: "4deg" }}
+            className="absolute right-2 bottom-[67%] z-20 h-[96px] w-[136px] sm:right-10 sm:bottom-[58%] sm:h-[154px] sm:w-[218px] lg:hidden"
+          >
+            <IPadProLandscape
+              activeCategory="Tất cả"
+              mode="hero"
+              onActivate={() => scrollToSection("work")}
+            />
+          </motion.div>
+
+          {/* Grounded Bottom Glass Summary Bar (< lg) — compact safe shadow well inside #hero bounds */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
+            data-surface="content"
+            className="absolute inset-x-4 bottom-5 z-25 mx-auto grid max-w-[348px] grid-cols-3 divide-x divide-sky-950/10 rounded-2xl border border-white/90 bg-white/88 py-2.5 text-center shadow-[0_4px_14px_rgba(12,74,110,0.06)] backdrop-blur-md sm:bottom-6 sm:max-w-[460px] sm:py-3 lg:hidden"
+          >
+            <div className="px-2">
+              <div className="text-[12.5px] font-semibold text-[#0B172A] sm:text-[14px]">Trực tiếp</div>
+              <div className="mt-0.5 text-[10.5px] text-slate-600 sm:text-[12px]">UI/UX &amp; Code</div>
+            </div>
+            <div className="px-2">
+              <div className="text-[12.5px] font-semibold text-[#0B172A] sm:text-[14px]">4 – 10 tuần</div>
+              <div className="mt-0.5 text-[10.5px] text-slate-600 sm:text-[12px]">Demo mỗi tuần</div>
+            </div>
+            <div className="px-2">
+              <div className="text-[12.5px] font-semibold text-[#0B172A] sm:text-[14px]">100% Git</div>
+              <div className="mt-0.5 text-[10.5px] text-slate-600 sm:text-[12px]">Bàn giao nguồn</div>
+            </div>
+          </motion.div>
           {/* Calm Atmospheric Backlight behind portrait (hidden on mobile < 768px) */}
           <div
             aria-hidden="true"
@@ -454,13 +534,13 @@ export function HeroIntro() {
               maskComposite: "intersect",
               WebkitMaskComposite: "source-in",
             }}
-            className="relative z-10 origin-bottom px-2 pt-3 pb-0 will-change-transform sm:px-6"
+            className="relative z-10 flex w-full origin-bottom justify-center overflow-visible px-0 pt-0 pb-0 will-change-transform sm:w-auto sm:px-6 sm:pt-3"
           >
             <div
               ref={portraitHitRef}
               data-surface="content"
               onClick={handlePortraitClick}
-              className="relative inline-block cursor-pointer select-none"
+              className="relative block w-[116vw] max-w-[540px] shrink-0 cursor-pointer select-none sm:inline-block sm:w-auto sm:max-w-none"
               style={{ contain: "layout style paint" }}
             >
               {/* BOTTOM LAYER (Image 2): Tailored Black Suit Founder */}
@@ -486,16 +566,16 @@ export function HeroIntro() {
                 draggable={false}
                 fetchPriority="high"
                 decoding="sync"
-                className="relative z-10 block h-auto w-full max-w-[min(96vw,540px)] select-none object-contain object-bottom will-change-[opacity] sm:h-[min(64vh,675px)] sm:w-auto sm:max-w-[90vw]"
+                className="relative z-10 block h-auto w-full select-none object-contain object-bottom will-change-[opacity] sm:h-[min(60vh,580px)] sm:w-auto sm:max-w-[90vw] lg:h-[min(64vh,675px)]"
               />
 
-              {/* Soft warm sunrise horizon light-wrap gently kissing the lower waist */}
+              {/* Soft neutral atmospheric horizon mist kissing the lower waist without creating a warm stripe */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-[-8%] bottom-0 z-[15] h-[38%]"
+                className="pointer-events-none absolute inset-x-[-8%] bottom-0 z-[15] h-[34%]"
                 style={{
                   background:
-                    "radial-gradient(ellipse 68% 72% at 50% 96%, rgba(255, 245, 234, 0.54) 0%, rgba(240, 247, 255, 0.24) 48%, transparent 78%)",
+                    "radial-gradient(ellipse 68% 72% at 50% 98%, rgba(244, 249, 255, 0.42) 0%, rgba(240, 247, 255, 0.18) 50%, transparent 80%)",
                 }}
               />
 

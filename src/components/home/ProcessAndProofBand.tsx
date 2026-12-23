@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { cn } from "@/components/ui";
 import { scrollToSection } from "@/lib/scroll-to";
+import { dispatchContactPreset } from "@/lib/contact-preset";
 import { triggerButtonPulse } from "@/components/ui/tactile-press";
 
 const PROCESS_STEPS = [
@@ -59,16 +60,25 @@ const COOPERATION_MODELS = [
     title: "Trọn gói theo dự án",
     meta: "Chốt scope & giá từ đầu",
     desc: "Hợp làm MVP, app hoặc web đã rõ yêu cầu. Thanh toán chia 3–4 đợt theo tiến độ.",
+    scope: "Web & SaaS",
+    budget: "30 – 80tr",
+    ctaLabel: "Ước tính trọn gói",
   },
   {
     title: "Đồng hành theo tháng",
     meta: "Linh hoạt theo sprint",
     desc: "Hợp sản phẩm cần phát triển và cải tiến liên tục mỗi tuần.",
+    scope: "Web & SaaS",
+    budget: "Trao đổi thêm",
+    ctaLabel: "Trao đổi sprint",
   },
   {
     title: "Tư vấn & Tối ưu",
     meta: "3 – 10 ngày",
     desc: "Đo kiểm, sửa lỗi và tăng tốc cho hệ thống đang chạy chậm.",
+    scope: "Hệ thống DN",
+    budget: "Dưới 30tr",
+    ctaLabel: "Đặt lịch rà soát",
   },
 ];
 
@@ -686,13 +696,7 @@ function DeliveryGlobeCanvas({ activeStep }: { activeStep: number }) {
         aria-label="Quả cầu dữ liệu 3D tương tác — kéo để xoay"
         className="h-[360px] w-full cursor-grab touch-none active:cursor-grabbing sm:h-[440px] lg:h-[490px]"
       />
-      <p
-        style={{
-          color: "var(--sky-scene-muted)",
-          textShadow: "var(--sky-scene-shadow)",
-        }}
-        className="mt-1 text-[12.5px] font-normal select-none"
-      >
+      <p className="mt-1.5 rounded-full bg-[#07132B]/28 px-3 py-1 text-[12px] font-medium text-white/95 backdrop-blur-xs select-none">
         Kéo để xoay · Chọn bước để xem chi tiết
       </p>
     </div>
@@ -702,13 +706,10 @@ function DeliveryGlobeCanvas({ activeStep }: { activeStep: number }) {
 export function ProcessAndProofBand() {
   const [activeStepIdx, setActiveStepIdx] = useState(0);
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
-  const [showStepExtra, setShowStepExtra] = useState(false);
-  const [expandedModels, setExpandedModels] = useState<Record<string, boolean>>({});
   const activeStep = PROCESS_STEPS[activeStepIdx] ?? PROCESS_STEPS[0];
 
   const handleSelectStep = (idx: number) => {
     setActiveStepIdx(idx);
-    setShowStepExtra(false);
     const step = PROCESS_STEPS[idx];
     if (step) {
       window.dispatchEvent(
@@ -728,10 +729,10 @@ export function ProcessAndProofBand() {
       data-scene="arsenal"
       aria-labelledby="process-heading"
       style={{ contain: "layout style" }}
-      className="relative flex min-h-screen flex-col justify-center bg-transparent py-[clamp(48px,6.5vw,120px)]"
+      className="relative flex flex-col justify-center bg-transparent py-10 sm:min-h-screen sm:py-24 lg:py-32"
     >
-      <div className="mx-auto w-full max-w-[1440px] px-[clamp(16px,4vw,64px)]">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+      <div className="mx-auto w-full max-w-[1560px] px-4 sm:px-10 lg:px-14 xl:px-16">
+        <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-14">
           {/* LEFT: Editorial Steps & Detail */}
           <div className="min-w-0 lg:col-span-7">
             <h2
@@ -740,16 +741,16 @@ export function ProcessAndProofBand() {
                 color: "var(--sky-scene-ink)",
                 textShadow: "var(--sky-scene-shadow)",
               }}
-              className="text-[clamp(28px,4vw,52px)] leading-[1.03] font-semibold tracking-[-0.035em]"
+              className="text-[24px] leading-[1.06] font-semibold tracking-[-0.035em] sm:text-[38px] lg:text-[36px] xl:text-[46px]"
             >
               Quy trình triển khai.
             </h2>
             <p
               style={{
                 color: "var(--sky-scene-muted)",
-                textShadow: "var(--sky-scene-shadow)",
+                textShadow: "0 1px 14px rgba(7,18,38,0.42), var(--sky-scene-shadow)",
               }}
-              className="mt-4 max-w-xl text-[15.5px] leading-relaxed font-medium"
+              className="mt-2 max-w-xl text-[13px] leading-[1.5] font-medium sm:mt-4 sm:text-[15.5px] sm:leading-relaxed"
             >
               Rõ phạm vi từ ngày đầu, demo mỗi tuần và bàn giao toàn bộ mã nguồn.
             </p>
@@ -757,7 +758,7 @@ export function ProcessAndProofBand() {
             {/* Step Tabs */}
             <div
               data-surface="content"
-              className="no-scrollbar mt-7 flex snap-x snap-mandatory gap-2 overflow-x-auto pb-1 md:flex-wrap md:overflow-visible md:pb-0"
+              className="mt-4 flex flex-nowrap gap-1.5 overflow-x-auto pb-1 sm:mt-7 sm:flex-wrap sm:gap-2 sm:overflow-visible sm:pb-0"
               role="tablist"
               aria-label="Các bước triển khai dự án"
             >
@@ -783,13 +784,13 @@ export function ProcessAndProofBand() {
                             color: "var(--sky-card-ink)",
                           }
                     }
-                    className="inline-flex min-h-[44px] shrink-0 snap-start cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-[13px] font-semibold transition-transform duration-200 hover:-translate-y-0.5"
+                    className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11.5px] font-semibold transition-transform duration-200 hover:-translate-y-0.5 sm:gap-2 sm:px-4 sm:py-2 sm:text-[13px]"
                   >
                     <span
                       style={{
                         color: "var(--sky-card-accent)",
                       }}
-                      className="text-[12px] font-semibold"
+                      className="text-[11px] font-semibold sm:text-[12px]"
                     >
                       {item.step}
                     </span>
@@ -806,41 +807,34 @@ export function ProcessAndProofBand() {
                 backgroundColor: "var(--sky-card-bg)",
                 borderColor: "var(--sky-card-border)",
               }}
-              className="mt-5 rounded-[24px] border p-6 shadow-[0_14px_38px_rgba(12,74,110,0.09)] sm:p-7"
+              className="mt-3 rounded-[16px] border p-3.5 shadow-[0_14px_38px_rgba(12,74,110,0.09)] sm:mt-5 sm:rounded-[24px] sm:p-7"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span
                   style={{ color: "var(--sky-card-accent)" }}
-                  className="text-[13px] font-semibold"
+                  className="text-[11.5px] font-semibold sm:text-[13px]"
                 >
                   Bước {Number(activeStep.step)}
                 </span>
                 <span
                   style={{ color: "var(--sky-card-muted)" }}
-                  className={`text-[12.5px] ${showStepExtra ? "block" : "hidden md:block"}`}
+                  className="text-[11px] sm:text-[12.5px]"
                 >
                   {activeStep.output}
                 </span>
               </div>
               <h3
                 style={{ color: "var(--sky-card-ink)" }}
-                className="mt-2.5 text-[21px] font-semibold tracking-[-0.02em] sm:text-[25px]"
+                className="mt-1.5 text-[16px] font-semibold tracking-[-0.02em] sm:mt-2.5 sm:text-[25px]"
               >
                 {activeStep.title}
               </h3>
               <p
                 style={{ color: "var(--sky-card-muted)" }}
-                className={`mt-2 text-[14.5px] leading-[1.7] ${showStepExtra ? "" : "line-clamp-2 md:line-clamp-none"}`}
+                className="mt-1 text-[12.5px] leading-[1.55] sm:mt-2 sm:text-[14.5px] sm:leading-[1.7]"
               >
                 {activeStep.desc}
               </p>
-              <button
-                type="button"
-                onClick={() => setShowStepExtra((prev) => !prev)}
-                className="mt-1 inline-flex min-h-[44px] cursor-pointer items-center text-[13px] font-semibold text-[#0284C7] md:hidden"
-              >
-                {showStepExtra ? "Thu gọn" : "Xem thêm"}
-              </button>
             </div>
           </div>
 
@@ -853,11 +847,10 @@ export function ProcessAndProofBand() {
         {/* Bottom Tier: Engagement Models + Compact FAQ */}
         <div
           style={{ borderColor: "var(--sky-card-divider)" }}
-          className="mt-12 grid grid-cols-1 gap-6 border-t pt-10 lg:mt-14 lg:grid-cols-12 lg:pt-12"
+          className="mt-6 grid grid-cols-1 gap-3 border-t pt-6 sm:mt-12 sm:gap-6 sm:pt-10 lg:mt-14 lg:grid-cols-12 lg:pt-12"
         >
-          <div className="no-scrollbar flex min-w-0 snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-2 md:overflow-visible md:pb-0 lg:col-span-7 lg:grid-cols-3">
-            {COOPERATION_MODELS.map((model) => {
-              const expanded = Boolean(expandedModels[model.title]);
+          <div className="grid min-w-0 grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4 lg:col-span-7">
+            {COOPERATION_MODELS.map((model, modelIdx) => {
               return (
                 <div
                   key={model.title}
@@ -866,52 +859,48 @@ export function ProcessAndProofBand() {
                     backgroundColor: "var(--sky-card-bg)",
                     borderColor: "var(--sky-card-border)",
                   }}
-                  className="flex w-[85vw] max-w-[330px] shrink-0 snap-center flex-col justify-between rounded-[22px] border p-5 shadow-[0_10px_28px_rgba(12,74,110,0.07)] md:w-auto md:max-w-none md:shrink"
+                  className={cn(
+                    "flex flex-col justify-between rounded-[16px] border p-3 shadow-[0_10px_28px_rgba(12,74,110,0.07)] sm:rounded-[22px] sm:p-5",
+                    modelIdx === 2 && "col-span-2 sm:col-span-1",
+                  )}
                 >
                   <div>
                     <span
                       style={{ color: "var(--sky-card-accent)" }}
-                      className="text-[12px] font-medium"
+                      className="text-[10.5px] font-medium sm:text-[12px]"
                     >
                       {model.meta}
                     </span>
                     <h3
                       style={{ color: "var(--sky-card-ink)" }}
-                      className="mt-1.5 text-[17px] font-semibold"
+                      className="mt-0.5 text-[13.5px] font-semibold sm:mt-1.5 sm:text-[17px]"
                     >
                       {model.title}
                     </h3>
                     <p
                       style={{ color: "var(--sky-card-muted)" }}
-                      className={`mt-1.5 text-[13.5px] leading-relaxed ${expanded ? "" : "line-clamp-2 md:line-clamp-none"}`}
+                      className="mt-1 text-[11.5px] leading-[1.45] sm:mt-1.5 sm:text-[13.5px] sm:leading-relaxed"
                     >
                       {model.desc}
                     </p>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setExpandedModels((prev) => ({
-                          ...prev,
-                          [model.title]: !prev[model.title],
-                        }))
-                      }
-                      className="mt-0.5 inline-flex min-h-[44px] cursor-pointer items-center text-[12.5px] font-semibold text-[#0284C7] md:hidden"
-                    >
-                      {expanded ? "Thu gọn" : "Xem thêm"}
-                    </button>
                   </div>
 
                   <button
                     type="button"
                     onClick={(e) => {
                       triggerButtonPulse(e, "dark");
-                      scrollToSection("contact");
+                      dispatchContactPreset({
+                        scope: model.scope,
+                        budget: model.budget,
+                        noteHint: `Mô tả ngắn yêu cầu (${model.title}) và thời gian dự kiến...`,
+                      });
+                      scrollToSection("contact-form");
                     }}
                     style={{ color: "var(--sky-card-ink)" }}
-                    className="mt-3 inline-flex min-h-[44px] w-fit cursor-pointer items-center gap-1 text-[13px] font-semibold transition-opacity hover:opacity-75"
+                    className="mt-2 inline-flex min-h-8 w-fit cursor-pointer items-center gap-1 text-[11.5px] font-semibold transition-opacity hover:opacity-75 sm:mt-4 sm:text-[13px]"
                   >
-                    <span>Trao đổi hình thức này</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{model.ctaLabel}</span>
+                    <ArrowUpRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
                   </button>
                 </div>
               );
@@ -924,7 +913,7 @@ export function ProcessAndProofBand() {
               backgroundColor: "var(--sky-card-bg)",
               borderColor: "var(--sky-card-border)",
             }}
-            className="rounded-[22px] border px-5 py-2.5 shadow-[0_10px_28px_rgba(12,74,110,0.07)] lg:col-span-5"
+            className="rounded-[16px] border px-3.5 py-1.5 shadow-[0_10px_28px_rgba(12,74,110,0.07)] sm:rounded-[22px] sm:px-5 sm:py-2.5 lg:col-span-5"
           >
             <div>
               {FAQS.map((faq, idx) => {
@@ -935,14 +924,14 @@ export function ProcessAndProofBand() {
                     style={{
                       borderColor: idx > 0 ? "var(--sky-card-divider)" : "transparent",
                     }}
-                    className={cn("py-2", idx > 0 && "border-t")}
+                    className={cn("py-1.5 sm:py-2", idx > 0 && "border-t")}
                   >
                     <button
                       type="button"
                       aria-expanded={isOpen}
                       onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
                       style={{ color: "var(--sky-card-ink)" }}
-                      className="flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-3 py-1.5 text-left text-[13.5px] font-semibold transition-opacity hover:opacity-80"
+                      className="flex w-full cursor-pointer items-center justify-between gap-2 py-1 text-left text-[12.5px] font-semibold transition-opacity hover:opacity-80 sm:py-1.5 sm:text-[13.5px]"
                     >
                       <span>{faq.q}</span>
                       <ChevronDown
@@ -950,7 +939,7 @@ export function ProcessAndProofBand() {
                           color: isOpen ? "var(--sky-card-accent)" : "var(--sky-card-muted)",
                         }}
                         className={cn(
-                          "h-4 w-4 shrink-0 transition-transform duration-200",
+                          "h-3.5 w-3.5 shrink-0 transition-transform duration-200 sm:h-4 sm:w-4",
                           isOpen && "rotate-180",
                         )}
                         aria-hidden="true"
@@ -959,7 +948,7 @@ export function ProcessAndProofBand() {
                     {isOpen && (
                       <p
                         style={{ color: "var(--sky-card-muted)" }}
-                        className="mt-1.5 pr-5 text-[13px] leading-relaxed"
+                        className="mt-1 pr-3 text-[12px] leading-relaxed sm:mt-1.5 sm:pr-5 sm:text-[13px]"
                       >
                         {faq.a}
                       </p>

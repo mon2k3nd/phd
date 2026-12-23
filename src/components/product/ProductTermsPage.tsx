@@ -1,10 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
-  ChevronDown,
   LifeBuoy,
   Mail,
   MapPin,
@@ -12,6 +10,7 @@ import {
 } from "lucide-react";
 import type { ShowcaseProject } from "@/data/showcase-projects";
 import {
+  FULOOK_META,
   FULOOK_SUPPORT,
   FULOOK_TERMS_SECTIONS,
   type FulookTermsSection,
@@ -140,8 +139,10 @@ export function ProductTermsPage({
   const basePath = getProjectLandingPath(project) ?? `/p/${project.id}`;
   const privacyPath = getProjectPrivacyPath(project);
   const termsPath = getProjectTermsPath(project);
+  const privacyEnabled = project.landing?.privacyEnabled !== false;
+  const termsEnabled = project.landing?.termsEnabled !== false;
   const supportHref = `${basePath}#ho-tro`;
-  const version = project.landing?.appVersion || "1.0.0";
+  const version = project.landing?.appVersion || FULOOK_META.version;
   const resolvedEmail =
     contactEmail || project.landing?.supportEmail || FULOOK_SUPPORT.email;
 
@@ -167,15 +168,6 @@ export function ProductTermsPage({
     { id: "english-terms", label: "English Summary" },
   ];
 
-  const [expandedSections, setExpandedSections] = useState<
-    Record<string, boolean>
-  >({});
-  const [englishExpanded, setEnglishExpanded] = useState(false);
-
-  const toggleSection = (id: string) => {
-    setExpandedSections((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
-
   return (
     <div className="relative overflow-x-clip bg-transparent text-[#0B172A]">
       <ProductHeader
@@ -185,36 +177,48 @@ export function ProductTermsPage({
         basePath={basePath}
         privacyPath={privacyPath}
         termsPath={termsPath}
-        showTermsLink={true}
+        showPrivacyLink={privacyEnabled}
+        showTermsLink={termsEnabled}
         developerName={developerName}
         version={version}
       />
 
-      <main className="relative z-10 pt-24 pb-12 sm:pt-28 lg:pt-32 lg:pb-16">
-        <div className="mx-auto w-full max-w-[1440px] px-[clamp(16px,4vw,64px)]">
+      <main className="relative z-10 pt-16 pb-10 sm:pt-28 lg:pt-32 lg:pb-16">
+        <div className="mx-auto w-full max-w-[1560px] px-4 sm:px-10 lg:px-14 xl:px-16">
           {/* Open-sky Editorial Header */}
-          <div className="max-w-3xl">
-            <Link
-              href={basePath}
-              className="inline-flex min-h-[44px] items-center gap-1.5 text-[13.5px] font-medium text-[#142642] [text-shadow:0_1px_14px_rgba(255,255,255,0.75)] transition-colors hover:text-[#0284C7]"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              <span>Quay lại {project.title}</span>
-            </Link>
+          <div className="max-w-4xl">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+              <Link
+                href={basePath}
+                className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#142642] [text-shadow:0_1px_14px_rgba(255,255,255,0.75)] transition-colors hover:text-[#0284C7] sm:text-[13.5px]"
+              >
+                <ArrowLeft className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                <span>Quay lại {project.title}</span>
+              </Link>
+              {privacyEnabled && (
+                <Link
+                  href={privacyPath}
+                  className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#0369A1] [text-shadow:0_1px_14px_rgba(255,255,255,0.75)] transition-colors hover:text-[#0284C7] sm:text-[13.5px]"
+                >
+                  <ShieldCheck className="h-3.5 w-3.5" />
+                  <span>Chính sách quyền riêng tư</span>
+                </Link>
+              )}
+            </div>
 
-            <h1 className="mt-3 text-[clamp(26px,4.2vw,52px)] leading-[1.08] font-semibold tracking-[-0.035em] text-[#0B172A] [text-shadow:0_2px_20px_rgba(255,255,255,0.75)]">
+            <h1 className="mt-2.5 text-[22px] leading-[1.1] font-semibold tracking-[-0.035em] text-[#0B172A] [text-shadow:0_2px_20px_rgba(255,255,255,0.75)] sm:mt-3.5 sm:text-5xl xl:text-[54px]">
               Điều khoản Sử dụng — {project.title}
             </h1>
 
-            <p className="mt-3.5 text-[clamp(14.5px,1.5vw,16px)] leading-relaxed font-medium text-[#142642] [text-shadow:0_1px_14px_rgba(255,255,255,0.75)]">
+            <p className="mt-2 text-[12px] leading-relaxed font-medium text-[#142642] [text-shadow:0_1px_14px_rgba(255,255,255,0.75)] sm:mt-3.5 sm:text-[15.5px]">
               Terms of Use for <strong>{project.title}</strong> (Android &amp;
-              iOS) · Phiên bản {version} · Hiệu lực 12/12/2026 ·{" "}
+              iOS) · Phiên bản {version} · Hiệu lực {FULOOK_META.effectiveDateVi} ·{" "}
               {developerName}
             </p>
           </div>
 
-          <div className="mt-6 grid grid-cols-1 items-start gap-7 lg:mt-10 lg:grid-cols-12">
-            {/* Single Responsive TOC: Swipeable Pills (< lg) & Sticky Sidebar (lg+) */}
+          <div className="mt-4 grid grid-cols-1 items-start gap-4 sm:mt-8 sm:gap-7 lg:mt-10 lg:grid-cols-12">
+            {/* Single Responsive TOC: Compact Pills (< lg) & Sticky Sidebar (lg+) */}
             <aside className="min-w-0 lg:sticky lg:top-24 lg:col-span-3 print:hidden">
               <nav
                 data-surface="content"
@@ -224,12 +228,12 @@ export function ProductTermsPage({
                 <div className="hidden text-[13px] font-semibold text-slate-500 lg:block">
                   Mục lục
                 </div>
-                <ul className="flex snap-x gap-2 overflow-x-auto pb-2 no-scrollbar lg:mt-3.5 lg:block lg:space-y-1.5 lg:overflow-visible lg:pb-0">
+                <ul className="flex flex-nowrap gap-1.5 overflow-x-auto pb-1 lg:mt-3.5 lg:block lg:space-y-1.5 lg:overflow-visible lg:pb-0">
                   {tocItems.map((item) => (
-                    <li key={item.id} className="shrink-0 snap-start lg:shrink">
+                    <li key={item.id} className="shrink-0">
                       <a
                         href={`#${item.id}`}
-                        className="inline-flex min-h-[44px] items-center rounded-full border border-[var(--sky-card-border)] bg-[var(--sky-card-bg)] px-4 text-[13.5px] font-medium text-[#142642] shadow-[0_6px_18px_rgba(12,74,110,0.06)] transition-colors hover:text-[#0369A1] lg:block lg:min-h-0 lg:rounded-lg lg:border-0 lg:bg-transparent lg:px-2.5 lg:py-1.5 lg:text-[13px] lg:text-[#334155] lg:shadow-none lg:hover:bg-sky-50/90 lg:hover:text-[#0369A1]"
+                        className="inline-flex items-center rounded-full border border-[var(--sky-card-border)] bg-[var(--sky-card-bg)] px-2.5 py-1 text-[11.5px] font-medium whitespace-nowrap text-[#142642] shadow-xs transition-colors hover:text-[#0369A1] lg:block lg:rounded-lg lg:border-0 lg:bg-transparent lg:px-2.5 lg:py-1.5 lg:text-[13px] lg:whitespace-normal lg:text-[#334155] lg:shadow-none lg:hover:bg-sky-50/90 lg:hover:text-[#0369A1]"
                       >
                         {item.label}
                       </a>
@@ -240,69 +244,32 @@ export function ProductTermsPage({
             </aside>
 
             {/* Content Cards Column */}
-            <div className="min-w-0 space-y-5 md:space-y-6 lg:col-span-9">
-              {sections.map((section) => {
-                const isExpanded = Boolean(expandedSections[section.id]);
-                const hasMore = section.paragraphsVi.length > 1;
-                return (
-                  <section
-                    key={section.id}
-                    id={section.id}
-                    data-surface="content"
-                    style={{
-                      backgroundColor: "var(--sky-card-bg)",
-                      borderColor: "var(--sky-card-border)",
-                    }}
-                    className="scroll-mt-24 rounded-[24px] border p-5 shadow-[0_14px_38px_rgba(12,74,110,0.09)] sm:p-7 md:p-8 lg:p-9"
-                  >
-                    <div className="max-w-[74ch]">
-                      <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-[#0B172A]">
-                        {section.titleVi}
-                      </h2>
-                      <div className="mt-3 space-y-3 text-[15px] leading-[1.78] text-[#334155]">
-                        {section.paragraphsVi[0] && (
-                          <p className="break-words">
-                            {section.paragraphsVi[0]}
-                          </p>
-                        )}
-                        {hasMore && (
-                          <div
-                            className={
-                              isExpanded
-                                ? "space-y-3"
-                                : "hidden space-y-3 md:block"
-                            }
-                          >
-                            {section.paragraphsVi
-                              .slice(1)
-                              .map((paragraph, index) => (
-                                <p key={index} className="break-words">
-                                  {paragraph}
-                                </p>
-                              ))}
-                          </div>
-                        )}
-                      </div>
-                      {hasMore && (
-                        <button
-                          type="button"
-                          aria-expanded={isExpanded}
-                          onClick={() => toggleSection(section.id)}
-                          className="mt-2 inline-flex min-h-[44px] items-center gap-1.5 text-[13.5px] font-semibold text-[#0369A1] md:hidden"
-                        >
-                          <span>{isExpanded ? "Thu gọn" : "Xem thêm"}</span>
-                          <ChevronDown
-                            className={`h-4 w-4 transition-transform duration-200 ${
-                              isExpanded ? "rotate-180" : ""
-                            }`}
-                            aria-hidden="true"
-                          />
-                        </button>
-                      )}
+            <div className="min-w-0 space-y-3 sm:space-y-6 lg:col-span-9">
+              {sections.map((section) => (
+                <section
+                  key={section.id}
+                  id={section.id}
+                  data-surface="content"
+                  style={{
+                    backgroundColor: "var(--sky-card-bg)",
+                    borderColor: "var(--sky-card-border)",
+                  }}
+                  className="scroll-mt-24 rounded-[16px] border p-4 shadow-[0_14px_38px_rgba(12,74,110,0.09)] sm:rounded-[24px] sm:p-8 lg:p-9"
+                >
+                  <div className="max-w-[74ch]">
+                    <h2 className="text-[15.5px] font-semibold tracking-[-0.02em] text-[#0B172A] sm:text-[20px]">
+                      {section.titleVi}
+                    </h2>
+                    <div className="mt-1.5 space-y-2 text-[12.5px] leading-[1.6] text-[#334155] sm:mt-3 sm:space-y-3 sm:text-[15px] sm:leading-[1.78]">
+                      {section.paragraphsVi.map((paragraph, index) => (
+                        <p key={index} className="break-words">
+                          {paragraph}
+                        </p>
+                      ))}
                     </div>
-                  </section>
-                );
-              })}
+                  </div>
+                </section>
+              ))}
 
               {/* Support Contact Card */}
               <section
@@ -312,30 +279,30 @@ export function ProductTermsPage({
                   backgroundColor: "var(--sky-card-bg)",
                   borderColor: "var(--sky-card-border)",
                 }}
-                className="scroll-mt-24 rounded-[24px] border p-5 shadow-[0_14px_38px_rgba(12,74,110,0.09)] sm:p-7 md:p-8 min-[1025px]:p-9"
+                className="scroll-mt-24 rounded-[16px] border p-4 shadow-[0_14px_38px_rgba(12,74,110,0.09)] sm:rounded-[24px] sm:p-8 lg:p-9"
               >
                 <div className="max-w-[74ch]">
-                  <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-[#0B172A]">
+                  <h2 className="text-[15.5px] font-semibold tracking-[-0.02em] text-[#0B172A] sm:text-[20px]">
                     Liên hệ &amp; Hỗ trợ Nhà phát triển
                   </h2>
-                  <p className="mt-2.5 text-[15px] leading-[1.75] text-[#334155]">
+                  <p className="mt-1.5 text-[12.5px] leading-[1.6] text-[#334155] sm:mt-2.5 sm:text-[15px] sm:leading-[1.75]">
                     Nếu bạn có câu hỏi về Điều khoản Sử dụng, hỗ trợ kỹ thuật
                     hoặc xác minh giao dịch của{" "}
                     <strong className="text-[#0B172A]">{project.title}</strong>,
                     vui lòng liên hệ trực tiếp với chúng tôi:
                   </p>
 
-                  <dl className="mt-4 grid grid-cols-1 gap-y-2.5 border-t border-sky-950/[0.10] pt-4 text-[14px] md:grid-cols-2 md:gap-x-8">
+                  <dl className="mt-3 grid grid-cols-1 gap-y-1.5 border-t border-sky-950/[0.10] pt-3 text-[12.5px] sm:mt-4 sm:gap-y-2.5 sm:pt-4 sm:text-[14px] md:grid-cols-2 md:gap-x-8">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <Mail
-                        className="h-4 w-4 shrink-0 text-[#0369A1]"
+                        className="h-3.5 w-3.5 shrink-0 text-[#0369A1] sm:h-4 sm:w-4"
                         aria-hidden="true"
                       />
                       <dt className="text-slate-500">Email hỗ trợ:</dt>
                       <dd>
                         <a
                           href={`mailto:${resolvedEmail}`}
-                          className="inline-flex min-h-[44px] items-center break-all font-semibold text-[#0369A1] hover:underline md:min-h-0"
+                          className="inline-flex items-center whitespace-nowrap font-semibold text-[#0369A1] hover:underline"
                         >
                           {resolvedEmail}
                         </a>
@@ -343,7 +310,7 @@ export function ProductTermsPage({
                     </div>
                     <div className="flex flex-wrap items-center gap-1.5">
                       <MapPin
-                        className="h-4 w-4 shrink-0 text-[#0369A1]"
+                        className="h-3.5 w-3.5 shrink-0 text-[#0369A1] sm:h-4 sm:w-4"
                         aria-hidden="true"
                       />
                       <dt className="text-slate-500">Địa chỉ:</dt>
@@ -351,19 +318,19 @@ export function ProductTermsPage({
                     </div>
                   </dl>
 
-                  <div className="mt-5 flex flex-wrap items-center gap-3">
+                  <div className="mt-3.5 flex flex-wrap items-center gap-2 sm:mt-5 sm:gap-3">
                     <Link
                       href={privacyPath}
-                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-sky-950/12 bg-white/85 px-4 py-2 text-[13.5px] font-semibold text-[#0369A1] transition-colors hover:bg-sky-50 hover:text-[#0284C7]"
+                      className="inline-flex h-8 items-center gap-1.5 rounded-full border border-sky-950/12 bg-white/85 px-3 text-[12px] font-semibold text-[#0369A1] transition-colors hover:bg-sky-50 hover:text-[#0284C7] sm:h-10 sm:px-4 sm:text-[13.5px]"
                     >
-                      <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                      <ShieldCheck className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
                       <span>Chính sách quyền riêng tư</span>
                     </Link>
                     <Link
                       href={supportHref}
-                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-sky-950/12 bg-white/85 px-4 py-2 text-[13.5px] font-semibold text-[#0B172A] transition-colors hover:bg-sky-50 hover:text-[#0369A1]"
+                      className="inline-flex h-8 items-center gap-1.5 rounded-full border border-sky-950/12 bg-white/85 px-3 text-[12px] font-semibold text-[#0B172A] transition-colors hover:bg-sky-50 hover:text-[#0369A1] sm:h-10 sm:px-4 sm:text-[13.5px]"
                     >
-                      <LifeBuoy className="h-4 w-4" aria-hidden="true" />
+                      <LifeBuoy className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
                       <span>Trung tâm hỗ trợ {project.title}</span>
                     </Link>
                   </div>
@@ -378,78 +345,36 @@ export function ProductTermsPage({
                   backgroundColor: "var(--sky-card-bg)",
                   borderColor: "var(--sky-card-border)",
                 }}
-                className="scroll-mt-24 rounded-[24px] border p-5 shadow-[0_14px_38px_rgba(12,74,110,0.09)] sm:p-7 md:p-8 min-[1025px]:p-9"
+                className="scroll-mt-24 rounded-[16px] border p-4 shadow-[0_14px_38px_rgba(12,74,110,0.09)] sm:rounded-[24px] sm:p-8 lg:p-9"
               >
                 <div className="max-w-[74ch]">
-                  <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-[#0B172A]">
+                  <h2 className="text-[15.5px] font-semibold tracking-[-0.02em] text-[#0B172A] sm:text-[20px]">
                     Terms of Use — {project.title}
                   </h2>
-                  <p className="mt-2 text-[14px] font-medium text-slate-600">
+                  <p className="mt-1 text-[12px] font-medium text-slate-600 sm:mt-2 sm:text-[14px]">
                     English Summary · Android &amp; iOS · Version {version} ·
-                    Effective December 12, 2026 · {developerName}
+                    Effective {FULOOK_META.effectiveDateEn} · {developerName}
                   </p>
 
-                  <div className="mt-6 space-y-6 border-t border-sky-950/[0.10] pt-6 text-[14.5px] leading-[1.75] text-[#334155]">
-                    {sections[0] && (
-                      <div className="space-y-2">
-                        <h3 className="text-[16px] font-semibold text-[#0B172A]">
-                          {sections[0].titleEn}
+                  <div className="mt-4 space-y-4 border-t border-sky-950/[0.10] pt-4 text-[12.5px] leading-[1.6] text-[#334155] sm:mt-6 sm:space-y-6 sm:pt-6 sm:text-[14.5px] sm:leading-[1.75]">
+                    {sections.map((section) => (
+                      <div key={section.id} className="space-y-1.5 sm:space-y-2">
+                        <h3 className="text-[13.5px] font-semibold text-[#0B172A] sm:text-[16px]">
+                          {section.titleEn}
                         </h3>
-                        {sections[0].paragraphsEn.map((paragraph, index) => (
+                        {section.paragraphsEn.map((paragraph, index) => (
                           <p key={index} className="break-words">
                             {paragraph}
                           </p>
                         ))}
                       </div>
-                    )}
-
-                    {sections.length > 1 && (
-                      <div
-                        className={
-                          englishExpanded
-                            ? "space-y-6"
-                            : "hidden space-y-6 md:block"
-                        }
-                      >
-                        {sections.slice(1).map((section) => (
-                          <div key={section.id} className="space-y-2">
-                            <h3 className="text-[16px] font-semibold text-[#0B172A]">
-                              {section.titleEn}
-                            </h3>
-                            {section.paragraphsEn.map((paragraph, index) => (
-                              <p key={index} className="break-words">
-                                {paragraph}
-                              </p>
-                            ))}
-                          </div>
-                        ))}
-                      </div>
-                    )}
-
-                    {sections.length > 1 && (
-                      <button
-                        type="button"
-                        aria-expanded={englishExpanded}
-                        onClick={() => setEnglishExpanded((prev) => !prev)}
-                        className="inline-flex min-h-[44px] items-center gap-1.5 text-[13.5px] font-semibold text-[#0369A1] md:hidden"
-                      >
-                        <span>
-                          {englishExpanded ? "Thu gọn" : "Xem thêm"}
-                        </span>
-                        <ChevronDown
-                          className={`h-4 w-4 transition-transform duration-200 ${
-                            englishExpanded ? "rotate-180" : ""
-                          }`}
-                          aria-hidden="true"
-                        />
-                      </button>
-                    )}
+                    ))}
 
                     <p className="border-t border-sky-950/[0.08] pt-4 text-[14px] text-slate-600">
                       Developer Contact:{" "}
                       <a
                         href={`mailto:${resolvedEmail}`}
-                        className="break-all font-semibold text-[#0369A1] underline underline-offset-2"
+                        className="inline-block whitespace-nowrap font-semibold text-[#0369A1] underline underline-offset-2"
                       >
                         {resolvedEmail}
                       </a>{" "}
@@ -476,7 +401,8 @@ export function ProductTermsPage({
         basePath={basePath}
         privacyPath={privacyPath}
         termsPath={termsPath}
-        showTermsLink={true}
+        showPrivacyLink={privacyEnabled}
+        showTermsLink={termsEnabled}
         developerName={developerName}
         version={version}
       />

@@ -5,27 +5,12 @@ import {
   useRef,
   type MouseEvent,
 } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUp, Mail } from "lucide-react";
+import { ArrowUpRight, Lock } from "lucide-react";
 import { useSiteConfig } from "@/components/providers/SiteConfigProvider";
 import { cn } from "@/components/ui/cn";
 import { scrollToSection } from "@/lib/scroll-to";
-
-function GitHubGlyph() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.72 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z" />
-    </svg>
-  );
-}
-
-function LinkedInGlyph() {
-  return (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.4 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.4 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.25 8.22C14.38 8.22 13.49 9.25 13.01 9.98V8.5H9.64C9.68 9.48 9.64 19.5 9.64 19.5H13.01V13.36C13.01 13.02 13.04 12.69 13.14 12.45C13.41 11.78 14.03 11.09 15.07 11.09C16.43 11.09 17.07 12.12 17.07 13.63V19.5H20.44V13.02Z" />
-    </svg>
-  );
-}
 
 export function Footer() {
   const pathname = usePathname();
@@ -33,7 +18,9 @@ export function Footer() {
     pathname === "/fulook" ||
     pathname?.startsWith("/fulook/") ||
     pathname === "/p" ||
-    pathname?.startsWith("/p/");
+    pathname?.startsWith("/p/") ||
+    pathname === "/type-studio" ||
+    pathname?.startsWith("/type-studio/");
   const isHome = pathname === "/";
   const { config } = useSiteConfig();
 
@@ -61,35 +48,20 @@ export function Footer() {
   if (isDedicatedProduct) return null;
 
   const isNight = isHome;
-  const emailDisplay = config.contact.email || "hello@phddeveloper.example";
-
-  const dockClass = cn(
-    "inline-flex flex-wrap items-center gap-0.5 rounded-full border p-1 transition-colors duration-200",
-    isNight
-      ? "border-white/16 bg-[#081126]/82 shadow-[0_12px_32px_rgba(2,6,23,0.28)]"
-      : "border-sky-950/12 bg-white/86 shadow-[0_8px_24px_rgba(12,74,110,0.08)]",
-  );
-
-  const iconBtnClass = cn(
-    "inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full transition-colors duration-200 md:h-9 md:w-9 md:min-h-0 md:min-w-0",
-    isNight
-      ? "text-white/75 hover:bg-white/12 hover:text-white"
-      : "text-slate-600 hover:bg-sky-950/[0.07] hover:text-[#0B172A]",
-  );
 
   return (
     <footer
       className={cn(
-        "relative overflow-hidden bg-transparent px-[clamp(16px,4vw,64px)]",
+        "relative overflow-hidden bg-transparent px-4 sm:px-10 lg:px-14 xl:px-20",
         isHome
-          ? "flex min-h-screen flex-col justify-between pt-[clamp(56px,8vw,112px)] pb-28 md:pb-12"
-          : "pt-14 pb-28 md:pb-12",
+          ? "flex min-h-[75vh] flex-col justify-between pt-14 pb-16 sm:min-h-screen sm:pt-28 sm:pb-12"
+          : "pt-10 pb-16 sm:pt-14 sm:pb-12",
       )}
     >
       <div
         data-surface="content"
         className={cn(
-          "mx-auto w-full max-w-[1440px] border-t pt-10 sm:pt-14",
+          "mx-auto w-full max-w-[1720px] border-t pt-8 sm:pt-16",
           isHome && "flex flex-1 flex-col justify-between",
           isNight
             ? "border-white/14 text-white/85"
@@ -97,7 +69,7 @@ export function Footer() {
         )}
       >
         {/* 1. MINIMAL TOP STUDIO BAR */}
-        <div className="flex flex-wrap items-center justify-between gap-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 sm:gap-6">
           <div className="flex flex-wrap items-center gap-3.5">
             <svg
               width="24"
@@ -128,63 +100,27 @@ export function Footer() {
             </span>
           </div>
 
-          <div className={dockClass}>
-            <a
-              href={config.socials.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub"
-              title="GitHub"
-              className={iconBtnClass}
-            >
-              <GitHubGlyph />
-            </a>
-            <a
-              href={config.socials.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              title="LinkedIn"
-              className={iconBtnClass}
-            >
-              <LinkedInGlyph />
-            </a>
-            <a
-              href={`mailto:${emailDisplay}`}
-              aria-label="Email"
-              title={emailDisplay}
-              className={iconBtnClass}
-            >
-              <Mail className="h-4 w-4" />
-            </a>
-
-            {isHome && (
-              <>
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    "mx-1 h-4 w-px",
-                    isNight ? "bg-white/14" : "bg-sky-950/12",
-                  )}
-                />
-                <button
-                  type="button"
-                  onClick={() => scrollToSection("hero")}
-                  aria-label="Cuộn lên đầu trang"
-                  title="Lên đầu trang"
-                  className={cn(
-                    "group inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-[13px] font-medium transition-colors duration-200 md:h-9 md:min-h-0",
-                    isNight
-                      ? "bg-white text-[#07132B] hover:bg-sky-100"
-                      : "bg-[#0B172A] text-white hover:bg-[#0284C7]",
-                  )}
-                >
-                  <ArrowUp className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5" />
-                  <span>Đầu trang</span>
-                </button>
-              </>
+          <Link
+            href="/type-studio"
+            prefetch={false}
+            aria-label="Mở PHD Studio (yêu cầu đăng nhập)"
+            className={cn(
+              "group inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-3.5 text-[12.5px] font-medium backdrop-blur-md transition-[background-color,border-color,color,transform] duration-200 hover:-translate-y-0.5 active:scale-[0.98] sm:h-10 sm:px-4 sm:text-[13px]",
+              isNight
+                ? "border-white/25 bg-[#071226]/78 text-white shadow-[0_8px_24px_rgba(4,10,26,0.36)] hover:border-sky-300/55 hover:bg-[#0B1D3A]/92"
+                : "border-sky-950/12 bg-white/90 text-[#0B172A] shadow-xs hover:border-sky-500/40 hover:bg-white",
             )}
-          </div>
+          >
+            <Lock
+              className="h-3.5 w-3.5 opacity-75 transition-transform duration-200 group-hover:scale-105"
+              aria-hidden="true"
+            />
+            <span>PHD Studio</span>
+            <ArrowUpRight
+              className="h-3.5 w-3.5 opacity-60 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
+              aria-hidden="true"
+            />
+          </Link>
         </div>
 
         {/* 2. MONUMENTAL CURSOR-ILLUMINATED STARLIGHT WORDMARK (Full-width signature closing moment) */}
@@ -198,12 +134,12 @@ export function Footer() {
               else window.scrollTo({ top: 0, behavior: "smooth" });
             }}
             aria-label="PHD Developer — Cuộn lên đầu trang"
-            className="group relative block w-full cursor-pointer overflow-hidden py-3 text-center select-none focus-visible:outline-none"
+            className="group relative flex w-full cursor-pointer items-center justify-center overflow-hidden py-3 text-center select-none focus-visible:outline-none"
           >
             {/* Base architectural carved ghost typography letting stars shine gently through */}
             <span
               className={cn(
-                "block whitespace-nowrap text-[clamp(38px,10.6vw,210px)] leading-[0.86] font-semibold tracking-[-0.048em] uppercase transition-colors duration-300",
+                "flex w-full items-center justify-center whitespace-nowrap text-[clamp(28px,7.8vw,160px)] leading-[0.88] font-semibold tracking-[-0.048em] uppercase transition-colors duration-300",
                 isNight ? "text-white/[0.11]" : "text-[#0B172A]/[0.07]",
               )}
             >
@@ -216,7 +152,7 @@ export function Footer() {
               aria-hidden="true"
               style={{ opacity: 0 }}
               className={cn(
-                "pointer-events-none absolute inset-0 flex items-center justify-center whitespace-nowrap py-3 text-[clamp(38px,10.6vw,210px)] leading-[0.86] font-semibold tracking-[-0.048em] uppercase transition-opacity duration-350 ease-out will-change-[opacity]",
+                "pointer-events-none absolute inset-0 flex items-center justify-center whitespace-nowrap text-[clamp(28px,7.8vw,160px)] leading-[0.88] font-semibold tracking-[-0.048em] uppercase transition-opacity duration-350 ease-out will-change-[opacity]",
                 isNight
                   ? "bg-gradient-to-b from-white via-sky-100 to-sky-300/80 bg-clip-text text-transparent"
                   : "text-[#0284C7]",

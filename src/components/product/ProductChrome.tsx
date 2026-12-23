@@ -18,15 +18,10 @@ import {
 } from "motion/react";
 import {
   ArrowDownToLine,
-  ArrowUp,
   ArrowUpRight,
   FileText,
-  HelpCircle,
-  Home,
-  Mail,
   Menu,
   ShieldCheck,
-  Sparkles,
   X,
 } from "lucide-react";
 import { cn } from "@/components/ui/cn";
@@ -71,7 +66,6 @@ export function ProductHeader({
   const [hidden, setHidden] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
-  const [activeBottomId, setActiveBottomId] = useState<string>("overview");
 
   const progressThreadRef = useRef<HTMLDivElement | null>(null);
   const scrolledRef = useRef(false);
@@ -196,42 +190,6 @@ export function ProductHeader({
   }, [pathname, setHiddenSafe]);
 
   useEffect(() => {
-    if (isPrivacy || isTerms) {
-      setActiveBottomId("");
-      return;
-    }
-    const sectionIds = ["tinh-nang", "tai-app", "faq", "ho-tro"] as const;
-    const mapId: Record<string, string> = {
-      "tinh-nang": "features",
-      "tai-app": "download",
-      faq: "faq",
-      "ho-tro": "support",
-    };
-
-    const updateActiveFromScroll = () => {
-      if (window.scrollY < 180) {
-        setActiveBottomId("overview");
-        return;
-      }
-      const probeY = window.innerHeight * 0.42;
-      let matched = "overview";
-      for (const id of sectionIds) {
-        const el = document.getElementById(id);
-        if (!el) continue;
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= probeY) {
-          matched = mapId[id] ?? "overview";
-        }
-      }
-      setActiveBottomId(matched);
-    };
-
-    updateActiveFromScroll();
-    window.addEventListener("scroll", updateActiveFromScroll, { passive: true });
-    return () => window.removeEventListener("scroll", updateActiveFromScroll);
-  }, [isPrivacy, isTerms]);
-
-  useEffect(() => {
     if (!mobileOpen) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setMobileOpen(false);
@@ -269,6 +227,26 @@ export function ProductHeader({
       label: "FAQ",
       active: false,
     },
+    ...(showPrivacyLink
+      ? [
+          {
+            id: "privacy",
+            href: privacyPath,
+            label: "Quyền riêng tư",
+            active: isPrivacy,
+          },
+        ]
+      : []),
+    ...(hasTermsLink && termsPath
+      ? [
+          {
+            id: "terms",
+            href: termsPath,
+            label: "Điều khoản",
+            active: isTerms,
+          },
+        ]
+      : []),
   ];
 
   const mobileNavItems = [
@@ -324,8 +302,8 @@ export function ProductHeader({
 
   const shellStyle: CSSProperties = isDock
     ? {
-        backgroundColor: "var(--sky-glass-bg, rgba(255, 255, 255, 0.84))",
-        borderColor: "var(--sky-glass-border, rgba(11, 23, 42, 0.10))",
+        backgroundColor: "var(--sky-popover-bg, rgba(255, 255, 255, 0.96))",
+        borderColor: "var(--sky-glass-border, rgba(11, 23, 42, 0.12))",
         color: "var(--sky-glass-ink, #0B172A)",
       }
     : {
@@ -372,21 +350,21 @@ export function ProductHeader({
           hoveringHeaderRef.current = false;
         }}
         className={cn(
-          "pointer-events-none fixed inset-x-0 top-0 z-50 px-[clamp(16px,4vw,64px)] pt-3.5 transition-[transform,opacity] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform sm:pt-4 print:hidden",
+          "pointer-events-none fixed inset-x-0 top-0 z-50 px-4 pt-3 transition-[transform,opacity] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform sm:px-10 sm:pt-4 lg:px-14 xl:px-16 print:hidden",
           isHidden
             ? "-translate-y-[calc(100%+24px)] opacity-0"
             : "translate-y-0 opacity-100",
         )}
       >
         <LayoutGroup id={`product-header-${appName}`}>
-          <div className="mx-auto flex w-full max-w-[1440px] justify-center">
+          <div className="mx-auto flex w-full max-w-[1560px] justify-center">
             <div
               style={shellStyle}
               className={cn(
                 "pointer-events-auto relative flex items-center rounded-full border transition-[background-color,border-color,box-shadow,padding,height] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]",
                 isDock
-                  ? "h-12 w-full justify-between px-4 shadow-[0_14px_38px_-6px_rgba(2,6,23,0.22),inset_0_1px_0_rgba(255,255,255,0.22)] md:h-[46px] md:w-auto md:gap-5 md:px-5 lg:gap-6"
-                  : "h-12 w-full justify-between px-0 shadow-none md:h-[60px]",
+                  ? "h-11 w-full justify-between px-3.5 shadow-[0_12px_32px_-6px_rgba(2,6,23,0.20),inset_0_1px_0_rgba(255,255,255,0.35)] backdrop-blur-xl backdrop-saturate-150 md:h-[46px] md:w-auto md:gap-5 md:px-5 lg:gap-6"
+                  : "h-11 w-full justify-between px-0 shadow-none md:h-[60px]",
               )}
             >
               {/* Brand — exact PHD Developer signature matching "/" */}
@@ -484,7 +462,7 @@ export function ProductHeader({
                   }
                   aria-expanded={mobileOpen}
                   className={cn(
-                    "flex h-11 w-11 min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-full transition-colors duration-200 md:hidden",
+                    "flex h-9 w-9 cursor-pointer items-center justify-center rounded-full transition-colors duration-200 md:hidden",
                     isDock
                       ? "bg-current/[0.08] hover:bg-current/[0.14]"
                       : "border border-white/75 bg-white/85 shadow-[0_6px_18px_rgba(12,74,110,0.10)] hover:bg-white",
@@ -504,112 +482,85 @@ export function ProductHeader({
 
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div
-            data-surface="content"
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-40 flex flex-col justify-between bg-[#F8FBFF]/96 px-6 pt-24 pb-10 backdrop-blur-[18px] md:hidden"
-          >
-            <nav
-              aria-label={`Menu di động ${appName}`}
-              className="flex flex-col divide-y divide-[#0B172A]/[0.08] border-y border-[#0B172A]/[0.08]"
+          <>
+            <motion.div
+              aria-hidden="true"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              onClick={() => setMobileOpen(false)}
+              className="fixed inset-0 z-40 bg-[#07132B]/25 backdrop-blur-[3px] md:hidden"
+            />
+            <motion.div
+              data-surface="content"
+              initial={{ opacity: 0, y: -10, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -10, scale: 0.98 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="fixed inset-x-4 top-[66px] z-50 rounded-[22px] border border-sky-950/10 bg-white/97 p-2.5 text-[#0B172A] shadow-[0_24px_60px_-10px_rgba(7,18,38,0.28)] backdrop-blur-xl md:hidden"
             >
-              {mobileNavItems.map((item) => (
-                <Link
-                  key={item.id}
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  className={cn(
-                    "flex items-center justify-between py-5 text-[22px] font-semibold tracking-[-0.03em] transition-colors duration-200",
-                    item.active
-                      ? "text-[#0284C7]"
-                      : "text-[#0B172A] hover:text-[#0284C7]",
-                  )}
-                >
-                  <span>{item.label}</span>
-                  <ArrowUpRight className="h-5 w-5 opacity-45" />
-                </Link>
-              ))}
-            </nav>
-
-            <div className="border-t border-[#0B172A]/[0.08] pt-6">
-              <Link
-                href="/"
-                onClick={() => setMobileOpen(false)}
-                className="flex h-12 items-center justify-center gap-2 rounded-full bg-[#0B172A] text-[14px] font-medium text-white transition-colors hover:bg-[#0284C7]"
+              <nav
+                aria-label={`Menu di động ${appName}`}
+                className="flex flex-col gap-0.5"
               >
-                <span>Về {developerName}</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </motion.div>
+                {mobileNavItems.map((item) => (
+                  <Link
+                    key={item.id}
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    className={cn(
+                      "flex items-center justify-between rounded-xl px-3.5 py-2.5 text-[14.5px] font-medium transition-colors duration-150",
+                      item.active
+                        ? "bg-sky-50 font-semibold text-[#0284C7]"
+                        : item.id === "privacy"
+                          ? "text-[#0369A1] hover:bg-sky-50/70"
+                          : "text-[#0B172A] hover:bg-slate-100/80 active:bg-slate-100",
+                    )}
+                  >
+                    <span>{item.label}</span>
+                    {item.active ? (
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#0284C7]" />
+                    ) : (
+                      <ArrowUpRight className="h-4 w-4 opacity-35" />
+                    )}
+                  </Link>
+                ))}
+              </nav>
+
+              <div className="mt-2 grid grid-cols-2 gap-2 border-t border-slate-200/80 pt-2">
+                <Link
+                  href="/"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex h-10 items-center justify-center gap-1 rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-[12.5px] font-semibold text-[#0B172A] transition-colors hover:bg-slate-100"
+                >
+                  <span className="truncate">{developerName}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-60" />
+                </Link>
+                {showDownloadAction ? (
+                  <Link
+                    href={`${basePath}#tai-app`}
+                    onClick={() => setMobileOpen(false)}
+                    className="flex h-10 items-center justify-center gap-1.5 rounded-xl bg-[#0B172A] px-2.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#0284C7]"
+                  >
+                    <ArrowDownToLine className="h-3.5 w-3.5 shrink-0" />
+                    <span className="truncate">Tải {appName}</span>
+                  </Link>
+                ) : (
+                  <Link
+                    href={basePath}
+                    onClick={() => setMobileOpen(false)}
+                    className="flex h-10 items-center justify-center gap-1 rounded-xl bg-[#0B172A] px-2.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#0284C7]"
+                  >
+                    <span className="truncate">Xem {appName}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
+                  </Link>
+                )}
+              </div>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
-
-      {/* Mobile Floating Bottom Tab Bar (< 768px) */}
-      {!mobileOpen && (
-        <div className="pointer-events-none fixed inset-x-3 bottom-3 z-[45] pb-[env(safe-area-inset-bottom)] md:hidden print:hidden">
-          <nav
-            aria-label={`Thanh điều hướng nhanh ${appName}`}
-            className="pointer-events-auto mx-auto grid max-w-[440px] grid-cols-5 items-center gap-0.5 rounded-[22px] border border-sky-950/12 bg-white/92 p-1 shadow-[0_14px_34px_rgba(11,23,42,0.16)] backdrop-blur-md"
-          >
-            {[
-              {
-                id: "overview",
-                href: basePath,
-                label: "Tổng quan",
-                icon: Home,
-              },
-              {
-                id: "features",
-                href: `${basePath}#tinh-nang`,
-                label: "Tính năng",
-                icon: Sparkles,
-              },
-              {
-                id: "faq",
-                href: resolvedFaqHref,
-                label: "Hỏi đáp",
-                icon: HelpCircle,
-              },
-              {
-                id: "download",
-                href: `${basePath}#tai-app`,
-                label: "Tải app",
-                icon: ArrowDownToLine,
-              },
-              {
-                id: "support",
-                href: `${basePath}#ho-tro`,
-                label: "Hỗ trợ",
-                icon: Mail,
-              },
-            ].map((tab) => {
-              const Icon = tab.icon;
-              const isActive = activeBottomId === tab.id;
-              return (
-                <Link
-                  key={tab.id}
-                  href={tab.href}
-                  onClick={() => setActiveBottomId(tab.id)}
-                  aria-current={isActive ? "page" : undefined}
-                  className={cn(
-                    "flex min-h-[44px] flex-col items-center justify-center gap-0.5 rounded-[16px] px-1 py-1 text-[10.5px] leading-none font-medium transition-colors duration-200",
-                    isActive
-                      ? "bg-[#0B172A] text-white shadow-xs"
-                      : "text-slate-700 hover:bg-sky-50 hover:text-[#0369A1]",
-                  )}
-                >
-                  <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span className="truncate max-w-full">{tab.label}</span>
-                </Link>
-              );
-            })}
-          </nav>
-        </div>
-      )}
     </MotionConfig>
   );
 }
@@ -649,113 +600,118 @@ export function ProductFooter({
     }
   }, []);
 
+  const normalizedTitle = appName.trim();
+  const wordmarkSizeClass =
+    normalizedTitle.length <= 8
+      ? "text-[clamp(62px,18.5vw,210px)]"
+      : "text-[clamp(40px,11.5vw,180px)]";
+
   return (
-    <footer className="relative z-10 overflow-hidden bg-transparent px-[clamp(16px,4vw,64px)] pt-16 pb-28 md:pb-12 print:hidden">
+    <footer className="relative z-10 overflow-hidden bg-transparent px-4 pt-10 pb-10 sm:px-10 sm:pt-16 sm:pb-12 lg:px-14 xl:px-20 print:hidden">
       <div
         data-surface="content"
-        className="mx-auto w-full max-w-[1440px] border-t border-sky-950/12 pt-12 text-slate-700 sm:pt-14"
+        className="mx-auto w-full max-w-[1720px] border-t border-sky-950/12 pt-6 text-slate-700 sm:pt-14"
       >
-        {/* 1. Minimal Studio Bar matching "/" Footer */}
-        <div className="flex flex-wrap items-center justify-between gap-6">
-          <div className="flex flex-wrap items-center gap-3">
-            {appIcon && (
-              /* eslint-disable-next-line @next/next/no-img-element */
-              <img
-                src={appIcon}
-                alt={appName}
-                className="h-8 w-8 object-contain drop-shadow-[0_2px_8px_rgba(11,23,42,0.14)]"
-              />
-            )}
-            <span className="text-[18px] font-semibold tracking-[-0.025em] text-[#0B172A] sm:text-[20px]">
-              {appName}
-            </span>
+        {/* 1. Minimal Studio Bar matching "/" Footer (no floating dock pill) */}
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5 sm:gap-3">
+              {appIcon && (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img
+                  src={appIcon}
+                  alt={appName}
+                  className="h-7 w-7 object-contain drop-shadow-[0_2px_8px_rgba(11,23,42,0.14)] sm:h-8 sm:w-8"
+                />
+              )}
+              <span className="text-[17px] font-semibold tracking-[-0.025em] text-[#0B172A] sm:text-[20px]">
+                {appName}
+              </span>
+            </div>
+
+            <Link
+              href="/"
+              className="text-[12.5px] font-medium whitespace-nowrap text-slate-600 transition-colors hover:text-[#0284C7] sm:hidden"
+            >
+              {developerName} ↗
+            </Link>
           </div>
 
           <nav
             aria-label={`Liên kết chân trang ${appName}`}
-            className="flex flex-wrap items-center gap-x-5 gap-y-1 text-[13.5px] font-medium text-slate-700"
+            className="grid grid-cols-2 gap-x-4 gap-y-2 border-t border-sky-950/[0.06] pt-3 text-[12.5px] font-medium text-slate-700 sm:flex sm:flex-wrap sm:items-center sm:gap-x-6 sm:border-t-0 sm:pt-0 sm:text-[13.5px]"
           >
             <Link
               href={`${basePath}#tinh-nang`}
-              className="inline-flex min-h-[44px] items-center hover:text-[#0284C7]"
+              className="whitespace-nowrap hover:text-[#0284C7]"
             >
               Tính năng
             </Link>
             {showDownloadAction && (
               <Link
                 href={`${basePath}#tai-app`}
-                className="inline-flex min-h-[44px] items-center hover:text-[#0284C7]"
+                className="whitespace-nowrap hover:text-[#0284C7]"
               >
                 Tải ứng dụng
               </Link>
             )}
             <Link
               href={resolvedFaqHref}
-              className="inline-flex min-h-[44px] items-center hover:text-[#0284C7]"
+              className="whitespace-nowrap hover:text-[#0284C7]"
             >
               FAQ &amp; Hỗ trợ
             </Link>
             {showPrivacyLink && (
               <Link
                 href={privacyPath}
-                className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-[#0369A1] hover:text-[#0284C7]"
+                className="whitespace-nowrap font-semibold text-[#0369A1] hover:text-[#0284C7]"
               >
-                <ShieldCheck className="h-4 w-4" />
-                <span>Chính sách quyền riêng tư</span>
+                Chính sách quyền riêng tư
               </Link>
             )}
             {hasTermsLink && termsPath && (
               <Link
                 href={termsPath}
-                className="inline-flex min-h-[44px] items-center gap-1.5 font-medium text-slate-700 hover:text-[#0284C7]"
+                className="whitespace-nowrap hover:text-[#0284C7]"
               >
-                <FileText className="h-4 w-4 text-[#0369A1]" />
-                <span>Điều khoản sử dụng</span>
+                Điều khoản sử dụng
               </Link>
             )}
-          </nav>
-
-          <div className="inline-flex items-center gap-0.5 rounded-full border border-sky-950/12 bg-white/86 p-1 shadow-[0_8px_24px_rgba(12,74,110,0.08)]">
             <Link
               href="/"
-              className="inline-flex min-h-[44px] items-center rounded-full px-3.5 text-[13px] font-medium text-slate-700 transition-colors hover:bg-sky-950/[0.06] hover:text-[#0B172A] md:min-h-[36px]"
+              className="hidden whitespace-nowrap text-slate-600 hover:text-[#0284C7] sm:inline"
             >
               {developerName} ↗
             </Link>
-            <span
-              aria-hidden="true"
-              className="mx-0.5 h-4 w-px bg-sky-950/12"
-            />
-            <button
-              type="button"
-              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-              aria-label="Cuộn lên đầu trang"
-              className="group inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full bg-[#0B172A] px-3.5 text-[13px] font-medium text-white transition-colors duration-200 hover:bg-[#0284C7] md:min-h-[36px]"
-            >
-              <ArrowUp className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5" />
-              <span>Đầu trang</span>
-            </button>
-          </div>
+          </nav>
         </div>
 
-        {/* 2. Cursor-Illuminated Wordmark matching "/" Footer */}
-        <div className="my-auto py-8 sm:py-10">
+        {/* 2. Cursor-Illuminated Full-Width Wordmark matching "/" Footer */}
+        <div className="my-auto py-5 sm:py-10">
           <button
             type="button"
             onMouseMove={handleWordmarkMove}
             onMouseLeave={handleWordmarkLeave}
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             aria-label={`${appName} — Cuộn lên đầu trang`}
-            className="group relative block w-full cursor-pointer overflow-hidden py-3 text-center select-none focus-visible:outline-none"
+            className="group relative flex w-full cursor-pointer items-center justify-center overflow-hidden py-2 text-center select-none focus-visible:outline-none sm:py-3"
           >
-            <span className="block whitespace-nowrap text-[clamp(44px,11vw,200px)] leading-[0.86] font-semibold tracking-[-0.048em] uppercase text-[#0B172A]/[0.07] transition-colors duration-300">
+            <span
+              className={cn(
+                "flex w-full items-center justify-center whitespace-nowrap leading-[0.88] font-semibold tracking-[-0.048em] uppercase text-[#0B172A]/[0.07] transition-colors duration-300",
+                wordmarkSizeClass,
+              )}
+            >
               {appName}
             </span>
             <span
               ref={spotlightLayerRef}
               aria-hidden="true"
               style={{ opacity: 0 }}
-              className="pointer-events-none absolute inset-0 flex items-center justify-center whitespace-nowrap py-3 text-[clamp(44px,11vw,200px)] leading-[0.86] font-semibold tracking-[-0.048em] uppercase text-[#0284C7] transition-opacity duration-350 ease-out will-change-[opacity]"
+              className={cn(
+                "pointer-events-none absolute inset-0 flex items-center justify-center whitespace-nowrap leading-[0.88] font-semibold tracking-[-0.048em] uppercase text-[#0284C7] transition-opacity duration-350 ease-out will-change-[opacity]",
+                wordmarkSizeClass,
+              )}
             >
               {appName}
             </span>
@@ -763,10 +719,11 @@ export function ProductFooter({
         </div>
 
         {/* 3. Whisper Legal Bar */}
-        <div className="flex flex-col gap-2 border-t border-sky-950/10 pt-5 text-[13px] text-slate-600 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-1 border-t border-sky-950/10 pt-4 text-[12px] text-slate-600 sm:flex-row sm:items-center sm:justify-between sm:pt-5 sm:text-[13px]">
           <span>© 2026 {appName}</span>
-          <span className="text-[12.5px]">
-            {tagline} · {developerName}
+          <span className="text-[11.5px] sm:text-[12.5px]">
+            {tagline}
+            <span className="hidden sm:inline"> · {developerName}</span>
           </span>
         </div>
       </div>

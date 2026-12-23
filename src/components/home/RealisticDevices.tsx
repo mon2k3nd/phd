@@ -1567,7 +1567,7 @@ function PhoneMind({ topOffset }: { topOffset: number }) {
 
 /* ── 6. PhoneContactApp (Live Interactive PHD Direct Contact iPhone App — mode="contact") ── */
 const CONTACT_SCOPES = ["Mobile App", "Web / SaaS", "Enterprise"] as const;
-const CONTACT_EMAIL = "hello@phddeveloper.example";
+const CONTACT_EMAIL = "contact@phddeveloper.vn";
 
 function PhoneContactApp({ contactStageTitle }: { contactStageTitle?: string }) {
   const { config } = useSiteConfig();

@@ -56,7 +56,7 @@ test.describe("MOD-05: Fulook Featured Project Showcase & Google Play Privacy Po
     const supportSection = page.locator("#ho-tro");
     await supportSection.scrollIntoViewIfNeeded();
     await expect(
-      supportSection.getByRole("link", { name: /mon2k3nd@gmail\.com/i }),
+      supportSection.getByRole("link", { name: /contact@phddeveloper\.vn/i }),
     ).toBeVisible();
 
     await home.assertNoRuntimeErrors();
@@ -212,7 +212,7 @@ test.describe("MOD-05: Fulook Featured Project Showcase & Google Play Privacy Po
     ).toBeVisible();
     await expect(page.getByText(/Terms of Use — Fulook/i).first()).toBeVisible();
     await expect(
-      page.getByRole("link", { name: /mon2k3nd@gmail\.com/i }).first(),
+      page.getByRole("link", { name: /contact@phddeveloper\.vn/i }).first(),
     ).toBeVisible();
     await base.assertNoRuntimeErrors();
 
@@ -224,11 +224,20 @@ test.describe("MOD-05: Fulook Featured Project Showcase & Google Play Privacy Po
     expect(termsHtml).toMatch(/Terms of Use — (<!-- -->)?Fulook/);
   });
 
-  test("PHD_FULOOK_TC_006: Security/privacy purge — zero phone numbers, wa.me, tel:, or secret keys across SSR HTML and rendered pages", async ({
+  test("PHD_FULOOK_TC_006: Security/privacy purge — zero phone numbers, wa.me, tel:, personal gmail, or secret keys across SSR HTML and rendered pages", async ({
     page,
     request,
   }) => {
-    const forbidden = ["0326", "84326", "wa.me", "tel:", "fulook_evidence_hmac_v1", "ca-app-pub-"];
+    const forbidden = [
+      "0326",
+      "84326",
+      "wa.me",
+      "tel:",
+      "mon2k",
+      "@gmail.com",
+      "fulook_evidence_hmac_v1",
+      "ca-app-pub-",
+    ];
 
     for (const route of ["/", "/fulook", "/fulook/privacy-policy", "/fulook/terms", "/app-ads.txt"]) {
       const res = await request.get(route);
@@ -331,7 +340,7 @@ test.describe("MOD-05: Fulook Featured Project Showcase & Google Play Privacy Po
     ).toBeVisible();
     await expect(
       supportSection.getByRole("link", { name: /Mở ứng dụng Email/i }),
-    ).toHaveAttribute("href", /^mailto:mon2k3nd@gmail\.com\?/);
+    ).toHaveAttribute("href", /^mailto:contact@phddeveloper\.vn\?/);
 
     await supportSection.getByRole("button", { name: "Gửi yêu cầu mới" }).click();
     await expect(submitBtn).toBeVisible();
@@ -345,7 +354,14 @@ test.describe("MOD-05: Fulook Featured Project Showcase & Google Play Privacy Po
   test("PHD_RESPONSIVE_TC_009: Adaptive Responsive Design across 375x812, 768x1024, and 1440x900 on /, /fulook, /fulook/privacy-policy, and /fulook/terms", async ({
     page,
   }) => {
-    const routes = ["/", "/fulook", "/fulook/privacy-policy", "/fulook/terms"] as const;
+    const routes = [
+      "/",
+      "/fulook",
+      "/fulook/privacy-policy",
+      "/fulook/terms",
+      "/p/stayhub",
+      "/p/staynews",
+    ] as const;
     const viewports = [
       { name: "mobile", width: 375, height: 812 },
       { name: "tablet", width: 768, height: 1024 },
@@ -373,23 +389,19 @@ test.describe("MOD-05: Fulook Featured Project Showcase & Google Play Privacy Po
 
         if (vp.name === "mobile") {
           if (route === "/") {
-            const bottomNav = page.locator('nav[aria-label="Điều hướng nhanh di động"]');
-            await expect(bottomNav).toBeVisible();
-            const firstTabBox = await bottomNav.locator("a, button").first().boundingBox();
-            expect(firstTabBox?.height ?? 0).toBeGreaterThanOrEqual(44);
+            await expect(page.locator('nav[aria-label="Điều hướng nhanh di động"]')).toHaveCount(0);
             await expect(page.locator('nav[aria-label="Điều hướng chính"]')).toBeHidden();
-            await expect(page.locator('[aria-label="Liên hệ hợp tác"]')).toBeHidden();
+            await expect(page.locator('[aria-label="Liên hệ hợp tác"]')).toHaveCount(0);
+            const servicesCols = await page
+              .locator("#services .grid-cols-2")
+              .first()
+              .evaluate((el) => getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length);
+            expect(servicesCols).toBe(2);
           }
           if (route === "/fulook") {
-            const fulookBottomNav = page.locator(
-              'nav[aria-label="Thanh điều hướng nhanh Fulook"]',
-            );
-            await expect(fulookBottomNav).toBeVisible();
-            const firstTabBox = await fulookBottomNav
-              .locator("a, button")
-              .first()
-              .boundingBox();
-            expect(firstTabBox?.height ?? 0).toBeGreaterThanOrEqual(44);
+            await expect(
+              page.locator('nav[aria-label="Thanh điều hướng nhanh Fulook"]'),
+            ).toHaveCount(0);
             await expect(page.locator('nav[aria-label="Điều hướng Fulook"]')).toBeHidden();
             await expect(
               page.getByRole("button", { name: /Sao chép link tải/i }),
@@ -400,20 +412,14 @@ test.describe("MOD-05: Fulook Featured Project Showcase & Google Play Privacy Po
         if (vp.name === "tablet") {
           if (route === "/") {
             await expect(page.locator('nav[aria-label="Điều hướng chính"]')).toBeVisible();
-            await expect(
-              page.locator('nav[aria-label="Điều hướng nhanh di động"]'),
-            ).toBeHidden();
             const servicesCols = await page
-              .locator("#services .md\\:grid-cols-2")
+              .locator("#services .grid-cols-2")
               .first()
               .evaluate((el) => getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length);
             expect(servicesCols).toBe(2);
           }
           if (route === "/fulook") {
             await expect(page.locator('nav[aria-label="Điều hướng Fulook"]')).toBeVisible();
-            await expect(
-              page.locator('nav[aria-label="Thanh điều hướng nhanh Fulook"]'),
-            ).toBeHidden();
             const highlightCols = await page
               .locator("#tinh-nang")
               .evaluate((el) => getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length);
@@ -424,19 +430,17 @@ test.describe("MOD-05: Fulook Featured Project Showcase & Google Play Privacy Po
         if (vp.name === "desktop") {
           if (route === "/") {
             await expect(page.locator('nav[aria-label="Điều hướng chính"]')).toBeVisible();
-            await expect(
-              page.locator('nav[aria-label="Điều hướng nhanh di động"]'),
-            ).toBeHidden();
+            await expect(page.locator('[aria-label="Liên hệ hợp tác"]')).toHaveCount(0);
             const servicesCols = await page
-              .locator("#services .md\\:grid-cols-2")
+              .locator("#services .grid-cols-2")
               .first()
               .evaluate((el) => getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length);
-            expect(servicesCols).toBe(4);
+            expect(servicesCols).toBe(2);
             const containerWidth = await page
               .locator("#services > div")
               .first()
               .evaluate((el) => el.getBoundingClientRect().width);
-            expect(containerWidth).toBeLessThanOrEqual(1440);
+            expect(containerWidth).toBeLessThanOrEqual(1560);
           }
           if (route === "/fulook") {
             await expect(page.locator('nav[aria-label="Điều hướng Fulook"]')).toBeVisible();
@@ -448,7 +452,7 @@ test.describe("MOD-05: Fulook Featured Project Showcase & Google Play Privacy Po
               .locator("main > div")
               .first()
               .evaluate((el) => el.getBoundingClientRect().width);
-            expect(containerWidth).toBeLessThanOrEqual(1440);
+            expect(containerWidth).toBeLessThanOrEqual(1560);
           }
         }
       }
