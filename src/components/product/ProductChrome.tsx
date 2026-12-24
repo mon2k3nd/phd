@@ -726,9 +726,9 @@ export function ProductFooter({
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-sky-950/10 pt-4 text-[12px] text-slate-600 sm:pt-5 sm:text-[13px]">
           <div className="flex flex-wrap items-center gap-3">
             <span>© 2026 {appName}</span>
-            {privacyPath.startsWith("/fulook") && (
+            {(privacyPath.startsWith("/fulook") || privacyPath.startsWith("/jotlook")) && (
               <Link
-                href="/fulook/studio"
+                href={privacyPath.startsWith("/jotlook") ? "/jotlook/studio" : "/fulook/studio"}
                 className="inline-flex items-center gap-1 rounded-full border border-sky-950/15 bg-white/75 px-2.5 py-0.5 text-[11px] font-medium text-slate-600 transition hover:border-[#0284C7]/40 hover:text-[#0284C7]"
               >
                 <svg
@@ -744,7 +744,9 @@ export function ProductFooter({
                   <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
                   <path d="M7 11V7a5 5 0 0 1 10 0v4" />
                 </svg>
-                <span>Fulook Studio ↗</span>
+                <span>
+                  {privacyPath.startsWith("/jotlook") ? "Jotlook Studio ↗" : "Fulook Studio ↗"}
+                </span>
               </Link>
             )}
           </div>
