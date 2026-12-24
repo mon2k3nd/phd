@@ -1,0 +1,911 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fulook · Layer Studio</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#20283b;background:#f3f5f9;font:14px/1.5 Inter,Arial,sans-serif;--acc:#4851d6;--bd:#e4e8f0;--mut:#626d83;--tint:#eeefff}button,input,select,a{font:inherit;color:inherit}button,select,a{cursor:pointer;text-decoration:none}button,a,select,input[type=text],input[type=number]{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:9px 12px;font-size:13px}button,a{display:inline-flex;justify-content:center;align-items:center;gap:7px;font-weight:700;transition:background .16s}button:hover,a:hover{background:#f4f5ff;color:#393fc6}button:disabled{opacity:.45;cursor:wait}input[type=range],input[type=checkbox]{accent-color:var(--acc);cursor:pointer}input[type=range]{min-width:0;width:100%;margin:0}button.active,button.active:hover{background:var(--tint);border-color:transparent;color:#303ab8}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #94abfb;outline-offset:1px}h1,h2,h3,p,figure{margin:0}h2{font-size:17px;letter-spacing:-.5px}small,.note{font-size:12px;color:var(--mut)}.row,.bar,header,.brand,.seg,.tabs,.flex{display:flex;align-items:center;gap:9px}.bar,header{justify-content:space-between}.brand{font-size:21px;letter-spacing:-1px}.brand img{width:39px;height:39px;border-radius:11px}.brand span{color:#646f86;font-weight:400}header{background:#fff;padding:14px max(2vw,18px);border-bottom:1px solid var(--bd)}.seg{background:#f1f3f8;padding:4px;gap:2px;border-radius:12px}.seg button{background:transparent;color:var(--mut);border:0;padding:8px 16px;flex:1;white-space:nowrap}.seg button.active{background:white;color:#23294b;box-shadow:0 2px 5px #26345914}svg{width:17px;height:17px;flex-shrink:0}main{display:grid;grid-template-columns:265px minmax(360px,1fr) 326px;align-items:start;gap:17px;padding:18px 2vw;max-width:1830px;margin:auto}aside,.card{border-radius:18px;border:1px solid var(--bd);background:white;overflow:hidden}aside,.pad{padding:18px}.stack{display:grid;gap:14px;min-width:0}.stage{min-width:0;position:sticky;top:12px}.tabs{flex-wrap:wrap;gap:5px;padding:14px 0}.tabs button{font-size:12px;padding:6px 8px;border-radius:8px;background:#f3f5f9;border:0}.tabs button.active{background:#232e47;color:white}.themes,.effects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;overflow:auto;scrollbar-width:thin;padding:3px;max-height:calc(100vh - 294px);min-height:370px;align-content:start}.themes button,.effects button{display:grid;grid-template-columns:1fr;padding:0 0 6px;justify-items:center;font-size:11.5px;overflow:hidden;gap:6px;font-weight:400;text-align:center;align-content:start}.themes button.active,.effects button.active{outline:2px solid var(--acc);outline-offset:0;background:#fff;color:var(--acc)}.themes canvas,.effects canvas{width:100%;height:86px;object-fit:contain;display:block}.tag{font-size:11px;font-weight:700;color:#5f6f88;background:#f1f4f8;padding:4px 8px;border-radius:7px}.stage .bar{flex-wrap:wrap}.screen{position:relative;display:grid;place-items:center;min-height:310px;height:clamp(345px,49vh,670px);background:#e8ebf2;padding:26px;overflow:hidden}.screen.dark{background:#283144}.screen img{width:100%}#holder{position:relative;display:grid;place-items:center;overflow:hidden;box-shadow:0 3px 11px #1622410a}.check{background-color:#fff;background-image:conic-gradient(#e4e7f0 25%,transparent 0 50%,#e4e7f0 0 75%,transparent 0);background-size:18px 18px}#view{display:block;width:100%;height:100%}.checker label, .inline{display:flex;align-items:center;gap:5px;font-size:13px;cursor:pointer}.divider{border-top:1px solid var(--bd);margin:3px 0}.topline{padding:13px 16px}.sub{display:grid;gap:7px}.sub label,.cap{font-size:12px;color:var(--mut);font-weight:700}select,input[type=number],input[type=text]{width:100%;min-width:0}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two>*{min-width:0}.colors{display:grid;grid-template-columns:1fr 1fr;gap:11px}.colorbox{display:flex;align-items:center;border:1px solid var(--bd);border-radius:10px;padding:6px;gap:6px}.colorbox input[type=color]{padding:0;cursor:pointer;border:none;width:29px;height:28px;background:none;flex-shrink:0}.colorbox input::-webkit-color-swatch-wrapper{padding:0}.colorbox input::-webkit-color-swatch{border-radius:6px;border:1px solid #0001}.colorbox input[type=text]{font:13px monospace;border:0;padding:2px;width:100%;cursor:text}.soft{font-size:12px;color:var(--acc);padding:3px;background:none;border:0}.primary{background:var(--acc);color:white;border:0;padding:13px 14px;font-size:14px;width:100%;border-radius:12px}.primary:hover{background:#323bbb;color:white}.quiet{background:#f6f7fc;padding:11px 12px;border-radius:11px;color:#586683;font-size:12px}.warn{color:#90510b;background:#fff3d9}.flex{flex-wrap:wrap}.primary svg{width:19px;height:19px}.time{font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}.effects{grid-template-columns:repeat(4,minmax(0,1fr));max-height:330px;min-height:0}.effects canvas{height:76px}.stage .seg button{font-size:12px;padding:7px 10px}.actual{display:flex;gap:16px;align-items:center;justify-content:space-evenly;overflow:auto;flex-wrap:wrap}.actual figure{text-align:center;display:grid;justify-items:center;gap:8px}.actual small{font-size:11px}.stage label{font-size:12px}#status{word-break:break-word}.badge{position:absolute;top:10px;left:12px;background:#ffffffdd;font-size:11px;color:#576382;border-radius:6px;padding:4px 8px}.mode #holder{box-shadow:none}progress{width:100%;accent-color:var(--acc)}dialog{border:0;border-radius:20px;padding:24px;width:min(560px,95vw);color:inherit}dialog::backdrop{background:#0b112a80}dialog p{margin:12px 0}#go{width:37px;height:34px}.sml{font-size:12px;padding:7px 9px}#mask button{flex:auto}#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:20;background:#15223d;color:white;border-radius:14px;padding:13px 18px;max-width:94vw;box-shadow:0 5px 25px #151a3333;min-width:min(380px,88vw)}#toast button{color:#20283b}footer{padding:4px 2vw 26px;font-size:12px;color:var(--mut);text-align:center}[hidden]{display:none!important}
+@media(max-width:1180px){main{grid-template-columns:216px minmax(335px,1fr) 285px;gap:12px}aside,.pad{padding:13px}.themes canvas{height:75px}.colorbox input[type=text]{font-size:12px}.effects{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:950px){main{grid-template-columns:1fr 305px}.stage{position:static;grid-column:1;grid-row:1}.library{grid-column:1;grid-row:2}.inspector{grid-column:2;grid-row:1/3}.themes{grid-template-columns:repeat(4,1fr);min-height:125px;max-height:350px}.screen{height:370px}.brand span{display:none}.seg button{padding:8px 10px}header{flex-wrap:wrap}}
+@media(max-width:730px){header{padding:10px 12px;gap:10px}header .seg{order:3;width:100%}header .row button{padding:8px;font-size:11px}main{display:flex;flex-direction:column;padding:12px}.stage,.library,.inspector{width:100%}.stage{order:1}.library{order:2}.inspector{order:3}.screen{height:315px;min-height:240px;padding:20px}.themes{grid-template-columns:repeat(3,minmax(0,1fr));max-height:248px}.topline{padding:10px}.actual{gap:8px}.actual figure:last-child{display:none}.effects{max-height:230px}.stage .bar{gap:7px}#mask button{padding:6px 8px}.brand{font-size:18px}.brand img{width:31px;height:31px}footer{padding:12px}.time{font-size:11px}}
+#layers{scroll-margin:16px}.stage{position:static}.library{position:sticky;top:15px}.themes{max-height:calc(100vh - 290px)}.themes canvas{height:95px}.story{border-radius:12px;background:#f2f5fc;padding:12px 15px}.story p,.detail p{margin-top:4px;font-size:13px;color:#51607b}.story b,#partSize{font-size:13px;color:#354caa}#steps,#layerList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}#steps button{display:grid;text-align:left;justify-content:start;gap:2px;padding:9px;font-size:12px}#steps small{font-variant-numeric:tabular-nums;font-weight:400}#layerList button{display:flex;justify-content:start;padding:6px;font-size:12px;text-align:left;gap:6px}#layerList canvas{width:35%;max-width:50px}.detail{display:grid;grid-template-columns:29% 1fr;gap:16px;align-items:center}.detail canvas{width:100%;border-radius:12px}.detail h2{font-size:16px}.screen{height:clamp(285px,40vh,530px)}#layers>.row{flex-wrap:wrap}#layers>.row button{flex:1}#effects{max-height:400px}.inspector{position:sticky;top:10px}.inspector .colors{gap:10px}@media(max-width:950px){.library,.inspector{position:static}.themes{max-height:325px}}@media(max-width:730px){.library{order:1}.stage{order:2}.themes{display:flex;min-height:auto;max-height:130px}.themes button{min-width:102px}.themes canvas{height:72px}.tabs{padding:7px 0}.library{padding:9px 12px}.library h2{font-size:14px}.stage{gap:10px}#layerList button{flex-direction:column;justify-content:center;text-align:center;font-size:11px}.detail{gap:10px}#steps button{font-size:11px;padding:6px}.detail p{font-size:12px}.tag{font-size:10px}.screen{height:272px}.topline h2{font-size:14px}.stage .topline .row{gap:5px}.sml{padding:6px;font-size:11px}}
+
+html,body{overflow-x:clip}dialog{max-width:calc(100vw - 16px)}@media(max-width:730px){input,select,textarea{font-size:16px}}
+</style><!-- Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting - - in part or in whole - - any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+ -->
+</head><body>
+<header><div class="brand"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAIAAABMXPacAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAgAElEQVR42u19B1xT5xp3BDIgQMjeCTMgew9ZbkUFxK2obHEv3Fq3do/b9vZWW217eztv962jdmmd1e5t617snYRNv//7niQEHK22fO3v+zi/x/M7OQnH5Pk/7/+ZJ2F19m1/6cbqU0EfAH0A9G19APQB0Lf1AdAHQN/WB0AfAH1bHwB9APRtfQD0AdC39QHQB0Df1gdAHwB/5dbR0dHe3t7WdiO52Xmy2Z7Frh0X6QPgTjaoHvtf//Bmu1QfALenfeiuodF45PjJPQc+2Pv+h3sOfLgX8v5He97/CPv9738M2YfjDz7c+wGOcebDfQc+IvL+h/Thx3ve++jjw0dr6upxqb8tBqy/rfa//faHSbmzBmVmD8qYlpoxJTVjcsqYKUmjJyePnpiUNj5x5LiEEZCs+OFZA4Zlxg7NiB0yNmZIetSg0VGpoyNT08JSR4YnDQ+OH5g8fMwnR4//bTFg/Q15H8qqrasfNzV35ISc4eOmxw9NjxuaHjt4TPTAUVGpaZEpIyJSRoQlDQ9NGhqWODQUMmBIyIAhwQkDg+IG9o8d2D8mNSAm2T8myRCZGBCdojKEhsYlXistw2X/hv7gbwcAHCc09Z+XX0seMW7UpALP4FhD5ADf8AE+YQO8Q+O9Q+O8QmJvIlEQfXCULihaFxilC4zQ9o/U9I/wjRzgKtPeff9DuCwu3gfAb5t/S2vr9FkL0iYXhCUON0Qm+UclQwyRyX7hib4RA/wiEv0igEe8b3gCIzhmhMITB8wY0QVG64IivEJixJ6GiAFJdfUNf8NFwPobsv/hY8eT0iaOmlLoE5FAVZ9EJdkvIglLgRErAMzDhOu1D9EHxVAMIj1Dol2Eildfe+NvuAhYvWHFd7wx/LN60/ZhWdkJw8Z6hyVY9Y59si9WgEX7jNVjn8A8tFFTDwC0AKB/hE9ILF+qzZo8DRdvbWv7I+/wbwqANWMimQ8i7zsL2Bn+OXfh4vCxU8dOnw29Q+lU70l2xm4xfztJYHyDnepjiFDzhxvQ+ocBA5VfiFjj9eXX39j+ozvb8AlbW1vb/7z8jvWnqJ6hDutbbG8wmmsbGmrq62vqsW/AcW1DIyPMGXqSHNdaBcfVdfU4uWn7A6Mn56WmT9EHx1DbZ6zeYulWJHrw/nW0QyRG2z9K2z9c6x8KDLyCY7geipn5xZU1tRXV1VVVNZXYU6msoQdVRCqra+jJmirLAT1PH9bW1TU3N9s+JmNwfxwG1h/UPkMa2C5fvfbS62+t2XJP7tzF46YXjJk0I33yjPRJMzMm52ZMzrHIJMhMSOaUnMwpeZlTyFPpk3LSJxMZOzUfLxg3s3hy8UKf0AG+YXC2id0N3wbAgN8EgGofgVCoNiBMYwjVGML0/SMUXgGBUQkxqcPiUofHDRwemzo8NmVYTMrQmOSh0UmDo5IGRyYNikocFDlgYERCqk3C41PC4lNjUgYPHZOVO3v+I/988ofTvzBZOmN8fw0ANsP//sfTqzZuG5w+acCIrAGjslLTJyTiYPjYhGGZCcMyIPFDMyFxNJyPG5oRNySdyhgiSKAGp8cMzoihZ5LTxg/OmGKISgKr2Ovdpu4etm9jHuidEaJ6ov1ojb/F9qn2Q9V+Idj7hcX7RyYFxqQGxaUExqb0j00NjE7pH5OEk/6RCX7h8X4RCXgNxCc0FuIdEuMdHO0ZHK0PigKPqf1DxXp/ocpb6xs0Lafw8PETDKH9EQxYdx6udP5qamp68NEn4oeMHpgxZfTkwtTRE8NThvtHg7jjfanWfMNtkmCVeDsrZl5Djhltgij0QdF4aG/7NgCY19iE8br2qu+yfX9Qf4SWYNAFgMo3WO4VqPAKVvpAguTegTKv/nI7ker9bSLRGcRaP6HaByLSQHzxUKwzyLwD1bigX4hAqReqvBYtW1VdW0uI904xYN1xsFhWXpE7e0HC8MysmXMThmVBrZ5BsV7UH/pA7JykVbqs2J5YbKGkXVyfYCMZGwA9tM/Yvr3ebdrXQPuGCI0hHLTDaJ8BgMFA6R2i9CYAKKgABot0B8CGgU2AgVDjK1B6uSs9PdR6hU+Axj+Y6yFLHDTilzPn7jjAvW0A2mkIUVZWMWF6wYjxM8bOmO0fmYyQw7crLkywVzHNmxKZEN4WON5a7KLM+B6EY885dlwfZT2I1AYQ89f4R9i0b1M93YeofEJVPsEECZ8gRmwYYEHIPAN+AwO1j4fa20Pt6a7UCVR6lV+gi0QTGj3g57Pn7qzcdCcrAHFY4dzFQ8dOT5s4E3m/N0gzIhH68o9K8ouklkut2A8CJMKIIHcFKgFRyQHRyb9P+z2lR6TfEwDsofqACKJ9i/mHq/2g/VDomhEKQCjBwDfIHgDFTQCA9m8IgFDtDRGoPMFCAoVO5RPkLFYlDR7ZaDTeQabNugPyefyp3clp49KnFjB8zQgqXwK1l7NYIVTpPZQ6oYIKDghX6nEgUuq5Qhk+RkBU0i0BiL8FANfFmtHQu85OtP4W7VMAwq4DACsgxHbGBsPvB8AqPnAAQqUnPp2HQqf2DnTii5avXncHi4B1u4WaX86dG5g+PjO72N5PIl9Fqjlq7Ph39+z75Oixg0ePHoIcOYoDcnzsKE4ePnbs1TfeTBk2Cq7MEJX8+22f0b59qKOnxzhDag+BsZ6BMXqa8dq0rzaEqQwhNmPvJlYKujUAjPZ7iA0DD2YdWADQe6g8JTpfGNzJz7+8XQxYt2v+9zz02OD0KfFDM/D5mbpY/+hBIl3AkLSMpuYmpgN1s84U9lU1tQmDR6r9I1De+f3kQxw74bFErDOcAdcrfIIl+gCRlihFoveTeQeo/IL0gRFeQVGexBOE4uENtE8ACLZREOOEFXcCgBcwEMAZqDyxAtyUWqnO18FVXDh34e1GRKzbMn+kg5lT8oeNm4k4HbVJplQQGDvYWazZ8fQuvKCpqYlpxrZb2rO0UWvdzE0EoXsffkxlCPePSkGF2eaTr3e2DOfgDKnHRSVqAsIFSk9HFwGL58oXKeRqT42Xj6d/oFdAkNYnQK7zEsjVeLafs4AvVsk8DbqAcJ0/8cA2rid69yFyA997nfu9HoPuLORDvTEjXgIaF7kr9Vof/ytXr5JF8Ls9we8FoI2a/0eHjqBOmTByvD4kDibsF5FiiEwJihviKtM/9sQOCoC5vb1L4z225tYWvOaRJ55CgaFHbHoj1ROnrQ+M4ks0LJ6bUKFJHjR45Zq1L77yyrETx89fuFBX19Dc3GpubkUB48KFiydOnnzl9TfXb9k+LC1DofNz4LlzPGQK7/5AwmLvMHZq79fTDiM3A+AmboCJiHwEKm93BbSvE2t92K5C0OxthaS/G4BWUnL419PPxg/JCEkYQiMfUiwDAP1jBoFSUkdmgF5+k4KulJblzF4Eo6as0lVE61J9KGP1SSghsF0lPHfR0JGjn9j5NBNrdyvedYJtsd5/be/s+d+cuXhxx67dw9MzXIQyJ1cJlIvsqUvXSLussb9N+3cIgMpboNS5K7UIhyRqbxbPffVdG0jNtbX1TwaAcQAbtj8YPTjdPzqJRpaWaiUkIDpVExAxasLUl994+8BHB9ETf+/Dgwc+/uSDQ0c+Pgz3++mRE6eOnfz8wMFPNj7wj6S0cahWQsu2qMbe8MHy3sExHDepu0heUDz75KnPGL1S59bR2tqCDdbQ0trR3NbRYhUcN7e2mcmCaMFBBwUb/z499TkKcHyhjOsus2S/VnVbVsB1er+ef24GgEhFAVDpBABArhWpvbBSp87M7ZUVwPiAZeu2RQwe40c8YQKtU3Zh4B+V6hMeb4hODU0aHpY8HD3xiMHpscOzkkZPHJiZPSRrxsjJ+cMmzIhMHQktd68eW3qKjOEj1XTi8SdnT//2hx8tQyVQcTOqwKi5kOO21vbWlnai65bW5pZ2SFMzUX1TSxukubUVADS1tJqawE/tzGo8+unJEWPGOvAEiB1BShK9ASpmqJ/R9S0c7y1XADIyPdIxLAIAgOyM5SIYkzXhtrKB2wOgZO3WyIGjaVZlS3STrYIQJdk/MoVpYPlEJtoqyeArL2icKJ3Ei/YJrSWuD46B4SOrYHHdA8Mi9+7fT1VPmidYy5ZmQwvRe+dvVfLBS9A+WQcAo6WjicBDYGjvaH9y59NyjZezUA4Mehj7nwOAypPlLBg1dlwvArDsrm2RqWP8iFpt1UqiaGu9IZHyUgr2PniK5sC+oagsMuSOGlG8Pe8TQfkI4WxkvEjt48gTLFxSUldXR/tWrYifGNWjRdxubaHUG01ffffDv1/+76Z7H5q/Yk3RgiWF8xbPWbxs7aZtT+7+9+Fjp8oqqto7OmljucNowrLAn3fS9UFK+d98/0Ns0kBHV7HCWvm5tbpvSj5dPsCL1CSUOjcFBYDnnpaZ1YsALAcFDRztEw7/GWsrltkVfJgKfqK1aJxwwzoaU8JkACCeIDTKge/hYwjat/89a6Oj1TYhwfgeYHDo6ImSdZtSR2Xgv/aNjPcKi0Wn1ysUeVmk0hAiQ5zjF6rxD4tMGjxr0bK39h2oazDhD8FC5iYwFfEQRjOJwdD8mZKT7+jsIff8MwBQUgAUOleZBmEoi+s2KrN3V8DWiNQ0+6K8TdGUlxKvr336dB8kISxEs1lP0vAaIPPyZzk5Z8/ML6uooL6LMr1dqwcIvLP3vbSsyX5hccHxg2IHp0UkjwjAoEpIDAptUCJSUInOT6Y1yHT+xK/6BMGvIu4cMnrccy+/1mhuwnIwmVubm+EtOkxmQNqJjuK8RSUOzh4ST0I+N1N0j/NCNTSOFAxeF+LlQUoRencVFYXWTa7FQxbHdVSvrgAAEJ480peM6MTdImu1hZg2e7cXFHBQQkD1FD1CkVz57LPP03fcDsbvpO/bpv1vfvhpwowC37A4jGeNnpgbFjcIKQ9bKHdyk3A85M5ipZtE4SJRuYhVLh5KroecK8RDNaJyuXcAdbCG9InZRz/9giQozW1NTRYMcAyvsHTFWpazuxxEpDVcb93XiQ/NfhF0ejJCihAkACUC/sEKIABwXUdm9CYAJXdtDUsa6RMGzcbeTPX2VNOjXUUkMMo3Ih6kwXLkDhwy/MfTP9OomYwz92i07f7Py5hmSBk1IWfOkvCEVJ5Q7iiQuMiUIFzEGxA3mcZVogIMLmIlX6JylWr4UrWrVI0zHJHcTa5nEi7v4MhHn9zd1t6BeMnchPCp3WhuNZtb8XmWrlzVj+cm0/mJLV0Xb6b3ckMhVWgVBYDxuko9o313lCLkBAAUhVgct971ASXrtgQPGMoAcAuN23dorYKuXiR6e9C+q1TL5gs2bduGiJ7JWWxvlxx0dLS0tq24a5M+IDJ3/vKhGZN4YoWTuwifWaRD2qnniGT9+EKuh1Sm89EZArV+QQpPg0TrQ7QPSGSAgSIhUfNEChSNtf3D5J6GRcvXNZqbgYGxCSsASGDfiv91YckKELdU6y2irMIUeRDgi2m5zaNL8F97EdWrSBsAmRf07m5bAXJCQR5YATz3EaMzencFBMUPYeZw7PuCPSr1VLppH9NR3mHRuuBw2Ih/UNjBg4eIv6VOtsc0UUtr+7ySVYaohIWrNgdGJyG1cZWrxDpCwU7uUkQaqSPSV2+6+8X/vnng4OEjp744+dX3Bw4eD4keAApyk+soAGpmKUDATsAbsxEowc5aVNLY3GJqbjNZMEBohEzh1zmLFrO4LjB/lNMBGPyqCAyjopZu0TiOvYjSiehQfUPQCccL5rEIBUCi8WaxHJE83lZB9HajoK2BcUNIaG/xAXE9TN4GABnQDIrSMxJMaAfeEv52ZkFRdXU1NfwWxt/aD1h0klRjo3/UgMVrNmkMQQ5uIqHGS6zzRccDVplTPH//x59UYoLF3NrY1FLTYCyvqTW1tC1cuoKF5A0shFBEYbFHZjUQkahdpCpUhKQ6v5I1G1s6f200I3EjWYKZeAVErZ1zFi5mcVxEpKxGmxmk29Vl4DaiZ0QgI9e3nKH/F/5TIdJgFictPaOytq43nfDaLRg/ZgC4QT5lb/LBkWRCNigSkaJ3aAzbTSSWKZ//z0u0UtiO/KqTutuuLltLK2n17HoW5DZr6RpwN9tDBtVD4KuTh6ThtoBao7mmobG8sqqipq6qth4BZUtb+89nzw8cPjo4egC6gxjCdRYpiFKsvAxxkxIM+BI1glS5d/8ndz+PT9JoaoEzgGApIGOAh5i/ZBmL7UIcDKF1jY1Y6NW03R52FwHtybBY/SZMnd5gNIE/e7EcDQCQ7vbQux0AsYTrg4nVE+33R78sXukbxOrHGZ425udfzjBFkjZ7y7ebiP7086/8IuOmz16I8RCOh4JJUOFRixeUXLxWBtVfLi0rr64xEfImV2B89d4DHxQvWjG7ZNX04oUjsqb5R8RB+3wSCxGVCZjVQDFwl2v1/cPRJT32+TdNbZ0MBk3MOmgm5aMNW+92cHGDSydLwX4NAcXuD6mocRLExRNIEVCUrFwFzRubWhsam26rKXl7ACxdu9kngsSg1s5UNBFyEGObhMVAMpmHRZs+NBaFex7ffdvd91IVd9r7W/sr462jjJM5NWdQ+qTkkWMdBTJSq/EMcBarl6/dVGtsKq+uLq2oghdl6uwdljFIAtuOZ57Lmb04b37J1MJ5k3JnZ2UXJA3PQJkTbsA+RuRTfyDRGuS+IVMK5tQZW+oazHAGzCKATzY3kYhg9/MvSNXwpW4COQlviKKlFnGjwpwhLlflhQNWP7ZCo3vhpVfI/Tzm5rrGFoRYHZ0dvQbAms0+4Ynwt5aWbFCEHlRD5vEjqYBzIrSBkaARDCWwHHghEVHHjh1nMixbfttjjBeo4AUvvvYWykEYi+OJlfB4cs/+ziJV4dxF9dB+ZW012Aa1UOsUlHU4EMi1P/zPJ3LnLM6bsxTaz5yalzY+e/jYKSkjMzWGYL5MzVRpLHQBGMQqtSEEpenX3tlvbuvExRkigphgvCbSL0IRMGPcJCeuOyJUF7S40WyBKPS0AQnnTPwEVyBjObA5PJdpM3LPnj9PEmyjqc7UWmfERZp7EYAlazZ5hyVifIoCANVHWm+IwDGhHZCPT3gs3m4/J978xUvrGxp6BJo9JxvbSdGn0dySNm4qQn5DRJyLRCnz9OfLdPEDh124WlpeXVdT19DaTiiCuQhW0vmLl555/sVla9ZPyyvIm7Ng1sIV2fnzxk0vHD1xxrDMyckjMuOHjIpOHYrRHXu3TPMGtUjtq/ILHj+joKrBjEVAcgIGAOQHze31ZuKUQeJv/e/dEWMyBFIlXCurH4/F5hNxckGc08/BSabSzszLP0on4+CHaqD9puZ6cxtWQIOxNwFYvHqDZwhCT+YWlGgr51AJjPQJicH8ZT+uq97b7+1399gmWG8xxY6iJV6274ND/pGJyaPHOUNBWpQWDEKl1xv/219vai6rqmGacUw/p76h/uX/vlYwd+HwjPEDhowIi0saNW5qwbwlE8g06kxoP2Xk2PjBo6KSh4bGY+wwCeUaxoUyFRsQC2BQ+4dgjR44dBxRaT08Aalpd5hbOowt7aYWkqZhNZBV29Hx9Xc/7H7u3+B3VPknTM3OLSjcuHnr6++8c+nqNRpNdAKwBiyd5raG5tYGc3ttIy6I6msvArBeR+toVPtRTJyDm4E8AyNRqxGrfeFvJ07NvnqtlJpG280M37bBoUKvC1fdFRSP4CrOhbRz/Z0lqonZuVV1jaWVtShkosSPW8ZMZnNjo3HH00/PL1leOH9J1rSZQ9PHYbQ2fuDw7II5WVNzho+dnJKWFT84LTJpWEhcKupFEESftoyJRu46vkwj9TQgylq98e7GlraaRrOJlokIBs2WVBkuAUyCSLfjJpP2WCb1xmbo2thMHS8VrIDeBICa4eLVGzH6CgdLZtDITVhkAtkrONo7KNrRRSiSqZ565jkmCm61BJq3uoMDwR+aWVerageOHheZMowmot5wv6htvfTGW/gk1fWNiHkuYvC6rBzRJ5jn5Bdfrt6wKTtvVtq4SUlD0zDG7B8WM2R0FiaxU9LGJgxJi0weHBKXQqp1oRhXicSKFGnJIkDpQkDH2aj/9FT6BoP0LpdVVtcbjUy5lDQPiBA6okuhsaW9AQZuNAMMcmBqAr3UUcHDRprQYQ/V1zW11gKAppbaRqDS1N4bc0EWAFauR+uRAoAxNDIHiLUs1wcgGBialvbzmV9spfzOblH+jc2/BTFzx68nPvsG/BOckIrJIhQdUcMJj0s5e/lqRQ3Wd2tpReWZi5fLqqp/+Ok0bq+4VFb2jyd3js6aNHh0VlTi4KDoBO/gCM+A0KRho5NGZqAWHRyX4h+R4E3JEOVSlEWlej9gAMN3kaqR1lEMdPDDgdHJR05+SQzZ2NzEAGBzyFYMTKT11kaSZ+qljc2EbRqtYqQA1FMA6sgKaK5pMNcbze29EYYyscfClWsRxukxAGuIQFkNQzgcVzHfXfTAI49A6b+SHlbrrZNAu7uROoxol3Si6PZfMtMYNQBDljB/nkg1o2heVW1jRXUdKgWw/gtXy365cPngkRPHT33x5bc/PPXs80NGZSYMHhESk+gbgncSjJkchad/aHxKeNKg/lGABPNxYXQSAmMQ/aF9VHtC4pJT0zJAbqSKJ9fSgdHgV97aCx9Q29hkttq+xRtbtW+yBEjE2Bl1MyZfT4UcUAAsYmqtqjPVNpo7eg+A+cvWSr2CPAOj0DfHZ2P1c4xNTPn8q6+YQNNW0fzNu8YQziN4MMK0On/ddN+DBkxWB8e4KfRoVLE95Fse/Ed1g6mqph7wlJZXXL5aduzTL9/e98H+jw+f+up71OmiUwZFJqb6h8fo/UPketQyvd0R7ci0Ov8QA7V9aB/TWjyRvJ+zu5tYOW7qzC9/PLvlgUcd3MQirberXIv5FLiH+x7bUdXQVF1vMpKussX8jQwAzRZhADBaATBSsSm9zqZ9hn9aOutR9e6NTNgCQMkamXcQelK46ZDj7L5u00YznYazNVJ+5z177ST56mgwNjV1YFWtg2NXGcJQ81J4BSL13fmfl2qMTVU1iD47TM3NV0rLPzh49K097394+MSjO3bFpg4JjU8KCI/zDAhTeQegBOaBpInG+DwPuatYjQhKgLBdpc2cOHHbPfcdPXESXFZrbn3s6eecXEUUAI3Ch8wLrdp4T3ltQ2Vdgz0AJBCykA/ln+7mzwDQ0B2AWlMzBAr6/vDh17Zs7OjsTQqS6Pz7ObkEh0V+8smRWweavwUA8iBSli9evBKOXeEbjJIvKEik9n7p9Xeq6o3VtQjtSDhYUVWzct2GRSvWzCiaE5KQaAiP9g+LZrQvhvZJcElyVABAMZC5iKQcgVCs1Px0+jTTU0MyUVpd/5/X3ma7SVA8AAByb3/PoMhFazaW1TZW1nYBYGzp4h8mHDJ1t317ACzabzQb2zpM7e1HXnh+iYp/75ihvVKMYwCYvXApy8F5ybLl9fV1t8iwfg8AoCB8cNhN8aKVqv6RMpC1xpc0CAHAG29X1hurapHbt1AAquNTBiq8kEAFeAaGegWG6QxBSi/YPlqyelR4mHIbmjPYu8lU7nIVX6qQanRfffM1/txoaqqsrquoaXzupdedXBkK0qByh5byglUbympMlTWNjdZ0rAcAppsDQCIfczPKJGj2l16+8tycmUvl3Kls1rYJo3uxGrphy/YXXnrVzvDvRPu0nEDq/rUNJnxahLYK/zCQslDlQ2o4YtXO514ENVcgQjQjTO1AEQJz12IMgxqCYfVKT7R//US0JUvKDKj+U9t3k4F8tGK1XqbH3LI2ODLmWjn5fgjU/XGp8pp69MUc+UIAgBKFLgC5WEzJ+m3lNcZK1PmaWhn329jSRf327G+8DgCUZuGBwb+fv/u/LbFB80T9ipVuGY6sjeNG9QoApGbZgTdkpo2U33uX7E0BaOuEausazTC9zfc/qu4fKfcJRMMPBThwyMZ7HqioayyDZeImNDrPi94hx00MfwvGJ60rBTF8V9r2YrTvLlNhONdNplR6+fmGRCg8fbLz8pniKzKJsopaUNDyuzbDByASdZGpyT14IbHbH/5XOVZAbWNjUxujfaOF+u0cMpHuAJihffK2aqprXlm5dJnSZbbUKUfMmS7hZLJZG3oPgA4yokvGnclRxx/QPimiEQDghJHUPP3CfzGthRvn3JVeyANQg0MjvrSq7mp5VR3ogyzxX48eOwH9I5VFqEMIB6VNWt2k2le6y1BqVvsGh0+ckRedhDtMkw2hEW+88zZJWVtIie1qefXlsuq0rEkcdwkBQKoOiRsIJ/zcK2+X1xAf0Ehs3M7wra6YCYe62T7Jfsmc7PefHHpgWPwCUb9ZMs5MsVO20GmGlJvpxNo0Lq3XAGCaVn/wCwvaSQbAAAADr2kwHTx2yj96AG6pcFd4kqxVrvcJifjs6x+QiRH3aIYOifvJzs1HwwQRDpROJiFESsRL1PbVIo1OrNHf+49//nj+8itv/C80KiF/9lw0gFE/Qqmjuq7xWmXtJye/0PsHAzkPlR4FiZjUEf2jEj88+tnVimrUPMgKaLIGnVZP0NP24XLB+GiomUx77t2yUi+aJ3PMl3Gyhf0AwAyh00wpdywAyBrViwD8nqHfW3zRAi00dqKQ0kKGczpMTS1Id89cvDpy/HSFbwgZtMfNTBjyFkjvf/TJipqGq6UIEc2MK75w6ZJ/SHg/Zw8LBiIFnwLgodQovXxU3oZ7Hnkcin5q9/NDRoz+kcY/rdT8r5RVllXV3f3Qow6uQrHaCw5A4x8SlTxscPrEny+VXSwtB58YmVzXLgc2NlkDUKvho2QLQzj71RePpQ9bKnacq+DOlLJniBxnijm5VPLlzuOdWFt7j4KY1tUdf00HPEerVfUtbQQGNGHQ4K2sM63Z+qDcN0jq6UeGO9SeuJUsJnng6fOXL12rwDcLNJrNMGR8qq+/+y44IgZtBr6I0A7crx68PdgAABn6SURBVLtcI9F6evYPCoyKSxmWNj23aMKUaSfoQDXeKugL2dzFq+Xfnz4fEjeA7SFFq50jlA0Ymu4TErd6872XK2svwUGbW2yxv9GaAGN8yAoAMXzUd8ytbR/vfGKdQT5f2K9Qzp1OVM/OkXBmSjh5Em6+hFMgd57oxLpn4pi/jIJuZfpk7or0T1oJABbB3CAGCCurG987dNw7PFbpF0wH/NDg9mS7CTff82BFnfHiNcQvcAUtDAaXr14tLJ7rJkQXkMfi8p3cPPgSBUjLNyQ8buCQpavWnr90mbF9TDMiirpcWolUa+2Wu1k8gUDhiesjD0ibkI1k/r1DJy7hWRoCddm+bU+DH1J0oxnWlbNnd+VOWSJlz5VzcyRO2SIHon0xBwDkSrh5Ek6+lFMgc5nEZt03afRfRUGkUdhOhsftBA/p7EkbNX9Qv037yAMAAJrYpRU1lytqZ85ZpPAOQieAtLHQC5SqMKuz74ODCFGuIIipN5nIwHMLM6X75Tdfr9+6LS1jbELKwOQhwydPz3no0ccxeNthXabwG6hfw/eW1TS+/d6HIpXORaRC2OrkJk4dNTZswKDJeXPOXam8eBWtZpOFf5qs7tca+6NIZ8bb7vz1+H9f2hzus1DkUKTgTRc7zhA7MtrPE8PwefkS5wIJt4CuAABw/6T/uz6AxDRoV9Eq0M1GxlEaaW0hSoHj7QEAPip8YFlN/bsffOIThAprKCYb3GRa5LccgSQ4Kv7kl9+W1dRdLkVprhHFO0zyMC1MZsNIXXNLq90X3gB03DfQUtdoQhBVVl1/+NSXhrBojkBK+ohCucYvaGr+PIV38NvvHzxzuQz9hjrGAVjDfxr2kEATho9Qp6Ks/KVFs5fJuQul0DU3W+Q0Q4KIk51LtM/JE1HmkXCKJJxCiWUFPDipVymotc1O9d303tbaXH3lfOnXn5375MPTB945/f67F45+XPrtlzVXr+DPLH2Mjk6M7bdQIsIe4Q1qkKDgaxXViNOXrF6PTFhJ73tGgA8MHPjC0JiEw59+hoD00rVK0HUD8n5zM+3StJGp9fZfUYJqpbdsNFMwGk3mqloAVoZc+uPjnwVHxTnwBegMg3w4QnnevGUgn+Ilq85eLT93qbSq3sQ4gC7yaSGL0owLYp299+4DiWFLJexiORdBzgxK9zmE8TnQe76YWyCG9tlFUi4jBXKXyU6shyel9zoAVPXtzPcyGasrzn68/5P71r5VNOGlsYm7kv0ej1A8FiZ7PEz5RJjyyXjv50bGvD4j49AD688dOdjU0EhbfQSGZnqbEQQFr5o647WK2m9Pn0saNgYAgIgwDwEM0EF05Iv0hqDnXnwVZAGQsBRKKxE4NqDvgQgVyjKZW+CjTeZmjGuhfodn4dhR/Nn1/Mu4exLaR3sHglsnJubMwldBBcemfP79mZ/PXy2tqKs1tjDmbws0EerA8Otq697esPoujftiOTdXyp2OEFPMJtqn0Q4IpxAap/tCiUX7WAGFMh4AeGhSRu9SENOZgfLLfvr6yP13vTFp8LMD/J6M0jwcIr8nULY1QLrRINlgEG/wk1ARbvIVbvf1uN9P8Eiw8tnMlMNP3Fd77RJhj3bSj0TbkvEEZdU11ypr9nz4iW9INIr16OW60HUADHgCGc9dMj2/+NCxU8iOEZ4CrStl1ddAMhXVmJkAP8GR4HxNHQo7DR8fOT41t4DN98A0GB0t0WJkc/TE6VML5ku0fm/u/fiXC1fB/tV15noz6bEwACDQNDWTjOP0scOPDU9cLufMUzkjwJ8pZCPQBO3kI9Ake6dC4m8tep/VAwB2LwPAjOJU/vztwc0lL44I3xWtfzRMe0+gfIOPx11e7mv0bqt1bqu0riu1biu07ss1bpASDX+pjr/cy22tr8cGL/5WT5d/DQj86OHtxuoqcgNFS0szzf5RlkDf60pl3TMvvqbxJVPNqLXxKQYYnXXFnapcd6nWZ1pe0bMvvnrq6x8ul1dV1qHC04CcGYW2q2W1p7787pkXXp08s0Cs1LE4zs4SJbSPZA22jy+Qyp+/HIneE7tfOHOp9MzFKwASrRgj0+1CqwsDbZ0o25n23rt5g69kiYo3S+48HaEO5Rwa5juBbQrERNFE3QztSKwAYDWIOUVy56kcANBLFNRBGtTGmprj/3rgxbQoWP0jkdrNsHFvj43eHpt8hJt8oF/Bei/hOk+PdZ7CtXqPNXrBGr3Har37cp17iZa/RMtfquWvxLM69w1q7pNDor773xsdxJF2MFXfmnoTiP5yec2/nnkR3UTyHRqeAS602kOWgkyLCXX0tnA3ts6AezWGjJ86Lbdobt7sBVmTp8enDtH6Bji4uMPYeWK5u1qPkieGqIFB0aLlmJtwV3g9uvPfv1wsP33+UlkVvhutmUafbbiNCf87Ptovn516PGPIMrnTArVLLvQucsqxap/4Wykbhk8IhyrdZvg2IStAzpvSexTEMM/BbSt3hsofj/Ha4i+Cxrf4CLcZxNv8RFt8RJuBgbdwo7doow8Vb9F6L4+7CBgEiVVa95Va9xUat2Vq18VaLAj3NVr+Zr3ru2sWm+pq0fkykYi7pbq2EYH/hdKq/7y+B2Qt1viheUtm0JD6ipVkvJDWglDWBxIstjOKExiqJeLsyhZIwFeIduBvcRcY0um4gSOWrN0UN2ik0jto9wuvgfd/OHPhWlVtTWMTIR8wPgy/A+VS84HHH9rQX7lExkagOcMS45MkK1cE7TvlS5wYrp8l6ZLrASiSMz6gl6KgDgLAgeVF27W8jV4CKH27QbLdj8g2X/E2X9FWHyEEkGy2iGiDl3A9FQKDXrBaBwzclmvdSrSui1UuSzRuq7w8Vsv67UhLLDv9I1leJjLVBAeLJvCl8pqDx78YP60Aw4QSelsvSv+0AqGEECSkWjorSPNhOoELhKB0R3cxAIgZOKx4yYpJebMket+UERkHPjrx49krP51Dp78WXYZG6mzB/lh/57//9qnJY5arnOerXEDxM4WOhPcRaIrYxPBB+lKnAjHIh1Mo7cKgSNLtuNC6AtAPeKSXAOigALy/YvY2NXebQXI3Edk9BundvpLtVgDstC9kFgQwIDB4kqWwVu8OOlqlFQCDJQBA5bJQ7bJU71oiZj0Q7X320Me4PtIt5P3IDC6WVl64VvHLRcxAPBudPAz0jX6ZxAvjun7ogqGrTutxKmehkidUooDqIlZj+jwwasCwjInTixdkTs31DMLXhUZve/Dxr388/93pSz9fuFZW1VDT0EQHTJqbUadraT2087HNEZ7LFM6zFc7ZUD3xt2yqfSfYPok1pU6FNMYnBm7PP/ZLQUyeoivAGQD0VhhqBaB4u4Z3d4DsboMU2r/PILnXT7zdVwgAIJt7AiDa6CXEctlAAWDoaJVOsFLnDgyWaVyXql2wFBZjTcjZW33F37z+MumfmMmAMXo1yJIuXC2/VFpz6tvT9zz8xMCRmZjZwj1duHEFHV3MOfuGxOHL6fpHJ4UPGJw4LD15ZHrsoJGG8Hh05COTht617aGjp7778dyVH36+eP5yBaJYtBeAroka/uXTPzyXO3Gd2m2J2jWXlBaI1YP3Z4qgfcr7Etg+u0DKLpL2JB97FoLtIxGznJG7TOOw/tGrK+AAAcCZAOAvuxdiEN+NKNOHALDVF17BYvibvMUQqn0PAoAdF63We8AfrGK4SMNfrOYvULjMV7ssUTuvUXOPPH5/J7m3tA2tglpjc0VtA4o5569UXLhW+c1P5155c9+ytZuHZ0wIik7UGUIRU+K2eohMb9AGhPhHxCcNy5i/bB2q/Ke+/fnH89e++wWGf+VKeU1VrRGzJ3VI4Tpg+C1Hn93xQIzfGo3rbKXLTKHDDBSTqfYR6lhcrphDU1y2fbQzy878i+zcAOIfEgKJOcUyl2xQ0OTeBOC9lcXbtC53B8jvoQBgERAH4CPqDoAHFZg/RLDREytAANWv9yQArCEsBHFdoXVdpuEvIQDw5yucF6j4i1XOqyWO7yybY6qvbSf3UDSTSbTGJjSHEfWfu1x+4WoVCjg/nrt2+OTXb+//6IXX39n90uu7X3z1xdfffnPfh5+c/Pr7X678dP4augLf/XLuzMVSBFQkOajHrA6qGCTUOffN58/lZm3SC5Zp3VDKB+ODbUjAI7KRPpdUeGiKC9MulFpyLpvJMweFdkhA9QUMBswK6FUAPlgJH8Db7k8oiBGLB6Zip30Pav7CDXqP9UQE62yic19NIiLXFRoIXQQqsgjmyXlzFLyFatdlYofHhyecPXWUuc260dgMJGC/pGRUWYcQ8szl0nNXys5eLj97ufTslYqzl8vOXCqDtwDLnz5/FfuL15At11bVGDFah/TC2EIqIfju2/cf3H5/mH6N1nWOmp8tcpwuJlWdPKvJw98S2pEwBYZuwsT+RZJuYmF/qzB5wHQu6/EpvRmGwgdsU1kB8Jdu85duNYi3kjC0i/op7RDt2+Ifm6zVua/Vuq3SuK7U8JdD12rXEjV/sZK/UOmCRTBHzkXVZZ6Kv1DqsNFbsH/7+oYqcvc27l4xIWkiSLSAxNGrBzVBxVfLayBYHFfIQS2i+4raRjLPApNvMGLpmHDvEe6bqKv/9D/P7EyL36h3W6Z1z5ewSftQzKa0w84XkapOPlE9m+EcEu9L7bRvTbvsWahbIkYBKJBYAZjcmwDsX1m8WUWioK0GCbNnANhsRz6EdigGJCnz8rDXPqxvtQ7ad4P5U+27LoUTVvIXKQkLzZXzZsvgyjjFSueFCt4yiePDyWHHdj/RSHNm8i0c5OsfmuvB5o3mejLdTw7grqFu7OtRWWtowkivqbUdd+LB6iuvlR5/9l+7M1IQs631EsxS8rKFDjNFjjlMoAmiF3Focssror7UYulSi3ct7B7pX+8GGAAKKQWRP+/dFUApaN+KWZtVnC0GyRbkX/7AQLzFV7TFSj6My6Vhj3CDNeyxA8BttdZ1lYa/gtg+H7ZfgmBUiUCIAAAKIiwEAGTkkyPzLFbwlsi4q+S8h5LD9m5de+bEEWOjqYPeKAA2x7tB8QDS0vEr1I2HeAr2TtimouKnjz7Yu3HJk0Mj7vETr/ESzFbzpwsdUFqA6hm6zyc9LJ6NbQqtyVQ3zrmh6sV2dGRHQRQAXjaH9diU9N5cActnbVKwN/tB78ItfkLsqdUT2qF76F1Ao35Bd8N3g6zW8FeqXZajNES1D9tfqnRepHIG/yykPgAyW8EtBgbkEyIOYedJObOULovkzkvlTht9JP8cHvdGyZxPn9v506H3L37zRdmZMxUXLpVfuHTtl9Nnvvj0+/f3HX/qkdcX5jwzOvkf4eqtvoKVnoJZKhd0rxDj55DgkvG0XGsjhZtvoxpbOaEHBlS5s8ScHlH/9T6AJGsybrYT69FeBWDf8qKNcieUgJhc10o7JN7fYGX8u3SCtYzekXnpkAALVtK4c6XGdbka1M9H8EMAUML8oX1nkM88iJw3V0H88GwZr1jKY3gWCoJjzEUdRuk8Dy+WOi5XclYpuHd5Ce6L0D+WFPB4av/HU/o/mtT/wSifu/0lW/2EG31Fq70EC7TuuRLnaRarZ+cycQ4JLnlWIVrOt3laGddW4LQBwNCLBQM7AOwTYAakAtIkQNLAncZmPTa1N33A3pKCDTKnTX4SGuyLbKonVm/nbNdA+xom3CRCSZ9kXtD7chVhnsWwfZi2wnmh3JmxfQKAjAsKAgAMBkVSHpPmAAZIDmkEOuXIOPlIXJXOQAvILSQLiLeAJNXuc1SuOTIktOypHg7ZHg5MTmupplHtW1rnFmHT9JVrT0H2AJCTNLYhx9ZIvxsS1r9lQiCUMQqxAji9HAXtWVq4Qea4wVe03lu0gcp6qv1uXI8KqM7Dpv0VREhdmgBAtM8H7y9SUuaRk+CnCwA5FxQ0W+YMIYuAYEB5mQKQT8JElCfZSFZnCB0RR04TOU0Xsad5OE0ROU31cJwmIFSDZy3CFBUkXaE9iXOgJglDNdAgrm/hnEKr1y28DgCGpq4HgGJg0b49AP+cktmLAPyvpGidtN9dlG1sUSbDNhauJ5zjsVorIC0BRPpq0A4xfIb0lyicFyucifaReckJ+dgAmEvzgLmEgiwAMERko2ZQNqNKGDI6UzNEjIFD104zbEpH15ApZFJPy+RWFrq3qrXLu1r12CPktwegyC4n6GJ8pglsoX7Ls6RXQwF4YurYXoyC3i4pWiN1WOclustW3iGEI1hFuX41CpxackwMH/aOWJPSTgnxty420gf5LFBYtN8FgIJ44NlyrsX8r6v6UspmnCcvj7YGmXo9ETHRfo51QCqPxpd5XUUFAkDBdQDYrm8f8ts/7BFl3lJIpwxeZDqH9eTUzF754lYLBa1cuELEWuMtXOOJZotwnd5jLbF3D6J3yvWQVRrCOVTvNmdrAQDmv0DBI7Yv49mYx6J9ono7/rkVAFgHTnld/G5p1eZZVc9InmVshNh+4XVmfj0AXaGnuMsJz7JWGn4PAKAgOOF/5UzslW9LaafDIB/dv63Eg7XaS2gxeaJ0yvJU9Ssp4Syjtk9UryalnkUKKkh3Ce3w5smsYtU+43iLqePtIUWSrrQo3waAlEQveV1VBLblmOidnc8ktyInojUxj+kjFlgmGLg3DPN7aLPI6nsLxXZ+WNJ10EOgekieCHOiXDRkni+ZR2dE/vQvbqXd4K/ffHWVzGmlHnpHNc2NCNX4MhJikihzGcP1pLLGX4TghOidv0BuI3ouBNqfyxzLiMD2i4nVO/fQ/iy77NQKAMfC5sTp2VTvxCwIAEAwIH1zSgiM6iUMDJzfD4B98JPP6J2pNIhujAHz3+UJHRGJTuOxPnz6SearkHqFgqounl9vkC5Xu8Del9OS8nIr1y9Vd2VYUD2JMonwEWgukHcjHGL1csI51PZJ/Wf2deY/S8brIocbqcn2ybtExM6/oZHeEoAeTvhmUijuWhk3eCckz3DMEToUyPiXvv+WOOE/nYKYwU/yfSI5UxZ4sEif3RbboKDGtFao4VPbJ/U1mP8CFHnA+NYwn0T6MHzK+MUye5Pn2mKeW9imxbTFNwDASjWc36PNLlytUVCRXQBqwVJEDxhyF7OLxDdkHjZzkIdegoSDkYjtmSM66BcidfbGWAomPMmXiXz03nyp41INCeeXEC27LKTFnIVKi9KxX6B0maewpLgkY5IxVk+DHLklz5ptBwBRhDX7LZRdH5IzhWIL2xRYOaEnAF22zGaq+b9p1LNoXaErD0AsL2a8CJcC4Ih2PIWcYHBDa8ilNJhLc5QpPNbRN19hfi2xt37CpIMOpzyRPbHYjbVI6z4fiia6RljZJfOUlGcURObKUWSGm+XMho3LOGAb+winR2+vqHtFzP6j5lqIngilGqcb8o9tdsr6glvB0INSyLGIXSCif0gAYBMAiDjd8IIkMSQtTCdS2pM6T+SwtowZ2U6op6NXbtS29wTXfv5poZ9ilsRxnsqFyZ7mEo27gG1IMUduTabkzsWWsJJr4xkbALbEEokupMieAXoqjs1QQd4NYHCyRT55PfAgwiyOrljF9vCG/1EXeKLr0BV1W23E9knWDd4H+XCnC/rNVHqc/eYL5q7Yjt79GStKRCffeSNPBFWyZyv4jGap0uE8OTYvOkvWM6optBg4LaQwBRaGN8Q9o7qCnvTCsQOAVDQtHG2nL3t4YJs2ldmr2/pX7OsByLfFM/aqt/kDkaP9U9D+DFT6gAFyb5HTZBeHQy8/f1vR5x/7ITcakh586fkZIl6Om0Oxkl8kdUZbw76kxQAAYRpMth4TuDJPynxaqpGukiS7y9JFNKoT9dSFfezfQ0d5lI5RgcgR0jqEkFAzOc/EpkxqRvODbs6zu5aZ6gW9CI3rLU9xcmHmQoccUtNGM4e0kaH9bKr9KS6siXyn/bt33Fbo+Wf8lCHF4LMDe+cGaCc4sWgpimcpmVm4kk29JbH0PPLZrMZLb+ghhUn6+XMlTL2MQ0dxGCHqw2e2xfi5Ikcq7ByqIzqe78Ccoa93zGMUJ7aoPkfUVQtiqtB5NDGmdWnyV3lkcWDPaNORzEMIyZWZghIgJHu8YesVQDUzheQ2vBko/8H2UQ1EyO/hMKYfK9dLdfSd1//I70Sz/uCPv1dfvfrEglnZMn5WP9YUZ1ae2BHNrDwZhJcn5eWhbiPlklFLMTdHipt7uPQMoOLBYVLtQ7i5Yi7ZWw9y6DF9GW0JSPFKTi5zHQjzkFZGcyxXYDNnLBexSNeZmeS/tv6VlGN9Fn8FC3DKsZaVmNdb6ktSLm4IIPcESLm0xkdFxJ4ucJjA65fejzVB5PzQnPyyyxct3xjQ+Vf8nG07/U4svIOz3327e83KJXFhU0Tcic6sCVzWeA5rPPZsesBhjaMygU3OZDEP2ZaTYzmsLLb1NfTZTC5rLJuet55h/iSLS06O5VrOj7O+4GaSZZWxdge243FOdG89mcmxnMdBpvVdWa7jZH0/XNZEAWdBfPjO1UvPfv0VWqOMEjo7O/6yH3SmX7Vt+Ulhk9F48ccfTuzbs//fu/fs2vHurp17nt6xb9eTe3fv2LN7575dON65Fyd3M4KTO8hDKpYDnNxFTu59Gg930Kee2oszz0B27sNFdj+Fg73PPLXvmR37d+/cv+vp/buf3keFHu/cT86Tk+QhkacsB7ufwmv24A93WwQXwcP99Jr7d+3Cxcl/sWsnzuzdbTkgJ8nb3vHu7h37/r37xP49F376von+ZCENeNr+4I8J/zk/aU5vfm9jXNCv/x9stl+W6Oz42/ymfLefN2d+vO3/Vfnzfk3+zwegb+sDoA+Avq0PgD4A+rY+APoA6Nv6AOgDoG/rA6APgL6tD4A+APq2PgD6AOjb+gDoA6Bvu8H2fwA/kuh7P7bAvQAAAABJRU5ErkJggg==" alt=""><b>Fulook <span>Layer Studio</span></b></div><nav class="seg" id="modes"></nav><div class="row"><button id="restore">Đặt lại</button><button id="openBook">Cẩm nang</button><button id="help">Hướng dẫn</button></div></header>
+<main>
+<aside class="library"><div class="bar"><h2>Bản vẽ</h2><span class="tag">20 + gốc</span></div><div id="groups" class="tabs"></div><div id="themes" class="themes"></div></aside>
+<div class="stage stack">
+<section class="card">
+<div class="bar topline"><div><h2 id="title">Tết · Mai vàng</h2><small id="dims"></small></div><div class="row"><button id="inspect" class="sml">Soi 9 lớp</button><button id="backdrop" class="sml">Nền xem tối</button><button id="full" class="sml">Phóng to</button></div></div>
+<div class="screen" id="screen"><div id="holder"><canvas id="view"></canvas></div><span class="badge" id="badge"></span></div>
+<div class="pad stack"><div class="row" id="transport"><button id="go">Ⅱ</button><input type="range" id="seek" aria-label="Dòng thời gian" min="0" max="1000" value="0"><span id="clock" class="time"></span></div>
+<div class="bar" id="maskRow"><div class="seg" id="mask"></div><label class="inline"><input id="safe" type="checkbox">Vùng an toàn</label></div><div id="steps" hidden></div><div class="story"><b id="drawing"></b><p id="story"></p></div><small id="explain"></small></div>
+</section>
+<section class="card pad stack" id="layers">
+<div class="bar"><h2>Cấu tạo logo</h2><span class="tag">09 lớp</span></div>
+<div id="layerList"></div>
+<div class="detail"><canvas width="320" height="320" id="single" class="check"></canvas><div><h2 id="partName"></h2><b id="partSize"></b><p id="partNote"></p></div></div>
+<div class="row"><button id="vectors">SVG mẫu</button><button id="oneLayer">Tải lớp đang chọn</button><button id="allLayers">Tải 9 lớp · ZIP</button></div>
+<small>SVG mẫu giữ màu thiết kế ban đầu. PNG dùng màu bạn chọn. Kích thước ước tính trên khung 1024 px của ảnh gốc. Các lớp được vẽ lại, không phải lớp nguồn của WebP. Khi ghép, đặt lớp 01 ở dưới cùng.</small></section><section class="card pad stack" id="sizes"><div class="bar"><h2>Cỡ hiển thị</h2><small>Pixel CSS</small></div><div id="actual" class="actual"></div></section>
+<section class="card pad stack" id="motion" hidden><div class="bar"><h2 id="effectTitle"></h2><span class="tag">20 mẫu</span></div><div id="effects" class="effects"></div></section>
+</div>
+<div class="inspector stack">
+<aside class="stack">
+<div class="bar"><h2>Xuất tệp</h2><button id="quick" class="soft">Tải ảnh gốc</button></div>
+<div class="sub"><label for="preset">Kích thước &amp; mục đích</label><select id="preset"></select></div>
+<div class="two" id="dimensions"><div class="sub"><label for="w">Rộng (px)</label><input id="w" type="number" min="1" max="8192" value="1024"></div><div class="sub"><label for="h">Cao (px)</label><input id="h" type="number" min="1" max="8192" value="1024"></div></div>
+<div class="bar"><label class="inline"><input type="checkbox" id="square" checked>Khóa 1:1</label><label class="inline"><input type="checkbox" id="alpha">Trong suốt</label></div>
+<div class="sub"><div class="bar"><label for="scale">Tỉ lệ ảnh nguồn</label><b id="svalue"></b></div><input id="scale" type="range" min="20" max="100" step=".1"></div>
+<div class="two" id="timing" hidden><div class="sub"><label for="sec">Thời lượng (giây)</label><input type="number" id="sec" min=".5" max="20" step=".5"></div><div class="sub"><label for="fps">Khung/giây</label><select id="fps"></select></div></div>
+<div class="sub" id="caption" hidden><label for="copy">Tên hiện ở cuối intro</label><input type="text" id="copy" placeholder="Để trống nếu chỉ cần logo" maxlength="42"></div>
+<div class="sub"><label for="fmt">Định dạng</label><select id="fmt"></select></div>
+<div class="quiet" id="status"></div>
+<button class="primary" id="save"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span id="saveText">Tải PNG</span></button>
+<button id="batch">Tải bộ icon tùy chỉnh · ZIP</button>
+</aside>
+<aside class="stack"><div class="bar"><h2>Bảng màu</h2><button class="soft" id="colorReset">Khôi phục</button></div><div class="colors" id="colors"></div><div hidden><select id="motif"></select></div><div class="sub"><label for="scheme">Phối màu bổ sung</label><select id="scheme"></select></div><small>Bảng màu chỉ là tùy chọn. Để đổi đường nét, chọn bản vẽ ở thư viện. Chỉnh màu trên ảnh gốc sẽ chuyển sang bản dựng Quang học.</small></aside>
+<aside class="stack"><h2>Bộ nguyên bản</h2><small>Icon ứng dụng đã chừa lề cho từng nền tảng. Gói này luôn giữ màu gốc.</small><a id="basekit" download="Fulook-App-Icons.zip">Android · iOS · Web ↓</a></aside>
+</div></main>
+<footer>Fulook Studio &nbsp; / &nbsp; Bản vẽ theo lớp · Ảnh nguồn 1024 × 1024 px &nbsp; · &nbsp; Xử lý ngay trên thiết bị</footer>
+<div id="toast" hidden><div class="bar"><span id="message"></span><button id="cancel" class="sml">Hủy</button></div><progress id="progress" value="0" max="1"></progress></div>
+<dialog id="guide"><div class="bar"><h2>Hướng dẫn nhanh</h2><button id="close">Đóng</button></div>
+<p><b>Phân tích từng phần.</b> Mục Soi 9 lớp cho phép chọn, xem phóng lớn và tải từng lớp. Ảnh tĩnh nguyên bản lấy từ tệp nguồn. Các chủ đề và chuyển động dùng đường dựng lại. Chọn ảnh gốc ở Intro để cảnh cuối trở về hình gốc.</p><p><b>Đọc chuyển động.</b> Chọn một trong ba pha để dừng tại một thời điểm tiêu biểu. Kéo thanh thời gian để xem cách các bộ phận phối hợp. Bản xuất không có nhãn phân tích.</p><p><b>Giữ đúng thiết kế.</b> Nút “Tải ảnh gốc” luôn lấy PNG 1024 px nguyên bản. Khung tròn, bo góc và đường kiểm tra chỉ dùng để xem thử. Ảnh xuất giữ khung chữ nhật để hệ thống tự cắt.</p>
+<p><b>Chọn nền tảng.</b> Dùng preset Google Play hoặc iOS với nền kín. Ảnh avatar tròn dùng tỉ lệ 80%. PWA maskable dùng 65%. Icon thích ứng Android có lớp trước nhỏ vì hệ thống chỉ hiển thị phần giữa. Dùng gói ZIP để lấy XML và các mật độ màn hình.</p>
+<p><b>Màu và họa tiết.</b> Chọn chủ đề rồi sửa các vùng màu. Chế độ trong suốt tách theo biên ước tính từ ảnh gốc nền trắng. Chi tiết trắng trong máy ảnh được giữ lại. Bản PNG gốc có nền kín. Nét mảnh có thể mờ ở cỡ nhỏ.</p>
+<p><b>Ảnh tĩnh.</b> Chọn từ 1 đến 8192 px mỗi cạnh, tối đa 32 triệu pixel. Ảnh lớn hơn nguồn chỉ được nội suy. JPEG luôn có nền. ICO chứa 7 cỡ từ 16 đến 256 px.</p>
+<p><b>Chuyển động.</b> GIF tối đa 768 px mỗi cạnh và 240 khung, 256 màu. Chuỗi PNG giữ alpha từng khung. Video im lặng. Dùng Chrome hoặc Edge mới để thử MP4. WebM ghi theo thời gian thực, cần giữ tab mở và không chuyển ứng dụng. Nếu trình duyệt thiếu bộ mã hóa, chọn chuỗi PNG.</p>
+<p><b>Hai gói icon.</b> Gói tùy chỉnh áp dụng bảng màu và họa tiết hiện tại với lề theo từng nền tảng, bỏ hiệu ứng chuyển động. Gói nguyên bản có thêm trang so sánh và số đo. Cần thử trên thiết bị thật trước khi phát hành.</p></dialog>
+<script>const srcData={svg:Array(20).fill(''),kit:'/api/fulook-studio/assets?part=kit',cut:'',presets:[]};
+const palettes=[
+['Nguyên bản','Gốc','1A2731 781E0A 172632 FFFFFF FEFEFE FFC766','none'],
+['Biển đêm','Màu','132953 1466CB 156599 F2FAFF E7F4FF 90F4FF','star'],
+['Bạc hà','Màu','1D4144 16A88C 196F70 FAFFFA E4FCF5 FCF4AC','none'],
+['Thạch anh','Màu','442972 9062D8 6554B5 FCF6FF F2ECFF EFB7FD','gem'],
+['Đào sữa','Màu','753952 F58986 A25166 FFFDF9 FFEDE8 FFF5C5','none'],
+['Đơn sắc','Màu','22262B 343940 34393D FFFFFF F5F6F8 FFFFFF','none'],
+['Cà phê','Màu','39241E AE7246 69372C FFF3DE FFEED8 FCE4B6','none'],
+['Hổ phách','Màu','253241 F3A229 5F4127 FFFEF6 FFF4E3 FFF3B0','none'],
+['Xuân mai','Mùa','303F31 9DBB58 4E6F31 FFFDF1 FAFFE8 FFDD55','flower'],
+['Anh đào','Mùa','663154 E5729D AD457C FFF7FC FDEAF2 FFC9DC','flower'],
+['Nắng hạ','Mùa','00466F 0CB7D0 08778D F2FFFF E0F9FF FFD453','sun'],
+['Biển hè','Mùa','0D4A7A 1784C3 0C7999 F6FDFF E5F6FD A9EEFB','wave'],
+['Thu phong','Mùa','532A28 CB5C26 96502F FFF7EB FFF2DC FFD48A','leaf'],
+['Mưa thu','Mùa','253D4D 4D7B90 32515D ECF5FF E6EFF3 B0DBFF','rain'],
+['Đông tuyết','Mùa','122A51 417DC5 2F6396 FFFFFF E7F3FF FAFFFF','snow'],
+['Đêm cực quang','Mùa','202652 438779 4275B5 ECFFFA EAF8FC 8DFFD8','spark'],
+['Tết Nguyên đán','Lễ Việt','631722 C72426 932322 FFF7DF FFF0DB FFD262','flower'],
+['Trung thu','Lễ Việt','281943 B13436 603672 FFF8E9 FFF1CD FFD27A','moon'],
+['Quốc khánh','Lễ Việt','991225 C9232C 8E1726 FFF9EB FFF5E8 FFDD44','flag'],
+['Ngày 30/4','Lễ Việt','75212C B21B31 8C2320 FFF9EB FFF6E4 FFD74C','flag'],
+['Ngày 8/3','Lễ Việt','753653 C74B82 953953 FFFFFF FFE9F3 F9BEDA','flower'],
+['Ngày 20/10','Lễ Việt','652748 D25875 A34559 FFF8FB FFE9EE FFD4AB','heart'],
+['Ngày 20/11','Lễ Việt','233F51 25856F 125E54 FFFFF1 E9F7EB FFD268','leaf'],
+['Khai giảng','Lễ Việt','193C68 306DD4 1A69AC F9FFFF EAF0FF FFBF45','pencil'],
+['Năm mới','Quốc tế','162239 976132 735032 FFF8EB FCF3DF FFDC88','fire'],
+['Giáng sinh','Quốc tế','104639 B22936 125347 FFFAF7 EBF7EF FFF5DD','snow'],
+['Đêm Noel','Quốc tế','133451 2E7560 265471 FFFFFF EAF4FF F5D579','tree'],
+['Valentine','Quốc tế','7D2244 EB5276 A93150 FFF8FB FFE4ED FFC3D9','heart'],
+['Halloween','Quốc tế','2B173E E76C1A 6C4187 FFFFF5 F6EDFF FFC444','bat'],
+['Lễ Phục sinh','Quốc tế','544982 A576C8 665293 FFFAFC F4EAFB F4DA82','egg'],
+['Ngày Trái Đất','Quốc tế','194551 22966C 337ABB F3FCFF E8F9F4 B9EC88','leaf'],
+['Lễ hội ánh sáng','Quốc tế','321951 E67325 8D4DB1 FFF9E7 FFF2E1 FFDA6B','fire'],
+['Sinh nhật','Sự kiện','48227F C055A3 762C89 FFF6FF F6EEFF FFC95C','confetti'],
+['Ra mắt','Sự kiện','142B52 2E56EA 3047B6 FFFFFF EBEEFF 88E7FF','spark'],
+['Cột mốc mới','Sự kiện','112439 B8842B 77542F FFFCF2 F7EDD9 FFD772','crown'],
+['Black Friday','Sự kiện','0C1018 242333 2E2258 FFFFFF F0EDFF B7FA55','bolt'],
+['Ngày hội ảnh','Sự kiện','262A44 7554BC 5F3DA9 FFFFFF EEEBFF E7C2FF','flash'],
+['Chào thành viên','Sự kiện','12414A 2A8276 316A80 FFFFFF E1F8F4 FFD584','heart'],
+['Đại tiệc','Sự kiện','491C40 E1464D 8A354B FFF5F2 FFE9DE FFC166','confetti'],
+['Phiên bản Pro','Sự kiện','171B23 58493D 554431 FFFCEF F7F3EC E6BF75','gem']
+]
+const pal=i=>themes[i][2].split(' ').map(s=>'#'+s),rgb=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)),tau=2*Math.PI,cl=x=>Math.max(0,Math.min(1,x)),sm=x=>(x=cl(x),x*x*(3-2*x)),lerp=(a,b,t)=>a+(b-a)*t
+function canvas(w,h=w){let c=document.createElement('canvas');c.width=w;c.height=h;return c}
+function ellipse(g,x,y,r,w=r){g.beginPath();g.ellipse(x,y,r,w,0,0,tau);g.fill()}
+function polygon(g,points){g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill()}
+function deco(g,key,x,y,r,c,a=0){
+g.save();g.translate(x,y);g.rotate(a);g.scale(r,r);g.fillStyle=g.strokeStyle=c;g.lineWidth=.11;g.lineCap='round';g.lineJoin='round'
+const line=(x,y,u,v)=>{g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.stroke()},rep=(n,f)=>{for(let i=0;i<n;i++){g.save();g.rotate(i*tau/n);f(i);g.restore()}},star=(n,k)=>polygon(g,Array.from({length:n*2},(_,i)=>[Math.sin(i*Math.PI/n)*(i%2?k:1),-Math.cos(i*Math.PI/n)*(i%2?k:1)]))
+switch(key){
+case 'heart':g.beginPath();g.moveTo(0,.89);g.bezierCurveTo(-2,-.31,-.58,-1.46,0,-.61);g.bezierCurveTo(.58,-1.46,2,-.31,0,.89);g.fill();break
+case 'flower':rep(5,()=>ellipse(g,0,-.59,.35,.43));g.fillStyle='#fff3d9';ellipse(g,0,0,.23);break
+case 'snow':rep(6,()=>{line(0,0,0,-1);line(0,-.57,-.24,-.8);line(0,-.57,.24,-.8)});break
+case 'moon':g.beginPath();g.arc(0,0,1,-1.25,1.25,true);g.bezierCurveTo(-.55,.57,-.55,-.57,.315,-.95);g.fill();break
+case 'leaf':g.beginPath();g.moveTo(-.75,.75);g.quadraticCurveTo(-1,-.6,.83,-.91);g.quadraticCurveTo(1,.83,-.75,.75);g.fill();line(-.94,1,-.38,.3);break
+case 'sun':ellipse(g,0,0,.52);rep(10,()=>line(0,-.74,0,-.96));break
+case 'fire':rep(10,i=>{line(0,-.26,0,i%2?-.62:-.81);ellipse(g,0,-.98,.06)});break
+case 'rain':for(let i=-1;i<=1;i++)line(.5*i+.2,-.74,.5*i-.2,.74);break
+case 'wave':for(let i of [-.25,.25]){g.beginPath();g.moveTo(-1,i);g.bezierCurveTo(-.32,i-.8,.32,i+.8,1,i);g.stroke()}break
+case 'tree':for(let i=0;i<3;i++){let h=i*.5;polygon(g,[[0,-1+h],[-.5-i*.16,-.2+h],[.5+i*.16,-.2+h]])}g.fillRect(-.13,.65,.26,.39);break
+case 'bat':polygon(g,[[-1,-.6],[-.45,-.44],[-.21,-.08],[-.2,-.57],[0,-.38],[.2,-.57],[.21,-.08],[.45,-.44],[1,-.6],[.84,.18],[.35,.18],[0,.68],[-.35,.18],[-.84,.18]]);break
+case 'egg':ellipse(g,0,0,.72,1);g.strokeStyle='white';line(-.6,0,.6,0);break
+case 'gem':polygon(g,[[-1,-.31],[-.55,-.86],[.55,-.86],[1,-.31],[0,.92]]);g.strokeStyle='#ffffff';line(-.82,-.31,.82,-.31);line(-.4,-.31,0,.8);line(.4,-.31,0,.8);break
+case 'crown':polygon(g,[[-1,-.58],[-.45,-.14],[0,-.9],[.45,-.14],[1,-.58],[.73,.63],[-.73,.63]]);line(-.68,.86,.68,.86);break
+case 'bolt':polygon(g,[[.16,-1],[-.72,.13],[-.02,.13],[-.26,1],[.76,-.28],[.04,-.28]]);break
+case 'confetti':rep(7,i=>{g.fillStyle=i%2?'#ffffff':c;g.fillRect(-.09,-.93,.18,.54)});break
+case 'pencil':g.rotate(.7);g.fillRect(-.25,-.98,.5,1.47);polygon(g,[[-.25,.56],[.25,.56],[0,1]]);break
+case 'flash':case 'spark':star(4,.28);break
+default:star(5,.43)
+}g.restore()
+}
+const styles=[
+[0,'Nguyên bản','Gốc','Giữ nguyên ảnh Fulook đã gửi. Khi chạy chuyển động, Studio dùng bản dựng nét để từng chi tiết cử động độc lập.'],
+[0,'Quang học','Thiết kế','Dựng viền vát, đệm sáng và ba lớp phản xạ. Thân máy giữ hai đường lượn của mẫu gốc.'],
+[16,'Tết · Mai vàng','Lễ Việt','Hai nhánh mai mọc từ cạnh trái. Chớp đèn thành thỏi vàng, vòng kính có tám cánh hoa. Chân máy ghép những lớp mây đầu năm.'],
+[17,'Trung thu','Lễ Việt','Lồng đèn có nan và tua treo ở vai máy. Đĩa kính mang vầng trăng khuyết. Mây cuộn và gợn nước đỡ nửa dưới.'],
+[18,'Việt Nam','Lễ Việt','Sao vàng trên vai máy, tia trống đồng trên vòng kính. Dải lượn rút thành đường cờ và chân máy có hai hàng tam giác đối xứng.'],
+[25,'Giáng sinh','Lễ hội','Vòm trên phủ tuyết, dây đèn rủ xuống hai vai. Lớp tuyết dưới ôm rừng thông, vành kính xoắn dạng kẹo gậy.'],
+[28,'Halloween','Lễ hội','Mạng nhện tỏa từ góc vát. Cánh dơi xuất hiện cạnh trăng, chân máy thành mái nhà, đồng tử đổi thành mắt mèo.'],
+[27,'Valentine','Lễ hội','Ruy băng gập quanh ống kính. Điểm phản quang biến thành tim, hai nửa tim lồng vào chân máy và đường may chạy quanh vành.'],
+[24,'Giao thừa','Lễ hội','Bầu trời pháo hoa nhiều tầng. Vòng lấy nét thành đồng hồ, đường phố sáng cửa sổ nằm dưới dải sáng.'],
+[9,'Xuân · Đào nở','Bốn mùa','Cành mảnh chạy chéo qua vai máy, hoa nở ở các chạc. Dải lượn thành hai lớp lụa, cánh rơi dọc theo vành kính.'],
+[11,'Hạ · Sóng biển','Bốn mùa','Mặt trời phản chiếu trên mặt nước. Sóng tràn qua thân dưới, đèn chớp thành đám mây. Vành kính có vạch la bàn.'],
+[12,'Thu · Lá phong','Bốn mùa','Cành phong và gân lá khắc phía trên. Phía dưới là ba lớp đồi. Lá rơi thay cho những vạch lấy nét.'],
+[14,'Đông · Đỉnh núi','Bốn mùa','Dãy núi cắt lớp và tuyết trên đỉnh. Hoa băng sáu nhánh ở vành kính, sao li ti trên nền trời.'],
+[15,'Cực quang','Thiên nhiên','Các màn ánh sáng uốn dọc bầu trời. Núi và rừng thông chìm trong sương. Hai dải quang phổ nằm trên vòng kính.'],
+[30,'Rừng xanh','Thiên nhiên','Tán lá và dây leo bám cạnh máy. Mạch lá đi quanh gờ ống kính. Hai lớp đồi nâng đường viền dưới.'],
+[33,'Không gian','Sự kiện','Hành tinh có vành, chòm sao nối điểm ở vai trái. Vòng kính mang hai vệ tinh. Quỹ đạo kéo dài sang phần đế.'],
+[32,'Sinh nhật','Sự kiện','Cụm bóng bay buộc dây, kem chảy trên chân máy và cốm màu rắc dọc mép. Vòng kính đính hạt.'],
+[36,'Phim 35 mm','Thiết kế','Hai hàng lỗ phim đi theo đường cong. Flash có các lá tản sáng. Ống kính có thang chia và dấu chỉ tiêu cự.'],
+[39,'Art déco','Thiết kế','Nan quạt tỏa theo trục đối xứng. Ba nẹp song song ôm chân máy và các cung kim loại bọc ống kính.'],
+[35,'Mạch điện','Thiết kế','Đường mạch vuông góc nối từng cực. Chân máy tiếp nối bo mạch, vòng kính chia đoạn như bộ mã hóa.'],
+[8,'Sen Việt','Lễ Việt','Cánh sen hai tầng từ đáy máy, lá sen xòe nan trên vai. Vành kính xếp các cánh nhọn xen kẽ.']]
+const themes=styles.map(([i,n,c])=>[n,c,palettes[i][2],'none'])
+const parts=[
+['Vỏ máy','x 23–1001 · y 67–957','Phần lưng sáng nối vai máy, đỉnh nhô và hai góc bo. Giữ khung này khi đổi chủ đề để vẫn nhận ra Fulook.'],
+['Thân trên','Đỉnh y ≈ 67 · vai y ≈ 151','Đường cong tối đi từ cạnh trái y 533, lên trên ống kính rồi võng xuống sát cạnh phải. Đây là đường dẫn mắt vào tâm.'],
+['Thân dưới','Đáy y ≈ 957','Mảng dưới nhô lên bên trái và hạ xuống y 773 ở giữa. Khoảng cách giữa hai đường cong tạo dải sáng chữ S.'],
+['Đèn chớp','Tâm (185, 251) · 142 × 55','Khe bo tròn có gờ tối và đáy bắt sáng. Đèn báo trước khi lấy nét, sau đó truyền ánh sáng đến ống kính.'],
+['Viền ống kính','Tâm (512, 510) · Ø ≈ 414','Hai lớp vành, gờ phản sáng và các vạch chia. Xoay độc lập để biểu thị lấy nét mà không xoay cả máy.'],
+['Lòng mắt','Đường kính ≈ 296','Lớp sứ sáng bao quanh đồng tử. Khoảng trắng giữ mắt dễ đọc khi thu nhỏ và làm nền cho chuyển động khép khẩu.'],
+['Đồng tử','Tâm (512, 512) · Ø ≈ 182','Tâm đen tạo hướng nhìn. Cho phép dịch chuyển ngắn bên trong lòng trắng và co giãn theo ánh sáng.'],
+['Phản xạ lớn','Cung phải trên · x ≈ 514–657','Mảng tối cắt vào lòng trắng từ phía trên bên phải. Vệt phản xạ trễ theo hướng nhìn để mô tả bề mặt kính cong.'],
+['Hai đốm sáng','Tâm gần (435, 476) và (557, 561)','Đốm lớn ở góc trái trên, đốm nhỏ phía đối diện. Giảm độ sáng sau nhịp chụp để mắt trở lại trạng thái nghỉ.']]
+const SHELL='M23 294C23 214 87 151 166 151H344Q354 151 359 137L378 90Q388 67 413 67H610Q636 67 646 91L665 139Q669 151 681 151H858C938 151 1001 213 1001 294V818C1001 895 940 957 860 957H165C85 957 23 895 23 818Z'
+function inkMix(h,v,z){let a=rgb(h),b=rgb(v);return '#'+a.map((n,i)=>Math.round(lerp(n,b[i],z)).toString(16).padStart(2,'0')).join('')}
+function op(g,fn){g.save();fn();g.restore()}
+function go(g,x,y,angle,k,fn){op(g,()=>{g.translate(x,y);g.rotate(angle);g.scale(k,k);fn()})}
+const white='#FFFFFF',black='#050911'
+function path(g,d,c,w=0){let p=new Path2D(d);if(w){g.strokeStyle=c;g.lineWidth=w;g.stroke(p)}else{g.fillStyle=c;g.fill(p)}}
+function oval(g,x,y,r,c,h=r){g.fillStyle=c;ellipse(g,x,y,r,h)}
+function arc(g,x,y,r,a,b,c,w){g.beginPath();g.arc(x,y,r,a,b);g.strokeStyle=c;g.lineWidth=w;g.stroke()}
+function grad(g,x,y,a,b,...colors){let v=g.createLinearGradient(x,y,a,b);colors.forEach((c,i)=>v.addColorStop(i/(colors.length-1),c));return v}
+function round(g,x,y,w,h,r,c){g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=c;g.fill()}
+function repeat(n,fn){for(let j=0;j<n;j++)fn(j)}
+function sceneInk(g,id,o,m,level){
+let [up,low,eye,milk,bg,gold]=o.cols,hi=inkMix(up,white,.32),pale=inkMix(low,white,.42),deep=inkMix(low,black,.39),d=m.season
+let stroke=(line,c,w)=>path(g,line,c,w),shape=(line,c)=>path(g,line,c),spark=(x,y,r)=>deco(g,'spark',x,y,r,gold),ball=(x,y,r,c)=>oval(g,x,y,r,c)
+function petals(x,y,r,c,angle=0){go(g,x,y,angle,r/50,()=>{repeat(5,j=>go(g,0,0,j*tau/5,1,()=>{shape('M0 1Q-33 -20 -14 -42Q-6 -50 0 -41Q11 -55 21 -34Q30 -12 0 1',c);stroke('M0 -7L2 -25',inkMix(c,low,.2),2)}));ball(0,0,9,deep);repeat(8,j=>ball(12*Math.sin(j*.785),12*Math.cos(j*.785),3,white))})}
+function leaf(x,y,k,a,c){go(g,x,y,a,k,()=>{shape('M0 0 Q-49 -76 37 -105Q66 -22 0 0',c);stroke('M0 0L32 -87M11 -35L-1 -59M16 -50L35 -62',inkMix(c,up,.57),4)})}
+function fir(x,y,k,c){go(g,x,y,0,k,()=>shape('M-7 0V-22H-52L-25 -60H-43L-15 -98H-30L0 -155L30 -98H15L43 -60H25L52 -22H7V0Z',c))}
+function cloud(x,y,k,c){go(g,x,y,0,k,()=>shape('M-98 0C-99 -37 -68 -51 -39 -43C-34 -100 53 -98 60 -39Q103 -38 103 0Z',c))}
+function hills(c,k){shape('M0 '+(835-k)+'Q159 '+(654-k)+' 315 '+(811-k)+'T677 '+(811-k)+'T1060 '+(655-k)+'V1010H0Z',c)}
+function lantern(x,y,k){go(g,x,y,Math.sin(d)*.07,k,()=>{stroke('M0 -200V110',gold,4);ball(0,0,67,low);repeat(3,j=>{g.beginPath();g.ellipse(0,0,20+j*20,66,0,0,tau);g.strokeStyle=gold;g.lineWidth=3;g.stroke()});for(let h of [-69,61])round(g,-27,h,54,10,4,gold);round(g,-6,91,12,29,4,gold)})}
+function burst(x,y,r){go(g,x,y,d*.13,r,()=>repeat(18,j=>go(g,0,0,j*tau/18,1,()=>{let c=j%3?gold:milk;stroke(j%2?'M0 -15Q3 -65 12 -81':'M0 -21Q0 -47 7 -55',c,j%2?5:3);ball(13,j%2?-92:-67,4,c)})))}
+function city(night){repeat(16,j=>{let x=59*j+33,h=70+(j*117%123)+Math.max(0,j-9)*21;round(g,x,962-h,52,h,4,deep);repeat(Math.floor(h/22),i=>{if((i+j)%4!==0){g.fillStyle=i%3===2?gold:pale;g.fillRect(x+9,978-h+20*i,8,10);g.fillRect(x+29,978-h+20*i,8,10)}})})}
+function snow(){repeat(28,i=>{let x=55+(i*139)%920,y=120+(i*79+Math.sin(d+i)*9)%288;ball(x,y,i%3+2,milk)})}
+function fan(x,y,r){go(g,x,y,0,r,()=>{repeat(19,j=>go(g,0,0,(j-9)*.105,1,()=>stroke('M0 0L0 -170',gold,3)));for(let r of [124,140,171])arc(g,0,0,r,-2.52,-.62,gold,4)})}
+function strokes(c,count,base){repeat(count,i=>stroke('M-20 728C280 468 335 956 682 743L1060 465'.replace('728',base+22*i).replace('468',base-260+22*i).replace('956',base+228+22*i).replace('743',base+15+22*i).replace('465',base-263+22*i),c,i===0?10:4))}
+if(id<2)return
+if(level===1){
+switch(id){
+case 2:case 9:{
+let sak=id===9,pet=sak?'#FFDFE8':gold
+stroke('M1022 166Q881 244 681 210M864 227Q834 280 747 334M808 225L769 155M949 198L926 286',inkMix(up,black,.5),12)
+;[[943,194,39],[878,222,53],[788,224,29],[769,303,44],[709,210,36],[921,277,32],[820,262,25]].forEach(([x,y,r],i)=>petals(x,y,r,pet,i*.3+.13*Math.sin(d+i)))
+if(sak){leaf(889,221,.5,1.1,'#A5B788');leaf(813,211,.55,-.7,'#91AE78')}
+break}
+case 3:lantern(762,242,.76);lantern(902,295,.98);spark(671,192,17);spark(831,322,13);break
+case 4:deco(g,'flag',840,277,99,gold);repeat(3,i=>stroke('M20 '+(410+i*24)+'L327 '+(208+i*24),gold,5));break
+case 5:
+shape('M0 0H1024V220Q953 186 920 209T835 204T749 189T669 177L607 105H414L369 174Q325 201 271 187T150 195T0 253Z',milk)
+stroke('M625 158Q775 330 992 194',gold,4)
+repeat(6,j=>{let x=679+j*51,y=158+(.86*(x-625))-.0022*(x-625)**2;ball(x,y+15,12,j%2?gold:'#F5784D')});snow();break
+case 6:repeat(6,j=>go(g,901,155,.36+j*.42,1,()=>stroke('M0 0L0 234',hi,4)));repeat(4,j=>arc(g,901,155,36+j*35,.55,2.84,hi,4));ball(817,291,63,gold);deco(g,'bat',811,286,80,up);break
+case 7:stroke('M650 193Q800 126 858 294T1024 283',pale,14);deco(g,'heart',824,274,78,gold,.21);deco(g,'heart',914,339,29,milk,-.18);break
+case 8:burst(825,272,1.15);burst(677,174,.56);burst(321,207,.54);break
+case 10:deco(g,'sun',842,263,85,gold,d*.14);cloud(748,325,.66,milk);cloud(916,349,.59,milk);break
+case 11:stroke('M1000 270L850 218L706 164M865 222L772 338',deep,10);for(let j=0;j<4;j++){let x=734+65*j,y=204+j%2*90;go(g,x,y,j*.5,1,()=>{shape('M0 -56L11 -21L33 -34L27 -9L54 -13L29 17L35 27L3 26L0 49L-3 26L-35 27L-29 17L-54 -13L-27 -9L-33 -34L-11 -21Z',j%2?gold:pale);stroke('M0 32V-33M0 16L-22 -3M0 16L22 -3',deep,3)})}break
+case 12:case 13:snow();if(id===12){deco(g,'snow',846,268,91,gold,d*.08);deco(g,'snow',725,202,34,milk)}
+else repeat(5,j=>stroke('M-12 '+(335-j*28)+'Q352 '+(22+j*8)+' 632 '+(196-j*16)+'T1080 '+(137+j*34),inkMix(gold,up,.2+j*.14),13));break
+case 14:stroke('M970 153Q895 372 655 175',pale,7);repeat(8,i=>leaf(694+i*35,205+52*Math.sin(i*.43),.52+i%2*.24,i%2?2.5:-1,i%3?gold:pale));break
+case 15:snow();go(g,828,271,-.38,1,()=>{ball(0,0,72,gold);g.beginPath();g.ellipse(0,0,127,25,0,0,tau);g.lineWidth=9;g.strokeStyle=milk;g.stroke()});stroke('M94 348L220 319L284 190L368 236',hi,3);for(let v of [[94,348],[220,319],[284,190],[368,236]])ball(...v,8,milk);break
+case 16:for(let j=0;j<3;j++){let x=741+80*j,y=j===1?196:256;stroke('M'+x+' '+y+'Q'+(x+23)+' 340 834 407',milk,3);oval(g,x,y,46,[pale,gold,low][j],56);oval(g,x-18,y-22,6,milk,14)}break
+case 17:repeat(13,i=>round(g,48+i*77,174,41,26,5,milk));repeat(3,j=>stroke('M727 '+(232+j*23)+'H945',gold,6));break
+case 18:fan(836,348,1.14);fan(508,220,.77);break
+case 19:repeat(4,j=>{let x=694+j*25;stroke('M'+x+' 148V'+(187+j*28)+'l55 55h104',gold,5);ball(x+159,242+j*28,9,gold)});break
+case 20:fan(849,331,1.05);leaf(851,334,.99,.85,'#A5CA7B');leaf(850,334,.81,-1.45,gold);break
+}}
+if(level===2){
+switch(id){
+case 2:case 3:case 20:
+if(id===20){for(let j=-3;j<=3;j++)go(g,519,965,j*.35,1,()=>{shape('M0 0Q-83 -106 0 -187Q83 -106 0 0',j%2?'#ED927D':'#FFD5C7');stroke('M0 -12V-158',milk,4)})}
+else {for(let j=0;j<3;j++)for(let i=0;i<6;i++)arc(g,20+i*197+(j%2)*89,1000-j*65,102,Math.PI,tau,j===2?gold:pale,6)
+for(let i of [0,1])go(g,154+i*700,760-i*63,0,.77,()=>{stroke('M-133 0H68C158 0 146 -81 87 -81Q53 -151 -5 -84Q-84 -96 -87 -36H29Q60 -36 43 -57',gold,10);stroke('M0 35H107',gold,9)})}break
+case 4:case 18:strokes(gold,3,761);if(id===4)repeat(18,j=>{let x=57*j;stroke('M'+x+' 934l28 -40 28 40',gold,7)});else{fan(508,1023,1.22);fan(920,920,1.43);fan(120,920,1.43)}break
+case 5:case 12:case 13:case 14:
+if(id===12){shape('M553 978L825 672L904 758L991 628L1060 1000Z',hi);shape('M743 765L825 672L901 755L843 730L821 754L807 731Z',milk)}
+hills(inkMix(low,milk,.26),-15);repeat(14,j=>fir(60+j*70,976-(j%3)*17,.58+.5*Math.sin(j*3.6)**2+(j>9?.57:0),deep));if(id===5)repeat(18,i=>ball(66+i*51,849+40*Math.sin(i*3),6,milk));break
+case 6:case 8:city();if(id===8)burst(858,719,.85);break
+case 7:strokes(gold,2,727);deco(g,'heart',837,780,98,gold,-.25);deco(g,'heart',847,785,68,deep,-.25);break
+case 9:case 11:hills(deep,3);hills(pale,-95);repeat(7,i=>{if(id===9)petals(97+i*146,834+Math.sin(i)*53,31-i%3*7,milk,i);else leaf(109+140*i,901-55*Math.sin(i),.68,i%2*.9,gold)});break
+case 10:repeat(3,j=>go(g,0,728+j*68,0,1,()=>{let c=[hi,deep,milk][j];shape('M0 0Q99 -53 211 60T423 121T630 93Q805 87 870 -34Q896 -94 956 -71Q891 -164 783 -42Q918 -242 1071 -153L1071 350H0Z',c)}));break
+case 15:go(g,535,762,-.2,1,()=>{g.beginPath();g.ellipse(0,0,507,93,0,0,tau);g.strokeStyle=gold;g.lineWidth=7;g.stroke();ball(267,79,21,milk)});break
+case 16:strokes(milk,2,727);repeat(35,i=>go(g,60+i*137%920,790+i*51%153,i,1,()=>stroke('M-8 0H9',[gold,milk,up][i%3],8)));break
+case 17:repeat(12,i=>round(g,64+i*79,888,45,31,6,milk));strokes(gold,2,715);break
+case 19:repeat(4,i=>{stroke('M'+(51+i*34)+' 627v'+(90+i*32)+'l72 72h'+(93+i*39),gold,6);ball(216+i*73,789+i*32,9,gold)});break
+}}
+}
+const loadScripts=[
+['Khép khẩu','Vành lấy nét xoay','Sáu lá khẩu khép','Đồng tử đón sáng'],
+['Đảo mắt','Đồng tử dò ngang','Phản xạ đuổi theo','Mắt trở lại tâm'],
+['Nhịp flash','Đèn nạp sáng','Hai điểm sáng bung','Ánh sáng dịu lại'],
+['Thay tiêu cự','Vành ngoài thu','Lòng mắt nở','Vành nhả tiêu cự'],
+['Sóng kép','Mé trên dâng','Đường dưới đáp','Dải trắng trở về'],
+['Bắt nét','Mắt tìm góc trái','Mắt quét sang phải','Khóa tâm và chớp'],
+['Ánh sáng xoay','Gờ kính bắt sáng','Điểm sáng đi vòng','Gờ kính nhả sáng'],
+['Chớp mắt','Đồng tử hạ xuống','Lòng mắt khép','Mí mở trở lại'],
+['Đếm khẩu độ','Các vạch sáng nối nhau','Vòng sáng đầy','Vạch trở về điểm đầu'],
+['Đổi ống kính','Kính cũ xoay ra','Mắt trượt qua tâm','Kính mới ăn khớp'],
+['Truyền sáng','Đèn chớp sáng','Viền trên dẫn sáng','Vòng nhận tín hiệu'],
+['Phơi sáng','Mống mắt co','Đồng tử nở','Ánh phản chiếu nâng lên'],
+['Bánh răng','Hai vòng chạy ngược','Hai dấu chuẩn gặp','Vành ngoài về đầu'],
+['Sóng nhìn','Mắt nhấc lên','Mép sóng đi theo','Ống kính hạ nhẹ'],
+['Nạp phim','Đèn báo tiến dần','Hai mảng phim trượt','Mắt chụp một nhịp'],
+['Phản quang','Điểm trái lướt','Phản xạ lớn nghiêng','Điểm phải bắt sáng'],
+['Mở cánh','Hai thân lùi nhẹ','Vành kính tiến lên','Các mép ráp lại'],
+['Hai nhịp','Vành co nhịp đầu','Đồng tử co nhịp sau','Đốm sáng lắng xuống'],
+['Đuổi nét','Đèn báo bên trái','Đồng tử nhìn theo','Cung sáng bám đuôi'],
+['Đồng bộ','Hai cung xoay đối xứng','Khẩu độ thu nhỏ','Vạch và mắt mở ra']]
+const introScripts=[
+['Lắp máy','Hai mảng vỏ đi từ hai mép','Đèn và các vòng thấu kính lắp vào','Điểm sáng cuối khóa tiêu cự'],
+['Từ ánh mắt','Đồng tử lóe sáng giữa màn hình','Lòng trắng và vành kính nở ra','Thân trên và dưới khép quanh mắt'],
+['Dải lụa','Dải trắng mở từ giữa','Hai mép sóng chạy ngược nhau','Ống kính xoay vào vị trí'],
+['Bản vẽ','Đường bao chạy quanh thân','Các mảng màu lấp đầy','Vành và đồng tử hiện tuần tự'],
+['Cú bấm','Khe flash hiện trước','Chớp sáng lộ thân máy','Lá khẩu mở ra thành mắt'],
+['Thấu kính','Lòng kính lớn chiếm màn hình','Các vòng lùi về tiêu cự','Thân máy trượt lên đỡ kính'],
+['Đón mắt','Hai mảng thân lắp dọc','Mắt trái và phải trượt vào','Các vòng hãm lại cùng lúc'],
+['Ráp từ tâm','Đốm sáng vạch tâm','Vỏ máy mở theo đường tròn','Vành ngoài xoay khóa'],
+['Đi qua sóng','Đường sóng quét ngang','Thân dưới dâng lên','Mắt đi theo nhịp cong rồi dừng'],
+['Cơ khí','Khối dưới hạ từ trên','Nửa trên nâng vào khớp','Hai vòng lấy nét xoay trái chiều'],
+['Rơi mềm','Thân dưới đón từ đáy','Thân trên đáp xuống','Kính nhún một lần rồi ổn định'],
+['Đảo lớp','Vành ngoài lật ngang','Mắt lật theo từng lớp','Đèn sáng khi thân máy mở hết'],
+['Đường chéo','Thân trên mở theo đường chéo','Mảng dưới chạy ngược','Dải phản xạ quét qua kính'],
+['Từng nhịp','Ba mảng thân xuất hiện lần lượt','Bốn lớp kính vào theo nhịp','Đèn và hai đốm chốt cuối'],
+['Ống ngắm','Bốn góc ngắm tiến vào','Tròng mắt tìm tiêu điểm','Khung ngắm tan khi có hình'],
+['Vòng thời gian','Cung sáng vẽ một vòng','Đồng tử và lòng trắng mở','Vỏ máy khép theo bán kính'],
+['Phim chạy','Vỏ máy cuộn ngang','Khe đèn báo từng khung','Vành kính xoay và giữ ảnh'],
+['Mở quạt','Hai mảng thân tỏa từ giữa','Vành kính quay theo cánh','Đốm sáng về đúng bên trái'],
+['Phát sáng','Mắt hiện qua điểm sáng','Cường độ đèn tăng dần','Phản quang thu về hai chấm'],
+['Từ xa đến gần','Thân máy lớn dần','Từng vòng kính đáp xuống','Ánh mắt đảo nhẹ rồi nhìn thẳng']]
+const loads=loadScripts.map(x=>x[0]),intros=introScripts.map(x=>x[0])
+function motion(mode,i,t){
+let u=t*tau,p=(1-Math.cos(u))/2,s=Math.sin(u),c=Math.cos(u),e=(a,b)=>sm((t-a)/(b-a)),P=(a,b,z)=>e(a,b)-e(b,z),q=P(.14,.36,.60),r=P(.43,.65,.92)
+let a=Array.from({length:9},()=>({x:0,y:0,z:1,r:0,h:1,w:1,f:1})),[body,upper,lower,flash,ring,whiteEye,iris,refl,glint]=a
+const m={a,season:mode===1?u:mode===2?tau*e(0,.8):0,blades:0,spin:0,charge:0,bolt:0,clock:0,trace:0,clip:0,reveal:1,light:0,focus:0,shift:0,drift:0}
+if(mode===1){
+switch(i){
+case 0:m.blades=p**2;m.spin=u/3;ring.r=.31*s;iris.z=1-.25*p;break
+case 1:iris.x=33*s;iris.y=-17*Math.sin(2*u);refl.x=-17*s;glint.x=8*s;break
+case 2:m.charge=P(.03,.38,.54);m.bolt=P(.34,.41,.7);glint.z=1+.46*r;glint.x=23*r;break
+case 3:ring.z=1-.09*p;whiteEye.z=1+.11*p;iris.z=1-.17*p;ring.r=.38*s;break
+case 4:m.shift=s*51;m.drift=41*Math.sin(u*2);glint.y=-10*s;break
+case 5:iris.x=-37*q+39*r;iris.y=11*q-19*r;refl.x=-iris.x*.34;m.focus=Math.sin(t*Math.PI)**2;m.bolt=P(.78,.85,.96);break
+case 6:m.light=1;ring.r=u;glint.r=u;refl.r=.27*s;break
+case 7:iris.y=22*q;whiteEye.h=iris.h=refl.h=glint.h=1-.97*P(.23,.39,.51);glint.f=1-q;break
+case 8:m.clock=t;m.spin=u;m.charge=p;ring.r=.07*s;break
+case 9:ring.r=u;whiteEye.z=1-.55*p;iris.x=25*s;iris.z=1-.85*p;refl.f=1-p;glint.z=1-.8*p;break
+case 10:m.charge=q;m.bolt=q*.5;m.light=r;ring.r=tau*e(.26,.94);glint.z=1+.24*r;break
+case 11:iris.z=1+.35*p;whiteEye.z=1-.074*p;glint.y=-32*p;refl.y=-22*p;break
+case 12:m.clock=1;m.spin=u;ring.r=-u;m.light=1;m.twin=1;break
+case 13:for(let j=4;j<9;j++)a[j].y=-46*p;m.shift=-38*p;m.drift=24*p;break
+case 14:m.charge=t<.75?sm(t/.75):sm((1-t)/.25);m.shift=29*Math.sin(3*u);m.drift=-m.shift;m.blades=P(.68,.79,.92);break
+case 15:glint.x=32*s;glint.y=31*p;refl.r=-.46*p;refl.x=-21*p;break
+case 16:upper.y=-28*p;lower.y=30*p;ring.z=1+.123*p;flash.y=upper.y;break
+case 17:ring.z=1-.12*q;iris.z=1-.25*r;glint.y=-18*r;break
+case 18:iris.x=36*s;iris.y=-28*p;m.light=1;ring.r=2*u;m.charge=p;break
+case 19:m.blades=.67*p;m.spin=u;ring.r=-u;m.light=1;m.twin=1;break
+}
+}else if(mode===2){
+let order=[.07,.04,.11,.32,.24,.32,.40,.49,.57]
+if(i===1||i===7||i===18)order=[.36,.41,.46,.59,.24,.14,.035,.17,.05]
+if(i===4)order=[.26,.24,.29,.01,.39,.44,.47,.50,.56]
+if(i===5||i===11||i===15)order=[.34,.40,.43,.55,.02,.074,.16,.24,.32]
+if(i===13)order=a.map((v,j)=>j*.076)
+if(i===10)order=[.09,.18,.01,.29,.32,.34,.36,.46,.51]
+if(i===3)order=[.29,.31,.37,.41,.45,.49,.53,.57,.61]
+a.forEach((v,j)=>{
+let t0=order[j],k=e(t0,t0+(i===13?.18:.285)),l=1-k
+v.f=sm(k*3);v.z=.72+.28*k
+switch(i){
+case 0:v.z=j<4?1:k;v.x=(j===1||j===3?-1:j===2?1:0)*1150*l;v.y=j>3?(j%2?1:-1)*280*l:0;v.r=j===4?3*l:0;break
+case 1:v.z=j>3?k:1;v.y=j<4?(j===2?730:-730)*l:0;break
+case 2:v.z=1;v.h=j===0?.015+.985*k:1;v.x=j===2?940*l:j===1?-940*l:0;if(j>=4){v.z=k;v.r=-l*2}break
+case 3:v.z=1;break
+case 4:v.z=j===3?k:1;break
+case 5:v.z=j>3?1+3.4*l:1;v.y=j<4?970*l:0;break
+case 6:v.x=j>=4?(j%2?1:-1)*1160*l:0;v.y=j<4?(j===2?1:-1)*910*l:0;v.z=1;break
+case 7:v.z=j>3?k:1;v.r=j===4?-l*3:0;break
+case 8:v.z=1;v.x=j>=4?-740*l:0;v.y=j>=4?119*Math.sin(tau*k):j===2?670*l:0;break
+case 9:v.r=j>3?(j%2?1:-1)*l*2.9:0;v.y=j<4?(j===2?-1:1)*830*l:0;break
+case 10:v.z=1;v.y=(j===2?1:-1)*770*l-35*Math.sin(2*Math.PI*k);break
+case 11:v.w=.001+.999*k;v.z=1;break
+case 12:v.x=(j===1?-1:j===2?1:0)*610*l;v.y=v.x*.76;break
+case 13:v.z=k+.16*Math.sin(k*Math.PI);break
+case 14:v.z=1+l*.4;v.x=j===6?42*l:0;break
+case 15:v.z=j>3?k:1;break
+case 16:v.x=j<4?-1280*l:0;v.r=j>=4?l*tau:0;break
+case 17:v.r=(j===1?1:-1)*l*1.27;v.z=k;break
+case 18:v.z=j===8?1+2*l:k;break
+case 19:v.z=j>3?1+.58*l:k;break
+}})
+if(i===3)m.trace=e(.01,.39)*(1-e(.38,.59))
+if(i===2||i===7||i===12||i===15){m.clip=i===12?2:i===2?3:1;m.reveal=e(i===7?.12:.01,.78)}
+if(i===4){m.charge=P(0,.19,.38);m.bolt=P(.16,.26,.5);m.blades=P(.31,.51,.8);m.spin=u}
+if(i===8)m.shift=68*Math.sin(u*2)*(1-e(.4,.87))
+if(i===14){m.focus=P(0,.24,.82);iris.x+=39*P(.28,.48,.74)}
+if(i===15){m.light=P(0,.25,.8);ring.r=6*e(.03,.68)}
+if(i===16)m.charge=P(.16,.38,.66)
+if(i===18){m.bolt=P(.45,.59,.82);m.light=P(.07,.24,.67)}
+if(i===19)iris.x=-32*P(.51,.66,.87)
+if([0,1,3,6,9,10,13,17].includes(i))m.bolt=P(.72,.78,.9)*.6
+}
+return m}
+function vector(g,id,o,m,solo=-1){
+const [up,low,eye,milk,bg,gold]=o.cols,mix=inkMix,light=mix(up,white,.37),dark=mix(eye,black,.62),tick=m.spin,shine=m.light,top='M23 533C115 469 211 408 321 324C431 '+(239+m.shift)+' 529 '+(228+m.shift)+' 609 '+(277+m.shift)+'C713 '+(341+m.shift)+' 750 443 865 438Q936 440 1001 367',bot='M23 665C131 594 233 602 339 '+(704+m.drift)+'C456 '+(813+m.drift)+' 589 '+(776+m.drift)+' 687 708L1001 492'
+const circle=(r,c)=>oval(g,0,0,r,c),line=(d,c,w)=>path(g,d,c,w),highlight=()=>grad(g,-188,-183,170,210,light,black,light,white),repeatRing=(n,fn)=>repeat(n,j=>go(g,0,0,tau*j/n,1,()=>fn(j)))
+g.save();g.lineCap='round';g.lineJoin='round'
+function layer(n,fn){
+if(solo>=0&&n!==solo)return
+let b=m.a[n];if(b.f<=.0001||b.z<.0001)return
+op(g,()=>{
+let x=n===3?185:512,y=n===3?251:510
+g.translate(x+b.x,y+b.y);g.rotate(b.r);g.scale(b.z*b.w,b.z*b.h);g.globalAlpha*=b.f
+if(n<4)g.translate(-x,-y)
+fn()})}
+if(m.clip){g.beginPath();if(m.clip===1)g.arc(512,510,m.reveal*751,0,tau);else if(m.clip===2){g.moveTo(0,0);g.lineTo(2100*m.reveal,0);g.lineTo(0,2100*m.reveal);g.closePath()}else g.rect(0,510-512*m.reveal,1024,1024*m.reveal);g.clip()}
+if(m.trace>0){op(g,()=>{g.setLineDash([3510*m.trace,4000]);line(SHELL,gold,13)})}
+layer(0,()=>{path(g,SHELL,grad(g,256,250,811,762,milk,mix(milk,white,.6),mix(milk,eye,.08)));op(g,()=>{g.clip(new Path2D(SHELL));line(SHELL,mix(milk,up,.16),3)})})
+for(let lv of [1,2])layer(lv,()=>{
+let d=lv===1?top:bot;g.clip(new Path2D(SHELL));g.clip(new Path2D(d+(lv===1?'V0H0Z':'V1024H0Z')))
+g.fillStyle=lv===1?grad(g,70,120,816,510,mix(up,white,.074),up,mix(up,black,.52)):grad(g,90,640,440,993,mix(low,white,.055),low,mix(low,black,.33));g.fillRect(0,0,1025,1025)
+sceneInk(g,id,o,m,lv)
+line(d,lv===1?mix(up,black,.69):mix(low,white,.105),lv===1?17:23)
+line(d,lv===1?black:mix(low,white,.16),4)
+g.globalAlpha*=.57;line(SHELL,lv===1?grad(g,42,130,607,524,light,up,black):mix(low,black,.34),lv===1?25:10);line(SHELL,lv===1?mix(up,white,.13):low,5)
+})
+layer(3,()=>{
+round(g,105,212,161,77,39,grad(g,120,215,134,288,black,up,light))
+round(g,114,223,142,55,28,[2,18,4].includes(id)?gold:milk)
+if([17,19,18].includes(id))repeat(7,j=>round(g,134+j*16,231,5,39,2,up))
+if(id===10)cloudFlash()
+function cloudFlash(){oval(g,177,223,26,milk);oval(g,212,230,21,milk)}
+if(m.charge){g.clip(new Path2D('M141 223H229A27.5 27.5 0 0 1 229 278H141A27.5 27.5 0 0 1 141 223Z'));g.fillStyle=gold;g.fillRect(113,219,145*m.charge,60)}
+})
+layer(4,()=>{
+circle(207,highlight());circle(202,grad(g,-128,-164,130,200,mix(eye,white,.13),dark,eye));circle(193,highlight());circle(189,grad(g,-69,-190,69,190,black,eye,dark))
+let count=[0,0,8,16,24,30,12,36,12,10,16,12,8,24,18,8,24,48,24,24,14][id]||0
+if(count)repeatRing(count,j=>{
+if(id===2||id===20){path(g,'M0 -155Q-29 -166 0 -198Q29 -166 0 -155',j%2?gold:milk)}
+else if(id===5)line('M-11 -193L6 -157',j%2?milk:low,13)
+else if(id===6||id===4||id===18)path(g,'M-9 -160L0 -187L9 -160Z',j%2?gold:milk)
+else if(id===12)deco(g,'snow',0,-173,15,milk)
+else if(id===7||id===16)circleAt(j)
+else if(id===9||id===11||id===14){g.rotate(.11);oval(g,0,-173,13,gold,6)}
+else if(id===15)oval(g,0,-177,j%2?6:11,j%2?gold:milk)
+else line('M0 -186V'+(j%4?'-173':'-156'),j%4?milk:gold,id===17?3:6)
+})
+function circleAt(j){oval(g,0,-174,6,j%2?gold:milk)}
+if([3,7,8,10,13,18,19].includes(id))arc(g,0,0,158,0,tau,gold,4)
+if(shine){g.globalAlpha*=shine;arc(g,0,0,201,-2.46,-.34,gold,10);if(m.twin)arc(g,0,0,201,.69,2.79,gold,10)}
+if(m.clock>0)go(g,0,0,tick,1,()=>repeatRing(32,j=>{g.globalAlpha=cl((m.clock*32-j)*2)*cl((1-m.clock)*12+(m.twin?1:0));line('M0 -168V-192',gold,7)}))
+})
+layer(5,()=>{circle(148,grad(g,-144,-110,103,140,mix(milk,eye,.16),milk,white,mix(milk,eye,.16)));circle(123,grad(g,-135,-81,135,102,white,milk))})
+layer(6,()=>{
+let pupil=grad(g,-78,-85,45,112,mix(eye,white,.34),eye,black,mix(eye,white,.06))
+oval(g,0,2,id===6?42:91,pupil,89)
+if(id===8){line('M-36 -38L0 0L42 -67',gold,7);circle(8,gold)}
+if(id===3){oval(g,-19,-14,49,gold);oval(g,4,-33,49,eye)}
+if(id===19)arc(g,0,0,63,.34,4.66,gold,6)
+})
+layer(7,()=>{path(g,'M25 -146C-23 -89 11 -14 81 -11Q121 -8 144 -36A149 149 0 0 0 25 -146Z',grad(g,7,-105,87,-2,mix(eye,white,.41),eye,black))})
+if(m.blades>0)op(g,()=>{g.translate(512,510);g.beginPath();g.arc(0,0,148,0,tau);g.clip();g.rotate(m.spin);let v=153-148*m.blades;repeatRing(6,j=>{let d='M'+v+' '+(-v*.577)+'L250 -110L250 253L'+v+' '+v*.577+'Z';path(g,d,j%2?dark:eye);line(d,light,2)})})
+layer(8,()=>{
+g.globalAlpha*=1-m.blades
+if(id===7)deco(g,'heart',-76,-35,41,white,-.22)
+else if([2,13,15,18].includes(id))deco(g,'spark',-73,-43,48,white)
+else oval(g,-77,-34,33,grad(g,-106,-65,-47,-12,'#FFFFFFF0','#FFFFFF77'),32)
+oval(g,45,51,13,'#FFFFFFD6')
+})
+if(m.bolt){op(g,()=>{g.globalAlpha=m.bolt;let x=185,y=251,b=g.createRadialGradient(x,y,2,x,y,238);b.addColorStop(0,white);b.addColorStop(1,'rgba(255,255,255,0)');oval(g,x,y,238,b);deco(g,'spark',x,y,116,white)})}
+if(m.focus>0)op(g,()=>{g.globalAlpha=m.focus;g.translate(512,510);repeatRing(4,()=>{let k=265-53*m.focus;line('M'+(-k+59)+' '+(-k)+'H'+(-k)+'V'+(-k+59),gold,11)})})
+g.restore()
+}
+function paint(c,t,o,art,solo=-1){
+let g=c.getContext('2d'),W=c.width,H=c.height,S=Math.min(W,H),z=o.scale/100,mode=o.mode,id=o.id||0
+g.save();g.clearRect(0,0,W,H);g.imageSmoothingQuality='high'
+if(!o.alpha){g.fillStyle=o.cols[4];g.fillRect(0,0,W,H)}
+g.translate(W/2,H/2-(mode===2&&o.title?.055*S:0))
+op(g,()=>{
+g.scale(S*z/1024,S*z/1024);g.translate(-512,-512)
+if(!mode&&id===0&&solo<0&&art)g.drawImage(art,0,0,1024,1024)
+else {vector(g,id||1,o,motion(mode,o.fx,t),solo);if(!id&&mode===2&&t>.90&&art&&solo<0){g.globalAlpha=sm((t-.90)/.075);g.drawImage(art,0,0,1024,1024)}}
+})
+if(mode===2&&o.title){g.scale(S/1000,S/1000);g.globalAlpha=sm((t-.64)/.24);g.fillStyle=o.textColor;g.font='700 58px Inter, Arial, sans-serif';g.textAlign='center';g.fillText(o.title,0,438*z+53+12*(1-g.globalAlpha),Math.min(W/S*855,1140))}
+g.restore()}
+
+const sleep=n=>new Promise(r=>setTimeout(r,n)),le=v=>[v&255,v>>>8&255],ll=v=>[...le(v),...le(v>>>16)],str=s=>new TextEncoder().encode(s),bytes=a=>Uint8Array.from(a),join=(...parts)=>{let b=new Uint8Array(parts.reduce((t,i)=>t+i.length,0)),p=0;for(let x of parts){b.set(x,p);p+=x.length}return b}
+const crc=Array.from({length:256},(_,v)=>{for(let i=0;i<8;i++)v=v&1?0xedb88320^v>>>1:v>>>1;return v>>>0})
+function pack(){
+let body=[],dir=[],offset=0,L=0
+return {add(name,b){let sum=-1;for(let x of b)sum=crc[(x^sum)&255]^sum>>>8
+let f=str(name),common=[20,0,0,8,0,0,0,0,33,0,...ll(~sum),...ll(b.length),...ll(b.length),...le(f.length),0,0]
+let h=bytes([80,75,3,4,...common,...f]),d=bytes([80,75,1,2,20,0,...common,0,0,0,0,0,0,0,0,0,0,...ll(offset),...f]);body.push(h,b);dir.push(d);offset+=h.length+b.length;L+=d.length},
+finish(){return new Blob([...body,...dir,bytes([80,75,5,6,0,0,0,0,...le(dir.length),...le(dir.length),...ll(L),...ll(offset),0,0])],{type:'application/zip'})}}
+}
+async function ico(make){let sizes=[16,24,32,48,64,128,256],files=[],header=[0,0,1,0,...le(sizes.length)],off=6+16*sizes.length
+for(let n of sizes){let b=await make(n);header.push(n&255,n&255,0,0,1,0,32,0,...ll(b.length),...ll(off));files.push(b);off+=b.length}
+return new Blob([bytes(header),...files],{type:'image/x-icon'})}
+function gifPalette(frames){
+let m=new Map()
+for(let d of frames)for(let j=0;j<d.length;j+=12){
+if(d[j+3]<128)continue
+let key=(d[j]>>3)*1024+(d[j+1]>>3)*32+(d[j+2]>>3),a=m.get(key)
+if(!a){a=[0,0,0,0];m.set(key,a)}
+for(let i=0;i<3;i++)a[i]+=d[j+i];a[3]++}
+let groups=[Array.from(m.values(),a=>[a[0]/a[3],a[1]/a[3],a[2]/a[3],a[3]])]
+function assess(g){let min=[256,256,256],max=[0,0,0],cnt=0;for(let p of g){for(let j=0;j<3;j++){min[j]=Math.min(min[j],p[j]);max[j]=Math.max(max[j],p[j])}cnt+=p[3]}let delta=min.map((v,i)=>max[i]-v);g.dim=delta.indexOf(Math.max(...delta));g.score=g.length<2?0:Math.max(...delta)*Math.sqrt(cnt);g.cnt=cnt}
+assess(groups[0])
+while(groups.length<255){groups.sort((a,b)=>b.score-a.score);let g=groups[0];if(!g.score)break;let k=g.dim;g.sort((a,b)=>a[k]-b[k]);let count=0,j=0;while(j<g.length-1&&count<g.cnt/2)count+=g[j++][3]
+let q=g.splice(j);assess(q);assess(g);groups.push(q)}
+let table=new Uint8Array(768),cache=new Uint8Array(32768)
+groups.forEach((g,i)=>{for(let j=0;j<3;j++)table[3*i+3+j]=Math.round(g.reduce((v,p)=>v+p[j]*p[3],0)/g.cnt)})
+return {table,index(d,j){if(d[j+3]<128)return 0;let r=d[j],g=d[j+1],b=d[j+2],key=(r>>3)*1024+(g>>3)*32+(b>>3)
+if(cache[key])return cache[key]
+let min=1e9,id=1;for(let i=1;i<=groups.length;i++){let e=(r-table[i*3])**2+1.4*(g-table[i*3+1])**2+(b-table[i*3+2])**2;if(e<min){min=e;id=i}}
+return cache[key]=id}}
+}
+function encodeGIF(w,h,delay,frames){
+const pal=gifPalette(frames),lookup=new Uint16Array(1<<20)
+let blocks=[bytes([71,73,70,56,57,97,...le(w),...le(h),247,0,0,...pal.table,33,255,11,...str('NETSCAPE2.0'),3,1,0,0,0])]
+return {add(d){
+let buf=[33,249,4,9,...le(delay),0,0,44,0,0,0,0,...le(w),...le(h),0,8,0],pos=19,bits=0,len=9,used=0,next=258,prev=-1
+function emit(n){bits|=n<<used;used+=len;while(used>=8){if(buf[pos]===255){pos=buf.length;buf.push(0)}buf[pos]++;buf.push(bits&255);bits>>>=8;used-=8}}
+lookup.fill(0);emit(256)
+for(let j=0;j<d.length;j+=4){let ix=pal.index(d,j);if(prev<0){prev=ix;continue}
+let k=(prev<<8)+ix;if(lookup[k]){prev=lookup[k];continue}emit(prev);if(next===1<<len&&len<12)len++
+if(next===4096){emit(256);lookup.fill(0);next=258;len=9}else lookup[k]=next++
+prev=ix}
+emit(prev);if(next===1<<len&&len<12)len++;emit(257);if(used)emit(0);buf.push(0);blocks.push(bytes(buf))
+},finish(){return new Blob([...blocks,bytes([59])],{type:'image/gif'})}}
+}
+const U=v=>bytes(ll(v).reverse()),V=v=>bytes(le(v).reverse()),Z=n=>new Uint8Array(n),atom=(s,...p)=>join(U(8+p.reduce((a,b)=>a+b.length,0)),str(s),...p),full=(s,v,...p)=>atom(s,U(v),...p)
+function mp4(w,h,fps,samples,desc,keys){
+let cnt=samples.length,head=atom('ftyp',str('isom'),U(512),str('isomiso2avc1mp41')),ts=fps*1000,dur=cnt*1000,unit=U(65536),matrix=join(unit,Z(12),unit,Z(12),U(1<<30)),times=join(Z(8),U(ts),U(dur))
+let mvhd=full('mvhd',0,times,unit,V(256),Z(10),matrix,Z(24),U(2)),tk=full('tkhd',7,Z(8),U(1),Z(4),U(dur),Z(16),matrix,U(w*65536),U(h*65536))
+let mdhd=full('mdhd',0,times,V(21956),Z(2)),hdlr=full('hdlr',0,Z(4),str('vide'),Z(12),str('VideoHandler'),Z(1))
+let avc=atom('avc1',Z(6),V(1),Z(16),V(w),V(h),U(72<<16),U(72<<16),Z(4),V(1),Z(32),V(24),V(65535),atom('avcC',desc))
+let st=atom('stbl',full('stsd',0,U(1),avc),full('stts',0,U(1),U(cnt),U(1000)),full('stss',0,U(keys.length),...keys.map(U)),full('stsc',0,U(1),U(1),U(cnt),U(1)),full('stsz',0,U(0),U(cnt),...samples.map(x=>U(x.length))),full('stco',0,U(1),U(head.length+8)))
+let mi=atom('minf',full('vmhd',1,Z(8)),atom('dinf',full('dref',0,U(1),full('url ',1))),st),moov=atom('moov',mvhd,atom('trak',tk,atom('mdia',mdhd,hdlr,mi)))
+return new Blob([head,U(samples.reduce((a,b)=>a+b.length,8)),str('mdat'),...samples,moov],{type:'video/mp4'})}
+async function video(c,fps,n,render,progress){
+if(!window.VideoEncoder||!window.VideoFrame)throw Error('Trình duyệt thiếu WebCodecs. Thử WebM hoặc chuỗi PNG.')
+let cfg={codec:c.width*c.height>2100000||fps>30?'avc1.420034':'avc1.42002a',width:c.width,height:c.height,bitrate:Math.max(2800000,Math.round(c.width*c.height*fps*.2)),framerate:fps,latencyMode:'realtime',avc:{format:'avc'}}
+let samples=[],keys=[],desc,error
+const enc=new VideoEncoder({output:(chunk,meta)=>{let a=new Uint8Array(chunk.byteLength);chunk.copyTo(a);if(chunk.type==='key')keys.push(samples.length+1);samples.push(a);if(meta?.decoderConfig?.description)desc=new Uint8Array(meta.decoderConfig.description)},error:e=>error=e})
+try{enc.configure(cfg)
+for(let i=0;i<n;i++){
+if(error)throw error;render(i);let f=new VideoFrame(c,{timestamp:Math.round(i*1e6/fps),duration:Math.round(1e6/fps)})
+try{enc.encode(f,{keyFrame:i%(2*fps)===0})}finally{f.close()}
+if(i%4===0)await progress(i/n);while(enc.encodeQueueSize>6&&!error)await progress(i/n)}
+await enc.flush();if(error||!desc||samples.length!==n)throw Error('Thiếu khung hình')
+return mp4(c.width,c.height,fps,samples,desc,keys)
+}finally{if(enc.state!=='closed')enc.close()}}
+async function record(c,fps,n,render,progress){
+if(!window.MediaRecorder||!c.captureStream)throw Error('Không có MediaRecorder. Chọn MP4 hoặc chuỗi PNG.')
+let type=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(x=>MediaRecorder.isTypeSupported(x))
+if(!type)throw Error('Trình duyệt này không xuất được WebM.')
+let stream=c.captureStream(fps),parts=[],rec=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:14000000}),end=new Promise((yes,no)=>{rec.ondataavailable=e=>parts.push(e.data);rec.onstop=yes;rec.onerror=no})
+try{render(0);rec.start();let start=performance.now(),ms=n/fps*1000
+for(let t=0;t<ms;t=performance.now()-start){render(Math.floor(t*fps/1000));await progress(t/ms);await new Promise(r=>requestAnimationFrame(r))}
+rec.stop();await end;return new Blob(parts,{type})}
+finally{if(rec.state==='recording')rec.stop();stream.getTracks().forEach(v=>v.stop())}}
+async function opaquePNG(c){
+let w=c.width,h=c.height,rgba=c.getContext('2d').getImageData(0,0,w,h).data,raw=new Uint8Array((w*3+1)*h)
+for(let i=0,pos=0,y=0;y<h;y++){raw[pos++]=0;for(let x=0;x<w;x++,i+=4){raw[pos++]=rgba[i];raw[pos++]=rgba[i+1];raw[pos++]=rgba[i+2]}}
+function chunk(k,data){let payload=join(str(k),data),sum=-1;for(let j=0;j<payload.length;j++)sum=crc[(sum^payload[j])&255]^sum>>>8;return join(U(data.length),payload,U(~sum))}
+let pixels
+if(typeof CompressionStream==='function')pixels=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer())
+else{
+let a=1,b=0,seq=[bytes([120,1])];for(let z of raw){a=(a+z)%65521;b=(b+a)%65521}
+for(let i=0;i<raw.length;i+=65535){let q=raw.subarray(i,i+65535);seq.push(bytes([+(i+q.length===raw.length),...le(q.length),...le(~q.length)]),q)}
+seq.push(U((b<<16)|a));pixels=join(...seq)}
+return new Blob([bytes([137,80,78,71,13,10,26,10]),chunk('IHDR',join(U(w),U(h),[8,2,0,0,0])),chunk('sRGB',bytes([0])),chunk('IDAT',pixels),chunk('IEND',bytes([]))],{type:'image/png'})}
+
+let chosenPart=4,phaseIndex=-1
+function selection(){
+return {id:iTheme||1,cols:colors.slice(),mode:0,fx:0,scale:100,alpha:true}}
+function layersPanel(){
+let o=selection()
+$('layerList').replaceChildren()
+parts.forEach(([title],i)=>{
+let b=make('layerList',title,()=>{chosenPart=i;detail()},i===chosenPart)
+let c=canvas(142),g=c.getContext('2d'),k=[.12,.12,.12,.52,.25,.35,.51,.44,.53][i]
+g.translate(71,71);g.scale(k,k);g.translate(...(i===3?[-185,-251]:i===7?[-585,-434]:[-512,-510]));vector(g,o.id,o,motion(0,0,0),i)
+b.prepend(c)})
+detail()
+}
+function detail(){
+let [label,dimension,comment]=parts[chosenPart]
+$('partName').textContent=label;$('partSize').textContent=dimension;$('partNote').textContent=comment
+Array.from($('layerList').children).forEach((b,i)=>b.classList.toggle('active',i===chosenPart))
+let c=$('single'),g=c.getContext('2d'),o=selection()
+g.clearRect(0,0,320,320);g.save();g.translate(160,160)
+let k=[.29,.28,.28,1.51,.64,.9,1.38,1.47,1.55][chosenPart]
+g.scale(k,k);g.translate(...(chosenPart===3?[-185,-251]:chosenPart===7?[-585,-434]:chosenPart===1?[-512,-300]:chosenPart===2?[-512,-721]:[-512,-510]))
+vector(g,o.id,o,motion(0,0,0),chosenPart);g.restore()
+}
+function showSteps(){
+$('steps').hidden=!mode;$('story').textContent=styles[iTheme][3]
+$('drawing').textContent=(!iTheme&&mode?'Dựng theo ảnh gốc · ':'')+(mode===1?loads[fx]:mode===2?intros[fx]:!iTheme?'Nguồn WebP · 1024 px':'Bản vẽ theo lớp')
+if(!mode)return
+let seq=(mode===1?loadScripts:introScripts)[fx]
+$('steps').replaceChildren();phaseIndex=-1
+for(let j=0;j<3;j++){
+let b=make('steps','',()=>{t=mode===1?[.22,.53,.79][j]:[.17,.44,.71][j];running=false;$('go').textContent='▶';preview();updateSteps()})
+b.innerHTML='<small>0'+(j+1)+' · '+(val('sec')*j/3).toFixed(2)+' s</small><span>'+seq[1+j]+'</span>'
+}
+updateSteps()}
+function updateSteps(){if(!mode)return;let step=Math.min(2,Math.floor(t*3));if(step!==phaseIndex){phaseIndex=step;Array.from($('steps').children).forEach((b,i)=>b.classList.toggle('active',i===step))}}
+async function separate(all){
+if(busy)return
+busy=true;let o=selection(),name='Fulook-'+String(o.id).padStart(2,'0')+'-'
+try{
+let packer=pack()
+for(let j of all?[0,1,2,3,4,5,6,7,8]:[chosenPart]){
+let c=canvas(1024);paint(c,0,o,cut,j)
+let data=await toBlob(c),file=name+'0'+(j+1)+'-'+['base','top','bottom','flash','barrel','sclera','pupil','reflection','lights'][j]+'.png'
+if(!all)return send(data,file)
+packer.add(file,await bin(data))
+}
+let whole=canvas(1024);paint(whole,0,o,cut)
+packer.add(name+'Full.png',await bin(await toBlob(whole)))
+packer.add('Layers.txt',str('Fulook / '+themes[o.id][0]+'\nChồng 01 dưới cùng đến 09 trên cùng, cùng gốc (0, 0). Không tự cắt vùng trong suốt.\n'+parts.map((v,i)=>'0'+(i+1)+'   '+v.join('   ')).join('\n')))
+send(packer.finish(),name+'Layers.zip')
+}catch(e){message(e.message)}finally{busy=false}
+}
+function setupPanel(){
+$('vectors').onclick=async()=>{try{const i=(iTheme||1)-1;if(!srcData.svg[i]){const r=await fetch('/api/fulook-studio/assets?part=svg&index='+i,{credentials:'same-origin'});if(!r.ok)throw new Error('HTTP '+r.status);const d=await r.json();srcData.svg[i]=d.svg}send(srcData.svg[i],'Fulook-'+String(iTheme||1).padStart(2,'0')+'.svg')}catch(e){message('Không tải được SVG: '+(e.message||e))}}
+$('oneLayer').onclick=()=>separate(false);$('allLayers').onclick=()=>separate(true)
+$('inspect').onclick=()=>{$('layers').scrollIntoView({behavior:'smooth',block:'start'})}
+opts('scheme',['Theo bản vẽ',...palettes.map(v=>v[0])])
+$('scheme').onchange=()=>{let idx=val('scheme');if(!idx)return theme(iTheme);colors=palettes[idx-1][2].split(' ').map(h=>'#'+h);if(!iTheme)iTheme=1;customized=true;updateColors();refreshArt()}
+}
+
+const $=k=>document.getElementById(k),C=$('view'),mIcons=['<path d="M4 4h16v16H4zM5 16l5-6 5 6 2-2 3 3"/><circle cx="15" cy="8" r="1"/>','<path d="M12 3a9 9 0 1 1-9 9M3 8l2-3 3-2"/>','<rect x="2" y="4" width="20" height="16" rx="4"/><path d="M10 9v6l5-3z"/>']
+const formats=[{png:'PNG · Không mất dữ liệu',webp:'WebP · Chất lượng cao',jpg:'JPEG · Nền kín',ico:'ICO · Nhiều cỡ'},{gif:'GIF · Lặp vô hạn',mp4:'MP4 · H.264',webm:'WebM · Video',frames:'Chuỗi PNG · ZIP',png:'PNG · Khung đang xem'},{mp4:'MP4 · H.264',webm:'WebM · Video',frames:'Chuỗi PNG · ZIP',gif:'GIF · Lặp vô hạn',png:'PNG · Khung đang xem'}]
+const presets=[
+[['Toàn khung · 1024',1024,1024,100,0],['Google Play · 512',512,512,89.84375,1],['iOS / iPadOS · 1024',1024,1024,90.0390625,1],['Avatar tròn · 1024',1024,1024,80.078125,2],['Web maskable · 512',512,512,65,2],['Android · Lớp trước 432',432,432,50.9259,0],...[16,24,32,48,64,96,128,144,180,192,256,384,512,768,1024,1536,2048,3072,4096].map(n=>['Vuông · '+n,n,n,80,0])],
+[128,256,320,512,640,768].map(n=>['Loading vuông · '+n,n,n,72,0]),
+[['Máy tính · 16:9',1920,1080,48,0],['Điện thoại · 9:16',1080,1920,59,0],['Vuông · 1:1',1080,1080,53,0],['Tablet · 4:3',1440,1080,52,0],['Tablet dọc · 3:4',1080,1440,55,0],['Bài đăng · 4:5',1080,1350,54,0],['HD · 16:9',1280,720,48,0],['4K · 16:9',3840,2160,48,0],['GIF nhỏ · 16:9',640,360,48,0]]]
+const motifs={none:'Không trang trí',flower:'Hoa năm cánh',snow:'Bông tuyết',fire:'Pháo hoa',heart:'Trái tim',moon:'Trăng non',star:'Ngôi sao',flag:'Sao vàng',leaf:'Lá',gem:'Kim cương',crown:'Vương miện',pencil:'Bút chì',flash:'Tia sáng',bolt:'Tia chớp',wave:'Sóng biển',sun:'Mặt trời',tree:'Cây thông',bat:'Cánh dơi',egg:'Trứng',rain:'Mưa',confetti:'Lễ hội',spark:'Lấp lánh'}
+let iTheme=0,colors=pal(0),mode=0,fx=0,midx=0,group='Tất cả',original,cut,art,running=true,t=0,last=0,busy=false,cancel=false,delay,loaded=false,customized=false,thumbnail=[],dyn=[],lastPreview=0
+function make(el,title,fn,on){let b=document.createElement('button');b.textContent=title;b.onclick=fn;b.classList.toggle('active',!!on);$(el).append(b);return b}
+function opts(id,items){$(id).replaceChildren();for(let [k,v] of Object.entries(items))$(id).add(new Option(v,k))}
+function val(k){return +$(k).value}
+function originalStyle(){return iTheme===0&&$('motif').value==='none'&&colors.slice(0,4).every((x,i)=>x===pal(0)[i])}
+function refreshArt(){for(let b of $("themes").children)b.classList.toggle("active",+b.dataset.id===iTheme);art=cut;layersPanel();$('title').textContent=themes[iTheme][0]+(customized?' · Tùy chỉnh':'');sync();thumbs()}
+function updateColors(){for(let j=0;j<6;j++)$('hex'+j).value=$('clr'+j).value=colors[j]}
+function theme(i){$("scheme").value="0";iTheme=i;colors=pal(i);$('motif').value=themes[i][3];customized=false;updateColors();for(let b of $('themes').children)b.classList.toggle('active',+b.dataset.id===i);clearTimeout(delay);refreshArt()}
+function library(){
+$('groups').replaceChildren();['Tất cả',...new Set(themes.slice(1).map(t=>t[1]))].forEach(v=>make('groups',v,()=>{group=v;library()},group===v));$('themes').replaceChildren()
+themes.forEach((a,i)=>{if(group!=='Tất cả'&&a[1]!==group&&i!==0)return
+let b=make('themes',a[0],()=>theme(i),i===iTheme);b.dataset.id=i
+if(!thumbnail[i]){let c=canvas(220,174);paint(c,0,{id:i,cols:pal(i),scale:88,mode:0,fx:0,alpha:false},cut);thumbnail[i]=c}
+b.prepend(thumbnail[i])});$('themes').scrollTop=0}
+function mask(i){midx=i;Array.from($('mask').children).forEach((b,j)=>b.classList.toggle('active',j===i));$('holder').style.borderRadius=['0','30%','50%','12%'][i];sync()}
+function option(){
+let a=val('preset'),pr=presets[mode][a],keep=pr&&mode===0&&!customized&&originalStyle()&&colors[4]===pal(0)[4]
+return {id:iTheme,mode,fx,cols:colors.slice(),alpha:$('alpha').checked,w:Math.round(val('w')),h:Math.round(val('h')),scale:pr?pr[3]:val('scale'),sec:val('sec'),fps:val('fps'),fmt:$('fmt').value,title:$('copy').value.trim(),textColor:rgb(colors[4]).reduce((a,b,i)=>a+b*[.2126,.7152,.0722][i],0)>149?'#121b30':'#FFFFFF',special:keep?a:-1}}
+function preset(i){
+$('preset').value=i;let p=presets[mode][i];if(!p){sync();return}
+$('w').value=p[1];$('h').value=p[2];$('square').checked=p[1]===p[2];$('scale').value=p[3];$('alpha').checked=mode===1||(!mode&&i===5)
+if(!mode&&i<6)$('fmt').value='png'
+mask(p[4])}
+function changeMode(m){
+mode=m;fx=0;t=0;running=!!mode;$('go').textContent='Ⅱ'
+Array.from($('modes').children).forEach((b,i)=>b.classList.toggle('active',m===i))
+$('transport').hidden=$('motion').hidden=$('timing').hidden=!mode;$('sizes').hidden=!!mode;$('caption').hidden=m!==2;$('maskRow').hidden=!!mode
+$('effectTitle').textContent=m===1?'Kiểu loading':'Kiểu intro'
+opts('fmt',formats[m]);opts('preset',presets[m].map(p=>p[0]));$('preset').add(new Option('Tùy chỉnh','-1'));$('sec').value=m===1?2:5
+preset(m===1?1:0);thumbs()
+}
+function thumbs(){if(!mode||!art)return
+$('effects').replaceChildren();dyn=[]
+;(mode===1?loads:intros).forEach((s,i)=>{let b=make('effects',s,()=>{fx=i;t=0;running=true;$('go').textContent='Ⅱ';Array.from($('effects').children).forEach((v,k)=>v.classList.toggle('active',k===i));sync()},i===fx)
+let c=canvas(140,92);b.prepend(c);dyn.push(c)})
+updateThumbs(.38,true)}
+function updateThumbs(u,all=false){if(!mode||!art)return;let o=option();o.scale=mode===1?70:58;o.title='';o.alpha=false;let bounds=$('effects').getBoundingClientRect()
+dyn.forEach((c,i)=>{let r=c.getBoundingClientRect();if(!all&&(r.bottom<bounds.top||r.top>bounds.bottom||r.top>innerHeight||r.bottom<0))return;o.fx=i;paint(c,u,o,art)})}
+function valid(o){
+let {w,h,sec,fps,fmt}=o
+if(!(w>0&&h>0&&w<=8192&&h<=8192&&w*h<=32000000))return 'Nhập từ 1–8192 px mỗi cạnh, tối đa 32 triệu pixel.'
+if(mode&&!(sec>=.5&&sec<=20))return 'Thời lượng từ 0,5 đến 20 giây.'
+if(fmt==='gif'&&(Math.max(w,h)>768||Math.round(sec*fps)>240))return 'GIF tối đa 768 px mỗi cạnh và 240 khung. Hãy giảm cỡ ảnh hoặc thời lượng.'
+if(fmt==='frames'&&w*h*sec*fps>175e6)return 'Chuỗi PNG quá lớn. Giảm kích thước, thời lượng hoặc fps để tránh hết bộ nhớ.'
+if(['mp4','webm'].includes(fmt)&&(Math.max(w,h)>3840||w*h>8294400||w%2||h%2||Math.min(w,h)<32))return 'Video cần cạnh chẵn từ 32 đến 3840 px, tối đa 3840 × 2160.'
+return ''}
+function sync(){showSteps();
+if(!art)return
+let fmt=$('fmt').value,lock=['jpg','mp4','webm'].includes(fmt)||(!mode&&[1,2].includes(val('preset')))
+if(lock)$('alpha').checked=false;$('alpha').disabled=lock
+let old=$('fps').value,speeds=fmt==='gif'?[10,20,25,50]:[12,24,25,30,50,60]
+opts('fps',speeds);$('fps').value=String(speeds.indexOf(+old)>=0?speeds.indexOf(+old):fmt==='gif'?2:3)
+Array.from($('fps').options).forEach((x,i)=>x.value=speeds[i]);$('fps').value=String(speeds.includes(+old)?old:fmt==='gif'?25:30)
+let o=option();let {w,h,scale}=o
+$('dims').textContent=w+' × '+h+' px'+(mode?' · '+o.sec+' s · '+o.fps+' fps':'')
+$('badge').textContent=mode?(mode===1?loads:intros)[fx]:['Khung gốc','Bo 30%','Hình tròn','Bo 12%'][midx]
+$('svalue').textContent=+scale.toFixed(1)+'%'
+$('holder').classList.toggle('check',o.alpha)
+$('saveText').textContent='Tải '+(fmt==='frames'?'chuỗi PNG · ZIP':fmt.toUpperCase())
+let v=valid(o),warn='',msg='Xuất theo khung đã chọn. Mặt nạ xem thử không đi vào tệp.'
+if(!mode&&val('preset')===0&&o.special===0&&!o.alpha)msg='Ảnh gốc 1024 px. Dùng preset riêng khi cần bo góc.'
+if(!mode&&val('preset')===5)msg='Lớp trước đã thu theo khung Android 108 dp. Dùng ZIP để lấy cả nền và XML.'
+if(!mode&&scale>84.5&&midx===2)warn='Khung tròn có thể xén góc. Chọn Avatar tròn hoặc giảm tỉ lệ xuống 80%.'
+if(!mode&&scale>97&&midx===1)warn='Góc bo 30% có thể cắt chân máy ảnh. Chọn Google Play.'
+if(mode&&scale>76)warn='Hiệu ứng có thể chạm mép. Giảm tỉ lệ ảnh nguồn.'
+if(fmt==='gif')msg='GIF lặp vô hạn, 256 màu. Chuỗi PNG giữ chuyển sắc tốt hơn.'
+if(fmt==='webm')msg='Giữ tab mở trong lúc ghi WebM theo thời gian thực.'
+if(fmt==='mp4')msg='MP4 H.264 im lặng. Nếu máy thiếu bộ mã hóa, chọn WebM hoặc chuỗi PNG.'
+if(fmt==='ico')msg='ICO luôn xuất 7 cỡ vuông từ 16 đến 256 px.'
+if(Math.min(w,h)*scale>102400)msg+=iTheme?' Nét vẽ được dựng lại ở cỡ xuất.':' Ảnh trên 1024 px được nội suy từ nguồn.'
+$('status').textContent=v||warn||msg;$('status').classList.toggle('warn',!!(v||warn));$('save').disabled=!!v
+$('explain').textContent=mode?'Ảnh xem trước mô phỏng chuyển động. File xuất dùng đúng kích thước đã chọn.':'Mặt nạ chỉ dùng để kiểm tra. Đường tròn đứt nét đánh dấu vùng an toàn.'
+resize();if(!mode)actual()
+}
+function resize(){
+if(!art)return;let o=option(),aspect=Math.max(.01,Math.min(100,o.w/Math.max(1,o.h)||1)),pw=$('screen').clientWidth-54,ph=$('screen').clientHeight-66
+let width=Math.max(1,Math.min(pw,ph*aspect)),height=width/aspect
+$('holder').style.width=width+'px';$('holder').style.height=height+'px'
+C.width=Math.max(1,Math.round(width*2));C.height=Math.max(1,Math.round(height*2));preview()
+}
+function stillArt(o){return o.special===0&&!o.alpha?original:art}
+function preview(){if(!art)return;let o=option();paint(C,t,o,stillArt(o));if(!mode&&$('safe').checked){let g=C.getContext('2d');g.save();g.setLineDash([9,7]);g.lineWidth=3;g.strokeStyle='#43acfa';g.beginPath();g.arc(C.width/2,C.height/2,Math.min(C.width,C.height)*(val('preset')===5?33/108:val('preset')===4?.4:.5)-1.5,0,tau);g.stroke();g.restore()}}
+function actual(){let o=option();$('actual').replaceChildren();for(let n of [16,24,32,48,64,96]){let fig=document.createElement('figure'),c=canvas(n),s=document.createElement('small');paint(c,0,o,stillArt(o));c.style.borderRadius=$('holder').style.borderRadius;s.textContent=n+' px';fig.append(c,s);$('actual').append(fig)}}
+function tick(ms){
+if(mode&&loaded&&!busy){let sec=Math.max(.5,val('sec'));if(running)t=(t+Math.min(.09,(ms-last)/1000)/sec)%1;preview();updateSteps();$('clock').textContent=(t*sec).toFixed(2)+' / '+sec+' s';$('seek').value=t*1000
+if(ms-lastPreview>140){lastPreview=ms;updateThumbs(t)}}
+last=ms;requestAnimationFrame(tick)}
+function setFormat(){
+let f=$('fmt').value
+if(f==='gif'&&Math.max(val('w'),val('h'))>768){let z=640/Math.max(val('w'),val('h'));$('w').value=Math.round(val('w')*z);$('h').value=Math.round(val('h')*z);$('preset').value='-1'}
+if(f==='gif')$('fps').value='25'
+if(f==='frames'&&val('w')*val('h')*val('fps')*val('sec')>175e6)$('fps').value='12'
+sync()}
+function toBlob(c,kind='png'){let mime='image/'+(kind==='jpg'?'jpeg':kind);return new Promise((ok,no)=>c.toBlob(b=>b&&b.type===mime?ok(b):no(Error('Không thể mã hóa '+kind+'. Hãy giảm kích thước hoặc chọn PNG.')),mime,.98))}
+function send(b,name){let a=document.createElement('a');a.href=typeof b==='string'?b:URL.createObjectURL(b);a.download=name;document.body.append(a);a.click();a.remove();if(typeof b!=='string')setTimeout(()=>URL.revokeObjectURL(a.href),90000)}
+const bin=async b=>new Uint8Array(await b.arrayBuffer()),decode=x=>Uint8Array.from(atob(x.split(',')[1]),c=>c.charCodeAt(0))
+async function progress(k){$('progress').value=k;$('message').textContent='Đang xuất · '+Math.round(k*100)+'%';await sleep(3);if(cancel)throw Error('Đã hủy xuất.')}
+let toastTimer
+function message(s){clearTimeout(toastTimer);$('toast').hidden=false;$('message').textContent=s;$('cancel').hidden=$('progress').hidden=true;toastTimer=setTimeout(()=>$('toast').hidden=true,5400)}
+async function batch(o,a){
+let zip=pack(),logo={...o,mode:0,alpha:false,scale:90},base=originalStyle()&&o.cols[4]==='#FEFEFE',color=o.cols[4]
+async function add(name,n,f,alpha=false){let c=canvas(n);paint(c,0,{...logo,alpha,scale:Math.round(n*f/2)*200/n},a);zip.add(name,await bin(await (name.startsWith('iOS/')?opaquePNG(c):toBlob(c))))}
+await add('Google-Play/Fulook-512.png',512,.90);await progress(.12)
+await add('iOS/AppIcon.appiconset/Fulook-1024.png',1024,.90)
+zip.add('iOS/AppIcon.appiconset/Contents.json',str(JSON.stringify({images:[{filename:'Fulook-1024.png',idiom:'universal',platform:'ios',size:'1024x1024'}],info:{author:'xcode',version:1}})))
+let i=0,dir='Android/res/'
+for(let [name,d] of Object.entries({mdpi:1,hdpi:1.5,xhdpi:2,xxhdpi:3,xxxhdpi:4})){
+await add(dir+'drawable-'+name+'/fulook_foreground.png',108*d,Math.floor(108*d*.512/2)*2/(108*d),true)
+await add(dir+'mipmap-'+name+'/ic_fulook.png',48*d,.80)
+await progress(.14+ ++i*.057)}
+zip.add(dir+'values/fulook_colors.xml',str('<resources><color name="fulook_background">'+color+'</color></resources>'))
+zip.add(dir+'mipmap-anydpi-v26/ic_fulook.xml',str('<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@color/fulook_background"/><foreground android:drawable="@drawable/fulook_foreground"/></adaptive-icon>'))
+let icons=[]
+for(let n of [192,512])for(let v of ['any','maskable']){let name='fulook-'+v+'-'+n+'.png';await add('Web/'+name,n,v==='any'?.8:.65);icons.push({src:name,sizes:n+'x'+n,type:'image/png',purpose:v})}
+zip.add('Web/icons.json',str(JSON.stringify({icons},null,2)))
+await add('Web/apple-touch-icon.png',180,.9)
+i=0
+for(let n of [16,24,32,48,64,96,128,192,256,512,1024,2048]){
+await add('UI/circle-'+n+'.png',n,.8,o.alpha);await progress(.45+ ++i*.043)}
+zip.add('Bang-mau.json',str(JSON.stringify({theme:themes[iTheme][0],colors:o.cols,motif:$('motif').value},null,2)))
+zip.add('Huong-dan.txt',str('Fulook Studio\nAndroid: gộp res vào mô-đun app. Dùng android:icon="@mipmap/ic_fulook" và android:roundIcon="@mipmap/ic_fulook". Lớp trước đã chừa lề. Không thu lần hai.\niOS: đưa AppIcon.appiconset vào Assets.xcassets.\nGoogle-Play: PNG vuông dùng cho cửa hàng.\nWeb: gộp icons.json vào manifest, cập nhật đường dẫn.\nUI: ảnh cho khung tròn, trên 1024 px là nội suy.\nKiểm tra lại trên máy thật, đặc biệt icon theo chủ đề và các nét ở cỡ nhỏ.'))
+return zip.finish()}
+async function output(all=false){
+if(busy||!loaded)return;clearTimeout(delay);refreshArt();let o=option(),a=stillArt(o),fmt=o.fmt
+if(!all&&valid(o))return message(valid(o))
+busy=true;cancel=false;clearTimeout(toastTimer);$('toast').hidden=$('cancel').hidden=$('progress').hidden=false;document.querySelector('main').inert=true;document.querySelector('header').inert=true
+let name='Fulook-'+(iTheme+1)+'-'+(['Logo','Loading','Intro'][mode])+(mode?'-'+(fx+1):'')+'-'+o.w+'x'+o.h
+try{
+await progress(0)
+if(all){send(await batch(o,art),'Fulook-Icons-'+(iTheme+1)+'.zip')}
+else if(fmt==='png'&&o.special>=0&&o.special<=3&&!o.alpha){send(srcData.presets[o.special],name+'.png')}
+else if(fmt==='ico'){send(await ico(async n=>{let c=canvas(n);paint(c,0,o,a);return bin(await toBlob(c))}),'Fulook.ico')}
+else{
+let c=canvas(o.w,o.h),n=Math.round(o.sec*o.fps),render=i=>paint(c,i/n,o,a),b
+if(['png','webp','jpg'].includes(fmt)){paint(c,t,o,a);b=await (!mode&&val('preset')===2&&fmt==='png'?opaquePNG(c):toBlob(c,fmt))}
+if(fmt==='gif'){
+let g=c.getContext('2d',{willReadFrequently:true}),raw=i=>{render(i);return g.getImageData(0,0,o.w,o.h).data}
+let enc=encodeGIF(o.w,o.h,Math.round(100/o.fps),Array.from({length:7},(_,j)=>raw(Math.floor(j*n/7))))
+for(let i=0;i<n;i++){enc.add(raw(i));if(i%3===0)await progress(i/n)}
+b=enc.finish()}
+if(fmt==='frames'){let zip=pack();for(let i=0;i<n;i++){render(i);zip.add('Fulook-'+String(i).padStart(4,'0')+'.png',await bin(await toBlob(c)));await progress(i/n)}zip.add('fps.txt',str(o.fps+' fps'));b=zip.finish();fmt='zip'}
+if(fmt==='mp4')b=await video(c,o.fps,n,render,progress)
+if(fmt==='webm')b=await record(c,o.fps,n,render,progress)
+if(!b||!b.size)throw Error('Tệp rỗng. Hãy chọn định dạng khác.')
+if(!cancel)send(b,name+'.'+fmt)}
+message('Đã tạo tệp. Kiểm tra thư mục tải xuống.')
+}catch(e){message(cancel?'Đã hủy xuất.':fmt==='mp4'?'Máy không xuất được MP4 ở cấu hình này. Thử HD 30 fps, WebM hoặc chuỗi PNG.':e.message)}
+finally{busy=false;document.querySelector('main').inert=false;document.querySelector('header').inert=false}}
+let mini
+function start(){
+['Logo','Loading','Intro'].forEach((name,i)=>{let b=make('modes',name,()=>changeMode(i),!i);b.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none">'+mIcons[i]+'</svg>')})
+;['Vuông','Bo góc','Tròn','Bo nhẹ'].forEach((name,i)=>make('mask',name,()=>mask(i),!i))
+opts('motif',motifs)
+;['Thân trên','Thân dưới','Ống kính','Dải sáng','Nền ảnh','Nét trang trí'].forEach((label,i)=>{
+let el=document.createElement('div');el.className='sub';el.innerHTML='<span class="cap">'+label+'</span><div class="colorbox"><input type="color" id="clr'+i+'" aria-label="'+label+'"><input type="text" id="hex'+i+'" aria-label="HEX '+label+'" maxlength="7"></div>';$('colors').append(el)
+let h=$('hex'+i),b=$('clr'+i)
+function set(v){if(!iTheme)iTheme=1;customized=true;b.value=colors[i]=v.toUpperCase();clearTimeout(delay);delay=setTimeout(refreshArt,80)}
+b.oninput=()=>{h.value=b.value.toUpperCase();set(h.value)}
+h.onfocus=()=>h.select();h.oninput=()=>{let x=h.value.replace('#','');if(/^[0-9a-f]{6}$/i.test(x))set('#'+x)};h.onblur=()=>h.value=colors[i]
+})
+$('motif').onchange=()=>{customized=true;refreshArt()}
+$('colorReset').onclick=()=>theme(iTheme)
+$('preset').onchange=()=>preset(val('preset'))
+for(let id of ['w','h'])$(id).oninput=()=>{if($('square').checked)$(id==='w'?'h':'w').value=$(id).value;$('preset').value=-1;sync()}
+$('scale').oninput=()=>{$('preset').value=-1;sync()}
+$('square').onchange=()=>{if($('square').checked)$('w').oninput()}
+$('alpha').onchange=sync;$('sec').oninput=sync;$('fps').onchange=sync;$('fmt').onchange=setFormat;$('safe').onchange=preview;$('copy').oninput=preview
+$('seek').oninput=()=>{running=false;t=val('seek')/1000;$('go').textContent='▶';preview()}
+$('go').onclick=()=>{running=!running;$('go').textContent=running?'Ⅱ':'▶'}
+$('quick').onclick=()=>send(srcData.presets[0],'Fulook-Original-1024.png')
+$('save').onclick=()=>output();$('batch').onclick=()=>output(true);$('cancel').onclick=()=>cancel=true
+$('restore').onclick=()=>{group='Tất cả';$('safe').checked=false;$('copy').value='';$('screen').classList.remove('dark');$('backdrop').textContent='Nền xem tối';theme(0);library();changeMode(0)}
+$('basekit').href=srcData.kit
+$('backdrop').onclick=()=>{let d=$('screen').classList.toggle('dark');$('backdrop').textContent=d?'Nền xem sáng':'Nền xem tối';$('holder').style.backgroundColor=d?'#283144':''}
+$('full').onclick=()=>{let el=$('screen');let full=el.dataset.full!=='yes';el.dataset.full=full?'yes':'no';el.style.height=full?'76vh':'';$('full').textContent=full?'Thu nhỏ':'Phóng to';resize()}
+$('help').onclick=()=>$('guide').showModal();$('close').onclick=()=>$('guide').close()
+mini=canvas(180);mini.getContext('2d').drawImage(cut,0,0,180,180)
+loaded=true;setupPanel();updateColors();art=cut;changeMode(0);library();theme(2);preset(0);new ResizeObserver(resize).observe($('screen'));requestAnimationFrame(tick)}
+async function load(src){let img=new Image();img.src=src;await img.decode();return img}
+async function init(){const r=await fetch('/api/fulook-studio/assets?part=presets',{credentials:'same-origin'});if(!r.ok)throw new Error('HTTP '+r.status);const d=await r.json();srcData.cut=d.cut;srcData.presets=d.presets;[original,cut]=await Promise.all([load(srcData.presets[0]),load(srcData.cut)]);start()}
+init().catch(e=>message('Không mở được Studio. Tải lại tệp và mở bằng Chrome hoặc Edge. '+e.message))
+</script>
+<style>
+header>.row{flex-wrap:wrap}#openBook{background:#172633;color:white}
+#manual{width:min(1200px,97vw);max-width:97vw;height:min(94dvh,930px);max-height:96dvh; padding:0;background:#dee4e8;overflow:hidden}
+#manual[open]{display:flex;flex-direction:column}#manual::backdrop{background:#101b2ac4}
+#manual .tools{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;padding:12px;background:white}
+#manual button,#manual select{width:auto;min-height:36px;font-size:14px;margin:0}
+#manual select{flex:1;min-width:110px;max-width:100%}
+#bookRead{overflow:auto;flex:1;display:flex}
+#bookSheet{position:relative;margin:auto;flex:none;width:100%;max-width:1150px}
+#bookSheet img{width:100%;height:auto;display:block}
+#bookSheet button{background:transparent;border:0;position:absolute;padding:0;border-radius:4px;min-height:0}
+#bookSheet button:hover,#bookSheet button:focus-visible{background:#dd643215;outline:2px solid #c55536}
+#manual #pdfGet{color:white;background:#172633}
+#bookText{margin:18px auto;max-width:760px;background:white;color:#152638;white-space:pre-wrap;padding:24px;line-height:1.6;font-size:17px;align-self:flex-start;flex:1}
+@media(max-width:650px){#manual .tools{gap:5px;padding:7px}#manual button{padding:6px 9px}#manual select{flex-basis:100%}#bookSheet{min-width:0}header>.row{gap:4px}header>.row button{padding:6px 9px}}
+</style>
+<dialog id="manual" aria-label="Cẩm nang logo Fulook">
+<div class="tools"><select id="bookPages" aria-label="Chọn trang"></select><button id="bookTOC">Mục lục</button><button id="pdfGet">Tải PDF</button><button id="bookExit">Đóng</button></div>
+<div id="bookRead"><div id="bookSheet"><img id="bookImage" alt=""></div><article id="bookText" hidden></article></div>
+<div class="tools"><button id="bookPrev" aria-label="Trang trước">←</button><b id="bookPos" aria-live="polite"></b><button id="bookNext" aria-label="Trang sau">→</button><button id="bookZoom">Phóng to</button><button id="bookPlain">Đọc chữ</button><button id="bookDemo">Thử mẫu</button></div>
+</dialog>
+<script>
+(()=>{
+const pages=[{"title":"01  Cẩm nang Fulook","text":"Fulook\nNHẬN DIỆN  /  01\nCẩm nang\nlogo\nTừ đường cong thân máy đến chuyển\nđộng của từng lớp thấu kính.\nMở mục lục      ›\n01    /    NGUYÊN BẢN     •     1024 × 1024 PX\n","links":[[4.814814814814815,82.77777777777777,20.185185185185183,7.777777777777778,1]],"img":""},{"title":"02  Tra cứu theo công việc","text":"Fulook\nMỤC LỤC\nMục lục    /    02     •     20\nTra cứu theo công việc\nChọn một mục để mở trang tương ứng. Bấm “Mục lục” ở góc trên để quay lại.\nFULOOK    /    CẨM NANG LOGO\nTrang sau   ›\n‹   Trang trước\n03\nNhận diện\nĐọc hình dáng và điểm nhấn\n04\nHình học\nĐo khung và căn tâm\n05\nCấu trúc\nTách và ghép chín lớp\n06\nThân máy\nDựng hai đường lượn\n07\nQuang học\nVành kính, mắt và phản xạ\n08\nBảng màu\nMẫu ảnh và màu điều khiển\n09\nKhung hiển thị\nKiểm tra phần bị cắt\n10\nBộ icon\nChọn tệp theo nền tảng\n11\nChủ đề\n20 mẫu vẽ lại\n13\nChuyển động\nĐọc hai chuỗi khung hình\n15\nKịch bản\n20 Loading và 20 Intro\n19\nBàn giao\nXuất tệp và kiểm tra\n","links":[[77.77777777777777,1.3888888888888888,18.703703703703702,6.388888888888888,1],[83.79629629629629,93.33333333333333,12.037037037037036,5.833333333333333,2],[69.44444444444444,93.33333333333333,12.962962962962962,5.833333333333333,0],[4.444444444444444,24.166666666666664,44.72222222222222,9.722222222222221,2],[4.444444444444444,35.27777777777778,44.72222222222222,9.722222222222221,3],[4.444444444444444,46.388888888888886,44.72222222222222,9.722222222222221,4],[4.444444444444444,57.5,44.72222222222222,9.722222222222221,5],[4.444444444444444,68.61111111111111,44.72222222222222,9.722222222222221,6],[4.444444444444444,79.72222222222221,44.72222222222222,9.722222222222221,7],[50.74074074074074,24.166666666666664,44.72222222222222,9.722222222222221,8],[50.74074074074074,35.27777777777778,44.72222222222222,9.722222222222221,9],[50.74074074074074,46.388888888888886,44.72222222222222,9.722222222222221,10],[50.74074074074074,57.5,44.72222222222222,9.722222222222221,12],[50.74074074074074,68.61111111111111,44.72222222222222,9.722222222222221,14],[50.74074074074074,79.72222222222221,44.72222222222222,9.722222222222221,18]],"img":""},{"title":"03  Một chiếc máy ảnh có ánh nhìn","text":"Fulook\n01   /   NHẬN DIỆN\nMục lục    /    03     •     20\nMột chiếc máy ảnh có ánh nhìn\nBa dấu hiệu cần bảo toàn khi thay đổi chủ đề hoặc dựng chuyển động.\nFULOOK    /    CẨM NANG LOGO\nTrang sau   ›\n‹   Trang trước\n01\nDáng máy ảnh\nPhần đỉnh nhô lên giữa hai vai, khe đèn lệch trái và\nhai góc đáy bo tròn. Khi thu nhỏ, ba yếu tố này giúp\nngười xem nhận ra máy ảnh.\n02\nDải sáng chữ S\nHai mảng tối ôm lấy khoảng trắng. Mép trên vồng qua\nmắt, mép dưới võng xuống dưới ống kính. Giữ khoảng\nsáng liên tục từ trái sang phải.\n03\nMắt nằm trong ống kính\nVành tối bao quanh lòng trắng. Hai đốm sáng lệch\nnhau và mảng phản xạ bên phải tạo chiều sâu. Khi\nlàm Intro, cho ánh nhìn ổn định ở cảnh cuối.\n","links":[[77.77777777777777,1.3888888888888888,18.703703703703702,6.388888888888888,1],[83.79629629629629,93.33333333333333,12.037037037037036,5.833333333333333,3],[69.44444444444444,93.33333333333333,12.962962962962962,5.833333333333333,1]],"img":""},{"title":"04  Khung dựng 1024 × 1024","text":"Fulook\n02   /   HÌNH HỌC\nMục lục    /    04     •     20\nKhung dựng 1024 × 1024\nSố đo xấp xỉ theo pixel trên ảnh gốc. Gốc tọa độ ở góc trên trái, x tăng sang phải và y tăng xuống dưới.\nFULOOK    /    CẨM NANG LOGO\nTrang sau   ›\n‹   Trang trước\n23\n512\n1001\n67\n510\n957\nBiên ngang\nx ≈ 23 – 1001\nBiên dọc\ny ≈ 67 – 957\nPhần có hình\n979 × 891 px\nTỷ lệ lấp đầy theo chiều rộng\n95,6%\nTâm vành kính\n(512, 510)\nTâm đồng tử\n(512, 512)\nCăn theo khung vuông\nGiữ nguyên tỷ lệ hai trục. Chênh lệch 2 px giữa hai tâm\nchỉ bằng 0,2% cạnh ảnh. Dùng tâm khung (512, 512) làm\nmốc khi đặt logo lên nền mới.\n","links":[[77.77777777777777,1.3888888888888888,18.703703703703702,6.388888888888888,1],[83.79629629629629,93.33333333333333,12.037037037037036,5.833333333333333,4],[69.44444444444444,93.33333333333333,12.962962962962962,5.833333333333333,2]],"img":""},{"title":"05  Chín lớp, một hệ tọa độ","text":"Fulook\n03   /   CẤU TRÚC\nMục lục    /    05     •     20\nChín lớp, một hệ tọa độ\nMẫu Quang học. Hình bên dưới được phóng riêng để dễ soi. Khi ghép, chồng từ 01 đến 09 trên cùng khung 1024 px.\nFULOOK    /    CẨM NANG LOGO\nTrang sau   ›\n‹   Trang trước\n01\nVỏ máy\nNền sáng định hình thân và vai máy.\n02\nThân trên\nMảng tối tạo đỉnh và mép sóng trên.\n03\nThân dưới\nChân máy và đường sóng màu đỏ.\n04\nĐèn chớp\nKhe 142 × 55 px, tâm gần (185, 251).\n05\nViền ống kính\nVành ngoài xoay khi lấy nét.\n06\nLòng mắt\nVòng trắng tách đồng tử khỏi vành.\n07\nĐồng tử\nTâm nhìn dịch chuyển trong mắt.\n08\nPhản xạ lớn\nMảng tối phủ góc trên bên phải.\n09\nHai đốm sáng\nHai điểm sáng tạo độ bóng cho kính.\n","links":[[77.77777777777777,1.3888888888888888,18.703703703703702,6.388888888888888,1],[83.79629629629629,93.33333333333333,12.037037037037036,5.833333333333333,5],[69.44444444444444,93.33333333333333,12.962962962962962,5.833333333333333,3]],"img":""},{"title":"06  Hai đường cong tạo dải sáng","text":"Fulook\n04   /   THÂN MÁY\nMục lục    /    06     •     20\nHai đường cong tạo dải sáng\nMinh họa hình học gần đúng theo ảnh raster. Các chấm đánh dấu điểm nối đoạn, đường mảnh chỉ hướng tiếp tuyến.\nFULOOK    /    CẨM NANG LOGO\nTrang sau   ›\n‹   Trang trước\nØ 414\nA    /    MÉP TRÊN\nB    /    MÉP DƯỚI\n01\nMép trên\nBắt đầu ở (23, 533), đi qua vùng (321, 324) rồi\nvượt phía trên vành kính. Nhịp võng bên phải gần\n(865, 438) trước khi kết thúc tại (1001, 367).\n02\nMép dưới\nĐi từ (23, 665), qua (339, 704), xuống gần y =\n773 ở giữa rồi đi lên về phía (1001, 492). Đoạn\ncuối gần như thẳng.\n03\nKiểm tra khoảng âm\nỞ biên trái, dải trắng cao khoảng 132 px. Ở biên\nphải, khoảng này là 125 px. Tránh thêm họa tiết\nchạm cả hai mép và chia cắt dải sáng.\n","links":[[77.77777777777777,1.3888888888888888,18.703703703703702,6.388888888888888,1],[83.79629629629629,93.33333333333333,12.037037037037036,5.833333333333333,6],[69.44444444444444,93.33333333333333,12.962962962962962,5.833333333333333,4]],"img":""},{"title":"07  Ống kính và điểm bắt sáng","text":"Fulook\n05   /   QUANG HỌC\nMục lục    /    07     •     20\nỐng kính và điểm bắt sáng\nPhóng to vùng trung tâm ảnh gốc. Các đường kính dưới đây được đo theo chiều ngang và làm tròn.\nFULOOK    /    CẨM NANG LOGO\nTrang sau   ›\n‹   Trang trước\n01\nVành kính  ·  Ø 414 px\nLòng trắng rộng khoảng 296 px. Bề dày trung bình từ\nmép ngoài đến lòng trắng là (414 − 296) / 2 ≈ 59 px,\nbao gồm cả viền phản quang.\n02\nĐồng tử  ·  Ø 182 px\nĐồng tử chiếm khoảng 61% bề rộng lòng trắng. Phần\nphản xạ tối bên phải chạm vùng đồng tử, kéo từ x ≈\n514 đến x ≈ 657.\n03\nHai đốm sáng  ·  Ø 66 và 26 px\nTâm gần (435, 476) và (557, 561). Ở icon 16 px, đốm\nnhỏ chỉ còn khoảng 0,4 px trước khi thêm lề. Ưu tiên\nkiểm tra hình mắt tổng thể.\n","links":[[77.77777777777777,1.3888888888888888,18.703703703703702,6.388888888888888,1],[83.79629629629629,93.33333333333333,12.037037037037036,5.833333333333333,7],[69.44444444444444,93.33333333333333,12.962962962962962,5.833333333333333,5]],"img":""},{"title":"08  Đọc màu theo vật liệu","text":"Fulook\n06   /   MÀU SẮC\nMục lục    /    08     •     20\nĐọc màu theo vật liệu\nẢnh gốc có chuyển sắc. Giá trị HEX tại một điểm chỉ đại diện cho điểm đó, không đại diện cho toàn bộ bề mặt.\nFULOOK    /    CẨM NANG LOGO\nTrang sau   ›\n‹   Trang trước\nMẫu lấy từ ảnh gốc\nVai trái\n(250, 305)\n#222E37\nĐỉnh máy\n(490, 108)\n#232F38\nChân trái\n(119, 755)\n#812210\nChân phải\n(821, 821)\n#661407\nDải trắng\n(176, 555)\n#FDFDFD\nĐồng tử\n(510, 520)\n#0F171D\nNền\n(8, 8)\n#FEFEFE\nMàu điều khiển trong Studio\nThân trên\n#1A2731\nThân dưới\n#781E0A\nỐng kính\n#172632\nDải sáng\n#FFFFFF\nNền ảnh\n#FEFEFE\nNét trang trí\n#FFC766\nMàu vàng dùng cho chi tiết trang trí của bản dựng. Để\ngiữ đúng sắc độ và độ bóng ban đầu, hãy tải PNG\nnguyên bản trong Studio.\n","links":[[77.77777777777777,1.3888888888888888,18.703703703703702,6.388888888888888,1],[83.79629629629629,93.33333333333333,12.037037037037036,5.833333333333333,8],[69.44444444444444,93.33333333333333,12.962962962962962,5.833333333333333,6]],"img":""},{"title":"09  Lề an toàn khi hệ thống cắt hình","text":"Fulook\n07   /   KHUNG HIỂN THỊ\nMục lục    /    09     •     20\nLề an toàn khi hệ thống cắt hình\nNền xám cho thấy vùng bên ngoài mặt nạ. So sánh hai ảnh trong từng cặp ở cùng kích thước hiển thị.\nFULOOK    /    CẨM NANG LOGO\nTrang sau   ›\n‹   Trang trước\nTròn · ảnh gốc\nGóc đáy bị cắt\nTròn · CircleSafe\nCòn khoảng 27,85 px\nBo góc · ảnh gốc\nLề sát hai cạnh\nBo góc · Play\nCòn khoảng 25,74 px\nCách đọc kết quả\nKhoảng hở tính theo pixel của tệp xuất tương ứng. Mô phỏng dùng hình tròn hoặc hình vuông có bán kính góc bằng 30%\ncạnh. Hệ điều hành và trình khởi chạy có thể dùng hình khác. Hãy thử trên thiết bị đích trước khi phát hành.\n","links":[[77.77777777777777,1.3888888888888888,18.703703703703702,6.388888888888888,1],[83.79629629629629,93.33333333333333,12.037037037037036,5.833333333333333,9],[69.44444444444444,93.33333333333333,12.962962962962962,5.833333333333333,7]],"img":""},{"title":"10  Chọn đúng tệp icon","text":"Fulook\n08   /   BÀN GIAO\nMục lục    /    10     •     20\nChọn đúng tệp icon\nSố liệu từ bảng kiểm tra trong gói icon nguyên bản. Kích thước tính theo pixel trên mỗi cạnh.\nFULOOK    /    CẨM NANG LOGO\nTrang sau   ›\n‹   Trang trước\nMục đích\nKhung\nẢnh bên trong\nLề mỗi bên\nCách dùng\niOS\n1024\n922\n51\nẢnh nền kín trong AppIcon.appiconset\nGoogle Play\n512\n460\n26\nTệp đăng trên cửa hàng\nAvatar tròn\n1024\n820\n102\nChọn CircleSafe cho ảnh hồ sơ\nPWA maskable\n512\n332\n90\nDùng trong manifest với purpose maskable\nAndroid adaptive\n108\n54\n27\nLớp trước mdpi, đi cùng nền và XML\nAndroid legacy\n48\n38\n5\nẢnh phẳng mdpi cho bộ icon cũ\nAndroid  /  Từ mdpi đến xxxhdpi\nLớp trước thích ứng có các cỡ 108, 162, 216, 324 và 432 px. Bộ cũ có các cỡ 48, 72, 96, 144 và 192 px. Lấy cả thư mục res\ntrong gói ZIP để giữ liên kết giữa các lớp. Không thay lớp trước bằng tệp Google Play.\n","links":[[77.77777777777777,1.3888888888888888,18.703703703703702,6.388888888888888,1],[83.79629629629629,93.33333333333333,12.037037037037036,5.833333333333333,10],[69.44444444444444,93.33333333333333,12.962962962962962,5.833333333333333,8]],"img":""},{"title":"11  Thư viện hình vẽ  /  01 – 10","text":"Fulook\n09   /   CHỦ ĐỀ\nMục lục    /    11     •     20\nThư viện hình vẽ  /  01 – 10\nCác bản vẽ lại thay đổi đường nét, vật liệu và họa tiết. Số thứ tự trùng với thư mục Artwork trong bộ lớp.\nFULOOK    /    CẨM NANG LOGO\nTrang sau   ›\n‹   Trang trước\n01 Quang học\nDựng viền vát, đệm sáng và\nba lớp phản xạ.\n02 Tết · Mai vàng\nHai nhánh mai mọc từ cạnh\ntrái.\n03 Trung thu\nLồng đèn có nan và tua\ntreo ở vai máy.\n04 Việt Nam\nSao vàng trên vai máy, tia\ntrống đồng trên vòng kính.\n05 Giáng sinh\nVòm trên phủ tuyết, dây\nđèn rủ xuống hai vai.\n06 Halloween\nMạng nhện tỏa từ góc vát.\n07 Valentine\nRuy băng gập quanh ống\nkính.\n08 Giao thừa\nBầu trời pháo hoa nhiều\ntầng.\n09 Xuân · Đào nở\nCành mảnh chạy chéo qua\nvai máy, hoa nở ở các chạc.\n10 Hạ · Sóng biển\nMặt trời phản chiếu trên\nmặt nước.\n","links":[[77.77777777777777,1.3888888888888888,18.703703703703702,6.388888888888888,1],[83.79629629629629,93.33333333333333,12.037037037037036,5.833333333333333,11],[69.44444444444444,93.33333333333333,12.962962962962962,5.833333333333333,9]],"img":""},{"title":"12  Thư viện hình vẽ  /  11 – 20","text":"Fulook\n09   /   CHỦ ĐỀ\nMục lục    /    12     •     20\nThư viện hình vẽ  /  11 – 20\nCác bản vẽ lại thay đổi đường nét, vật liệu và họa tiết. Số thứ tự trùng với thư mục Artwork trong bộ lớp.\nFULOOK    /    CẨM NANG LOGO\nTrang sau   ›\n‹   Trang trước\n11 Thu · Lá phong\nCành phong và gân lá khắc\nphía trên.\n12 Đông · Đỉnh núi\nDãy núi cắt lớp và tuyết\ntrên đỉnh.\n13 Cực quang\nCác màn ánh sáng uốn dọc\nbầu trời.\n14 Rừng xanh\nTán lá và dây leo bám cạnh\nmáy.\n15 Không gian\nHành tinh có vành, chòm\nsao nối điểm ở vai trái.\n16 Sinh nhật\nCụm bóng bay buộc dây,\nkem chảy trên chân máy và\ncốm màu rắc dọc mép.\n17 Phim 35 mm\nHai hàng lỗ phim đi theo\nđường cong.\n18 Art déco\nNan quạt tỏa theo trục đối\nxứng.\n19 Mạch điện\nĐường mạch vuông góc nối\ntừng cực.\n20 Sen Việt\nCánh sen hai tầng từ đáy\nmáy, lá sen xòe nan trên\nvai.\n","links":[[77.77777777777777,1.3888888888888888,18.703703703703702,6.388888888888888,1],[83.79629629629629,93.33333333333333,12.037037037037036,5.833333333333333,12],[69.44444444444444,93.33333333333333,12.962962962962962,5.833333333333333,10]],"img":""},{"title":"13  Loading  /  Khép khẩu","text":"Fulook\n10   /   KHUNG HÌNH\nMục lục    /    13     •     20\nLoading  /  Khép khẩu\nMẫu Tết · Mai vàng. Tám thời điểm trong một vòng lặp, từ trái sang phải.\nFULOOK    /    CẨM NANG LOGO\nTrang sau   ›\n‹   Trang trước\n01\n0%\n02\n12,5%\n03\n25%\n04\n37,5%\n05\n50%\n06\n62,5%\n07\n75%\n08\n87,5%\n01   Vành xoay\nĐể thân máy đứng yên. Chuyển động tập\ntrung vào vùng kính.\n02   Sáu lá khép\nỞ giữa chu kỳ, lá khẩu che đồng tử. Dải\nsáng vẫn giữ dáng máy.\n03   Mở lại\nĐồng tử hiện dần. Xem hai vòng liền nhau\nđể phát hiện chỗ giật.\n","links":[[77.77777777777777,1.3888888888888888,18.703703703703702,6.388888888888888,1],[83.79629629629629,93.33333333333333,12.037037037037036,5.833333333333333,13],[69.44444444444444,93.33333333333333,12.962962962962962,5.833333333333333,11]],"img":""},{"title":"14  Intro  /  Lắp máy","text":"Fulook\n10   /   KHUNG HÌNH\nMục lục    /    14     •     20\nIntro  /  Lắp máy\nMẫu Phim 35 mm. Mỗi tỷ lệ bên dưới cho biết vị trí trong thời lượng đã chọn.\nFULOOK    /    CẨM NANG LOGO\nTrang sau   ›\n‹   Trang trước\n01\n12%\n02\n24%\n03\n34%\n04\n44%\n05\n55%\n06\n66%\n07\n78%\n08\n97%\n01   Hai mép vào khung\nĐỉnh và chân máy tiến vào từ hai phía.\nKhoảng trống ở giữa chờ cụm kính.\n02   Lắp từng vòng\nVành kính hạ xuống trước, lòng mắt mở ra\nrồi đồng tử vào vị trí.\n03   Khóa tiêu cự\nĐèn lóe sáng rồi dịu đi. Để khung cuối\nđứng yên trước khi chuyển cảnh.\n","links":[[77.77777777777777,1.3888888888888888,18.703703703703702,6.388888888888888,1],[83.79629629629629,93.33333333333333,12.037037037037036,5.833333333333333,14],[69.44444444444444,93.33333333333333,12.962962962962962,5.833333333333333,12]],"img":""},{"title":"15  Loading  /  01 – 10","text":"Fulook\n11   /   KỊCH BẢN\nMục lục    /    15     •     20\nLoading  /  01 – 10\nBa nhịp mô tả thứ tự hành động. Thời lượng mỗi nhịp thay đổi theo hiệu ứng.\nFULOOK    /    CẨM NANG LOGO\nTrang sau   ›\n‹   Trang trước\nHiệu ứng\n01   Khởi động\n02   Chuyển động chính\n03   Kết nhịp\n01   Khép khẩu\nVành lấy nét xoay\nSáu lá khẩu khép\nĐồng tử đón sáng\n02   Đảo mắt\nĐồng tử dò ngang\nPhản xạ đuổi theo\nMắt trở lại tâm\n03   Nhịp flash\nĐèn nạp sáng\nHai điểm sáng bung\nÁnh sáng dịu lại\n04   Thay tiêu cự\nVành ngoài thu\nLòng mắt nở\nVành nhả tiêu cự\n05   Sóng kép\nMé trên dâng\nĐường dưới đáp\nDải trắng trở về\n06   Bắt nét\nMắt tìm góc trái\nMắt quét sang phải\nKhóa tâm và chớp\n07   Ánh sáng xoay\nGờ kính bắt sáng\nĐiểm sáng đi vòng\nGờ kính nhả sáng\n08   Chớp mắt\nĐồng tử hạ xuống\nLòng mắt khép\nMí mở trở lại\n09   Đếm khẩu độ\nCác vạch sáng nối nhau\nVòng sáng đầy\nVạch trở về điểm đầu\n10   Đổi ống kính\nKính cũ xoay ra\nMắt trượt qua tâm\nKính mới ăn khớp\n","links":[[77.77777777777777,1.3888888888888888,18.703703703703702,6.388888888888888,1],[83.79629629629629,93.33333333333333,12.037037037037036,5.833333333333333,15],[69.44444444444444,93.33333333333333,12.962962962962962,5.833333333333333,13]],"img":""},{"title":"16  Loading  /  11 – 20","text":"Fulook\n11   /   KỊCH BẢN\nMục lục    /    16     •     20\nLoading  /  11 – 20\nBa nhịp mô tả thứ tự hành động. Thời lượng mỗi nhịp thay đổi theo hiệu ứng.\nFULOOK    /    CẨM NANG LOGO\nTrang sau   ›\n‹   Trang trước\nHiệu ứng\n01   Khởi động\n02   Chuyển động chính\n03   Kết nhịp\n11   Truyền sáng\nĐèn chớp sáng\nViền trên dẫn sáng\nVòng nhận tín hiệu\n12   Phơi sáng\nMống mắt co\nĐồng tử nở\nÁnh phản chiếu nâng lên\n13   Bánh răng\nHai vòng chạy ngược\nHai dấu chuẩn gặp\nVành ngoài về đầu\n14   Sóng nhìn\nMắt nhấc lên\nMép sóng đi theo\nỐng kính hạ nhẹ\n15   Nạp phim\nĐèn báo tiến dần\nHai mảng phim trượt\nMắt chụp một nhịp\n16   Phản quang\nĐiểm trái lướt\nPhản xạ lớn nghiêng\nĐiểm phải bắt sáng\n17   Mở cánh\nHai thân lùi nhẹ\nVành kính tiến lên\nCác mép ráp lại\n18   Hai nhịp\nVành co nhịp đầu\nĐồng tử co nhịp sau\nĐốm sáng lắng xuống\n19   Đuổi nét\nĐèn báo bên trái\nĐồng tử nhìn theo\nCung sáng bám đuôi\n20   Đồng bộ\nHai cung xoay đối xứng\nKhẩu độ thu nhỏ\nVạch và mắt mở ra\n","links":[[77.77777777777777,1.3888888888888888,18.703703703703702,6.388888888888888,1],[83.79629629629629,93.33333333333333,12.037037037037036,5.833333333333333,16],[69.44444444444444,93.33333333333333,12.962962962962962,5.833333333333333,14]],"img":""},{"title":"17  Intro  /  01 – 10","text":"Fulook\n11   /   KỊCH BẢN\nMục lục    /    17     •     20\nIntro  /  01 – 10\nBa nhịp mô tả thứ tự hành động. Thời lượng mỗi nhịp thay đổi theo hiệu ứng.\nFULOOK    /    CẨM NANG LOGO\nTrang sau   ›\n‹   Trang trước\nHiệu ứng\n01   Khởi động\n02   Chuyển động chính\n03   Kết nhịp\n01   Lắp máy\nHai mảng vỏ đi từ hai mép\nĐèn và các vòng thấu kính lắp vào\nĐiểm sáng cuối khóa tiêu cự\n02   Từ ánh mắt\nĐồng tử lóe sáng giữa màn hình\nLòng trắng và vành kính nở ra\nThân trên và dưới khép quanh mắt\n03   Dải lụa\nDải trắng mở từ giữa\nHai mép sóng chạy ngược nhau\nỐng kính xoay vào vị trí\n04   Bản vẽ\nĐường bao chạy quanh thân\nCác mảng màu lấp đầy\nVành và đồng tử hiện tuần tự\n05   Cú bấm\nKhe flash hiện trước\nChớp sáng lộ thân máy\nLá khẩu mở ra thành mắt\n06   Thấu kính\nLòng kính lớn chiếm màn hình\nCác vòng lùi về tiêu cự\nThân máy trượt lên đỡ kính\n07   Đón mắt\nHai mảng thân lắp dọc\nMắt trái và phải trượt vào\nCác vòng hãm lại cùng lúc\n08   Ráp từ tâm\nĐốm sáng vạch tâm\nVỏ máy mở theo đường tròn\nVành ngoài xoay khóa\n09   Đi qua sóng\nĐường sóng quét ngang\nThân dưới dâng lên\nMắt đi theo nhịp cong rồi dừng\n10   Cơ khí\nKhối dưới hạ từ trên\nNửa trên nâng vào khớp\nHai vòng lấy nét xoay trái chiều\n","links":[[77.77777777777777,1.3888888888888888,18.703703703703702,6.388888888888888,1],[83.79629629629629,93.33333333333333,12.037037037037036,5.833333333333333,17],[69.44444444444444,93.33333333333333,12.962962962962962,5.833333333333333,15]],"img":""},{"title":"18  Intro  /  11 – 20","text":"Fulook\n11   /   KỊCH BẢN\nMục lục    /    18     •     20\nIntro  /  11 – 20\nBa nhịp mô tả thứ tự hành động. Thời lượng mỗi nhịp thay đổi theo hiệu ứng.\nFULOOK    /    CẨM NANG LOGO\nTrang sau   ›\n‹   Trang trước\nHiệu ứng\n01   Khởi động\n02   Chuyển động chính\n03   Kết nhịp\n11   Rơi mềm\nThân dưới đón từ đáy\nThân trên đáp xuống\nKính nhún một lần rồi ổn định\n12   Đảo lớp\nVành ngoài lật ngang\nMắt lật theo từng lớp\nĐèn sáng khi thân máy mở hết\n13   Đường chéo\nThân trên mở theo đường chéo\nMảng dưới chạy ngược\nDải phản xạ quét qua kính\n14   Từng nhịp\nBa mảng thân xuất hiện lần lượt\nBốn lớp kính vào theo nhịp\nĐèn và hai đốm chốt cuối\n15   Ống ngắm\nBốn góc ngắm tiến vào\nTròng mắt tìm tiêu điểm\nKhung ngắm tan khi có hình\n16   Vòng thời gian\nCung sáng vẽ một vòng\nĐồng tử và lòng trắng mở\nVỏ máy khép theo bán kính\n17   Phim chạy\nVỏ máy cuộn ngang\nKhe đèn báo từng khung\nVành kính xoay và giữ ảnh\n18   Mở quạt\nHai mảng thân tỏa từ giữa\nVành kính quay theo cánh\nĐốm sáng về đúng bên trái\n19   Phát sáng\nMắt hiện qua điểm sáng\nCường độ đèn tăng dần\nPhản quang thu về hai chấm\n20   Từ xa đến gần\nThân máy lớn dần\nTừng vòng kính đáp xuống\nÁnh mắt đảo nhẹ rồi nhìn thẳng\n","links":[[77.77777777777777,1.3888888888888888,18.703703703703702,6.388888888888888,1],[83.79629629629629,93.33333333333333,12.037037037037036,5.833333333333333,18],[69.44444444444444,93.33333333333333,12.962962962962962,5.833333333333333,16]],"img":""},{"title":"19  Xuất tệp từ Studio","text":"Fulook\n12   /   QUY TRÌNH\nMục lục    /    19     •     20\nXuất tệp từ Studio\nChọn theo mục đích sử dụng. Giữ một bản gốc riêng để có thể đối chiếu sau khi đổi chủ đề.\nFULOOK    /    CẨM NANG LOGO\nTrang sau   ›\n‹   Trang trước\nLogo gốc\nPNG  /  1024 × 1024\nTải ảnh nguyên bản để giữ nền kín và sắc độ. PNG trong\nsuốt dùng biên tách ước tính. Soi lại trên nền đen để phát\nhiện viền trắng.\nThiết kế theo mùa\nSVG mẫu  /  PNG tùy chỉnh\nChọn chủ đề và soi chín lớp. SVG mẫu giữ màu có sẵn.\nDùng PNG để lưu màu đã sửa. Ảnh tĩnh tối đa 8192 px\nmỗi cạnh và 32 triệu pixel.\nLoading trong giao diện\nGIF  /  Chuỗi PNG\nGIF tối đa 768 px mỗi cạnh, 240 khung và 256 màu. Để\ngiữ cạnh mềm và độ trong suốt bán phần, chọn chuỗi\nPNG.\nIntro để dựng phim\nWebM  /  MP4  /  Chuỗi PNG\nVideo không âm thanh. Giữ tab hoạt động khi ghi. Nếu\ntrình duyệt thiếu bộ mã hóa, xuất chuỗi PNG rồi nhập\ntheo đúng tốc độ khung hình.\n","links":[[77.77777777777777,1.3888888888888888,18.703703703703702,6.388888888888888,1],[83.79629629629629,93.33333333333333,12.037037037037036,5.833333333333333,19],[69.44444444444444,93.33333333333333,12.962962962962962,5.833333333333333,17]],"img":""},{"title":"20  Kiểm tra trước khi phát hành","text":"Fulook\n13   /   KIỂM TRA\nMục lục    /    20     •     20\nKiểm tra trước khi phát hành\nThực hiện trên tệp đã tải xuống và trong giao diện đích. Đánh giá lại khi đổi kích thước, hình nền hoặc chủ đề.\nFULOOK    /    CẨM NANG LOGO\n‹   Trang trước\n01\nĐúng bản\nĐối chiếu ảnh gốc với mẫu đã chọn. Kiểm tra màu, dáng máy và hướng phản xạ.\n02\nĐúng tỷ lệ\nĐặt vào khung vuông, giữ tỷ lệ gốc. Tắt chế độ tự phóng đầy khung nếu góc máy bị mất.\n03\nĐúng nền\nĐặt PNG tách nền lên cả nền sáng và tối. Khe đèn và dải trắng cần còn nguyên.\n04\nĐúng kích thước\nXem ở 16, 24, 32 và 48 px với mức thu phóng 100%. Kiểm tra mắt và dải trắng trước họa tiết.\n05\nĐúng nhịp\nXem ba vòng Loading và cảnh cuối Intro. Kiểm tra hiện tượng nhảy khung hoặc đổi màu đột ngột.\n06\nĐúng thiết bị\nCài bản thử trên thiết bị đích. Kiểm tra màn hình chính, danh sách ứng dụng và ảnh hồ sơ.\nNguồn đối chiếu\nFulook-Layer-Studio.html    /    PNG nguyên bản    /    Artwork 01–20    /    QA/measurements.csv\n","links":[[77.77777777777777,1.3888888888888888,18.703703703703702,6.388888888888888,1],[83.79629629629629,93.33333333333333,12.037037037037036,5.833333333333333,18]],"img":""}],get=id=>document.getElementById(id),dlg=get('manual'),sel=get('bookPages'),sheet=get('bookSheet'),demo=get('bookDemo');
+let page=0,zoom=false,plain=false;
+pages.forEach((p,i)=>sel.add(new Option(p.title,i)));
+function show(n){
+page=Math.max(0,Math.min(pages.length-1,n));const p=pages[page];sel.value=page;
+const targetPage=page;const imgEl=get('bookImage');imgEl.alt=p.title;get('bookText').textContent=p.text;if(p.img){imgEl.src=p.img}else{imgEl.removeAttribute('src');fetch('/api/fulook-studio/assets?part=page&index='+targetPage,{credentials:'same-origin'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(d=>{p.img=d.img;if(page===targetPage)imgEl.src=d.img}).catch(()=>{})}
+get('bookPos').textContent=(page+1)+' / '+pages.length;get('bookPrev').disabled=!page;get('bookNext').disabled=page===pages.length-1;
+demo.hidden=page!==12&&page!==13;demo.textContent=page===12?'Thử Loading':'Thử Intro';
+sheet.querySelectorAll('button').forEach(b=>b.remove());
+for(const [x,y,w,h,target] of p.links){const b=document.createElement('button');b.title=pages[target].title;b.setAttribute('aria-label',b.title);b.style.cssText='left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%';b.onclick=()=>show(target);sheet.append(b)}
+get('bookRead').scrollTop=get('bookRead').scrollLeft=0;
+}
+let preloadedBook=false;get('openBook').onclick=()=>{dlg.showModal();show(page);if(!preloadedBook){preloadedBook=true;(async()=>{for(let st=0;st<pages.length;st+=5){const r=await fetch('/api/fulook-studio/assets?part=pages&start='+st+'&count=5',{credentials:'same-origin'});if(!r.ok)break;const d=await r.json();(d.pages||[]).forEach((src,offset)=>{if(pages[st+offset]&&!pages[st+offset].img)pages[st+offset].img=src})}})().catch(()=>{})}};
+get('bookExit').onclick=()=>dlg.close();sel.onchange=()=>show(+sel.value);
+get('bookTOC').onclick=()=>show(1);get('bookPrev').onclick=()=>show(page-1);get('bookNext').onclick=()=>show(page+1);
+get('bookZoom').onclick=()=>{zoom=!zoom;sheet.style.width=zoom?'165%':'100%';sheet.style.maxWidth=zoom?'none':'1150px';sheet.style.minWidth=zoom?'1100px':'0';get('bookZoom').textContent=zoom?'Vừa trang':'Phóng to'};
+get('bookPlain').onclick=()=>{plain=!plain;sheet.hidden=plain;get('bookText').hidden=!plain;get('bookPlain').textContent=plain?'Xem hình':'Đọc chữ';get('bookZoom').hidden=plain;show(page)};
+demo.onclick=()=>{dlg.close();changeMode(page===12?1:2);theme(page===12?2:17)};
+dlg.addEventListener('keydown',e=>{if(e.target!==sel&&['ArrowRight','ArrowLeft'].includes(e.key)&&!zoom){e.preventDefault();show(page+(e.key==='ArrowRight'?1:-1))}});
+get('pdfGet').onclick=()=>{const a=document.createElement('a');a.href='/api/fulook-studio/assets?part=pdf';a.download='Fulook-Brand-Guide.pdf';dlg.appendChild(a);a.click();a.remove()};
+})();
+</script>
+</body></html>

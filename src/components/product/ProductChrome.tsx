@@ -723,8 +723,31 @@ export function ProductFooter({
         </div>
 
         {/* 3. Whisper Legal Bar */}
-        <div className="flex flex-col gap-1 border-t border-sky-950/10 pt-4 text-[12px] text-slate-600 sm:flex-row sm:items-center sm:justify-between sm:pt-5 sm:text-[13px]">
-          <span>© 2026 {appName}</span>
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-sky-950/10 pt-4 text-[12px] text-slate-600 sm:pt-5 sm:text-[13px]">
+          <div className="flex flex-wrap items-center gap-3">
+            <span>© 2026 {appName}</span>
+            {privacyPath.startsWith("/fulook") && (
+              <Link
+                href="/fulook/studio"
+                className="inline-flex items-center gap-1 rounded-full border border-sky-950/15 bg-white/75 px-2.5 py-0.5 text-[11px] font-medium text-slate-600 transition hover:border-[#0284C7]/40 hover:text-[#0284C7]"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="h-3 w-3"
+                  aria-hidden="true"
+                >
+                  <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+                <span>Fulook Studio ↗</span>
+              </Link>
+            )}
+          </div>
           <span className="text-[11.5px] sm:text-[12.5px]">
             {tagline}
             <span className="hidden sm:inline"> · {developerName}</span>
