@@ -228,7 +228,7 @@ const MIDSKY_STOPS: readonly Rgb3[] = [
   [0.042, 0.098, 0.225], // 1.00 Midnight cosmic navy
 ];
 const HORIZ_STOPS: readonly Rgb3[] = [
-  [0.994, 0.938, 0.892], // 0.00 Dawn peach-ivory
+  [0.922, 0.968, 1.0],   // 0.00 Dawn crisp airy sky-white
   [0.932, 0.972, 1.0],   // 0.16 Morning crisp white-blue
   [0.952, 0.982, 1.0],   // 0.34 Midday airy horizon
   [0.988, 0.925, 0.845], // 0.49 Warm afternoon pale gold
@@ -1198,8 +1198,8 @@ export function SkyAtmosphereCanvas() {
           const cloudBright = evalSky8Linear(colorTod, CLOUD_BRIGHT_STOPS);
 
           let sunTint = mixRgbLinear(
-            [1.0, 0.935, 0.85],
-            [1.0, 0.992, 0.965],
+            [0.985, 0.992, 1.0],
+            [1.0, 0.995, 0.98],
             smootherstep(0.04, 0.28, colorTod),
           );
           sunTint = mixRgbLinear(
@@ -1399,20 +1399,20 @@ export function SkyAtmosphereCanvas() {
 
   return (
     <>
-      {/* Layer 0: Serene HD Gradient-Perlin 24h Sky — GPU-isolated compositor plane for 120Hz scrolling */}
+      {/* Layer 0: Serene HD Gradient-Perlin 24h Sky — oversized bleed prevents any bottom seam under iOS/Android dynamic toolbars */}
       <canvas
         ref={glCanvasRef}
         aria-hidden="true"
-        style={{ contain: "strict", transform: "translate3d(0, 0, 0)" }}
-        className="pointer-events-none fixed inset-x-0 top-0 z-0 block h-[100lvh] min-h-full w-full"
+        style={{ contain: "layout style", transform: "translate3d(0, 0, 0)" }}
+        className="pointer-events-none fixed inset-x-0 -top-24 -bottom-24 z-0 block h-[calc(100lvh+12rem)] min-h-[calc(100%+12rem)] w-full"
       />
 
       {/* Layer 1: Rising Photorealistic Moon, Twinkling Stars & Shooting Stars */}
       <canvas
         ref={fxCanvasRef}
         aria-hidden="true"
-        style={{ contain: "strict", transform: "translate3d(0, 0, 0)" }}
-        className="pointer-events-none fixed inset-x-0 top-0 z-[1] block h-[100lvh] min-h-full w-full"
+        style={{ contain: "layout style", transform: "translate3d(0, 0, 0)" }}
+        className="pointer-events-none fixed inset-x-0 -top-24 -bottom-24 z-[1] block h-[calc(100lvh+12rem)] min-h-[calc(100%+12rem)] w-full"
       />
     </>
   );

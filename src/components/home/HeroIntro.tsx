@@ -354,7 +354,7 @@ export function HeroIntro() {
           className="mt-[-120px] h-[540px] w-[760px] rounded-full"
           style={{
             background:
-              "radial-gradient(ellipse 56% 52% at 54% 38%, rgba(255, 250, 235, 0.48) 0%, rgba(224, 242, 254, 0.22) 46%, rgba(186, 230, 253, 0) 76%)",
+              "radial-gradient(ellipse 56% 52% at 54% 38%, rgba(255, 255, 255, 0.42) 0%, rgba(224, 242, 254, 0.22) 46%, rgba(186, 230, 253, 0) 76%)",
           }}
         />
       </div>
@@ -523,16 +523,14 @@ export function HeroIntro() {
             className="pointer-events-none absolute right-0 bottom-[52%] z-20 hidden h-[214px] w-[304px] lg:block xl:bottom-[53%] xl:h-[248px] xl:w-[352px] 2xl:bottom-[52%] 2xl:h-[268px] 2xl:w-[380px]"
           />
 
-          {/* Rock-Steady Dual-Layer Waist-Up Portrait with Curved Organic Sky Dissolve (zero hard horizontal cut) */}
+          {/* Rock-Steady Dual-Layer Waist-Up Portrait with Smooth Single-Pass Sky Dissolve (zero Safari mask-composite seams) */}
           <div
             ref={portraitWrapRef}
             style={{
               maskImage:
-                "linear-gradient(to bottom, #000 0%, #000 44%, rgba(0,0,0,0.85) 57%, rgba(0,0,0,0.44) 71%, rgba(0,0,0,0.12) 82%, transparent 90%), radial-gradient(ellipse 68% 88% at 50% 40%, #000 0%, #000 62%, rgba(0,0,0,0.72) 76%, rgba(0,0,0,0.22) 88%, transparent 98%)",
+                "linear-gradient(to bottom, #000 0%, #000 46%, rgba(0,0,0,0.85) 60%, rgba(0,0,0,0.42) 74%, rgba(0,0,0,0.10) 85%, transparent 93%)",
               WebkitMaskImage:
-                "linear-gradient(to bottom, #000 0%, #000 44%, rgba(0,0,0,0.85) 57%, rgba(0,0,0,0.44) 71%, rgba(0,0,0,0.12) 82%, transparent 90%), radial-gradient(ellipse 68% 88% at 50% 40%, #000 0%, #000 62%, rgba(0,0,0,0.72) 76%, rgba(0,0,0,0.22) 88%, transparent 98%)",
-              maskComposite: "intersect",
-              WebkitMaskComposite: "source-in",
+                "linear-gradient(to bottom, #000 0%, #000 46%, rgba(0,0,0,0.85) 60%, rgba(0,0,0,0.42) 74%, rgba(0,0,0,0.10) 85%, transparent 93%)",
             }}
             className="relative z-10 flex w-full origin-bottom justify-center overflow-visible px-0 pt-0 pb-0 will-change-transform sm:w-auto sm:px-6 sm:pt-3"
           >
