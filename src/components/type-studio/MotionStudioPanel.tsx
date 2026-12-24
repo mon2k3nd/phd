@@ -473,10 +473,7 @@ export function MotionStudioPanel() {
   return (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-[360px_minmax(0,1fr)] lg:items-start">
       {/* LEFT STICKY INSPECTOR & PREVIEW */}
-      <aside
-        data-surface="content"
-        className="rounded-[22px] border border-white/85 bg-white/92 p-4 text-[#0B172A] shadow-[0_18px_46px_rgba(12,74,110,0.12)] backdrop-blur-xl sm:p-5 lg:sticky lg:top-20"
-      >
+      <aside className="rounded-2xl border border-slate-200 bg-white p-4 text-[#0B172A] shadow-xs sm:p-5 lg:sticky lg:top-[72px]">
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-0">
             <span className="font-mono text-[11px] font-semibold text-[#0284C7]">
@@ -653,8 +650,7 @@ export function MotionStudioPanel() {
       {/* RIGHT 90-GIF LIBRARY */}
       <section
         ref={libraryTopRef}
-        data-surface="content"
-        className="min-w-0 rounded-[22px] border border-white/85 bg-white/90 p-4 text-[#0B172A] shadow-[0_18px_46px_rgba(12,74,110,0.10)] backdrop-blur-xl sm:p-5"
+        className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 text-[#0B172A] shadow-xs sm:p-5"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>

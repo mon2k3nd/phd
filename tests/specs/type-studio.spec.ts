@@ -87,6 +87,26 @@ test.describe("MOD-06: Footer PHD Studio (Type Studio 20 & Motion Studio 90) & S
     await expect(page.locator("#type-studio-stage")).toBeVisible();
     await expect(page.locator("#type-studio-stage svg")).toBeVisible();
     await expect(page.getByText("Điều chỉnh bản dựng")).toBeVisible();
+    await expect(page.getByText("20 Vector • 90 GIF • 16 Trang")).toHaveCount(0);
+
+    // Unified 3-brand switcher (PHD -> Fulook -> Jotlook -> PHD) directly inside /type-studio
+    const brandSwitcher = page.getByRole("tablist", { name: "Chọn dự án Studio" });
+    await expect(brandSwitcher.getByRole("tab", { name: "PHD" })).toBeVisible();
+    await expect(brandSwitcher.getByRole("tab", { name: "Fulook" })).toBeVisible();
+    await expect(brandSwitcher.getByRole("tab", { name: "Jotlook" })).toBeVisible();
+
+    await brandSwitcher.getByRole("tab", { name: "Fulook" }).click();
+    await expect(
+      page.frameLocator('iframe[title="Fulook Studio Workspace"]').locator("#openBook"),
+    ).toBeVisible({ timeout: 15000 });
+
+    await brandSwitcher.getByRole("tab", { name: "Jotlook" }).click();
+    await expect(
+      page.frameLocator('iframe[title="Jotlook Studio Workspace"]').locator("#view"),
+    ).toBeVisible({ timeout: 15000 });
+
+    await brandSwitcher.getByRole("tab", { name: "PHD" }).click();
+    await expect(page.locator("#type-studio-stage svg")).toBeVisible();
 
     // Test Type Studio preset switch
     await page.getByRole("button", { name: /05.*Gõ cửa/i }).click();

@@ -12,6 +12,8 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import {
   ArrowLeft,
+  ChevronLeft,
+  ChevronRight,
   Download,
   Eye,
   EyeOff,
@@ -23,7 +25,6 @@ import {
   Pause,
   Play,
   RotateCcw,
-  Sparkles,
   User,
 } from "lucide-react";
 import { ArchitecturalMark } from "@/components/layout/NavChromePrimitives";
@@ -36,6 +37,7 @@ import {
 import { MotionStudioPanel } from "@/components/type-studio/MotionStudioPanel";
 import { DesignGuidePanel } from "@/components/type-studio/DesignGuidePanel";
 
+type BrandApp = "phd" | "fulook" | "jotlook";
 type StudioTab = "type" | "motion" | "guide";
 
 interface TypeStudioWorkspaceProps {
@@ -48,6 +50,7 @@ export function TypeStudioWorkspace({
   initialAuthenticated,
 }: TypeStudioWorkspaceProps) {
   const [authenticated, setAuthenticated] = useState(initialAuthenticated);
+  const [brandApp, setBrandApp] = useState<BrandApp>("phd");
   const [studioTab, setStudioTab] = useState<StudioTab>("type");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -66,9 +69,14 @@ export function TypeStudioWorkspace({
   const [ink, setInk] = useState<string>("#000000");
   const [bg, setBg] = useState<string>("#fcf8ef");
   const [alpha, setAlpha] = useState<boolean>(false);
-  const [statusText, setStatusText] = useState<string>(
-    "Video tùy chỉnh dùng nền đặc và không có âm thanh. Nên mở bằng Chrome hoặc Edge và giữ tab hiển thị khi xuất.",
-  );
+  const [statusText, setStatusText] = useState<string>("");
+
+  useEffect(() => {
+    const param = new URLSearchParams(window.location.search).get("app");
+    if (param === "fulook" || param === "jotlook" || param === "phd") {
+      setBrandApp(param);
+    }
+  }, []);
 
   // High-frequency DOM refs (60fps animation without React VDOM re-renders)
   const stageRef = useRef<HTMLDivElement | null>(null);
@@ -160,9 +168,9 @@ export function TypeStudioWorkspace({
     }
   }, [buildSvg, getDurationSeconds]);
 
-  // 60fps rAF loop when authenticated on Type Studio tab
+  // 60fps rAF loop when authenticated on PHD Type Studio tab
   useEffect(() => {
-    if (!authenticated || studioTab !== "type") return;
+    if (!authenticated || brandApp !== "phd" || studioTab !== "type") return;
     let rafId = 0;
     let lastTime = performance.now();
 
@@ -182,14 +190,15 @@ export function TypeStudioWorkspace({
     paintStageFrame();
     rafId = window.requestAnimationFrame(tick);
     return () => window.cancelAnimationFrame(rafId);
-  }, [authenticated, studioTab, getDurationSeconds, paintStageFrame]);
+  }, [authenticated, brandApp, studioTab, getDurationSeconds, paintStageFrame]);
 
   // Immediately repaint frame whenever parameters change (even while paused)
   useEffect(() => {
-    if (!authenticated || studioTab !== "type" || exporting) return;
+    if (!authenticated || brandApp !== "phd" || studioTab !== "type" || exporting) return;
     paintStageFrame();
   }, [
     authenticated,
+    brandApp,
     studioTab,
     exporting,
     activeId,
@@ -204,7 +213,7 @@ export function TypeStudioWorkspace({
 
   // Keyboard shortcuts inside Type Studio tab (Space: play/pause, ArrowLeft/Right: switch preset)
   useEffect(() => {
-    if (!authenticated || studioTab !== "type") return;
+    if (!authenticated || brandApp !== "phd" || studioTab !== "type") return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (stateRef.current.exporting) return;
       const tag = (e.target as HTMLElement | null)?.tagName;
@@ -418,33 +427,107 @@ export function TypeStudioWorkspace({
   };
 
   return (
-    <div className="relative min-h-[100svh] bg-transparent">
-      {/* Studio Top Navigation Bar */}
-      <header className="sticky top-0 z-30 border-b border-sky-950/10 bg-white/80 backdrop-blur-xl">
-        <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-2 px-3.5 sm:h-16 sm:gap-3 sm:px-8">
-          <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+    <div
+      className={cn(
+        "relative flex min-h-dvh flex-col overflow-x-clip",
+        authenticated ? "bg-[#f4f5f7] text-[#0B172A]" : "bg-transparent",
+      )}
+    >
+      {/* Flat Clean Studio Top Bar */}
+      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white">
+        <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-2 px-3 sm:px-6">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             <Link
               href="/"
               prefetch={false}
               aria-label="PHD Developer — Trang chủ"
-              className="group inline-flex min-w-0 items-center gap-2 text-[#0B172A] transition-opacity hover:opacity-85 sm:gap-2.5"
+              className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium text-[#0B172A] transition hover:bg-slate-50"
             >
-              <ArchitecturalMark accentColor="#0284C7" size={24} />
-              <span className="truncate text-[15px] font-semibold tracking-[-0.025em] sm:text-[16px]">
-                PHD Studio
-              </span>
+              <ArrowLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span className="hidden sm:inline">Trang chủ</span>
             </Link>
-            <span className="hidden shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-sky-500/25 bg-sky-50/90 px-2.5 py-0.5 text-[11.5px] font-semibold text-[#0369A1] xl:inline-flex">
-              <Sparkles className="h-3 w-3" aria-hidden="true" />
-              20 Vector • 90 GIF • 16 Trang
-            </span>
+
+            {!authenticated ? (
+              <div className="flex min-w-0 items-center gap-2">
+                <ArchitecturalMark accentColor="#0284C7" size={22} />
+                <span className="truncate text-[14.5px] font-semibold tracking-tight text-[#0B172A]">
+                  PHD Studio
+                </span>
+              </div>
+            ) : (
+              <div
+                role="tablist"
+                aria-label="Chọn dự án Studio"
+                className="flex min-w-0 items-center gap-0.5 rounded-lg border border-slate-200 bg-slate-100 p-0.5"
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={brandApp === "phd"}
+                  onClick={() => setBrandApp("phd")}
+                  className={cn(
+                    "inline-flex h-8 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-md px-2 text-xs font-semibold transition sm:px-2.5",
+                    brandApp === "phd"
+                      ? "bg-white text-[#0B172A] shadow-xs"
+                      : "text-slate-600 hover:text-[#0B172A]",
+                  )}
+                >
+                  <ArchitecturalMark accentColor="#0284C7" size={15} />
+                  <span>PHD</span>
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={brandApp === "fulook"}
+                  onClick={() => setBrandApp("fulook")}
+                  className={cn(
+                    "inline-flex h-8 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-md px-2 text-xs font-semibold transition sm:px-2.5",
+                    brandApp === "fulook"
+                      ? "bg-white text-[#0B172A] shadow-xs"
+                      : "text-slate-600 hover:text-[#0B172A]",
+                  )}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/fulook/icon.png"
+                    alt=""
+                    width={16}
+                    height={16}
+                    className="h-4 w-4 shrink-0 rounded object-cover"
+                  />
+                  <span>Fulook</span>
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={brandApp === "jotlook"}
+                  onClick={() => setBrandApp("jotlook")}
+                  className={cn(
+                    "inline-flex h-8 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-md px-2 text-xs font-semibold transition sm:px-2.5",
+                    brandApp === "jotlook"
+                      ? "bg-white text-[#0B172A] shadow-xs"
+                      : "text-slate-600 hover:text-[#0B172A]",
+                  )}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/jotlook/icon.png"
+                    alt=""
+                    width={16}
+                    height={16}
+                    className="h-4 w-4 shrink-0 rounded object-cover"
+                  />
+                  <span>Jotlook</span>
+                </button>
+              </div>
+            )}
           </div>
 
-          {authenticated && (
+          {authenticated && brandApp === "phd" && (
             <div
               role="tablist"
               aria-label="Chuyển công cụ Studio"
-              className="hidden items-center gap-1 rounded-full border border-sky-950/12 bg-slate-100/90 p-1 md:inline-flex"
+              className="hidden items-center gap-0.5 rounded-lg border border-slate-200 bg-slate-100 p-0.5 md:inline-flex"
             >
               <button
                 type="button"
@@ -452,13 +535,13 @@ export function TypeStudioWorkspace({
                 aria-selected={studioTab === "type"}
                 onClick={() => setStudioTab("type")}
                 className={cn(
-                  "h-8 cursor-pointer whitespace-nowrap rounded-full px-3 text-[12px] font-semibold transition-colors lg:px-3.5 lg:text-[12.5px]",
+                  "h-8 cursor-pointer whitespace-nowrap rounded-md px-3 text-xs font-semibold transition",
                   studioTab === "type"
-                    ? "bg-[#0B172A] text-white shadow-xs"
+                    ? "bg-[#0B172A] text-white"
                     : "text-slate-600 hover:text-[#0B172A]",
                 )}
               >
-                Type Studio · 20
+                Type Studio
               </button>
               <button
                 type="button"
@@ -466,13 +549,13 @@ export function TypeStudioWorkspace({
                 aria-selected={studioTab === "motion"}
                 onClick={() => setStudioTab("motion")}
                 className={cn(
-                  "h-8 cursor-pointer whitespace-nowrap rounded-full px-3 text-[12px] font-semibold transition-colors lg:px-3.5 lg:text-[12.5px]",
+                  "h-8 cursor-pointer whitespace-nowrap rounded-md px-3 text-xs font-semibold transition",
                   studioTab === "motion"
-                    ? "bg-[#0B172A] text-white shadow-xs"
+                    ? "bg-[#0B172A] text-white"
                     : "text-slate-600 hover:text-[#0B172A]",
                 )}
               >
-                Motion Studio · 90
+                Motion Studio
               </button>
               <button
                 type="button"
@@ -480,61 +563,46 @@ export function TypeStudioWorkspace({
                 aria-selected={studioTab === "guide"}
                 onClick={() => setStudioTab("guide")}
                 className={cn(
-                  "h-8 cursor-pointer whitespace-nowrap rounded-full px-3 text-[12px] font-semibold transition-colors lg:px-3.5 lg:text-[12.5px]",
+                  "h-8 cursor-pointer whitespace-nowrap rounded-md px-3 text-xs font-semibold transition",
                   studioTab === "guide"
-                    ? "bg-[#0B172A] text-white shadow-xs"
+                    ? "bg-[#0B172A] text-white"
                     : "text-slate-600 hover:text-[#0B172A]",
                 )}
               >
-                Cẩm nang · 16
+                Cẩm nang
               </button>
             </div>
           )}
 
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
-            <Link
-              href="/"
-              prefetch={false}
-              className="inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-sky-950/12 bg-white/95 px-3 text-[12.5px] font-medium text-[#0B172A] transition-colors hover:border-sky-500/40 hover:bg-white sm:px-3.5 sm:text-[13px]"
+          {authenticated && (
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-700 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700 sm:px-3"
             >
-              <ArrowLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>Trang chủ</span>
-            </Link>
-
-            {authenticated && (
-              <button
-                type="button"
-                onClick={handleLogout}
-                className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full bg-[#0B172A] px-3 text-[12.5px] font-medium text-white transition-colors hover:bg-[#0284C7] sm:px-3.5 sm:text-[13px]"
-              >
-                <LogOut className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>Khóa phiên</span>
-              </button>
-            )}
-          </div>
+              <LogOut className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span className="hidden sm:inline">Khóa phiên</span>
+            </button>
+          )}
         </div>
       </header>
 
       {!authenticated ? (
-        /* GATE STATE: Centered Glass Login Card over Live Sky */
-        <div className="mx-auto flex min-h-[calc(100svh-65px)] w-full max-w-[1440px] items-center justify-center px-4 py-8 sm:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 14, scale: 0.985 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            data-surface="content"
-            className="w-full max-w-[420px] rounded-[26px] border border-white/90 bg-white/92 p-6 text-[#0B172A] shadow-[0_24px_64px_rgba(12,74,110,0.16)] backdrop-blur-xl sm:p-8"
-          >
-            <div className="mb-6 text-center">
-              <div className="mx-auto mb-3.5 flex h-12 w-12 items-center justify-center rounded-2xl border border-sky-500/20 bg-sky-50 text-[#0284C7] shadow-xs">
-                <Lock className="h-5 w-5" aria-hidden="true" />
+        /* GATE STATE */
+        <div className="mx-auto flex flex-1 w-full max-w-[1440px] items-center justify-center px-4 py-10 sm:px-8">
+          <div className="w-full max-w-[400px] rounded-2xl border border-slate-200/90 bg-white p-6 text-[#0B172A] shadow-[0_20px_50px_-24px_rgba(11,23,42,0.2)] sm:p-7">
+            <div className="mb-5 flex items-center gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0B172A] text-white">
+                <Lock className="h-4.5 w-4.5" aria-hidden="true" />
               </div>
-              <h1 className="text-[22px] font-semibold tracking-[-0.03em] text-[#0B172A] sm:text-[24px]">
-                Đăng nhập PHD Studio
-              </h1>
-              <p className="mt-1.5 text-[13.5px] leading-relaxed text-slate-600">
-                Khu vực công cụ thương hiệu nội bộ (Type Studio · Motion Studio 90 GIF · Cẩm nang thiết kế).
-              </p>
+              <div>
+                <h1 className="text-[20px] font-semibold tracking-[-0.025em] text-[#0B172A]">
+                  Đăng nhập PHD Studio
+                </h1>
+                <p className="text-[12.5px] text-slate-500">
+                  PHD Developer · Fulook · Jotlook
+                </p>
+              </div>
             </div>
 
             <form onSubmit={handleLogin} className="space-y-4" noValidate>
@@ -561,7 +629,7 @@ export function TypeStudioWorkspace({
                       if (authError) setAuthError(null);
                     }}
                     placeholder="Nhập tài khoản"
-                    className="h-11 w-full rounded-xl border border-sky-950/14 bg-white pr-3.5 pl-10 text-[16px] text-[#0B172A] outline-none transition-colors placeholder:text-slate-400 focus:border-[#0284C7] focus:ring-2 focus:ring-[#0284C7]/15 sm:text-[14px]"
+                    className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50/70 pr-3.5 pl-10 text-[16px] text-[#0B172A] outline-none transition-colors placeholder:text-slate-400 focus:border-[#0284C7] focus:bg-white sm:text-[14px]"
                   />
                 </div>
               </div>
@@ -589,13 +657,13 @@ export function TypeStudioWorkspace({
                       if (authError) setAuthError(null);
                     }}
                     placeholder="Nhập mật khẩu"
-                    className="h-11 w-full rounded-xl border border-sky-950/14 bg-white pr-11 pl-10 text-[16px] text-[#0B172A] outline-none transition-colors placeholder:text-slate-400 focus:border-[#0284C7] focus:ring-2 focus:ring-[#0284C7]/15 sm:text-[14px]"
+                    className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50/70 pr-11 pl-10 text-[16px] text-[#0B172A] outline-none transition-colors placeholder:text-slate-400 focus:border-[#0284C7] focus:bg-white sm:text-[14px]"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
                     aria-label={showPassword ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
-                    className="absolute top-1/2 right-2 flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-[#0B172A]"
+                    className="absolute top-1/2 right-2 flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-200/70 hover:text-[#0B172A]"
                   >
                     {showPassword ? (
                       <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -618,21 +686,37 @@ export function TypeStudioWorkspace({
               <button
                 type="submit"
                 disabled={authSubmitting}
-                className="inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#0B172A] px-4 text-[14px] font-semibold text-white shadow-[0_10px_24px_rgba(11,23,42,0.18)] transition-[background-color,transform] duration-200 hover:bg-[#0284C7] active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#0B172A] px-4 text-[14px] font-semibold text-white transition-colors hover:bg-[#1e293b] active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {authSubmitting ? "Đang xác thực..." : "Mở khóa PHD Studio"}
               </button>
             </form>
-          </motion.div>
+          </div>
         </div>
+      ) : brandApp === "fulook" ? (
+        <main className="flex flex-1 flex-col">
+          <iframe
+            title="Fulook Studio Workspace"
+            src="/api/fulook-studio/app"
+            className="h-[calc(100dvh-57px)] w-full flex-1 border-0 bg-[#f3f5f9]"
+          />
+        </main>
+      ) : brandApp === "jotlook" ? (
+        <main className="flex flex-1 flex-col">
+          <iframe
+            title="Jotlook Studio Workspace"
+            src="/api/jotlook-studio/app"
+            className="h-[calc(100dvh-57px)] w-full flex-1 border-0 bg-[#f5f5f3]"
+          />
+        </main>
       ) : (
-        /* STUDIO WORKSPACE STATE */
-        <div className="mx-auto w-full max-w-[1440px] px-3.5 py-4 sm:px-8 sm:py-6">
-          {/* Mobile & small tablet mode switcher (< md) */}
+        /* PHD DEVELOPER WORKSPACE */
+        <div className="mx-auto w-full max-w-[1440px] flex-1 px-3 py-3 sm:px-6 sm:py-5">
+          {/* Compact mobile sub-tabs (< md) */}
           <div
             role="tablist"
             aria-label="Chuyển công cụ Studio trên di động"
-            className="mb-4 grid grid-cols-3 gap-1 rounded-2xl border border-white/80 bg-white/88 p-1 shadow-xs backdrop-blur-md md:hidden"
+            className="mb-3 grid grid-cols-3 gap-1 rounded-xl border border-slate-200 bg-white p-1 md:hidden"
           >
             <button
               type="button"
@@ -640,13 +724,13 @@ export function TypeStudioWorkspace({
               aria-selected={studioTab === "type"}
               onClick={() => setStudioTab("type")}
               className={cn(
-                "h-10 cursor-pointer whitespace-nowrap rounded-xl px-1 text-[11.5px] font-semibold transition-colors sm:text-[12.5px]",
+                "h-9 cursor-pointer whitespace-nowrap rounded-lg px-2 text-xs font-semibold transition-colors",
                 studioTab === "type"
                   ? "bg-[#0B172A] text-white"
-                  : "text-slate-600 hover:bg-slate-100/70",
+                  : "text-slate-600 hover:bg-slate-50",
               )}
             >
-              Type · 20
+              Type Studio
             </button>
             <button
               type="button"
@@ -654,13 +738,13 @@ export function TypeStudioWorkspace({
               aria-selected={studioTab === "motion"}
               onClick={() => setStudioTab("motion")}
               className={cn(
-                "h-10 cursor-pointer whitespace-nowrap rounded-xl px-1 text-[11.5px] font-semibold transition-colors sm:text-[12.5px]",
+                "h-9 cursor-pointer whitespace-nowrap rounded-lg px-2 text-xs font-semibold transition-colors",
                 studioTab === "motion"
                   ? "bg-[#0B172A] text-white"
-                  : "text-slate-600 hover:bg-slate-100/70",
+                  : "text-slate-600 hover:bg-slate-50",
               )}
             >
-              Motion · 90
+              Motion
             </button>
             <button
               type="button"
@@ -668,13 +752,13 @@ export function TypeStudioWorkspace({
               aria-selected={studioTab === "guide"}
               onClick={() => setStudioTab("guide")}
               className={cn(
-                "h-10 cursor-pointer whitespace-nowrap rounded-xl px-1 text-[11.5px] font-semibold transition-colors sm:text-[12.5px]",
+                "h-9 cursor-pointer whitespace-nowrap rounded-lg px-2 text-xs font-semibold transition-colors",
                 studioTab === "guide"
                   ? "bg-[#0B172A] text-white"
-                  : "text-slate-600 hover:bg-slate-100/70",
+                  : "text-slate-600 hover:bg-slate-50",
               )}
             >
-              Cẩm nang · 16
+              Cẩm nang
             </button>
           </div>
 
@@ -683,29 +767,49 @@ export function TypeStudioWorkspace({
           ) : studioTab === "motion" ? (
             <MotionStudioPanel />
           ) : (
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_350px] lg:items-start">
-            {/* LEFT COLUMN: Stage + Playback Controls + Story + 20 Presets */}
-            <div className="min-w-0 space-y-3.5">
-              {/* Stage Container */}
-              <div className="overflow-hidden rounded-[22px] border border-slate-900/10 bg-[#0D1623]/95 p-3 text-white shadow-[0_22px_56px_rgba(7,18,38,0.28)] sm:p-4">
-                <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 px-1">
-                  <div className="flex items-center gap-2">
-                    <span className="inline-flex h-6 items-center rounded-full bg-sky-400/15 px-2.5 font-mono text-[11.5px] font-semibold text-sky-300">
-                      {String(activeScene.id).padStart(2, "0")} / 20
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_330px] lg:items-start">
+            {/* LEFT COLUMN: Stage + Fast Switcher + 20 Presets */}
+            <div className="min-w-0 space-y-3">
+              <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 shadow-xs sm:p-4">
+                <div className="mb-2.5 flex items-center justify-between gap-2">
+                  <div className="flex min-w-0 items-center gap-2">
+                    <span className="rounded-md bg-slate-900 px-2 py-0.5 font-mono text-xs font-semibold text-white">
+                      {String(activeScene.id).padStart(2, "0")}
                     </span>
-                    <span className="text-[13.5px] font-semibold text-white sm:text-[14.5px]">
+                    <span className="truncate text-[14px] font-semibold text-[#0B172A]">
                       {activeScene.title}
                     </span>
                   </div>
-                  <div className="flex items-center gap-2 text-[11.5px] text-slate-300">
-                    <span className="rounded-md bg-white/[0.08] px-2 py-0.5 font-mono">
-                      {selectedSizeInfo.label} · {selectedSizeInfo.ratio}
+                  <div className="flex shrink-0 items-center gap-1.5">
+                    <span className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] font-medium text-slate-600">
+                      {selectedSizeInfo.label}
                     </span>
-                    {alpha && (
-                      <span className="rounded-md bg-emerald-500/20 px-2 py-0.5 font-medium text-emerald-300">
-                        Alpha PNG/SVG
-                      </span>
-                    )}
+                    <button
+                      type="button"
+                      disabled={exporting}
+                      aria-label="Mẫu trước"
+                      onClick={() => {
+                        progressRef.current = 0;
+                        setActiveId((prev) => (prev <= 1 ? 20 : prev - 1));
+                        setPlaying(true);
+                      }}
+                      className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                    >
+                      <ChevronLeft className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      disabled={exporting}
+                      aria-label="Mẫu tiếp"
+                      onClick={() => {
+                        progressRef.current = 0;
+                        setActiveId((prev) => (prev >= 20 ? 1 : prev + 1));
+                        setPlaying(true);
+                      }}
+                      className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                    >
+                      <ChevronRight className="h-4 w-4" />
+                    </button>
                   </div>
                 </div>
 
@@ -718,52 +822,49 @@ export function TypeStudioWorkspace({
                     alpha
                       ? {
                           backgroundImage:
-                            "linear-gradient(45deg, #1b2433 25%, transparent 25%), linear-gradient(-45deg, #1b2433 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #1b2433 75%), linear-gradient(-45deg, transparent 75%, #1b2433 75%)",
-                          backgroundSize: "20px 20px",
-                          backgroundPosition: "0 0, 0 10px, 10px -10px, -10px 0px",
-                          backgroundColor: "#131b27",
+                            "linear-gradient(45deg, #d7dce2 25%, transparent 25%), linear-gradient(-45deg, #d7dce2 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #d7dce2 75%), linear-gradient(-45deg, transparent 75%, #d7dce2 75%)",
+                          backgroundSize: "18px 18px",
+                          backgroundPosition: "0 0, 0 9px, 9px -9px, -9px 0px",
+                          backgroundColor: "#eef1f5",
                         }
                       : undefined
                   }
-                  className="relative grid h-[clamp(230px,42vh,540px)] w-full place-items-center overflow-hidden rounded-2xl border border-white/10 bg-[#172130] [&>svg]:absolute [&>svg]:inset-0 [&>svg]:h-full [&>svg]:w-full"
+                  className="relative grid h-[clamp(220px,38vh,430px)] w-full place-items-center overflow-hidden rounded-xl border border-slate-200 bg-[#0D1623] [&>svg]:absolute [&>svg]:inset-0 [&>svg]:h-full [&>svg]:w-full"
                 />
 
                 {/* Playback Transport & Scrubber */}
-                <div className="mt-3 flex flex-wrap items-center gap-2 sm:flex-nowrap sm:gap-3">
-                  <div className="flex shrink-0 items-center gap-1.5">
-                    <button
-                      type="button"
-                      disabled={exporting}
-                      onClick={() => setPlaying((prev) => !prev)}
-                      className="inline-flex h-10 min-w-[80px] cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-[#38BDF8] px-3 text-[13px] font-semibold text-[#061527] transition-colors hover:bg-[#7DD3FC] disabled:cursor-not-allowed disabled:opacity-50"
-                    >
-                      {playing ? (
-                        <>
-                          <Pause className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>Dừng</span>
-                        </>
-                      ) : (
-                        <>
-                          <Play className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>Xem</span>
-                        </>
-                      )}
-                    </button>
+                <div className="mt-2.5 flex items-center gap-2">
+                  <button
+                    type="button"
+                    disabled={exporting}
+                    onClick={() => setPlaying((prev) => !prev)}
+                    className="inline-flex h-9 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-[#0B172A] px-3 text-xs font-semibold text-white transition hover:bg-slate-800 disabled:opacity-50"
+                  >
+                    {playing ? (
+                      <>
+                        <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Dừng</span>
+                      </>
+                    ) : (
+                      <>
+                        <Play className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Xem</span>
+                      </>
+                    )}
+                  </button>
 
-                    <button
-                      type="button"
-                      disabled={exporting}
-                      onClick={() => {
-                        progressRef.current = 0;
-                        paintStageFrame();
-                      }}
-                      aria-label="Quay về 0 giây"
-                      title="Quay về 0 giây"
-                      className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] text-slate-200 transition-colors hover:bg-white/[0.12] disabled:cursor-not-allowed disabled:opacity-50"
-                    >
-                      <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    disabled={exporting}
+                    onClick={() => {
+                      progressRef.current = 0;
+                      paintStageFrame();
+                    }}
+                    aria-label="Quay về 0 giây"
+                    className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
 
                   <input
                     ref={rangeRef}
@@ -780,38 +881,25 @@ export function TypeStudioWorkspace({
                       progressRef.current = Math.max(0, Math.min(1, val / 1000));
                       paintStageFrame();
                     }}
-                    className="h-2 min-w-[90px] flex-1 cursor-pointer accent-[#38BDF8]"
+                    className="h-2 min-w-[70px] flex-1 cursor-pointer accent-[#0284C7]"
                   />
 
                   <span
                     ref={countRef}
-                    className="shrink-0 text-right font-mono text-[12px] font-medium text-slate-300 tabular-nums sm:min-w-[82px] sm:text-[12.5px]"
+                    className="shrink-0 font-mono text-xs font-medium text-slate-600 tabular-nums"
                   >
                     0.0 / {durInput || 6} s
                   </span>
                 </div>
 
-                {/* Story Description */}
-                <p className="mt-2.5 rounded-xl border border-white/[0.07] bg-white/[0.04] px-3 py-2 text-[13px] leading-relaxed text-slate-300">
+                <p className="mt-2 text-xs text-slate-500">
                   {activeScene.story}
                 </p>
               </div>
 
-              {/* 20 Choreography Presets Grid */}
-              <div
-                data-surface="content"
-                className="rounded-[22px] border border-white/85 bg-white/90 p-3.5 shadow-[0_14px_38px_rgba(12,74,110,0.10)] backdrop-blur-xl sm:p-4"
-              >
-                <div className="mb-3 flex items-center justify-between gap-2">
-                  <h2 className="text-[14px] font-semibold tracking-[-0.01em] text-[#0B172A]">
-                    20 kịch bản chuyển động
-                  </h2>
-                  <span className="hidden text-[12px] text-slate-500 md:inline">
-                    Space: phát/dừng · ← →: chuyển mẫu
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4 lg:grid-cols-5 sm:gap-2">
+              {/* 20 Choreography Presets */}
+              <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-xs sm:p-4">
+                <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4 lg:grid-cols-5">
                   {TYPE_STUDIO_SCENES.map((scene) => {
                     const isActive = scene.id === activeId;
                     return (
@@ -826,21 +914,21 @@ export function TypeStudioWorkspace({
                           setPlaying(true);
                         }}
                         className={cn(
-                          "group flex min-h-[46px] cursor-pointer flex-col items-start justify-center rounded-xl border px-2.5 py-2 text-left transition-all duration-150 disabled:cursor-not-allowed disabled:opacity-50",
+                          "flex h-10 cursor-pointer items-center gap-2 rounded-lg border px-2.5 text-left transition disabled:opacity-50",
                           isActive
-                            ? "border-[#0284C7] bg-[#0B172A] text-white shadow-[0_8px_20px_rgba(11,23,42,0.18)]"
-                            : "border-sky-950/10 bg-white/80 text-[#0B172A] hover:border-sky-500/40 hover:bg-sky-50/70",
+                            ? "border-[#0B172A] bg-[#0B172A] text-white"
+                            : "border-slate-200 bg-white text-[#0B172A] hover:border-slate-300 hover:bg-slate-50",
                         )}
                       >
                         <span
                           className={cn(
-                            "font-mono text-[10.5px] font-semibold",
-                            isActive ? "text-sky-300" : "text-[#0284C7]",
+                            "shrink-0 font-mono text-[11px] font-semibold",
+                            isActive ? "text-sky-300" : "text-slate-400",
                           )}
                         >
                           {String(scene.id).padStart(2, "0")}
                         </span>
-                        <span className="mt-0.5 line-clamp-1 w-full text-[12.5px] font-medium">
+                        <span className="truncate text-xs font-medium">
                           {scene.title}
                         </span>
                       </button>
@@ -850,182 +938,180 @@ export function TypeStudioWorkspace({
               </div>
             </div>
 
-            {/* RIGHT COLUMN: Inspector Panel */}
-            <aside
-              data-surface="content"
-              className="rounded-[22px] border border-white/85 bg-white/92 p-4 text-[#0B172A] shadow-[0_18px_46px_rgba(12,74,110,0.12)] backdrop-blur-xl sm:p-5"
-            >
-              <fieldset disabled={exporting} className="space-y-4 disabled:opacity-60">
-                <div className="flex items-center justify-between border-b border-sky-950/10 pb-3">
-                  <h2 className="text-[15px] font-semibold tracking-[-0.02em] text-[#0B172A]">
+            {/* RIGHT COLUMN: Compact Sticky Controls */}
+            <aside className="rounded-2xl border border-slate-200 bg-white p-4 text-[#0B172A] shadow-xs lg:sticky lg:top-[72px]">
+              <fieldset disabled={exporting} className="space-y-3.5 disabled:opacity-60">
+                <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                  <h2 className="text-sm font-semibold text-[#0B172A]">
                     Điều chỉnh bản dựng
                   </h2>
-                  <span className="rounded-full bg-sky-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#0284C7]">
-                    PHD-{(String(activeId)).padStart(2, "0")}
-                  </span>
+                  <button
+                    type="button"
+                    onClick={() => applyThemePreset("#fcf8ef", "#000000", "#76c9ff")}
+                    className="cursor-pointer text-xs font-medium text-[#0284C7] hover:underline"
+                  >
+                    Đặt lại màu
+                  </button>
                 </div>
 
-                {/* Khung hình */}
-                <div>
-                  <label
-                    htmlFor="studio-size"
-                    className="mb-1.5 block text-[12.5px] font-semibold text-slate-700"
-                  >
-                    Khung hình xuất
-                  </label>
-                  <select
-                    id="studio-size"
-                    value={size}
-                    onChange={(e) => setSize(e.target.value)}
-                    className="h-10 w-full cursor-pointer rounded-xl border border-sky-950/14 bg-white px-3 text-[13.5px] font-medium text-[#0B172A] outline-none focus:border-[#0284C7]"
-                  >
-                    {TYPE_STUDIO_SIZES.map((opt) => (
-                      <option key={opt.value} value={opt.value}>
-                        {opt.label} ({opt.ratio})
-                      </option>
-                    ))}
-                  </select>
+                {/* Khung hình + Thời lượng cùng 1 khối gọn */}
+                <div className="space-y-2.5">
+                  <div>
+                    <label
+                      htmlFor="studio-size"
+                      className="mb-1 block text-xs font-medium text-slate-600"
+                    >
+                      Khung hình
+                    </label>
+                    <select
+                      id="studio-size"
+                      value={size}
+                      onChange={(e) => setSize(e.target.value)}
+                      className="h-9 w-full cursor-pointer rounded-lg border border-slate-200 bg-white px-2.5 text-base font-medium text-[#0B172A] outline-none focus:border-[#0284C7] sm:text-xs"
+                    >
+                      {TYPE_STUDIO_SIZES.map((opt) => (
+                        <option key={opt.value} value={opt.value}>
+                          {opt.label} ({opt.ratio})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="studio-dur"
+                      className="mb-1 block text-xs font-medium text-slate-600"
+                    >
+                      Thời lượng (giây)
+                    </label>
+                    <div className="grid grid-cols-4 gap-1.5">
+                      {DURATION_PRESETS.map((preset) => {
+                        const activeDur = Number(durInput) === preset;
+                        return (
+                          <button
+                            key={preset}
+                            type="button"
+                            onClick={() => {
+                              setDurInput(String(preset));
+                              progressRef.current = 0;
+                            }}
+                            className={cn(
+                              "h-9 cursor-pointer rounded-lg border text-xs font-semibold transition",
+                              activeDur
+                                ? "border-[#0B172A] bg-[#0B172A] text-white"
+                                : "border-slate-200 bg-white text-[#0B172A] hover:bg-slate-50",
+                            )}
+                          >
+                            {preset}s
+                          </button>
+                        );
+                      })}
+                      <input
+                        id="studio-dur"
+                        type="number"
+                        min={1}
+                        max={30}
+                        step={0.5}
+                        value={durInput}
+                        onChange={(e) => setDurInput(e.target.value)}
+                        className="h-9 w-full rounded-lg border border-slate-200 bg-white px-2 text-center font-mono text-base font-semibold text-[#0B172A] outline-none focus:border-[#0284C7] sm:text-xs"
+                      />
+                    </div>
+                  </div>
                 </div>
 
-                {/* Thời lượng */}
-                <div>
-                  <label
-                    htmlFor="studio-dur"
-                    className="mb-1.5 block text-[12.5px] font-semibold text-slate-700"
-                  >
-                    Thời lượng (giây)
-                  </label>
-                  <div className="grid grid-cols-4 gap-1.5">
-                    {DURATION_PRESETS.map((preset) => {
-                      const activeDur = Number(durInput) === preset;
-                      return (
-                        <button
-                          key={preset}
-                          type="button"
-                          onClick={() => {
-                            setDurInput(String(preset));
-                            progressRef.current = 0;
-                          }}
-                          className={cn(
-                            "h-10 cursor-pointer rounded-xl border text-[13px] font-semibold transition-colors",
-                            activeDur
-                              ? "border-[#0284C7] bg-[#0B172A] text-white"
-                              : "border-sky-950/12 bg-white text-[#0B172A] hover:border-sky-500/40",
-                          )}
-                        >
-                          {preset}s
-                        </button>
-                      );
-                    })}
-                    <input
-                      id="studio-dur"
-                      type="number"
-                      min={1}
-                      max={30}
-                      step={0.5}
-                      value={durInput}
-                      onChange={(e) => setDurInput(e.target.value)}
-                      className="h-10 w-full rounded-xl border border-sky-950/14 bg-white px-2 text-center font-mono text-[16px] font-semibold text-[#0B172A] outline-none focus:border-[#0284C7] sm:text-[13px]"
-                    />
-                  </div>
-                </div>
-
-                {/* Màu sắc */}
-                <div className="space-y-2.5 border-t border-sky-950/10 pt-3.5">
-                  <span className="block text-[12.5px] font-semibold text-slate-700">
-                    Bảng màu thương hiệu
-                  </span>
-
-                  <div className="flex items-center justify-between gap-2 rounded-xl border border-sky-950/10 bg-slate-50/75 px-3 py-2">
-                    <div className="flex items-center gap-2">
-                      <span className="text-[13px] font-medium text-[#0B172A]">Chữ H</span>
-                      <code className="rounded bg-white px-1.5 py-0.5 font-mono text-[11px] font-semibold text-slate-600">
-                        {hue.toUpperCase()}
-                      </code>
-                    </div>
-                    <input
-                      aria-label="Màu chữ H"
-                      type="color"
-                      value={hue}
-                      onChange={(e) => setHue(e.target.value)}
-                      className="h-8 w-12 cursor-pointer rounded-lg border border-sky-950/15 bg-transparent p-0"
-                    />
+                {/* Màu sắc gọn 3 ô */}
+                <div className="space-y-2 border-t border-slate-100 pt-3">
+                  <div className="grid grid-cols-3 gap-1.5">
+                    <label className="flex flex-col gap-1 rounded-lg border border-slate-200 bg-slate-50/70 p-2 text-[11px] font-medium text-slate-600">
+                      <span>Chữ H</span>
+                      <div className="flex items-center gap-1.5">
+                        <input
+                          aria-label="Màu chữ H"
+                          type="color"
+                          value={hue}
+                          onChange={(e) => setHue(e.target.value)}
+                          className="h-6 w-7 cursor-pointer rounded border-0 bg-transparent p-0"
+                        />
+                        <span className="truncate font-mono text-[10px] text-slate-700">
+                          {hue.toUpperCase()}
+                        </span>
+                      </div>
+                    </label>
+                    <label className="flex flex-col gap-1 rounded-lg border border-slate-200 bg-slate-50/70 p-2 text-[11px] font-medium text-slate-600">
+                      <span>P &amp; D</span>
+                      <div className="flex items-center gap-1.5">
+                        <input
+                          aria-label="Màu logo"
+                          type="color"
+                          value={ink}
+                          onChange={(e) => setInk(e.target.value)}
+                          className="h-6 w-7 cursor-pointer rounded border-0 bg-transparent p-0"
+                        />
+                        <span className="truncate font-mono text-[10px] text-slate-700">
+                          {ink.toUpperCase()}
+                        </span>
+                      </div>
+                    </label>
+                    <label className="flex flex-col gap-1 rounded-lg border border-slate-200 bg-slate-50/70 p-2 text-[11px] font-medium text-slate-600">
+                      <span>Nền</span>
+                      <div className="flex items-center gap-1.5">
+                        <input
+                          aria-label="Màu nền"
+                          type="color"
+                          value={bg}
+                          onChange={(e) => setBg(e.target.value)}
+                          className="h-6 w-7 cursor-pointer rounded border-0 bg-transparent p-0"
+                        />
+                        <span className="truncate font-mono text-[10px] text-slate-700">
+                          {bg.toUpperCase()}
+                        </span>
+                      </div>
+                    </label>
                   </div>
 
-                  <div className="flex items-center justify-between gap-2 rounded-xl border border-sky-950/10 bg-slate-50/75 px-3 py-2">
-                    <div className="flex items-center gap-2">
-                      <span className="text-[13px] font-medium text-[#0B172A]">Logo P &amp; D</span>
-                      <code className="rounded bg-white px-1.5 py-0.5 font-mono text-[11px] font-semibold text-slate-600">
-                        {ink.toUpperCase()}
-                      </code>
-                    </div>
-                    <input
-                      aria-label="Màu logo"
-                      type="color"
-                      value={ink}
-                      onChange={(e) => setInk(e.target.value)}
-                      className="h-8 w-12 cursor-pointer rounded-lg border border-sky-950/15 bg-transparent p-0"
-                    />
-                  </div>
-
-                  <div className="flex items-center justify-between gap-2 rounded-xl border border-sky-950/10 bg-slate-50/75 px-3 py-2">
-                    <div className="flex items-center gap-2">
-                      <span className="text-[13px] font-medium text-[#0B172A]">Nền</span>
-                      <code className="rounded bg-white px-1.5 py-0.5 font-mono text-[11px] font-semibold text-slate-600">
-                        {bg.toUpperCase()}
-                      </code>
-                    </div>
-                    <input
-                      aria-label="Màu nền"
-                      type="color"
-                      value={bg}
-                      onChange={(e) => setBg(e.target.value)}
-                      className="h-8 w-12 cursor-pointer rounded-lg border border-sky-950/15 bg-transparent p-0"
-                    />
-                  </div>
-
-                  <div className="grid grid-cols-3 gap-1.5 pt-0.5">
+                  <div className="grid grid-cols-3 gap-1.5">
                     <button
                       type="button"
                       onClick={() => applyThemePreset("#fcf8ef", "#000000", "#76c9ff")}
-                      className="h-9 cursor-pointer rounded-xl border border-sky-950/12 bg-white px-2 text-[12px] font-medium text-[#0B172A] transition-colors hover:border-sky-500/40"
+                      className="h-8 cursor-pointer rounded-lg border border-slate-200 bg-white text-xs font-medium text-[#0B172A] hover:bg-slate-50"
                     >
-                      Nền sáng
+                      Sáng
                     </button>
                     <button
                       type="button"
                       onClick={() => applyThemePreset("#00ff00", "#000000", "#76c9ff")}
-                      className="h-9 cursor-pointer rounded-xl border border-emerald-500/25 bg-emerald-50/70 px-2 text-[12px] font-medium text-emerald-900 transition-colors hover:bg-emerald-100/80"
+                      className="h-8 cursor-pointer rounded-lg border border-emerald-200 bg-emerald-50 text-xs font-medium text-emerald-900 hover:bg-emerald-100"
                     >
                       Phông xanh
                     </button>
                     <button
                       type="button"
                       onClick={() => applyThemePreset("#061124", "#ffffff", "#38bdf8")}
-                      className="h-9 cursor-pointer rounded-xl border border-slate-800/15 bg-slate-900 px-2 text-[12px] font-medium text-white transition-colors hover:bg-slate-800"
+                      className="h-8 cursor-pointer rounded-lg bg-slate-900 text-xs font-medium text-white hover:bg-slate-800"
                     >
-                      Đêm sâu
+                      Đêm
                     </button>
                   </div>
                 </div>
 
                 {/* Xuất file */}
-                <div className="space-y-3 border-t border-sky-950/10 pt-3.5">
-                  <label className="flex cursor-pointer items-center gap-2.5 text-[13px] font-medium text-slate-700">
+                <div className="space-y-2.5 border-t border-slate-100 pt-3">
+                  <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-slate-700">
                     <input
                       type="checkbox"
                       checked={alpha}
                       onChange={(e) => setAlpha(e.target.checked)}
                       className="h-4 w-4 rounded accent-[#0284C7]"
                     />
-                    <span>Nền trong suốt cho SVG và PNG</span>
+                    <span>Nền trong suốt (SVG / PNG)</span>
                   </label>
 
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       type="button"
                       onClick={handleExportSvg}
-                      className="inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-sky-950/14 bg-white text-[13px] font-semibold text-[#0B172A] transition-colors hover:border-sky-500/40 hover:bg-sky-50/60"
+                      className="inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-[#0B172A] hover:bg-slate-50"
                     >
                       <Download className="h-3.5 w-3.5 text-[#0284C7]" aria-hidden="true" />
                       <span>Lưu SVG</span>
@@ -1033,7 +1119,7 @@ export function TypeStudioWorkspace({
                     <button
                       type="button"
                       onClick={handleExportPng}
-                      className="inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-sky-950/14 bg-white text-[13px] font-semibold text-[#0B172A] transition-colors hover:border-sky-500/40 hover:bg-sky-50/60"
+                      className="inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-[#0B172A] hover:bg-slate-50"
                     >
                       <ImageIcon className="h-3.5 w-3.5 text-[#0284C7]" aria-hidden="true" />
                       <span>Lưu PNG</span>
@@ -1043,18 +1129,18 @@ export function TypeStudioWorkspace({
                   <button
                     type="button"
                     onClick={handleExportVideo}
-                    className="inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#0B172A] px-4 text-[13.5px] font-semibold text-white shadow-[0_10px_24px_rgba(11,23,42,0.16)] transition-colors hover:bg-[#0284C7]"
+                    className="inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#0B172A] px-4 text-xs font-semibold text-white transition hover:bg-[#0284C7]"
                   >
-                    <Film className="h-4 w-4" aria-hidden="true" />
+                    <Film className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>
-                      {exporting ? `Đang xuất ${exportProgress}%` : "Xuất video thử"}
+                      {exporting ? `Đang xuất ${exportProgress}%` : "Xuất video MP4/WebM"}
                     </span>
                   </button>
                 </div>
               </fieldset>
 
               {exporting && (
-                <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
+                <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
                   <div
                     style={{ width: `${exportProgress}%` }}
                     className="h-full rounded-full bg-[#0284C7] transition-[width] duration-100"
@@ -1062,12 +1148,9 @@ export function TypeStudioWorkspace({
                 </div>
               )}
 
-              <p className="mt-3 text-[12.5px] leading-relaxed text-slate-600">
-                {statusText}
-              </p>
-              <p className="mt-2 border-t border-sky-950/10 pt-2.5 text-[11.5px] leading-relaxed text-slate-500">
-                Kéo thanh thời gian đến khung cần lưu. Cuối mỗi mẫu, chữ H trở thành khoảng trống trong logo PHD.
-              </p>
+              {statusText && (
+                <p className="mt-2.5 text-xs text-slate-600">{statusText}</p>
+              )}
             </aside>
           </div>
           )}

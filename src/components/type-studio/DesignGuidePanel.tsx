@@ -273,7 +273,7 @@ export function DesignGuidePanel() {
 
   if (!meta) {
     return (
-      <div className="flex min-h-[340px] flex-col items-center justify-center gap-3 rounded-[22px] border border-white/85 bg-white/90 p-8 text-[#0B172A] shadow-sm backdrop-blur-xl">
+      <div className="flex min-h-[340px] flex-col items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-white p-8 text-[#0B172A] shadow-xs">
         <Loader2 className="h-6 w-6 animate-spin text-[#0284C7]" aria-hidden="true" />
         <p className="text-[14px] font-medium text-slate-600">
           Đang tải Cẩm nang thiết kế PHD…
@@ -289,10 +289,7 @@ export function DesignGuidePanel() {
   return (
     <div className="space-y-4">
       {/* Sub-header Bar: Xưởng hình học vs Sổ tay 16 trang + Download PDF / Kit */}
-      <div
-        data-surface="content"
-        className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-white/85 bg-white/92 px-4 py-3 text-[#0B172A] shadow-[0_12px_32px_rgba(12,74,110,0.08)] backdrop-blur-xl sm:px-5"
-      >
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-[#0B172A] shadow-xs sm:px-5">
         <div className="flex flex-wrap items-center gap-2">
           <div className="inline-flex rounded-xl border border-sky-950/10 bg-slate-100/90 p-1">
             <button
@@ -349,10 +346,7 @@ export function DesignGuidePanel() {
         <div className="space-y-4">
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_350px] lg:items-stretch">
             {/* Stage Card */}
-            <div
-              data-surface="content"
-              className="flex flex-col overflow-hidden rounded-[22px] border border-white/85 bg-white/95 shadow-[0_18px_46px_rgba(12,74,110,0.10)] backdrop-blur-xl"
-            >
+            <div className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
               {/* Top Stage Toolbar */}
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sky-950/[0.08] px-3.5 py-2.5 sm:px-4">
                 <div className="flex flex-wrap gap-1 rounded-xl bg-slate-100/90 p-1">
@@ -657,10 +651,7 @@ export function DesignGuidePanel() {
             </div>
 
             {/* Right Geometry Metrics Inspector */}
-            <aside
-              data-surface="content"
-              className="flex flex-col justify-between gap-4 rounded-[22px] border border-white/85 bg-white/95 p-5 text-[#0B172A] shadow-[0_18px_46px_rgba(12,74,110,0.10)] backdrop-blur-xl"
-            >
+            <aside className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 text-[#0B172A] shadow-xs">
               <div className="space-y-3.5">
                 <span className="block font-mono text-[11.5px] font-semibold tracking-wider text-[#0284C7]">
                   {inspector.category}
@@ -718,10 +709,7 @@ export function DesignGuidePanel() {
           </div>
 
           {/* Vector V1 Download Bar */}
-          <div
-            data-surface="content"
-            className="flex flex-wrap items-center justify-between gap-4 rounded-[20px] border border-white/85 bg-white/92 px-5 py-4 text-[#0B172A] shadow-[0_12px_32px_rgba(12,74,110,0.08)] backdrop-blur-xl"
-          >
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white px-5 py-4 text-[#0B172A] shadow-xs">
             <div>
               <strong className="text-[14.5px] font-semibold text-[#0B172A]">
                 Xuất logo V1
@@ -754,10 +742,7 @@ export function DesignGuidePanel() {
         /* BOOK VIEW: 16 Interactive Manual SVG Pages */
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-[235px_minmax(0,1fr)] lg:items-start">
           {/* Desktop Sticky Sidebar TOC */}
-          <aside
-            data-surface="content"
-            className="hidden rounded-[20px] border border-white/85 bg-white/95 p-3 shadow-[0_14px_38px_rgba(12,74,110,0.09)] backdrop-blur-xl lg:sticky lg:top-20 lg:block"
-          >
+          <aside className="hidden rounded-2xl border border-slate-200 bg-white p-3 shadow-xs lg:sticky lg:top-[72px] lg:block">
             <div className="space-y-0.5">
               {guideNames.map((label, i) => (
                 <button
@@ -782,10 +767,7 @@ export function DesignGuidePanel() {
 
           {/* Main Book Reader */}
           <div className="min-w-0 space-y-2.5">
-            <div
-              data-surface="content"
-              className="overflow-hidden rounded-[22px] border border-white/85 bg-white shadow-[0_18px_46px_rgba(12,74,110,0.10)]"
-            >
+            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sky-950/[0.08] px-3.5 py-2.5 sm:px-4">
                 <select
                   aria-label="Chọn trang cẩm nang"
