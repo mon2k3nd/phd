@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "enabled": true,
+  "mode": "auto",
+  "forcedIcon": "default",
+  "applyInAppLogo": true,
+  "updatedAt": "2026-12-24T07:00:00.000Z",
+  "rules": [
+    {
+      "id": "tet_nguyen_dan",
+      "name": "Tết Nguyên Đán",
+      "icon": "tet",
+      "calendar": "lunar",
+      "startMonth": 12,
+      "startDay": 20,
+      "endMonth": 1,
+      "endDay": 10,
+      "priority": 100,
+      "enabled": true
+    },
+    {
+      "id": "trung_thu",
+      "name": "Tết Trung Thu",
+      "icon": "mid_autumn",
+      "calendar": "lunar",
+      "startMonth": 8,
+      "startDay": 1,
+      "endMonth": 8,
+      "endDay": 16,
+      "priority": 90,
+      "enabled": true
+    },
+    {
+      "id": "quoc_khanh_2_9",
+      "name": "Quốc Khánh 2/9",
+      "icon": "vietnam",
+      "calendar": "solar",
+      "startMonth": 8,
+      "startDay": 30,
+      "endMonth": 9,
+      "endDay": 3,
+      "priority": 85,
+      "enabled": true
+    },
+    {
+      "id": "giang_sinh",
+      "name": "Giáng Sinh",
+      "icon": "christmas",
+      "calendar": "solar",
+      "startMonth": 12,
+      "startDay": 15,
+      "endMonth": 12,
+      "endDay": 26,
+      "priority": 80,
+      "enabled": true
+    },
+    {
+      "id": "thong_nhat_30_4",
+      "name": "Giải phóng miền Nam 30/4 & 1/5",
+      "icon": "vietnam",
+      "calendar": "solar",
+      "startMonth": 4,
+      "startDay": 28,
+      "endMonth": 5,
+      "endDay": 2,
+      "priority": 75,
+      "enabled": true
+    },
+    {
+      "id": "gio_to_hung_vuong",
+      "name": "Giỗ Tổ Hùng Vương 10/3 ÂL",
+      "icon": "vietnam",
+      "calendar": "lunar",
+      "startMonth": 3,
+      "startDay": 9,
+      "endMonth": 3,
+      "endDay": 11,
+      "priority": 75,
+      "enabled": true
+    }
+  ]
+}

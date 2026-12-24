@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -9,10 +9,20 @@ import {
   Eye,
   EyeOff,
   KeyRound,
+  Layers,
   Lock,
   LogOut,
+  Sparkles,
   User,
 } from "lucide-react";
+
+export interface ProductStudioSecondaryTab {
+  id: string;
+  label: string;
+  primaryLabel: string;
+  content: ReactNode;
+  defaultActive?: boolean;
+}
 
 export interface ProductStudioWorkspaceProps {
   initialAuthenticated: boolean;
@@ -28,6 +38,7 @@ export interface ProductStudioWorkspaceProps {
   iframeSrc: string;
   surfaceBgClass?: string;
   badgeClass?: string;
+  secondaryTab?: ProductStudioSecondaryTab;
 }
 
 export function ProductStudioWorkspace({
@@ -42,14 +53,28 @@ export function ProductStudioWorkspace({
   iframeTitle,
   iframeSrc,
   surfaceBgClass = "bg-[#f3f5f9]",
+  secondaryTab,
 }: ProductStudioWorkspaceProps) {
   const router = useRouter();
   const [authenticated, setAuthenticated] = useState(initialAuthenticated);
+  const [activeTab, setActiveTab] = useState<"primary" | "secondary">(
+    secondaryTab?.defaultActive ? "secondary" : "primary",
+  );
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
   const [authSubmitting, setAuthSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (!secondaryTab) return;
+    const param = new URLSearchParams(window.location.search).get("tab");
+    if (param === secondaryTab.id || param === "logo") {
+      setActiveTab("secondary");
+    } else if (param === "layer" || param === "studio") {
+      setActiveTab("primary");
+    }
+  }, [secondaryTab]);
 
   async function handleLogin(e: FormEvent) {
     e.preventDefault();
@@ -127,7 +152,46 @@ export function ProductStudioWorkspace({
           <div className="flex shrink-0 items-center gap-1.5">
             {authenticated && (
               <>
-                <div className="hidden items-center gap-0.5 rounded-lg border border-slate-200 bg-slate-100 p-0.5 sm:inline-flex">
+                {secondaryTab && (
+                  <div
+                    role="tablist"
+                    aria-label="Chuyển khu vực công cụ"
+                    className="inline-flex items-center gap-0.5 rounded-lg border border-sky-200/80 bg-sky-50/70 p-0.5"
+                  >
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={activeTab === "secondary"}
+                      onClick={() => setActiveTab("secondary")}
+                      className={`inline-flex h-7 cursor-pointer items-center gap-1 rounded-md px-2.5 text-xs font-semibold transition ${
+                        activeTab === "secondary"
+                          ? "bg-[#0B172A] text-white shadow-xs"
+                          : "text-slate-700 hover:text-[#0B172A]"
+                      }`}
+                    >
+                      <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>{secondaryTab.label}</span>
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={activeTab === "primary"}
+                      onClick={() => setActiveTab("primary")}
+                      className={`inline-flex h-7 cursor-pointer items-center gap-1 rounded-md px-2.5 text-xs font-semibold transition ${
+                        activeTab === "primary"
+                          ? "bg-white text-[#0B172A] shadow-xs"
+                          : "text-slate-600 hover:text-[#0B172A]"
+                      }`}
+                    >
+                      <Layers className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span className="hidden sm:inline">
+                        {secondaryTab.primaryLabel}
+                      </span>
+                      <span className="sm:hidden">Layer</span>
+                    </button>
+                  </div>
+                )}
+                <div className="hidden items-center gap-0.5 rounded-lg border border-slate-200 bg-slate-100 p-0.5 md:inline-flex">
                   <Link
                     href="/type-studio"
                     className="inline-flex h-7 items-center rounded-md px-2.5 text-xs font-medium text-slate-600 transition hover:text-[#0B172A]"
@@ -278,6 +342,8 @@ export function ProductStudioWorkspace({
             </form>
           </div>
         </main>
+      ) : secondaryTab && activeTab === "secondary" ? (
+        <main className="flex-1 overflow-y-auto">{secondaryTab.content}</main>
       ) : (
         <main className="flex flex-1 flex-col">
           <iframe

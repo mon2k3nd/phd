@@ -20,15 +20,22 @@ import {
   Film,
   Image as ImageIcon,
   KeyRound,
+  Layers,
   Lock,
   LogOut,
   Pause,
   Play,
   RotateCcw,
+  Sparkles,
   User,
 } from "lucide-react";
 import { ArchitecturalMark } from "@/components/layout/NavChromePrimitives";
+import { FulookSeasonalIconPanel } from "@/components/product/FulookSeasonalIconPanel";
 import { cn } from "@/components/ui/cn";
+import {
+  DEFAULT_SEASONAL_ICON_CONFIG,
+  type SeasonalIconConfig,
+} from "@/lib/fulook-seasonal-icon";
 import {
   TYPE_STUDIO_SCENES,
   TYPE_STUDIO_SIZES,
@@ -42,16 +49,23 @@ type StudioTab = "type" | "motion" | "guide";
 
 interface TypeStudioWorkspaceProps {
   initialAuthenticated: boolean;
+  initialFulookSeasonalConfig?: SeasonalIconConfig;
+  initialFulookStorageBackend?: "kv" | "file" | "memory";
 }
 
 const DURATION_PRESETS = [3, 6, 12] as const;
 
 export function TypeStudioWorkspace({
   initialAuthenticated,
+  initialFulookSeasonalConfig = DEFAULT_SEASONAL_ICON_CONFIG,
+  initialFulookStorageBackend = "file",
 }: TypeStudioWorkspaceProps) {
   const [authenticated, setAuthenticated] = useState(initialAuthenticated);
   const [brandApp, setBrandApp] = useState<BrandApp>("phd");
   const [studioTab, setStudioTab] = useState<StudioTab>("type");
+  const [fulookSubTab, setFulookSubTab] = useState<"seasonal" | "layer">(
+    "seasonal",
+  );
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -695,11 +709,68 @@ export function TypeStudioWorkspace({
         </div>
       ) : brandApp === "fulook" ? (
         <main className="flex flex-1 flex-col">
-          <iframe
-            title="Fulook Studio Workspace"
-            src="/api/fulook-studio/app"
-            className="h-[calc(100dvh-57px)] w-full flex-1 border-0 bg-[#f3f5f9]"
-          />
+          <div className="border-b border-slate-200 bg-white/95 px-4 py-2">
+            <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-2">
+              <div
+                role="tablist"
+                aria-label="Công cụ Fulook Studio"
+                className="inline-flex items-center gap-1 rounded-lg border border-sky-200/80 bg-sky-50/70 p-0.5"
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={fulookSubTab === "seasonal"}
+                  onClick={() => setFulookSubTab("seasonal")}
+                  className={cn(
+                    "inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md px-3 text-xs font-semibold transition",
+                    fulookSubTab === "seasonal"
+                      ? "bg-[#0B172A] text-white shadow-xs"
+                      : "text-slate-700 hover:text-[#0B172A]",
+                  )}
+                >
+                  <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Logo theo mùa</span>
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={fulookSubTab === "layer"}
+                  onClick={() => setFulookSubTab("layer")}
+                  className={cn(
+                    "inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md px-3 text-xs font-semibold transition",
+                    fulookSubTab === "layer"
+                      ? "bg-white text-[#0B172A] shadow-xs"
+                      : "text-slate-600 hover:text-[#0B172A]",
+                  )}
+                >
+                  <Layers className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Layer Studio · 20 trang</span>
+                </button>
+              </div>
+              <Link
+                href="/fulook/studio"
+                className="hidden text-xs font-medium text-slate-500 transition hover:text-[#0284C7] sm:inline"
+              >
+                Mở riêng /fulook/studio ↗
+              </Link>
+            </div>
+          </div>
+          {fulookSubTab === "seasonal" ? (
+            <div className="flex-1 overflow-y-auto bg-[#f3f5f9]">
+              <FulookSeasonalIconPanel
+                embedded
+                initialAuthenticated
+                initialConfig={initialFulookSeasonalConfig}
+                initialStorageBackend={initialFulookStorageBackend}
+              />
+            </div>
+          ) : (
+            <iframe
+              title="Fulook Studio Workspace"
+              src="/api/fulook-studio/app"
+              className="h-[calc(100dvh-105px)] w-full flex-1 border-0 bg-[#f3f5f9]"
+            />
+          )}
         </main>
       ) : brandApp === "jotlook" ? (
         <main className="flex flex-1 flex-col">
