@@ -90,6 +90,95 @@ export function ProjectMiniPreview({
     );
   }
 
+  /* 00b — Jotlook: Living Organic Droplet Camera, 4.5s Ambient Audio & Time Capsule */
+  if (projectId === "jotlook-app") {
+    return (
+      <div
+        className={cn(
+          "relative flex h-full w-full flex-col justify-between overflow-hidden bg-gradient-to-br from-[#F6F7F9] via-[#FFFFFF] to-[#EEF3F9] p-4 text-[#08090D] sm:p-5",
+          hoverScale,
+        )}
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-10 -right-10 h-32 w-32 rounded-full bg-[#FF2D22]/10 blur-2xl"
+        />
+
+        {/* Top bar */}
+        <div className="relative z-10 flex items-center justify-between font-mono text-[9.5px] text-slate-500">
+          <div className="flex items-center gap-1.5">
+            <span className="h-2 w-2 rounded-full bg-[#FF2D22]" />
+            <span className="font-semibold tracking-wide text-[#08090D]">
+              Góc Lặng
+            </span>
+            <span className="text-slate-400">· Space 01</span>
+          </div>
+          <span className="rounded-full border border-slate-900/10 bg-[#08090D] px-2 py-0.5 text-[9px] font-semibold text-white">
+            AES-256 · Offline
+          </span>
+        </div>
+
+        {/* Center Organic Blob Live Memory Preview */}
+        <div className="relative z-10 my-auto flex items-center gap-3 pt-2">
+          <div
+            style={{
+              borderRadius: "44% 56% 52% 48% / 48% 42% 58% 52%",
+              background:
+                "linear-gradient(155deg, #38BDF8 0%, #FBBF24 52%, #FB7185 88%, #1E293B 100%)",
+              boxShadow: "0 12px 24px -8px rgba(8,9,13,0.22)",
+            }}
+            className="relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden border-2 border-white"
+          >
+            <svg
+              viewBox="0 0 64 64"
+              fill="none"
+              aria-hidden="true"
+              className="h-full w-full"
+            >
+              <circle cx="44" cy="20" r="8" fill="#FEF08A" fillOpacity="0.9" />
+              <path
+                d="M0 46 Q18 32 34 40 T64 38 L64 64 L0 64 Z"
+                fill="#0F172A"
+                fillOpacity="0.58"
+              />
+              <path
+                d="M0 52 Q24 44 46 50 T64 48 L64 64 L0 64 Z"
+                fill="#08090D"
+                fillOpacity="0.82"
+              />
+            </svg>
+          </div>
+
+          <div className="min-w-0 flex-1 space-y-1.5">
+            <div className="flex items-center justify-between gap-2 rounded-xl border border-slate-900/8 bg-white/90 px-2.5 py-1.5 shadow-xs">
+              <span className="truncate text-[10.5px] font-semibold text-[#08090D]">
+                Âm thanh 4.5s
+              </span>
+              <span className="flex items-center gap-0.5" aria-hidden="true">
+                {[6, 12, 9, 14, 8, 11].map((h, i) => (
+                  <span
+                    key={i}
+                    style={{ height: `${h}px` }}
+                    className="w-[2px] rounded-full bg-[#FF2D22]"
+                  />
+                ))}
+              </span>
+            </div>
+            <div className="truncate rounded-xl border border-slate-900/8 bg-white/80 px-2.5 py-1 text-[9.5px] text-slate-600">
+              Hộp Thời Gian · Recap 365 ngày
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom metadata bar */}
+        <div className="relative z-10 flex items-center justify-between border-t border-slate-900/10 pt-2 font-mono text-[10px] text-slate-600">
+          <span className="font-semibold text-[#08090D]">{metric}</span>
+          <span className="text-slate-400">{domain}</span>
+        </div>
+      </div>
+    );
+  }
+
   /* 01 — PHD Pulse Observability: Dark Real-Time Telemetry Dashboard */
   if (projectId === "pulse-saas") {
     return (

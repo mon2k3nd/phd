@@ -10,6 +10,12 @@ import {
   FULOOK_THIRD_PARTY_SDKS,
 } from "@/data/fulook-data";
 import {
+  JOTLOOK_DATA_SAFETY_ROWS,
+  JOTLOOK_META,
+  JOTLOOK_PERMISSIONS,
+  JOTLOOK_THIRD_PARTY_SDKS,
+} from "@/data/jotlook-data";
+import {
   PERMISSION_CATALOG,
   SDK_CATALOG,
   getProjectLandingPath,
@@ -50,6 +56,14 @@ export function ProductPrivacyPage({
 
   const isFulook =
     project.id === "fulook-app" || project.landing?.slug === "fulook";
+  const isJotlook =
+    project.id === "jotlook-app" || project.landing?.slug === "jotlook";
+  const effectiveDateVi = isJotlook
+    ? JOTLOOK_META.effectiveDateVi
+    : FULOOK_META.effectiveDateVi;
+  const effectiveDateEn = isJotlook
+    ? JOTLOOK_META.effectiveDateEn
+    : FULOOK_META.effectiveDateEn;
 
   const activePermKeys = new Set(
     project.landing?.permissions ?? [
@@ -64,8 +78,14 @@ export function ProductPrivacyPage({
     project.landing?.sdks ?? ["admob", "play_billing"],
   );
 
-  const permissions = isFulook
-    ? FULOOK_PERMISSIONS.map((row) => ({
+  const customPermissions = isJotlook
+    ? JOTLOOK_PERMISSIONS
+    : isFulook
+      ? FULOOK_PERMISSIONS
+      : null;
+
+  const permissions = customPermissions
+    ? customPermissions.map((row) => ({
         key: row.permission,
         category: row.category,
         permission: row.permission,
@@ -86,8 +106,14 @@ export function ProductPrivacyPage({
         sharedWithThirdParty: row.sharedWithThirdParty,
       }));
 
-  const sdks = isFulook
-    ? FULOOK_THIRD_PARTY_SDKS.map((sdk) => ({
+  const customSdks = isJotlook
+    ? JOTLOOK_THIRD_PARTY_SDKS
+    : isFulook
+      ? FULOOK_THIRD_PARTY_SDKS
+      : null;
+
+  const sdks = customSdks
+    ? customSdks.map((sdk) => ({
         key: sdk.name,
         name: sdk.name,
         packageName: sdk.packageName,
@@ -109,6 +135,12 @@ export function ProductPrivacyPage({
         policyUrl: sdk.policyUrl,
         policyLabel: sdk.policyLabel,
       }));
+
+  const dataSafetyRows = isJotlook
+    ? JOTLOOK_DATA_SAFETY_ROWS
+    : isFulook
+      ? FULOOK_DATA_SAFETY_ROWS
+      : null;
 
   const cardStyle = {
     backgroundColor: "var(--sky-card-bg)",
@@ -158,7 +190,7 @@ export function ProductPrivacyPage({
             </h1>
 
             <p className="mt-2 text-[12px] leading-relaxed font-medium text-[#142642] [text-shadow:0_1px_14px_rgba(255,255,255,0.75)] sm:mt-3.5 sm:text-[15.5px]">
-              Privacy Policy for <strong>{project.title}</strong> (Android &amp; iOS) · Phiên bản {version} · Hiệu lực {FULOOK_META.effectiveDateVi} · {developerName}
+              Privacy Policy for <strong>{project.title}</strong> (Android &amp; iOS) · Phiên bản {version} · Hiệu lực {effectiveDateVi} · {developerName}
             </p>
           </div>
 
@@ -391,12 +423,19 @@ export function ProductPrivacyPage({
                 <p className="mt-1.5 max-w-[74ch] sm:mt-2.5">
                   Toàn bộ kết nối mạng (nếu có) đều được mã hóa bằng{" "}
                   <strong className="text-[#0B172A]">HTTPS/TLS</strong>. Nhà phát triển không thu thập tên, email, số
-                  điện thoại hay ảnh cá nhân của người dùng lên máy chủ riêng. Dữ liệu
-                  quảng cáo và thanh toán (khi dùng bản miễn phí hoặc nâng cấp gói trả phí) được xử
-                  lý trực tiếp bởi Google AdMob và Google Play Billing / App Store theo chính sách bảo mật của từng nền tảng.
+                  điện thoại hay ảnh cá nhân của người dùng lên máy chủ riêng.{" "}
+                  {isJotlook ? (
+                    <>
+                      {project.title} hoạt động 100% offline-first,{" "}
+                      <strong className="text-[#0B172A]">không tích hợp quảng cáo hay SDK theo dõi</strong> và bảo vệ sao lưu bằng chuẩn{" "}
+                      <strong className="text-[#0B172A]">AES-GCM-256</strong>.
+                    </>
+                  ) : (
+                    "Dữ liệu quảng cáo và thanh toán (khi dùng bản miễn phí hoặc nâng cấp gói trả phí) được xử lý trực tiếp bởi Google AdMob và Google Play Billing / App Store theo chính sách bảo mật của từng nền tảng."
+                  )}
                 </p>
 
-                {isFulook && (
+                {dataSafetyRows && (
                   <>
                     <div className="mt-4 hidden overflow-x-auto border-y border-sky-950/[0.10] md:block">
                       <table className="w-full min-w-[620px] border-collapse text-left text-[13px]">
@@ -409,7 +448,7 @@ export function ProductPrivacyPage({
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-sky-950/[0.08]">
-                          {FULOOK_DATA_SAFETY_ROWS.map((row) => (
+                          {dataSafetyRows.map((row) => (
                             <tr key={row.dataTypeEn} className="align-top">
                               <td className="py-3 pr-4">
                                 <div className="font-semibold text-[#0B172A]">
@@ -440,7 +479,7 @@ export function ProductPrivacyPage({
                     </div>
 
                     <div className="mt-3 divide-y divide-sky-950/[0.08] border-y border-sky-950/[0.10] md:hidden">
-                      {FULOOK_DATA_SAFETY_ROWS.map((row) => (
+                      {dataSafetyRows.map((row) => (
                         <div key={row.dataTypeEn} className="py-2.5">
                           <div className="text-[12.5px] font-semibold text-[#0B172A]">
                             {row.dataTypeVi}
@@ -470,13 +509,23 @@ export function ProductPrivacyPage({
                     6. Hướng dẫn Xóa dữ liệu &amp; Quyền riêng tư trẻ em (COPPA)
                   </h2>
                   <p className="mt-1.5 sm:mt-3">
-                    <strong className="text-[#0B172A]">Cách xóa 100% dữ liệu của {project.title}:</strong> Vào{" "}
-                    <em>
-                      Cài đặt thiết bị → Ứng dụng → {project.title} → Bộ nhớ → Xóa dữ liệu
-                    </em>{" "}
-                    hoặc gỡ cài đặt ứng dụng. Để đặt lại mã quảng cáo, vào{" "}
-                    <em>Cài đặt Android → Google → Quảng cáo</em> (hoặc Quyền riêng tư &amp; Theo dõi trên iOS). Nếu cần hỗ trợ xóa dữ
-                    liệu hoặc câu hỏi bảo mật, hãy gửi yêu cầu trực tiếp qua{" "}
+                    <strong className="text-[#0B172A]">Cách xóa 100% dữ liệu của {project.title}:</strong>{" "}
+                    {isJotlook ? (
+                      <>
+                        Bạn có thể xóa từng kỷ niệm (vào thùng rác 30 ngày), dọn bộ nhớ tạm hoặc dùng mục{" "}
+                        <em>Xóa toàn bộ dữ liệu</em> trực tiếp trong Cài đặt của Jotlook, hoặc gỡ cài đặt ứng dụng.
+                      </>
+                    ) : (
+                      <>
+                        Vào{" "}
+                        <em>
+                          Cài đặt thiết bị → Ứng dụng → {project.title} → Bộ nhớ → Xóa dữ liệu
+                        </em>{" "}
+                        hoặc gỡ cài đặt ứng dụng. Để đặt lại mã quảng cáo, vào{" "}
+                        <em>Cài đặt Android → Google → Quảng cáo</em> (hoặc Quyền riêng tư &amp; Theo dõi trên iOS).
+                      </>
+                    )}{" "}
+                    Nếu cần hỗ trợ xóa dữ liệu hoặc câu hỏi bảo mật, hãy gửi yêu cầu trực tiếp qua{" "}
                     <Link
                       href={`${basePath}#ho-tro`}
                       className="inline-block whitespace-nowrap font-semibold text-[#0369A1] underline underline-offset-2"
@@ -560,7 +609,7 @@ export function ProductPrivacyPage({
                   </h2>
                   <p className="mt-1 text-[12px] font-medium text-slate-600 sm:mt-2 sm:text-[14px]">
                     English Summary · Android &amp; iOS · Version {version} ·
-                    Effective {FULOOK_META.effectiveDateEn} · {developerName}
+                    Effective {effectiveDateEn} · {developerName}
                   </p>
 
                   <div className="mt-4 space-y-4 border-t border-sky-950/[0.10] pt-4 text-[12.5px] leading-[1.6] text-[#334155] sm:mt-6 sm:space-y-5 sm:pt-6 sm:text-[14.5px] sm:leading-[1.75]">

@@ -70,10 +70,11 @@ import { ContactTabletForm } from "@/components/home/ContactTabletForm";
  *   macOS Enterprise Desktop switching between LedgerX Banking Portal and OmniERP Retail Web.
  */
 
-export type DeviceScene = "fulook" | "stayhub" | "staynews" | "ledgerx" | "pulse" | "mind";
+export type DeviceScene = "fulook" | "jotlook" | "stayhub" | "staynews" | "ledgerx" | "pulse" | "mind";
 
 const PROJECT_SCENE: Record<string, DeviceScene> = {
   "fulook-app": "fulook",
+  "jotlook-app": "jotlook",
   "stayhub-app": "stayhub",
   "staynews-app": "staynews",
   "pulse-saas": "pulse",
@@ -494,6 +495,25 @@ const PHONE_CODE: Record<DeviceScene, Snippet> = {
   }
 }`,
   },
+  jotlook: {
+    file: "memory_access_policy.dart",
+    lang: "ts",
+    badge: "Flutter · Offline Vault",
+    code: `class ShareRedactionOptions {
+  const ShareRedactionOptions({
+    this.includeDate = true,
+    this.includeCaption = true,
+    this.includeLocation = false,
+    this.includeHexColor = true,
+    this.includeSubjectName = false,
+    this.includeAudio = false,
+  });
+
+  // Strips GPS, EXIF & names by default
+  final bool includeLocation;
+  final bool includeSubjectName;
+}`,
+  },
   ledgerx: {
     file: "LedgerView.swift",
     lang: "swift",
@@ -621,6 +641,18 @@ const TABLET_CODE: Record<DeviceScene, Snippet> = {
       'entries': [for (final e in items) e.sha256],
     });
     return sha256Hex(payload);
+  }
+}`,
+  },
+  jotlook: {
+    file: "memory_dna_engine.dart",
+    lang: "ts",
+    badge: "Flutter · Memory DNA",
+    code: `class MemoryDnaEngine {
+  static String backupCipherSuite() => 'AES-GCM-256 (.jlbak)';
+
+  static bool canOpenCapsule(DateTime unlockAtUtc, DateTime nowUtc) {
+    return !nowUtc.isBefore(unlockAtUtc);
   }
 }`,
   },
@@ -2101,10 +2133,216 @@ function PhoneFulook({ topOffset }: { topOffset: number }) {
   );
 }
 
+function PhoneJotlook({ topOffset }: { topOffset: number }) {
+  const [spaceIdx, setSpaceIdx] = useState(0);
+  const [bubbleCount, setBubbleCount] = useState(3);
+  const [recordingSound, setRecordingSound] = useState(false);
+
+  const spaces = [
+    {
+      name: "Góc Lặng",
+      tag: "Nhật ký ảnh · 4.5s",
+      prompt: "Tiếng mưa hiên nhà buổi chiều...",
+      accent: "#FF2D22",
+      capsule: "Mở sau 12 tháng",
+    },
+    {
+      name: "Bé Sóc",
+      tag: "1 tuổi 2 tháng · Sức khỏe",
+      prompt: "Nụ cười đầu tiên bên cửa sổ",
+      accent: "#0284C7",
+      capsule: "Mốc 5 tuổi · PDF",
+    },
+    {
+      name: "Đà Lạt",
+      tag: "#04 · Xê dịch offline",
+      prompt: "Hoàng hôn đồi thông 17:45",
+      accent: "#D97706",
+      capsule: "Route Replay · Bản đồ",
+    },
+  ];
+  const cur = spaces[spaceIdx] ?? spaces[0]!;
+
+  return (
+    <div
+      className="absolute inset-0"
+      style={{
+        background:
+          "linear-gradient(180deg, #F6F7F9 0%, #FFFFFF 55%, #EEF2F7 100%)",
+        fontFamily: SF_FONT,
+        color: "#08090D",
+      }}
+    >
+      <PhoneStatusBar light={false} />
+      <div
+        style={{
+          padding: `${topOffset + 6}px 14px 18px`,
+          height: "100%",
+          boxSizing: "border-box",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+        }}
+      >
+        {/* Top bar */}
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-1.5">
+            <span
+              style={{
+                width: 7,
+                height: 7,
+                borderRadius: "50%",
+                background: "#FF2D22",
+                display: "inline-block",
+              }}
+            />
+            <span style={{ fontSize: 12.5, fontWeight: 800, letterSpacing: -0.3 }}>
+              Jotlook
+            </span>
+          </div>
+          <span
+            style={{
+              fontSize: 8,
+              fontWeight: 700,
+              background: "#08090D",
+              color: "#fff",
+              padding: "2.5px 7px",
+              borderRadius: 99,
+            }}
+          >
+            AES-256 · Offline
+          </span>
+        </div>
+
+        {/* Space switcher */}
+        <div style={{ display: "flex", gap: 4, marginTop: 6 }}>
+          {spaces.map((s, idx) => (
+            <button
+              key={s.name}
+              type="button"
+              onClick={() => setSpaceIdx(idx)}
+              style={{
+                flex: 1,
+                fontSize: 8.5,
+                fontWeight: 700,
+                padding: "4px 4px",
+                borderRadius: 8,
+                border:
+                  spaceIdx === idx
+                    ? "1px solid #08090D"
+                    : "1px solid rgba(8,9,13,0.1)",
+                background: spaceIdx === idx ? "#08090D" : "#FFFFFF",
+                color: spaceIdx === idx ? "#FFFFFF" : "#475569",
+                cursor: "pointer",
+              }}
+            >
+              {s.name}
+            </button>
+          ))}
+        </div>
+
+        {/* Organic Droplet Camera Viewfinder */}
+        <div className="my-auto flex flex-col items-center gap-2 py-2">
+          <div className="flex items-center gap-1.5" style={{ fontSize: 8.5, color: "#64748B" }}>
+            <span>{bubbleCount} bong bóng ký ức</span>
+            <span>·</span>
+            <span style={{ color: cur.accent, fontWeight: 700 }}>{cur.tag}</span>
+          </div>
+
+          <div
+            style={{
+              width: 128,
+              height: 128,
+              borderRadius: "44% 56% 51% 49% / 47% 43% 57% 53%",
+              background:
+                "linear-gradient(155deg, #38BDF8 0%, #FBBF24 52%, #FB7185 88%, #1E293B 100%)",
+              border: "3px solid #FFFFFF",
+              boxShadow: "0 14px 28px -10px rgba(8,9,13,0.28)",
+              position: "relative",
+              overflow: "hidden",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <svg viewBox="0 0 120 120" fill="none" aria-hidden="true" className="h-full w-full">
+              <circle cx="82" cy="34" r="14" fill="#FEF08A" fillOpacity="0.92" />
+              <path d="M0 84 Q34 58 64 72 T120 68 L120 120 L0 120 Z" fill="#0F172A" fillOpacity="0.56" />
+              <path d="M0 96 Q44 82 88 92 T120 88 L120 120 L0 120 Z" fill="#08090D" fillOpacity="0.86" />
+            </svg>
+            <span
+              style={{
+                position: "absolute",
+                bottom: 9,
+                background: "rgba(8,9,13,0.68)",
+                color: "#fff",
+                fontSize: 8,
+                fontWeight: 700,
+                padding: "2px 7px",
+                borderRadius: 99,
+              }}
+            >
+              {recordingSound ? "● Đang thu 4.5s..." : "LIVE · 4.5s Âm thanh"}
+            </span>
+          </div>
+
+          <div
+            style={{
+              width: "100%",
+              background: "#FFFFFF",
+              border: "1px solid rgba(8,9,13,0.08)",
+              borderRadius: 12,
+              padding: "7px 10px",
+              boxShadow: "0 4px 12px rgba(8,9,13,0.04)",
+            }}
+          >
+            <div style={{ fontSize: 9, fontWeight: 700, color: "#08090D" }}>
+              {cur.prompt}
+            </div>
+            <div style={{ fontSize: 8, color: "#64748B", marginTop: 2 }}>
+              Hộp Thời Gian: {cur.capsule}
+            </div>
+          </div>
+        </div>
+
+        {/* Shutter Bar */}
+        <div className="flex items-center justify-between gap-2">
+          <span style={{ fontSize: 8.5, color: "#64748B", fontWeight: 600 }}>
+            5 mẫu Recap
+          </span>
+          <button
+            type="button"
+            aria-label="Chụp khoảnh khắc Jotlook"
+            onClick={() => {
+              setBubbleCount((c) => (c >= 5 ? 1 : c + 1));
+              setRecordingSound(true);
+              setTimeout(() => setRecordingSound(false), 900);
+            }}
+            style={{
+              width: 34,
+              height: 34,
+              borderRadius: "50%",
+              border: "2.5px solid #08090D",
+              background: recordingSound ? "#FF2D22" : "#FFFFFF",
+              cursor: "pointer",
+              transition: "background 150ms",
+            }}
+          />
+          <span style={{ fontSize: 8.5, color: "#08090D", fontWeight: 700 }}>
+            Nhật ký ↑
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function PhoneApp({ scene, topOffset }: { scene: DeviceScene; topOffset: number }) {
   switch (scene) {
     case "fulook":
       return <PhoneFulook topOffset={topOffset} />;
+    case "jotlook":
+      return <PhoneJotlook topOffset={topOffset} />;
     case "stayhub":
       return <PhoneStayHub topOffset={topOffset} />;
     case "staynews":
@@ -2546,7 +2784,10 @@ export function IPhone18ProMax({
   const { codeRef, lensRef, handlers } = useXray(116, xrayEnabled);
   const code = resolvedPhoneProject?.xrayCode ?? PHONE_CODE[scene];
 
-  const isLightScreen = !useCustomPhoneMedia && mode !== "contact" && scene === "stayhub";
+  const isLightScreen =
+    !useCustomPhoneMedia &&
+    mode !== "contact" &&
+    (scene === "stayhub" || scene === "jotlook");
   const contentTopOffset = 42;
 
   if (mode === "contact") {

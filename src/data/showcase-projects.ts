@@ -197,6 +197,58 @@ export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
     },
   },
   {
+    id: "jotlook-app",
+    title: "Jotlook",
+    category: "SaaS",
+    year: "2026",
+    platform: "Mobile & Web",
+    band: "mobile",
+    domain: "jotlook.app",
+    appIcon: "/images/jotlook/icon.png",
+    detailHref: "/jotlook",
+    metric: "Nhật ký ảnh · 100% Offline",
+    surfaceClass: "bg-[#F6F7F9]",
+    inkClass: "text-[#08090D]",
+    mutedClass: "text-slate-600",
+    accentHex: "#FF2D22",
+    tagline: "Nhật ký ảnh giọt hữu cơ, 4.5s âm thanh & Hộp Thời Gian",
+    summary:
+      "Ứng dụng nhật ký ảnh riêng tư 100% ngoại tuyến: chụp khung giọt nước sống, thu 4.5 giây âm thanh không gian, tạo 5 mẫu Recap nghệ thuật và niêm phong thư gửi tương lai đến 25 năm.",
+    architecture:
+      "Xây dựng trên Flutter & Riverpod với SQLite offline-first, CameraX / AVFoundation khung Organic Blob biến thiên, khóa PIN 6 số PBKDF2 và sao lưu mã hóa AES-GCM-256 (.jlbak) xuyên nền tảng Android & iOS.",
+    role: "Product Design & Cross-Platform Mobile Engineering (iOS & Android)",
+    stack: ["Flutter", "Riverpod", "SQLite + AES-256", "Offline Maps"],
+    preview: { type: "interactive" },
+    landing: {
+      enabled: true,
+      slug: "jotlook",
+      heroTitle: "Mỗi ký ức đều có một hình dáng riêng.",
+      heroSubtitle:
+        "Nhật ký ảnh giọt nước hữu cơ, giữ trọn 4.5 giây âm thanh thật và thư gửi tương lai — vận hành 100% ngoại tuyến, không tài khoản, không quảng cáo.",
+      playStoreUrl: "https://play.google.com/store/apps",
+      appStoreUrl: "https://apps.apple.com",
+      highlights: [
+        {
+          title: "Camera Giọt Nước Sống & 4.5s âm thanh",
+          desc: "Chụp ảnh khung Organic Blob mềm mại, quay clip LIVE 3 giây và thu âm thanh môi trường 4.5 giây ngay khoảnh khắc bấm giữ.",
+        },
+        {
+          title: "Đa Không gian & Hộp Thời Gian 25 năm",
+          desc: "Tách riêng Góc Lặng, Bé yêu (tự tính tuổi chuẩn năm nhuận), Thú cưng, Chuyến đi đánh số #01–#99 kèm thư niêm phong gửi tương lai.",
+        },
+        {
+          title: "Recap nghệ thuật & Kho bảo mật AES-256",
+          desc: "Tự dựng Calendar Poster, Year in Real Color 365 ô, sách PDF A4/A5; khóa PIN 6 số PBKDF2 và sao lưu mã hóa .jlbak không cần Internet.",
+        },
+      ],
+      privacyEnabled: true,
+      termsEnabled: true,
+      appVersion: "2.0.0",
+      permissions: ["camera", "microphone", "location", "photos", "internet"],
+      sdks: ["openstreetmap"],
+    },
+  },
+  {
     id: "stayhub-app",
     title: "StayHub",
     category: "SaaS",

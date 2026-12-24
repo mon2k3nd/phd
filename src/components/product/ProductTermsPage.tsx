@@ -14,6 +14,7 @@ import {
   FULOOK_TERMS_SECTIONS,
   type FulookTermsSection,
 } from "@/data/fulook-data";
+import { JOTLOOK_META, JOTLOOK_TERMS_SECTIONS } from "@/data/jotlook-data";
 import {
   getProjectLandingPath,
   getProjectPrivacyPath,
@@ -144,16 +145,23 @@ export function ProductTermsPage({
 
   const isFulook =
     project.id === "fulook-app" || project.landing?.slug === "fulook";
-  const sections: FulookTermsSection[] = isFulook
-    ? FULOOK_TERMS_SECTIONS
-    : buildFallbackTermsSections(
-        project,
-        developerName,
-        privacyPath,
-        termsPath,
-        supportHref,
-        "",
-      );
+  const isJotlook =
+    project.id === "jotlook-app" || project.landing?.slug === "jotlook";
+  const effectiveDateVi = isJotlook
+    ? JOTLOOK_META.effectiveDateVi
+    : FULOOK_META.effectiveDateVi;
+  const sections: FulookTermsSection[] = isJotlook
+    ? JOTLOOK_TERMS_SECTIONS
+    : isFulook
+      ? FULOOK_TERMS_SECTIONS
+      : buildFallbackTermsSections(
+          project,
+          developerName,
+          privacyPath,
+          termsPath,
+          supportHref,
+          "",
+        );
 
   const tocItems = [
     ...sections.map((section) => ({
@@ -208,7 +216,7 @@ export function ProductTermsPage({
 
             <p className="mt-2 text-[12px] leading-relaxed font-medium text-[#142642] [text-shadow:0_1px_14px_rgba(255,255,255,0.75)] sm:mt-3.5 sm:text-[15.5px]">
               Terms of Use for <strong>{project.title}</strong> (Android &amp;
-              iOS) · Phiên bản {version} · Hiệu lực {FULOOK_META.effectiveDateVi} ·{" "}
+              iOS) · Phiên bản {version} · Hiệu lực {effectiveDateVi} ·{" "}
               {developerName}
             </p>
           </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useState, type FormEvent, type ReactNode } from "react";
 import Link from "next/link";
 import QRCode from "qrcode";
 import {
@@ -22,6 +22,7 @@ import {
   FULOOK_SUPPORT,
   type FulookFaqItem,
 } from "@/data/fulook-data";
+import { JOTLOOK_FAQS } from "@/data/jotlook-data";
 import type { ShowcaseProject } from "@/data/showcase-projects";
 import {
   getProjectLandingPath,
@@ -109,10 +110,12 @@ function buildFallbackFaqs(
 export function ProductLandingPage({
   project,
   developerName = "PHD Developer",
+  extraSection,
 }: {
   project: ShowcaseProject;
   developerName?: string;
   supportEmail?: string;
+  extraSection?: ReactNode;
 }) {
   const landing = project.landing;
   const basePath = getProjectLandingPath(project) ?? `/p/${project.id}`;
@@ -123,9 +126,13 @@ export function ProductLandingPage({
 
   const isFulook =
     project.id === "fulook-app" || landing?.slug === "fulook";
-  const faqs = isFulook
-    ? FULOOK_FAQS
-    : buildFallbackFaqs(project, basePath);
+  const isJotlook =
+    project.id === "jotlook-app" || landing?.slug === "jotlook";
+  const faqs = isJotlook
+    ? JOTLOOK_FAQS
+    : isFulook
+      ? FULOOK_FAQS
+      : buildFallbackFaqs(project, basePath);
 
   const formId = useId();
   const [openFaqId, setOpenFaqId] = useState<string | null>(
@@ -394,6 +401,118 @@ export function ProductLandingPage({
                             alt={`Màn hình thực tế ${project.title}`}
                             className="h-full w-full object-cover object-top"
                           />
+                        ) : project.id === "jotlook-app" ? (
+                          <div className="flex h-full w-full flex-col justify-between bg-gradient-to-b from-[#F6F7F9] via-[#FFFFFF] to-[#EEF2F7] px-3 pt-8 pb-4 text-[#08090D] sm:px-3.5 sm:pt-9 sm:pb-5">
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="flex items-center gap-1.5 text-[10.5px] font-bold tracking-tight text-[#08090D] sm:text-[11px]">
+                                <span className="h-2 w-2 rounded-full bg-[#FF2D22]" />
+                                {project.title}
+                              </span>
+                              <span className="whitespace-nowrap rounded-full bg-[#08090D] px-2 py-0.5 text-[8px] font-semibold text-white sm:text-[8.5px]">
+                                100% Offline
+                              </span>
+                            </div>
+
+                            {/* Floating memory bubbles + Organic Droplet Viewfinder */}
+                            <div className="my-auto flex flex-col items-center gap-2">
+                              <div className="flex w-full items-center justify-between px-3">
+                                <span
+                                  style={{
+                                    borderRadius: "48% 52% 45% 55%",
+                                    background:
+                                      "linear-gradient(135deg,#93C5FD,#FDE68A)",
+                                  }}
+                                  className="h-6 w-6 border-2 border-white shadow-sm sm:h-7 sm:w-7"
+                                />
+                                <span className="text-[8.5px] font-medium text-slate-500">
+                                  3 bong bóng ký ức
+                                </span>
+                                <span
+                                  style={{
+                                    borderRadius: "54% 46% 52% 48%",
+                                    background:
+                                      "linear-gradient(135deg,#FCA5A5,#60A5FA)",
+                                  }}
+                                  className="h-5 w-5 border-2 border-white shadow-sm sm:h-6 sm:w-6"
+                                />
+                              </div>
+
+                              <div
+                                style={{
+                                  borderRadius:
+                                    "45% 55% 51% 49% / 47% 43% 57% 53%",
+                                  background:
+                                    "linear-gradient(155deg, #38BDF8 0%, #FBBF24 50%, #FB7185 86%, #1E293B 100%)",
+                                  boxShadow:
+                                    "0 14px 30px -10px rgba(8,9,13,0.28)",
+                                }}
+                                className="relative flex aspect-square w-[114px] items-center justify-center overflow-hidden border-[3px] border-white sm:w-[144px]"
+                              >
+                                <svg
+                                  viewBox="0 0 120 120"
+                                  fill="none"
+                                  aria-hidden="true"
+                                  className="h-full w-full"
+                                >
+                                  <circle
+                                    cx="84"
+                                    cy="34"
+                                    r="14"
+                                    fill="#FEF08A"
+                                    fillOpacity="0.92"
+                                  />
+                                  <path
+                                    d="M0 84 Q34 58 64 72 T120 68 L120 120 L0 120 Z"
+                                    fill="#0F172A"
+                                    fillOpacity="0.55"
+                                  />
+                                  <path
+                                    d="M0 96 Q44 82 88 92 T120 88 L120 120 L0 120 Z"
+                                    fill="#08090D"
+                                    fillOpacity="0.86"
+                                  />
+                                </svg>
+                                <span className="absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-black/60 px-2 py-0.5 font-mono text-[7.5px] font-semibold text-white backdrop-blur-sm sm:bottom-2.5 sm:text-[8px]">
+                                  ● 4.5s Âm thanh
+                                </span>
+                              </div>
+
+                              <div className="w-full rounded-xl border border-slate-900/[0.08] bg-white px-2.5 py-1.5 shadow-xs sm:py-2">
+                                <div className="flex items-center justify-between gap-1.5">
+                                  <div className="min-w-0">
+                                    <div className="text-[7.5px] font-semibold uppercase tracking-wider text-slate-400 sm:text-[8px]">
+                                      Không gian
+                                    </div>
+                                    <div className="truncate text-[9.5px] font-bold text-[#08090D] sm:text-[10.5px]">
+                                      Góc Lặng · Bé Sóc
+                                    </div>
+                                  </div>
+                                  <span className="shrink-0 whitespace-nowrap rounded-lg bg-[#FF2D22]/10 px-1.5 py-0.5 text-[8px] font-semibold text-[#FF2D22] sm:px-2 sm:text-[8.5px]">
+                                    Hộp Thời Gian
+                                  </span>
+                                </div>
+                              </div>
+
+                              {/* Camera shutter bar */}
+                              <div className="flex w-full items-center justify-between px-2 pt-0.5">
+                                <span className="text-[8px] font-semibold text-slate-400">
+                                  Recap 365
+                                </span>
+                                <span
+                                  aria-hidden="true"
+                                  className="h-7 w-7 rounded-full border-2 border-[#08090D] bg-white shadow-xs sm:h-8 sm:w-8"
+                                />
+                                <span className="text-[8px] font-semibold text-[#08090D]">
+                                  Nhật ký
+                                </span>
+                              </div>
+                            </div>
+
+                            <div className="flex items-center justify-between border-t border-slate-900/[0.08] pt-1.5 text-[8.5px] font-medium text-slate-500 sm:pt-2 sm:text-[9px]">
+                              <span className="truncate">{project.domain}</span>
+                              <span className="whitespace-nowrap">AES-256 · .jlbak</span>
+                            </div>
+                          </div>
                         ) : (
                           <div className="flex h-full w-full flex-col justify-between bg-gradient-to-b from-[#F4F8FC] via-white to-[#EAF2FA] px-3.5 pt-10 pb-6 text-[#0B172A]">
                             <div className="flex items-center justify-between gap-2">
@@ -638,7 +757,9 @@ export function ProductLandingPage({
                   Câu hỏi thường gặp
                 </h2>
                 <p className="mt-3 hidden text-[14.5px] leading-[1.68] text-[#142642] [text-shadow:0_1px_12px_rgba(255,255,255,0.75)] sm:block">
-                  Thông tin minh bạch về hoạt động ngoại tuyến, bảo mật dữ liệu trên thiết bị, quảng cáo bản miễn phí và quyền lợi gói Pro.
+                  {isJotlook
+                    ? "Thông tin minh bạch về hoạt động 100% ngoại tuyến, Camera Giọt Nước Sống, Hộp Thời Gian 25 năm và sao lưu mã hóa AES-GCM-256 trên thiết bị."
+                    : "Thông tin minh bạch về hoạt động ngoại tuyến, bảo mật dữ liệu trên thiết bị, quảng cáo bản miễn phí và quyền lợi gói Pro."}
                 </p>
                 <a
                   href="#ho-tro"
@@ -980,6 +1101,7 @@ export function ProductLandingPage({
               </div>
             </div>
           </section>
+          {extraSection}
         </div>
       </main>
 

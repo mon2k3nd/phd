@@ -17,6 +17,8 @@ export function Footer() {
   const isDedicatedProduct =
     pathname === "/fulook" ||
     pathname?.startsWith("/fulook/") ||
+    pathname === "/jotlook" ||
+    pathname?.startsWith("/jotlook/") ||
     pathname === "/p" ||
     pathname?.startsWith("/p/") ||
     pathname === "/type-studio" ||

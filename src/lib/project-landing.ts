@@ -174,7 +174,9 @@ export function slugifyProjectSlug(input: string): string {
 export function getProjectLandingPath(project: ShowcaseProject): string | null {
   if (project.landing?.enabled) {
     const slug = slugifyProjectSlug(project.landing.slug || project.title || project.id);
-    return slug === "fulook" ? "/fulook" : `/p/${slug}`;
+    if (slug === "fulook") return "/fulook";
+    if (slug === "jotlook") return "/jotlook";
+    return `/p/${slug}`;
   }
   if (project.detailHref && project.detailHref.startsWith("/")) {
     return project.detailHref;
@@ -186,16 +188,18 @@ export function getProjectPrivacyPath(project: ShowcaseProject): string {
   const slug = slugifyProjectSlug(
     project.landing?.slug || project.title || project.id,
   );
-  return slug === "fulook"
-    ? "/fulook/privacy-policy"
-    : `/p/${slug}/privacy-policy`;
+  if (slug === "fulook") return "/fulook/privacy-policy";
+  if (slug === "jotlook") return "/jotlook/privacy-policy";
+  return `/p/${slug}/privacy-policy`;
 }
 
 export function getProjectTermsPath(project: ShowcaseProject): string {
   const slug = slugifyProjectSlug(
     project.landing?.slug || project.title || project.id,
   );
-  return slug === "fulook" ? "/fulook/terms" : `/p/${slug}/terms`;
+  if (slug === "fulook") return "/fulook/terms";
+  if (slug === "jotlook") return "/jotlook/terms";
+  return `/p/${slug}/terms`;
 }
 
 export function mergeRuntimeConfig(
@@ -233,7 +237,7 @@ export function findProjectBySlug(
       ? slugifyProjectSlug(p.landing.slug)
       : slugifyProjectSlug(p.title || p.id);
     if (candidate === normalized || p.id === slug) {
-      return Boolean(p.landing?.enabled) || p.id === "fulook-app";
+      return Boolean(p.landing?.enabled) || p.id === "fulook-app" || p.id === "jotlook-app";
     }
     return false;
   });
@@ -242,5 +246,11 @@ export function findProjectBySlug(
 export function getDefaultFulookProject(): ShowcaseProject {
   return (
     SHOWCASE_PROJECTS.find((p) => p.id === "fulook-app") ?? SHOWCASE_PROJECTS[0]!
+  );
+}
+
+export function getDefaultJotlookProject(): ShowcaseProject {
+  return (
+    SHOWCASE_PROJECTS.find((p) => p.id === "jotlook-app") ?? SHOWCASE_PROJECTS[0]!
   );
 }
