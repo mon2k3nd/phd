@@ -1,15 +1,13 @@
 "use client";
 
 import { useEffect, useId, useState, type FormEvent } from "react";
-import { AlertCircle, CheckCircle2, Copy, Mail, Send } from "lucide-react";
+import { AlertCircle, CheckCircle2, Copy, Send } from "lucide-react";
 import {
   getLatestContactPreset,
   type ContactPreset,
 } from "@/lib/contact-preset";
 import { triggerButtonPulse } from "@/components/ui/tactile-press";
 import { cn } from "@/components/ui/cn";
-
-const TARGET_EMAIL = "contact@phddeveloper.vn";
 
 const SCOPES = [
   "Mobile App",
@@ -49,7 +47,6 @@ export function ContactTabletForm({
   );
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState(false);
-  const [mailtoUrl, setMailtoUrl] = useState("");
   const [copiedSummary, setCopiedSummary] = useState(false);
 
   useEffect(() => {
@@ -116,23 +113,6 @@ export function ContactTabletForm({
     }
 
     setErrors({});
-    setSubmitted(true);
-
-    const subject = `[PHD Developer] Yêu cầu hợp tác — ${scope} (${cleanName})`;
-    const body = [
-      `Họ tên / Đơn vị: ${cleanName}`,
-      `Email / SĐT liên hệ: ${cleanReply}`,
-      `Hạng mục: ${scope}`,
-      `Ngân sách dự kiến: ${budget}`,
-      "",
-      "Nội dung chi tiết:",
-      cleanMsg,
-    ].join("\n");
-
-    setErrors({});
-    setMailtoUrl(
-      `mailto:${TARGET_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
-    );
     setSubmitted(true);
     setCopiedSummary(false);
 
@@ -462,18 +442,6 @@ export function ContactTabletForm({
                   <CheckCircle2 className={cn("shrink-0", inTablet ? "h-3 w-3" : "h-4 w-4")} />
                   <span>Đã tiếp nhận yêu cầu.</span>
                 </p>
-                {mailtoUrl && (
-                  <a
-                    href={mailtoUrl}
-                    className={cn(
-                      "inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 font-medium text-slate-700 transition-colors hover:border-[#0284C7] hover:text-[#0284C7]",
-                      inTablet ? "px-2 py-0.5 text-[7.8px]" : "px-2.5 py-1 text-[11.5px]",
-                    )}
-                  >
-                    <Mail className={inTablet ? "h-2.5 w-2.5" : "h-3 w-3"} />
-                    <span>Gửi qua Email</span>
-                  </a>
-                )}
                 <button
                   type="button"
                   onClick={handleCopySubmission}

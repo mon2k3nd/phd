@@ -270,7 +270,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     },
   ],
   contact: {
-    email: "contact@phddeveloper.vn",
+    email: "",
     zaloUrl: "",
     whatsappUrl: "",
     location: "Hà Nội, Việt Nam",

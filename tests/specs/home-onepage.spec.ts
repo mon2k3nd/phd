@@ -150,10 +150,7 @@ test.describe("MOD-01 & MOD-02: One-Page Navigation & Sunlit Sky Hero", () => {
 
     await form.getByRole("button", { name: "Gửi yêu cầu" }).click();
     await expect(form.getByText("Đã tiếp nhận yêu cầu.")).toBeVisible();
-    await expect(form.getByRole("link", { name: "Gửi qua Email" })).toHaveAttribute(
-      "href",
-      /^mailto:contact@phddeveloper\.vn\?/,
-    );
+    await expect(form.getByRole("button", { name: "Sao chép" })).toBeVisible();
     await home.assertNoRuntimeErrors();
   });
 });

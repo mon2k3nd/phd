@@ -19,13 +19,11 @@ import {
   BarChart3,
   Bell,
   Calculator,
-  Check,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Code2,
   Compass,
-  Copy,
   CreditCard,
   FileSearch,
   FileText,
@@ -33,7 +31,6 @@ import {
   Heart,
   LayoutGrid,
   Lock,
-  Mail,
   MessageSquare,
   RefreshCw,
   Repeat,
@@ -1567,27 +1564,13 @@ function PhoneMind({ topOffset }: { topOffset: number }) {
 
 /* ── 6. PhoneContactApp (Live Interactive PHD Direct Contact iPhone App — mode="contact") ── */
 const CONTACT_SCOPES = ["Mobile App", "Web / SaaS", "Enterprise"] as const;
-const CONTACT_EMAIL = "contact@phddeveloper.vn";
 
 function PhoneContactApp({ contactStageTitle }: { contactStageTitle?: string }) {
-  const { config } = useSiteConfig();
   const [scope, setScope] = useState<(typeof CONTACT_SCOPES)[number]>("Web / SaaS");
   const [note, setNote] = useState("");
   const [submitted, setSubmitted] = useState(false);
-  const [copiedToast, setCopiedToast] = useState(false);
 
   const stageLabel = contactStageTitle || "01 · Tiếp nhận & Phân tích";
-  const liveEmail = config.contact.email || CONTACT_EMAIL;
-
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(liveEmail);
-    } catch {
-      // Clipboard API unavailable in restricted contexts; still confirm action visually
-    }
-    setCopiedToast(true);
-    window.setTimeout(() => setCopiedToast(false), 2000);
-  };
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -1604,29 +1587,6 @@ function PhoneContactApp({ contactStageTitle }: { contactStageTitle?: string }) 
       }}
     >
       <PhoneStatusBar light />
-
-      {/* Native iOS pill toast */}
-      {copiedToast && (
-        <div
-          style={{
-            position: "absolute",
-            left: "50%",
-            top: 34,
-            transform: "translateX(-50%)",
-            zIndex: 14,
-            padding: "4px 10px",
-            borderRadius: 999,
-            background: "rgba(16,185,129,0.94)",
-            color: "#022c22",
-            fontSize: 8,
-            fontWeight: 700,
-            whiteSpace: "nowrap",
-            boxShadow: "0 8px 18px rgba(0,0,0,0.4)",
-          }}
-        >
-          Đã sao chép email ✓
-        </div>
-      )}
 
       <div
         style={{
@@ -1711,55 +1671,6 @@ function PhoneContactApp({ contactStageTitle }: { contactStageTitle?: string }) 
             })}
           </div>
         </div>
-
-        {/* Direct Channels */}
-        <div style={{ marginTop: 9 }}>
-          <a
-            href={`mailto:${liveEmail}`}
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: 6,
-              height: 32,
-              borderRadius: 11,
-              background: "rgba(56,189,248,0.22)",
-              border: "1px solid rgba(125,211,252,0.42)",
-              color: "#fff",
-              fontSize: 8.8,
-              fontWeight: 600,
-              textDecoration: "none",
-            }}
-          >
-            <Mail style={{ width: 12, height: 12, color: "#7dd3fc" }} aria-hidden="true" />
-            <span>Gửi qua Email</span>
-          </a>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => void handleCopyEmail()}
-          className="flex items-center justify-between"
-          style={{
-            marginTop: 7,
-            width: "100%",
-            padding: "7px 10px",
-            borderRadius: 11,
-            background: "rgba(255,255,255,0.06)",
-            border: "1px solid rgba(255,255,255,0.12)",
-            color: "#e2e8f0",
-            fontSize: 7.5,
-            fontFamily: "var(--font-mono), monospace",
-            cursor: "pointer",
-          }}
-        >
-          <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-            {liveEmail}
-          </span>
-          <span className="inline-flex items-center" style={{ color: "#7dd3fc", flex: "none" }}>
-            {copiedToast ? <Check size={9.5} /> : <Copy size={9.5} />}
-          </span>
-        </button>
 
         {/* Minimalist Quick Brief */}
         <div

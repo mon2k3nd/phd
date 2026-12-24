@@ -56,7 +56,7 @@ test.describe("MOD-05: Fulook Featured Project Showcase & Google Play Privacy Po
     const supportSection = page.locator("#ho-tro");
     await supportSection.scrollIntoViewIfNeeded();
     await expect(
-      supportSection.getByRole("link", { name: /contact@phddeveloper\.vn/i }),
+      supportSection.getByRole("button", { name: /Gửi yêu cầu hỗ trợ/i }),
     ).toBeVisible();
 
     await home.assertNoRuntimeErrors();
@@ -212,7 +212,7 @@ test.describe("MOD-05: Fulook Featured Project Showcase & Google Play Privacy Po
     ).toBeVisible();
     await expect(page.getByText(/Terms of Use — Fulook/i).first()).toBeVisible();
     await expect(
-      page.getByRole("link", { name: /contact@phddeveloper\.vn/i }).first(),
+      page.getByRole("link", { name: /Trung tâm hỗ trợ Fulook/i }).first(),
     ).toBeVisible();
     await base.assertNoRuntimeErrors();
 
@@ -235,6 +235,9 @@ test.describe("MOD-05: Fulook Featured Project Showcase & Google Play Privacy Po
       "tel:",
       "mon2k",
       "@gmail.com",
+      "ban@email.com",
+      "Nguyễn Văn A",
+      "contact@phddeveloper.vn",
       "fulook_evidence_hmac_v1",
       "ca-app-pub-",
     ];
@@ -320,27 +323,24 @@ test.describe("MOD-05: Fulook Featured Project Showcase & Google Play Privacy Po
       supportSection.getByText("Vui lòng nhập họ tên của bạn."),
     ).toBeVisible();
     await expect(
-      supportSection.getByText("Vui lòng nhập email hợp lệ để nhận phản hồi."),
+      supportSection.getByText("Vui lòng nhập Email hoặc SĐT hợp lệ để nhận phản hồi."),
     ).toBeVisible();
 
     await supportSection
       .getByRole("button", { name: "Khôi phục gói Pro" })
       .click();
-    await supportSection.getByLabel("Họ tên").fill("Nguyễn Minh Anh");
+    await supportSection.getByLabel("Họ tên").fill("Khách hàng Fulook");
     await supportSection
-      .getByLabel("Email nhận phản hồi")
-      .fill("minhanh@example.com");
+      .getByLabel("Kênh nhận phản hồi")
+      .fill("hotro.khachhang@example.com");
     await supportSection
       .getByLabel("Nội dung cần hỗ trợ")
       .fill("Tôi đã đổi điện thoại mới và cần hướng dẫn khôi phục gói Pro.");
 
     await submitBtn.click();
     await expect(
-      supportSection.getByText("Đã chuẩn bị yêu cầu hỗ trợ"),
+      supportSection.getByText("Đã gửi yêu cầu hỗ trợ"),
     ).toBeVisible();
-    await expect(
-      supportSection.getByRole("link", { name: /Mở ứng dụng Email/i }),
-    ).toHaveAttribute("href", /^mailto:contact@phddeveloper\.vn\?/);
 
     await supportSection.getByRole("button", { name: "Gửi yêu cầu mới" }).click();
     await expect(submitBtn).toBeVisible();

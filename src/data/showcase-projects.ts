@@ -191,7 +191,6 @@ export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
       ],
       privacyEnabled: true,
       termsEnabled: true,
-      supportEmail: "contact@phddeveloper.vn",
       appVersion: "1.0.0",
       permissions: ["camera", "microphone", "location", "photos", "internet"],
       sdks: ["admob", "play_billing", "openstreetmap", "open_meteo"],

@@ -4,7 +4,6 @@ import Link from "next/link";
 import {
   ArrowLeft,
   LifeBuoy,
-  Mail,
   MapPin,
   ShieldCheck,
 } from "lucide-react";
@@ -120,11 +119,11 @@ function buildFallbackTermsSections(
       titleEn: "6. Modifications & Support Contact",
       paragraphsVi: [
         `${developerName} có thể cập nhật Điều khoản Sử dụng này theo lộ trình phát triển sản phẩm hoặc yêu cầu từ Google Play, Apple App Store và pháp luật hiện hành. Phiên bản cập nhật có hiệu lực khi đăng tải tại ${termsPath}.`,
-        `Mọi thắc mắc hoặc yêu cầu hỗ trợ kỹ thuật xin liên hệ ${contactEmail} hoặc trang hỗ trợ ${supportHref}, ${FULOOK_SUPPORT.responseTimeVi.toLowerCase()}.`,
+        `Mọi thắc mắc hoặc yêu cầu hỗ trợ kỹ thuật xin gửi trực tiếp qua trang hỗ trợ ${supportHref}, ${FULOOK_SUPPORT.responseTimeVi.toLowerCase()}.`,
       ],
       paragraphsEn: [
         `${developerName} may update these Terms of Use to reflect product updates, Google Play / Apple App Store requirements, or legal changes. Updates take effect when published at ${termsPath}.`,
-        `For questions or technical support, please contact ${contactEmail} or visit ${supportHref} (${FULOOK_SUPPORT.responseTimeEn}).`,
+        `For questions or technical support, please submit a request via our support portal at ${supportHref} (${FULOOK_SUPPORT.responseTimeEn}).`,
       ],
     },
   ];
@@ -133,7 +132,6 @@ function buildFallbackTermsSections(
 export function ProductTermsPage({
   project,
   developerName,
-  contactEmail,
   location,
 }: ProductTermsProps) {
   const basePath = getProjectLandingPath(project) ?? `/p/${project.id}`;
@@ -143,8 +141,6 @@ export function ProductTermsPage({
   const termsEnabled = project.landing?.termsEnabled !== false;
   const supportHref = `${basePath}#ho-tro`;
   const version = project.landing?.appVersion || FULOOK_META.version;
-  const resolvedEmail =
-    contactEmail || project.landing?.supportEmail || FULOOK_SUPPORT.email;
 
   const isFulook =
     project.id === "fulook-app" || project.landing?.slug === "fulook";
@@ -156,7 +152,7 @@ export function ProductTermsPage({
         privacyPath,
         termsPath,
         supportHref,
-        resolvedEmail,
+        "",
       );
 
   const tocItems = [
@@ -294,18 +290,18 @@ export function ProductTermsPage({
 
                   <dl className="mt-3 grid grid-cols-1 gap-y-1.5 border-t border-sky-950/[0.10] pt-3 text-[12.5px] sm:mt-4 sm:gap-y-2.5 sm:pt-4 sm:text-[14px] md:grid-cols-2 md:gap-x-8">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <Mail
+                      <LifeBuoy
                         className="h-3.5 w-3.5 shrink-0 text-[#0369A1] sm:h-4 sm:w-4"
                         aria-hidden="true"
                       />
-                      <dt className="text-slate-500">Email hỗ trợ:</dt>
+                      <dt className="text-slate-500">Hỗ trợ trực tuyến:</dt>
                       <dd>
-                        <a
-                          href={`mailto:${resolvedEmail}`}
+                        <Link
+                          href={supportHref}
                           className="inline-flex items-center whitespace-nowrap font-semibold text-[#0369A1] hover:underline"
                         >
-                          {resolvedEmail}
-                        </a>
+                          Trung tâm hỗ trợ {project.title}
+                        </Link>
                       </dd>
                     </div>
                     <div className="flex flex-wrap items-center gap-1.5">
@@ -371,13 +367,13 @@ export function ProductTermsPage({
                     ))}
 
                     <p className="border-t border-sky-950/[0.08] pt-4 text-[14px] text-slate-600">
-                      Developer Contact:{" "}
-                      <a
-                        href={`mailto:${resolvedEmail}`}
+                      Developer Support:{" "}
+                      <Link
+                        href={supportHref}
                         className="inline-block whitespace-nowrap font-semibold text-[#0369A1] underline underline-offset-2"
                       >
-                        {resolvedEmail}
-                      </a>{" "}
+                        {project.title} Support Portal
+                      </Link>{" "}
                       · {location} ·{" "}
                       <Link
                         href={privacyPath}

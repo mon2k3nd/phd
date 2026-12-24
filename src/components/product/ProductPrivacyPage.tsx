@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, ExternalLink, FileText, Mail, MapPin } from "lucide-react";
+import { ArrowLeft, ExternalLink, FileText, LifeBuoy, MapPin } from "lucide-react";
 import type { ShowcaseProject } from "@/data/showcase-projects";
 import {
   FULOOK_DATA_SAFETY_ROWS,
@@ -39,7 +39,6 @@ const TOC_ITEMS = [
 export function ProductPrivacyPage({
   project,
   developerName,
-  contactEmail,
   location,
 }: DynamicPrivacyProps) {
   const basePath = getProjectLandingPath(project) ?? `/p/${project.id}`;
@@ -48,8 +47,6 @@ export function ProductPrivacyPage({
   const privacyEnabled = project.landing?.privacyEnabled !== false;
   const termsEnabled = project.landing?.termsEnabled !== false;
   const version = project.landing?.appVersion || FULOOK_META.version;
-  const resolvedEmail =
-    contactEmail || project.landing?.supportEmail || "contact@phddeveloper.vn";
 
   const isFulook =
     project.id === "fulook-app" || project.landing?.slug === "fulook";
@@ -479,19 +476,19 @@ export function ProductPrivacyPage({
                     </em>{" "}
                     hoặc gỡ cài đặt ứng dụng. Để đặt lại mã quảng cáo, vào{" "}
                     <em>Cài đặt Android → Google → Quảng cáo</em> (hoặc Quyền riêng tư &amp; Theo dõi trên iOS). Nếu cần hỗ trợ xóa dữ
-                    liệu hoặc câu hỏi bảo mật, liên hệ{" "}
-                    <a
-                      href={`mailto:${resolvedEmail}`}
+                    liệu hoặc câu hỏi bảo mật, hãy gửi yêu cầu trực tiếp qua{" "}
+                    <Link
+                      href={`${basePath}#ho-tro`}
                       className="inline-block whitespace-nowrap font-semibold text-[#0369A1] underline underline-offset-2"
                     >
-                      {resolvedEmail}
-                    </a>
+                      Trung tâm hỗ trợ {project.title}
+                    </Link>
                     .
                   </p>
                   <p className="mt-2.5">
                     <strong className="text-[#0B172A]">Quyền riêng tư của trẻ em:</strong> {project.title} không hướng
                     tới trẻ em dưới 13 tuổi và không cố ý thu thập dữ liệu cá nhân từ trẻ
-                    em. Nếu phụ huynh phát hiện trẻ em đã gửi thông tin liên hệ qua email hỗ trợ, vui lòng thông báo để chúng tôi xóa ngay lập tức.
+                    em. Nếu phụ huynh phát hiện trẻ em đã gửi thông tin liên hệ qua biểu mẫu hỗ trợ, vui lòng thông báo để chúng tôi xóa ngay lập tức.
                   </p>
                 </div>
               </section>
@@ -517,15 +514,15 @@ export function ProductPrivacyPage({
                       <dd className="inline font-semibold text-[#0B172A]">{project.title}</dd>
                     </div>
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <Mail className="h-3.5 w-3.5 shrink-0 text-[#0369A1] sm:h-4 sm:w-4" aria-hidden="true" />
-                      <dt className="text-slate-500">Email:</dt>
+                      <LifeBuoy className="h-3.5 w-3.5 shrink-0 text-[#0369A1] sm:h-4 sm:w-4" aria-hidden="true" />
+                      <dt className="text-slate-500">Hỗ trợ trực tuyến:</dt>
                       <dd>
-                        <a
-                          href={`mailto:${resolvedEmail}`}
+                        <Link
+                          href={`${basePath}#ho-tro`}
                           className="inline-flex min-h-[36px] items-center whitespace-nowrap font-semibold text-[#0369A1] hover:underline md:min-h-0"
                         >
-                          {resolvedEmail}
-                        </a>
+                          Trung tâm hỗ trợ {project.title}
+                        </Link>
                       </dd>
                     </div>
                     <div className="flex flex-wrap items-center gap-1.5">
@@ -627,13 +624,13 @@ export function ProductPrivacyPage({
                     </div>
 
                     <p className="border-t border-sky-950/[0.08] pt-4 text-[14px] text-slate-600">
-                      Developer Contact:{" "}
-                      <a
-                        href={`mailto:${resolvedEmail}`}
+                      Developer Support:{" "}
+                      <Link
+                        href={`${basePath}#ho-tro`}
                         className="inline-block whitespace-nowrap font-semibold text-[#0369A1] underline underline-offset-2"
                       >
-                        {resolvedEmail}
-                      </a>{" "}
+                        {project.title} Support Portal
+                      </Link>{" "}
                       · {location}
                       {termsEnabled && (
                         <>
