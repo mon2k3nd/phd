@@ -1,23 +1,42 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { ProductPrivacyPage } from "@/components/product/ProductPrivacyPage";
 import { DEFAULT_SITE_CONFIG } from "@/data/site-config";
+import {
+  MAIN_SITE_ORIGIN,
+  findAppSubdomainByHost,
+  getAppDomainMode,
+} from "@/lib/app-domains";
 import {
   findProjectBySlug,
   getDefaultFulookProject,
 } from "@/lib/project-landing";
 
-export function generateMetadata(): Metadata {
+export async function generateMetadata(): Promise<Metadata> {
   const project =
     findProjectBySlug(DEFAULT_SITE_CONFIG.showcaseProjects, "fulook") ??
     getDefaultFulookProject();
+  const headerList = await headers();
+  const matched = findAppSubdomainByHost(headerList.get("host"));
+  const isFulookHost = matched?.id === "fulook";
+  const mode = matched ? getAppDomainMode(matched) : "preview";
+  const canonicalUrl = isFulookHost
+    ? `https://${matched.host}/privacy-policy`
+    : `${MAIN_SITE_ORIGIN}/fulook/privacy-policy`;
 
   return {
     title: `Chính sách Quyền riêng tư — ${project.title} (Google Play / CH Play)`,
     description: `Chính sách Quyền riêng tư chính thức của ứng dụng ${project.title} phát triển bởi ${DEFAULT_SITE_CONFIG.brand.name}. Minh bạch quyền truy cập thiết bị, quảng cáo, thanh toán, Data Safety và quy trình xóa dữ liệu đạt chuẩn Google Play.`,
-    robots: {
-      index: true,
-      follow: true,
+    alternates: {
+      canonical: canonicalUrl,
     },
+    openGraph: {
+      url: canonicalUrl,
+    },
+    robots:
+      isFulookHost && mode === "preview"
+        ? { index: false, follow: false }
+        : { index: true, follow: true },
   };
 }
 

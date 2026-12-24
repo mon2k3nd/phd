@@ -219,7 +219,7 @@ export function FulookSeasonalIconPanel({
     const origin =
       typeof window !== "undefined"
         ? window.location.origin
-        : "https://phd-ga8r.vercel.app";
+        : "https://phd.ap.vn";
     navigator.clipboard
       ?.writeText(`${origin}/api/fulook/seasonal-icon`)
       .then(() => {

@@ -29,6 +29,8 @@ import {
   getProjectPrivacyPath,
   getProjectTermsPath,
 } from "@/lib/project-landing";
+import { useAppSubdomain } from "@/components/providers/AppSubdomainProvider";
+import { MAIN_SITE_ORIGIN, joinBaseHash } from "@/lib/app-domains";
 import { cn } from "@/components/ui/cn";
 import { ProductFooter, ProductHeader } from "@/components/product/ProductChrome";
 
@@ -118,16 +120,28 @@ export function ProductLandingPage({
   extraSection?: ReactNode;
 }) {
   const landing = project.landing;
-  const basePath = getProjectLandingPath(project) ?? `/p/${project.id}`;
-  const privacyPath = getProjectPrivacyPath(project);
-  const termsPath = getProjectTermsPath(project);
-  const privacyEnabled = landing?.privacyEnabled !== false;
-  const termsEnabled = landing?.termsEnabled !== false;
-
+  const subdomain = useAppSubdomain();
   const isFulook =
     project.id === "fulook-app" || landing?.slug === "fulook";
   const isJotlook =
     project.id === "jotlook-app" || landing?.slug === "jotlook";
+  const isActiveSubdomain = Boolean(
+    subdomain &&
+      ((subdomain.appId === "fulook" && isFulook) ||
+        (subdomain.appId === "jotlook" && isJotlook) ||
+        subdomain.appId === landing?.slug),
+  );
+  const basePath = isActiveSubdomain
+    ? "/"
+    : (getProjectLandingPath(project) ?? `/p/${project.id}`);
+  const privacyPath = isActiveSubdomain
+    ? "/privacy-policy"
+    : getProjectPrivacyPath(project);
+  const termsPath = isActiveSubdomain
+    ? "/terms"
+    : getProjectTermsPath(project);
+  const privacyEnabled = landing?.privacyEnabled !== false;
+  const termsEnabled = landing?.termsEnabled !== false;
   const faqs = isJotlook
     ? JOTLOOK_FAQS
     : isFulook
@@ -173,7 +187,9 @@ export function ProductLandingPage({
     playStoreUrl ||
     appStoreUrl ||
     liveUrl ||
-    `https://phddeveloper.vn${basePath}#tai-app`;
+    (isActiveSubdomain && subdomain
+      ? `https://${subdomain.host}/#tai-app`
+      : `${MAIN_SITE_ORIGIN}${joinBaseHash(basePath, "tai-app")}`);
 
   const handleSupportSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -236,7 +252,7 @@ export function ProductLandingPage({
         basePath={basePath}
         privacyPath={privacyPath}
         termsPath={termsPath}
-        faqHref={`${basePath}#faq`}
+        faqHref={joinBaseHash(basePath, "faq")}
         showPrivacyLink={privacyEnabled}
         showTermsLink={termsEnabled}
         developerName={developerName}
@@ -1112,7 +1128,7 @@ export function ProductLandingPage({
         basePath={basePath}
         privacyPath={privacyPath}
         termsPath={termsPath}
-        faqHref={`${basePath}#faq`}
+        faqHref={joinBaseHash(basePath, "faq")}
         showPrivacyLink={privacyEnabled}
         showTermsLink={termsEnabled}
         developerName={developerName}

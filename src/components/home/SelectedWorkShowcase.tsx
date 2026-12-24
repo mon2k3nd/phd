@@ -16,6 +16,10 @@ import {
 import { triggerButtonPulse, trackSurfaceEdge } from "@/components/ui/tactile-press";
 import { scrollToSection } from "@/lib/scroll-to";
 import { getProjectLandingPath } from "@/lib/project-landing";
+import {
+  findAppSubdomainById,
+  getPublicFulookDomainMode,
+} from "@/lib/app-domains";
 import { useSiteConfig } from "@/components/providers/SiteConfigProvider";
 
 function ProjectCard({
@@ -352,6 +356,18 @@ export function SelectedWorkShowcase() {
   const hasBand3 = band3Projects.length > 0;
 
   const handleOpenProject = (item: ShowcaseProject) => {
+    const slug = item.landing?.slug || item.id;
+    const subdomainApp = findAppSubdomainById(slug);
+    if (
+      subdomainApp &&
+      subdomainApp.id === "fulook" &&
+      getPublicFulookDomainMode() !== "preview" &&
+      typeof window !== "undefined" &&
+      window.location.hostname === "phd.ap.vn"
+    ) {
+      window.location.assign(`https://${subdomainApp.host}/`);
+      return;
+    }
     const landingPath = getProjectLandingPath(item);
     if (landingPath) {
       router.push(landingPath);

@@ -20,6 +20,8 @@ import {
   getProjectPrivacyPath,
   getProjectTermsPath,
 } from "@/lib/project-landing";
+import { useAppSubdomain } from "@/components/providers/AppSubdomainProvider";
+import { joinBaseHash } from "@/lib/app-domains";
 import { ProductFooter, ProductHeader } from "@/components/product/ProductChrome";
 
 export interface ProductTermsProps {
@@ -135,18 +137,30 @@ export function ProductTermsPage({
   developerName,
   location,
 }: ProductTermsProps) {
-  const basePath = getProjectLandingPath(project) ?? `/p/${project.id}`;
-  const privacyPath = getProjectPrivacyPath(project);
-  const termsPath = getProjectTermsPath(project);
-  const privacyEnabled = project.landing?.privacyEnabled !== false;
-  const termsEnabled = project.landing?.termsEnabled !== false;
-  const supportHref = `${basePath}#ho-tro`;
-  const version = project.landing?.appVersion || FULOOK_META.version;
-
+  const subdomain = useAppSubdomain();
   const isFulook =
     project.id === "fulook-app" || project.landing?.slug === "fulook";
   const isJotlook =
     project.id === "jotlook-app" || project.landing?.slug === "jotlook";
+  const isActiveSubdomain = Boolean(
+    subdomain &&
+      ((subdomain.appId === "fulook" && isFulook) ||
+        (subdomain.appId === "jotlook" && isJotlook) ||
+        subdomain.appId === project.landing?.slug),
+  );
+  const basePath = isActiveSubdomain
+    ? "/"
+    : (getProjectLandingPath(project) ?? `/p/${project.id}`);
+  const privacyPath = isActiveSubdomain
+    ? "/privacy-policy"
+    : getProjectPrivacyPath(project);
+  const termsPath = isActiveSubdomain
+    ? "/terms"
+    : getProjectTermsPath(project);
+  const privacyEnabled = project.landing?.privacyEnabled !== false;
+  const termsEnabled = project.landing?.termsEnabled !== false;
+  const supportHref = joinBaseHash(basePath, "ho-tro");
+  const version = project.landing?.appVersion || FULOOK_META.version;
   const effectiveDateVi = isJotlook
     ? JOTLOOK_META.effectiveDateVi
     : FULOOK_META.effectiveDateVi;

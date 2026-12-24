@@ -26,6 +26,8 @@ import {
 } from "lucide-react";
 import { cn } from "@/components/ui/cn";
 import { useSiteConfig } from "@/components/providers/SiteConfigProvider";
+import { useAppSubdomain } from "@/components/providers/AppSubdomainProvider";
+import { joinBaseHash } from "@/lib/app-domains";
 import {
   ArchitecturalMark,
   HeaderNavLinkContent,
@@ -58,6 +60,8 @@ export function ProductHeader({
   developerName = "PHD Developer",
 }: ProductChromeProps) {
   const { config } = useSiteConfig();
+  const subdomain = useAppSubdomain();
+  const mainHomeHref = subdomain ? `${subdomain.mainSiteOrigin}/` : "/";
   const brandName = config.brand.name || developerName;
   const pathname = usePathname();
   const isPrivacy = pathname?.includes("/privacy");
@@ -205,7 +209,7 @@ export function ProductHeader({
   const isDock = scrolled || mobileOpen;
   const isHidden = scrolled && hidden && !mobileOpen;
 
-  const resolvedFaqHref = faqHref || `${basePath}#faq`;
+  const resolvedFaqHref = faqHref || joinBaseHash(basePath, "faq");
   const hasTermsLink = Boolean(showTermsLink && termsPath);
 
   const navItems = [
@@ -217,7 +221,7 @@ export function ProductHeader({
     },
     {
       id: "features",
-      href: `${basePath}#tinh-nang`,
+      href: joinBaseHash(basePath, "tinh-nang"),
       label: "Tính năng",
       active: false,
     },
@@ -258,7 +262,7 @@ export function ProductHeader({
     },
     {
       id: "features",
-      href: `${basePath}#tinh-nang`,
+      href: joinBaseHash(basePath, "tinh-nang"),
       label: "Tính năng",
       active: false,
     },
@@ -266,7 +270,7 @@ export function ProductHeader({
       ? [
           {
             id: "download",
-            href: `${basePath}#tai-app`,
+            href: joinBaseHash(basePath, "tai-app"),
             label: "Tải ứng dụng",
             active: false,
           },
@@ -369,27 +373,51 @@ export function ProductHeader({
             >
               {/* Brand — exact PHD Developer signature matching "/" */}
               <div className="flex shrink-0 items-center gap-3">
-                <Link
-                  href="/"
-                  className={cn(
-                    "group inline-flex items-center whitespace-nowrap",
-                    isDock ? "gap-2.5" : "gap-2.5 sm:gap-3",
-                    skyLegibilityShadow,
-                  )}
-                >
-                  <ArchitecturalMark
-                    accentColor={accentToken}
-                    size={isDock ? 22 : 26}
-                  />
-                  <span
+                {subdomain ? (
+                  <a
+                    href={mainHomeHref}
                     className={cn(
-                      "font-semibold tracking-[-0.025em] transition-opacity duration-200 group-hover:opacity-85",
-                      isDock ? "text-[14.5px]" : "text-[15.5px] sm:text-[16px]",
+                      "group inline-flex items-center whitespace-nowrap",
+                      isDock ? "gap-2.5" : "gap-2.5 sm:gap-3",
+                      skyLegibilityShadow,
                     )}
                   >
-                    {brandName}
-                  </span>
-                </Link>
+                    <ArchitecturalMark
+                      accentColor={accentToken}
+                      size={isDock ? 22 : 26}
+                    />
+                    <span
+                      className={cn(
+                        "font-semibold tracking-[-0.025em] transition-opacity duration-200 group-hover:opacity-85",
+                        isDock ? "text-[14.5px]" : "text-[15.5px] sm:text-[16px]",
+                      )}
+                    >
+                      {brandName}
+                    </span>
+                  </a>
+                ) : (
+                  <Link
+                    href="/"
+                    className={cn(
+                      "group inline-flex items-center whitespace-nowrap",
+                      isDock ? "gap-2.5" : "gap-2.5 sm:gap-3",
+                      skyLegibilityShadow,
+                    )}
+                  >
+                    <ArchitecturalMark
+                      accentColor={accentToken}
+                      size={isDock ? 22 : 26}
+                    />
+                    <span
+                      className={cn(
+                        "font-semibold tracking-[-0.025em] transition-opacity duration-200 group-hover:opacity-85",
+                        isDock ? "text-[14.5px]" : "text-[15.5px] sm:text-[16px]",
+                      )}
+                    >
+                      {brandName}
+                    </span>
+                  </Link>
+                )}
               </div>
 
               {isDock && (
@@ -443,7 +471,7 @@ export function ProductHeader({
 
                 {showDownloadAction && (
                   <Link
-                    href={`${basePath}#tai-app`}
+                    href={joinBaseHash(basePath, "tai-app")}
                     style={{
                       backgroundColor: "var(--sky-glass-cta-bg, #0B172A)",
                       color: "var(--sky-glass-cta-ink, #FFFFFF)",
@@ -533,17 +561,28 @@ export function ProductHeader({
               </nav>
 
               <div className="mt-2 grid grid-cols-2 gap-2 border-t border-slate-200/80 pt-2">
-                <Link
-                  href="/"
-                  onClick={() => setMobileOpen(false)}
-                  className="flex h-10 items-center justify-center gap-1 rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-[12.5px] font-semibold text-[#0B172A] transition-colors hover:bg-slate-100"
-                >
-                  <span className="truncate">{developerName}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-60" />
-                </Link>
+                {subdomain ? (
+                  <a
+                    href={mainHomeHref}
+                    onClick={() => setMobileOpen(false)}
+                    className="flex h-10 items-center justify-center gap-1 rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-[12.5px] font-semibold text-[#0B172A] transition-colors hover:bg-slate-100"
+                  >
+                    <span className="truncate">{developerName}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-60" />
+                  </a>
+                ) : (
+                  <Link
+                    href="/"
+                    onClick={() => setMobileOpen(false)}
+                    className="flex h-10 items-center justify-center gap-1 rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-[12.5px] font-semibold text-[#0B172A] transition-colors hover:bg-slate-100"
+                  >
+                    <span className="truncate">{developerName}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-60" />
+                  </Link>
+                )}
                 {showDownloadAction ? (
                   <Link
-                    href={`${basePath}#tai-app`}
+                    href={joinBaseHash(basePath, "tai-app")}
                     onClick={() => setMobileOpen(false)}
                     className="flex h-10 items-center justify-center gap-1.5 rounded-xl bg-[#0B172A] px-2.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#0284C7]"
                   >
@@ -582,7 +621,9 @@ export function ProductFooter({
   showDownloadAction = true,
   developerName = "PHD Developer",
 }: ProductChromeProps) {
-  const resolvedFaqHref = faqHref || `${basePath}#faq`;
+  const subdomain = useAppSubdomain();
+  const mainHomeHref = subdomain ? `${subdomain.mainSiteOrigin}/` : "/";
+  const resolvedFaqHref = faqHref || joinBaseHash(basePath, "faq");
   const hasTermsLink = Boolean(showTermsLink && termsPath);
   const spotlightLayerRef = useRef<HTMLSpanElement | null>(null);
 
@@ -633,12 +674,21 @@ export function ProductFooter({
               </span>
             </div>
 
-            <Link
-              href="/"
-              className="text-[12.5px] font-medium whitespace-nowrap text-slate-600 transition-colors hover:text-[#0284C7] sm:hidden"
-            >
-              {developerName} ↗
-            </Link>
+            {subdomain ? (
+              <a
+                href={mainHomeHref}
+                className="text-[12.5px] font-medium whitespace-nowrap text-slate-600 transition-colors hover:text-[#0284C7] sm:hidden"
+              >
+                {developerName} ↗
+              </a>
+            ) : (
+              <Link
+                href="/"
+                className="text-[12.5px] font-medium whitespace-nowrap text-slate-600 transition-colors hover:text-[#0284C7] sm:hidden"
+              >
+                {developerName} ↗
+              </Link>
+            )}
           </div>
 
           <nav
@@ -646,14 +696,14 @@ export function ProductFooter({
             className="grid grid-cols-2 gap-x-4 gap-y-2 border-t border-sky-950/[0.06] pt-3 text-[12.5px] font-medium text-slate-700 sm:flex sm:flex-wrap sm:items-center sm:gap-x-6 sm:border-t-0 sm:pt-0 sm:text-[13.5px]"
           >
             <Link
-              href={`${basePath}#tinh-nang`}
+              href={joinBaseHash(basePath, "tinh-nang")}
               className="whitespace-nowrap hover:text-[#0284C7]"
             >
               Tính năng
             </Link>
             {showDownloadAction && (
               <Link
-                href={`${basePath}#tai-app`}
+                href={joinBaseHash(basePath, "tai-app")}
                 className="whitespace-nowrap hover:text-[#0284C7]"
               >
                 Tải ứng dụng
@@ -681,12 +731,21 @@ export function ProductFooter({
                 Điều khoản sử dụng
               </Link>
             )}
-            <Link
-              href="/"
-              className="hidden whitespace-nowrap text-slate-600 hover:text-[#0284C7] sm:inline"
-            >
-              {developerName} ↗
-            </Link>
+            {subdomain ? (
+              <a
+                href={mainHomeHref}
+                className="hidden whitespace-nowrap text-slate-600 hover:text-[#0284C7] sm:inline"
+              >
+                {developerName} ↗
+              </a>
+            ) : (
+              <Link
+                href="/"
+                className="hidden whitespace-nowrap text-slate-600 hover:text-[#0284C7] sm:inline"
+              >
+                {developerName} ↗
+              </Link>
+            )}
           </nav>
         </div>
 
@@ -726,9 +785,17 @@ export function ProductFooter({
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-sky-950/10 pt-4 text-[12px] text-slate-600 sm:pt-5 sm:text-[13px]">
           <div className="flex flex-wrap items-center gap-3">
             <span>© 2026 {appName}</span>
-            {(privacyPath.startsWith("/fulook") || privacyPath.startsWith("/jotlook")) && (
+            {(subdomain ||
+              privacyPath.startsWith("/fulook") ||
+              privacyPath.startsWith("/jotlook")) && (
               <Link
-                href={privacyPath.startsWith("/jotlook") ? "/jotlook/studio" : "/fulook/studio"}
+                href={
+                  subdomain
+                    ? "/studio"
+                    : privacyPath.startsWith("/jotlook")
+                      ? "/jotlook/studio"
+                      : "/fulook/studio"
+                }
                 className="inline-flex items-center gap-1 rounded-full border border-sky-950/15 bg-white/75 px-2.5 py-0.5 text-[11px] font-medium text-slate-600 transition hover:border-[#0284C7]/40 hover:text-[#0284C7]"
               >
                 <svg
@@ -745,7 +812,11 @@ export function ProductFooter({
                   <path d="M7 11V7a5 5 0 0 1 10 0v4" />
                 </svg>
                 <span>
-                  {privacyPath.startsWith("/jotlook") ? "Jotlook Studio ↗" : "Fulook Studio ↗"}
+                  {subdomain
+                    ? `${appName} Studio ↗`
+                    : privacyPath.startsWith("/jotlook")
+                      ? "Jotlook Studio ↗"
+                      : "Fulook Studio ↗"}
                 </span>
               </Link>
             )}

@@ -23,6 +23,8 @@ import {
   getProjectTermsPath,
 } from "@/lib/project-landing";
 import { ProductFooter, ProductHeader } from "@/components/product/ProductChrome";
+import { useAppSubdomain } from "@/components/providers/AppSubdomainProvider";
+import { joinBaseHash } from "@/lib/app-domains";
 
 export interface DynamicPrivacyProps {
   project: ShowcaseProject;
@@ -47,17 +49,30 @@ export function ProductPrivacyPage({
   developerName,
   location,
 }: DynamicPrivacyProps) {
-  const basePath = getProjectLandingPath(project) ?? `/p/${project.id}`;
-  const privacyPath = getProjectPrivacyPath(project);
-  const termsPath = getProjectTermsPath(project);
-  const privacyEnabled = project.landing?.privacyEnabled !== false;
-  const termsEnabled = project.landing?.termsEnabled !== false;
-  const version = project.landing?.appVersion || FULOOK_META.version;
-
+  const subdomain = useAppSubdomain();
   const isFulook =
     project.id === "fulook-app" || project.landing?.slug === "fulook";
   const isJotlook =
     project.id === "jotlook-app" || project.landing?.slug === "jotlook";
+  const isActiveSubdomain = Boolean(
+    subdomain &&
+      ((subdomain.appId === "fulook" && isFulook) ||
+        (subdomain.appId === "jotlook" && isJotlook) ||
+        subdomain.appId === project.landing?.slug),
+  );
+  const basePath = isActiveSubdomain
+    ? "/"
+    : (getProjectLandingPath(project) ?? `/p/${project.id}`);
+  const privacyPath = isActiveSubdomain
+    ? "/privacy-policy"
+    : getProjectPrivacyPath(project);
+  const termsPath = isActiveSubdomain
+    ? "/terms"
+    : getProjectTermsPath(project);
+  const supportHref = joinBaseHash(basePath, "ho-tro");
+  const privacyEnabled = project.landing?.privacyEnabled !== false;
+  const termsEnabled = project.landing?.termsEnabled !== false;
+  const version = project.landing?.appVersion || FULOOK_META.version;
   const effectiveDateVi = isJotlook
     ? JOTLOOK_META.effectiveDateVi
     : FULOOK_META.effectiveDateVi;
@@ -527,7 +542,7 @@ export function ProductPrivacyPage({
                     )}{" "}
                     Nếu cần hỗ trợ xóa dữ liệu hoặc câu hỏi bảo mật, hãy gửi yêu cầu trực tiếp qua{" "}
                     <Link
-                      href={`${basePath}#ho-tro`}
+                      href={supportHref}
                       className="inline-block whitespace-nowrap font-semibold text-[#0369A1] underline underline-offset-2"
                     >
                       Trung tâm hỗ trợ {project.title}
@@ -567,7 +582,7 @@ export function ProductPrivacyPage({
                       <dt className="text-slate-500">Hỗ trợ trực tuyến:</dt>
                       <dd>
                         <Link
-                          href={`${basePath}#ho-tro`}
+                          href={supportHref}
                           className="inline-flex min-h-[36px] items-center whitespace-nowrap font-semibold text-[#0369A1] hover:underline md:min-h-0"
                         >
                           Trung tâm hỗ trợ {project.title}
@@ -675,7 +690,7 @@ export function ProductPrivacyPage({
                     <p className="border-t border-sky-950/[0.08] pt-4 text-[14px] text-slate-600">
                       Developer Support:{" "}
                       <Link
-                        href={`${basePath}#ho-tro`}
+                        href={supportHref}
                         className="inline-block whitespace-nowrap font-semibold text-[#0369A1] underline underline-offset-2"
                       >
                         {project.title} Support Portal

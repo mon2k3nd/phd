@@ -1,3 +1,5 @@
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
 import { HeroIntro } from "@/components/home/HeroIntro";
 import { SelectedWorkShowcase } from "@/components/home/SelectedWorkShowcase";
 import { ServicesBand } from "@/components/home/ServicesBand";
@@ -7,15 +9,21 @@ import { DeviceChoreographyLayer } from "@/components/home/DeviceChoreographyLay
 
 export default function HomePage() {
   return (
-    <div className="relative bg-transparent">
-      <DeviceChoreographyLayer />
-      <div className="relative z-10">
-        <HeroIntro />
-        <SelectedWorkShowcase />
-        <ServicesBand />
-        <ProcessAndProofBand />
-        <DirectContactBand />
-      </div>
-    </div>
+    <>
+      <Header />
+      <main className="relative min-h-screen">
+        <div className="relative bg-transparent">
+          <DeviceChoreographyLayer />
+          <div className="relative z-10">
+            <HeroIntro />
+            <SelectedWorkShowcase />
+            <ServicesBand />
+            <ProcessAndProofBand />
+            <DirectContactBand />
+          </div>
+        </div>
+      </main>
+      <Footer />
+    </>
   );
 }

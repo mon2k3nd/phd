@@ -5,8 +5,6 @@ import { SiteConfigProvider } from "@/components/providers/SiteConfigProvider";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { ScrollSceneProvider } from "@/components/providers/ScrollSceneProvider";
 import { SkyAtmosphereCanvas } from "@/components/effects/SkyAtmosphereCanvas";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
 import "./globals.css";
 
 const beVietnamPro = Be_Vietnam_Pro({
@@ -114,12 +112,8 @@ export default function RootLayout({
             <SmoothScrollProvider>
               <ScrollSceneProvider>
                 <SkyAtmosphereCanvas />
-                <div className="relative z-10">
-                  <Header />
-                  <main id="top" className="relative min-h-screen">
-                    {children}
-                  </main>
-                  <Footer />
+                <div id="top" className="relative z-10 min-h-screen">
+                  {children}
                 </div>
               </ScrollSceneProvider>
             </SmoothScrollProvider>

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
+import { findAppSubdomainByHost } from "@/lib/app-domains";
 
 export type SkyPhase = "day" | "dusk" | "night";
 
@@ -528,6 +529,10 @@ export function SkyAtmosphereCanvas() {
     const glCanvas = glCanvasRef.current;
     const fxCanvas = fxCanvasRef.current;
     if (!glCanvas || !fxCanvas || typeof window === "undefined") return;
+    const isSubdomainHost = Boolean(
+      findAppSubdomainByHost(window.location.hostname),
+    );
+    const effectiveIsHome = isHome && !isSubdomainHost;
 
     let rafId = 0;
     let isDisposed = false;
@@ -623,7 +628,7 @@ export function SkyAtmosphereCanvas() {
     };
 
     const computeTimeOfDay = (rawScroll: number) => {
-      if (!isHome) return 0.14 + clamp(rawScroll, 0, 1) * 0.24;
+      if (!effectiveIsHome) return 0.14 + clamp(rawScroll, 0, 1) * 0.24;
       return clamp(rawScroll, 0, 1);
     };
 
