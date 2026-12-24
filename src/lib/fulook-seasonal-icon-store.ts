@@ -1,10 +1,11 @@
-import { readFile, writeFile } from "node:fs/promises";
+import { writeFile } from "node:fs/promises";
 import path from "node:path";
 import {
   DEFAULT_SEASONAL_ICON_CONFIG,
   sanitizeSeasonalIconConfig,
   type SeasonalIconConfig,
 } from "./fulook-seasonal-icon";
+import { readStudioTextAsset } from "./studio-data";
 
 const CONFIG_FILE_PATH = path.join(
   process.cwd(),
@@ -63,7 +64,7 @@ export async function loadSeasonalIconConfig(): Promise<{
   }
 
   try {
-    const raw = await readFile(CONFIG_FILE_PATH, "utf8");
+    const raw = await readStudioTextAsset("fulook-seasonal-icon.json");
     const parsed = sanitizeSeasonalIconConfig(JSON.parse(raw));
     memoryConfigCache = parsed;
     return { config: parsed, storageBackend: "file" };

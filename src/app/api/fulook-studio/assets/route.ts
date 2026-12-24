@@ -1,7 +1,12 @@
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 import { NextRequest, NextResponse } from "next/server";
 import { isTypeStudioAuthenticated } from "@/lib/type-studio-auth";
+import {
+  readFulookStudioPage,
+  readFulookStudioPages,
+  readFulookStudioSvg,
+  readStudioBinaryAsset,
+  readStudioTextAsset,
+} from "@/lib/studio-data";
 
 export const dynamic = "force-dynamic";
 
@@ -23,10 +28,7 @@ export async function GET(request: NextRequest) {
   const part = searchParams.get("part") ?? "";
 
   if (part === "presets") {
-    const raw = await readFile(
-      path.join(process.cwd(), "src", "data", "fulook-studio", "presets.json"),
-      "utf8",
-    );
+    const raw = await readStudioTextAsset("fulook-studio/presets.json");
     return new NextResponse(raw, {
       status: 200,
       headers: {
@@ -44,13 +46,9 @@ export async function GET(request: NextRequest) {
         { status: 400, headers: NO_STORE_HEADERS },
       );
     }
-    const raw = await readFile(
-      path.join(process.cwd(), "src", "data", "fulook-studio", "svgs.json"),
-      "utf8",
-    );
-    const parsed = JSON.parse(raw) as { svg: string[] };
+    const svg = await readFulookStudioSvg(index);
     return NextResponse.json(
-      { index, svg: parsed.svg[index] },
+      { index, svg },
       { status: 200, headers: NO_STORE_HEADERS },
     );
   }
@@ -63,13 +61,9 @@ export async function GET(request: NextRequest) {
         { status: 400, headers: NO_STORE_HEADERS },
       );
     }
-    const raw = await readFile(
-      path.join(process.cwd(), "src", "data", "fulook-studio", "pages.json"),
-      "utf8",
-    );
-    const parsed = JSON.parse(raw) as { pages: string[] };
+    const img = await readFulookStudioPage(index);
     return NextResponse.json(
-      { index, img: parsed.pages[index] },
+      { index, img },
       { status: 200, headers: NO_STORE_HEADERS },
     );
   }
@@ -92,28 +86,16 @@ export async function GET(request: NextRequest) {
         { status: 400, headers: NO_STORE_HEADERS },
       );
     }
-    const raw = await readFile(
-      path.join(process.cwd(), "src", "data", "fulook-studio", "pages.json"),
-      "utf8",
-    );
-    const parsed = JSON.parse(raw) as { pages: string[] };
+    const pages = await readFulookStudioPages(start, count);
     return NextResponse.json(
-      { start, pages: parsed.pages.slice(start, start + count) },
+      { start, pages },
       { status: 200, headers: NO_STORE_HEADERS },
     );
   }
 
   if (part === "kit") {
-    const buf = await readFile(
-      path.join(
-        process.cwd(),
-        "src",
-        "data",
-        "fulook-studio",
-        "fulook-kit.zip",
-      ),
-    );
-    return new NextResponse(buf, {
+    const buf = await readStudioBinaryAsset("fulook-studio/fulook-kit.zip");
+    return new NextResponse(Buffer.from(buf), {
       status: 200,
       headers: {
         ...NO_STORE_HEADERS,
@@ -125,16 +107,8 @@ export async function GET(request: NextRequest) {
   }
 
   if (part === "pdf") {
-    const buf = await readFile(
-      path.join(
-        process.cwd(),
-        "src",
-        "data",
-        "fulook-studio",
-        "Fulook-Brand-Guide.pdf",
-      ),
-    );
-    return new NextResponse(buf, {
+    const buf = await readStudioBinaryAsset("fulook-studio/Fulook-Brand-Guide.pdf");
+    return new NextResponse(Buffer.from(buf), {
       status: 200,
       headers: {
         ...NO_STORE_HEADERS,

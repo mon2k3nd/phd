@@ -47,3 +47,11 @@ data/*.tmp
 /.impeccable/
 /.taste-skill/
 /skills-lock.json
+
+# OpenNext
+/.open-next/
+
+# Wrangler
+/.wrangler/
+.dev.vars*
+!.dev.vars.example

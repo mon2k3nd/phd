@@ -1,7 +1,15 @@
 "use client";
 
-import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import {
+  useEffect,
+  useState,
+  useSyncExternalStore,
+  type FormEvent,
+  type ReactNode,
+} from "react";
 import Link from "next/link";
+
+const subscribeNoop = () => () => {};
 import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
@@ -65,6 +73,13 @@ export function ProductStudioWorkspace({
   const [showPassword, setShowPassword] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
   const [authSubmitting, setAuthSubmitting] = useState(false);
+  // Keep submit disabled until hydration so a pre-hydration native GET submit
+  // can never put credentials into the URL (?username=&password=).
+  const hydrated = useSyncExternalStore(
+    subscribeNoop,
+    () => true,
+    () => false,
+  );
 
   useEffect(() => {
     if (!secondaryTab) return;
@@ -278,6 +293,7 @@ export function ProductStudioWorkspace({
                     type="text"
                     autoComplete="username"
                     value={username}
+                    readOnly={!hydrated}
                     onChange={(e) => setUsername(e.target.value)}
                     placeholder="Nhập tài khoản"
                     className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50/70 pr-3.5 pl-10 text-base text-[#0B172A] transition outline-none focus:border-[#0284C7] focus:bg-white sm:text-sm"
@@ -303,6 +319,7 @@ export function ProductStudioWorkspace({
                     type={showPassword ? "text" : "password"}
                     autoComplete="current-password"
                     value={password}
+                    readOnly={!hydrated}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Nhập mật khẩu"
                     className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50/70 pr-11 pl-10 text-base text-[#0B172A] transition outline-none focus:border-[#0284C7] focus:bg-white sm:text-sm"
@@ -333,7 +350,7 @@ export function ProductStudioWorkspace({
 
               <button
                 type="submit"
-                disabled={authSubmitting}
+                disabled={!hydrated || authSubmitting}
                 className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#0B172A] px-4 text-sm font-semibold text-white transition hover:bg-[#162742] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <Lock className="h-4 w-4" aria-hidden="true" />

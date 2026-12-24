@@ -6,9 +6,12 @@ import {
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
   type FormEvent,
 } from "react";
 import Link from "next/link";
+
+const subscribeNoop = () => () => {};
 import { motion } from "motion/react";
 import {
   ArrowLeft,
@@ -71,6 +74,13 @@ export function TypeStudioWorkspace({
   const [showPassword, setShowPassword] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
   const [authSubmitting, setAuthSubmitting] = useState(false);
+  // Keep submit disabled until hydration so a pre-hydration native GET submit
+  // can never put credentials into the URL (?username=&password=).
+  const hydrated = useSyncExternalStore(
+    subscribeNoop,
+    () => true,
+    () => false,
+  );
 
   // Studio parameters
   const [activeId, setActiveId] = useState<number>(1);
@@ -638,6 +648,7 @@ export function TypeStudioWorkspace({
                     type="text"
                     autoComplete="username"
                     value={username}
+                    readOnly={!hydrated}
                     onChange={(e) => {
                       setUsername(e.target.value);
                       if (authError) setAuthError(null);
@@ -666,6 +677,7 @@ export function TypeStudioWorkspace({
                     type={showPassword ? "text" : "password"}
                     autoComplete="current-password"
                     value={password}
+                    readOnly={!hydrated}
                     onChange={(e) => {
                       setPassword(e.target.value);
                       if (authError) setAuthError(null);
@@ -699,7 +711,7 @@ export function TypeStudioWorkspace({
 
               <button
                 type="submit"
-                disabled={authSubmitting}
+                disabled={!hydrated || authSubmitting}
                 className="inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#0B172A] px-4 text-[14px] font-semibold text-white transition-colors hover:bg-[#1e293b] active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {authSubmitting ? "Đang xác thực..." : "Mở khóa PHD Studio"}

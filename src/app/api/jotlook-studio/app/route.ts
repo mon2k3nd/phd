@@ -1,7 +1,6 @@
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 import { NextResponse } from "next/server";
 import { isTypeStudioAuthenticated } from "@/lib/type-studio-auth";
+import { readStudioTextAsset } from "@/lib/studio-data";
 
 export const dynamic = "force-dynamic";
 
@@ -14,14 +13,7 @@ export async function GET() {
     );
   }
 
-  const shellPath = path.join(
-    process.cwd(),
-    "src",
-    "data",
-    "jotlook-studio",
-    "studio-shell.html",
-  );
-  const html = await readFile(shellPath, "utf8");
+  const html = await readStudioTextAsset("jotlook-studio/studio-shell.html");
 
   return new NextResponse(html, {
     status: 200,
