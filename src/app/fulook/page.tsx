@@ -38,7 +38,15 @@ export async function generateMetadata(): Promise<Metadata> {
           title: project.title,
           description: project.summary,
           url: canonicalUrl,
-          images: [{ url: project.appIcon, width: 512, height: 512 }],
+          images: [
+            {
+              url: isFulookHost
+                ? `https://${matched.host}${project.appIcon}`
+                : `${MAIN_SITE_ORIGIN}${project.appIcon}`,
+              width: 512,
+              height: 512,
+            },
+          ],
         }
       : {
           title: project.title,

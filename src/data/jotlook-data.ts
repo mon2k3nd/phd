@@ -14,7 +14,7 @@ export const JOTLOOK_META = {
   packageId: "com.phd.jotlook",
   platform: "Android & iOS",
   developerName: "PHD Developer",
-  developerWebsite: "https://phddeveloper.vn",
+  developerWebsite: "https://phd.ap.vn",
   canonicalShowcasePath: "/jotlook",
   canonicalPrivacyPath: "/jotlook/privacy-policy",
   effectiveDateVi: "24 tháng 12, 2026",

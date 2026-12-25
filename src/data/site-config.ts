@@ -6,7 +6,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     name: "PHD Developer",
     shortName: "PHD",
     subtitle: "SOFTWARE STUDIO",
-    domain: "phddeveloper.vn",
+    domain: "phd.ap.vn",
   },
   defaults: {
     theme: "dark",

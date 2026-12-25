@@ -17,8 +17,8 @@ import { triggerButtonPulse, trackSurfaceEdge } from "@/components/ui/tactile-pr
 import { scrollToSection } from "@/lib/scroll-to";
 import { getProjectLandingPath } from "@/lib/project-landing";
 import {
+  MAIN_SITE_HOST,
   findAppSubdomainById,
-  getPublicFulookDomainMode,
 } from "@/lib/app-domains";
 import { useSiteConfig } from "@/components/providers/SiteConfigProvider";
 
@@ -360,10 +360,9 @@ export function SelectedWorkShowcase() {
     const subdomainApp = findAppSubdomainById(slug);
     if (
       subdomainApp &&
-      subdomainApp.id === "fulook" &&
-      getPublicFulookDomainMode() !== "preview" &&
+      subdomainApp.directMainHostLink &&
       typeof window !== "undefined" &&
-      window.location.hostname === "phd.ap.vn"
+      window.location.hostname === MAIN_SITE_HOST
     ) {
       window.location.assign(`https://${subdomainApp.host}/`);
       return;

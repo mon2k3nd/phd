@@ -37,7 +37,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://phddeveloper.vn"),
+  metadataBase: new URL("https://phd.ap.vn"),
   title: {
     default: "PHD Developer — Full-Stack Web Portfolio",
     template: "%s | PHD Developer",

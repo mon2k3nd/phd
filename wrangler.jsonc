@@ -21,6 +21,6 @@
     "binding": "IMAGES"
   },
   "vars": {
-    "FULOOK_DOMAIN_MODE": "temporary"
+    "FULOOK_DOMAIN_MODE": "permanent"
   }
 }

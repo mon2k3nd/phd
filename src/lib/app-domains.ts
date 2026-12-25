@@ -14,6 +14,8 @@ export interface AppSubdomainConfig {
   modeEnvKey: string;
   /** Toggle to activate this subdomain in routing without rewriting proxy logic. */
   enabled: boolean;
+  /** When true, main-host (phd.ap.vn) client cards link directly to https://<host>/ to avoid cross-origin RSC redirect hops. */
+  directMainHostLink: boolean;
   /** Exact public path -> internal App Router path rewrite map on this subdomain. */
   routes: Readonly<Record<string, string>>;
   /** Exact public alias path -> canonical public path redirect map on this subdomain. */
@@ -52,6 +54,7 @@ export const APP_SUBDOMAINS: readonly AppSubdomainConfig[] = [
     internalPrefix: "/fulook",
     modeEnvKey: "FULOOK_DOMAIN_MODE",
     enabled: true,
+    directMainHostLink: true,
     routes: {
       "/": "/fulook",
       "/privacy": "/fulook/privacy",

@@ -38,7 +38,7 @@ export const FULOOK_META = {
   version: "1.0.0",
   platform: "Android & iOS",
   developerName: "PHD Developer",
-  developerWebsite: "https://phddeveloper.vn",
+  developerWebsite: "https://phd.ap.vn",
   canonicalShowcasePath: "/fulook",
   canonicalPrivacyPath: "/fulook/privacy-policy",
   effectiveDateVi: "12 tháng 12, 2026",
