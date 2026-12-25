@@ -57,7 +57,7 @@ export const metadata: Metadata = {
       "Hồ sơ năng lực, sản phẩm công nghệ và các dự án Web tương tác do PHD Developer trực tiếp thiết kế và lập trình.",
     images: [
       {
-        url: "/images/ecosystem-hero.png",
+        url: "/images/ecosystem-hero.jpg",
         width: 1440,
         height: 900,
         alt: "PHD Developer — Full-Stack Web Portfolio",

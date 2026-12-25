@@ -26,8 +26,8 @@ export class HomePage extends BasePage {
     this.mobileMenuButton = page.locator("header").getByRole("button", { name: /Mở menu|Đóng menu/i });
     this.heroSection = page.locator("#hero");
     this.heroHeading = page.locator("#hero").getByRole("heading", { level: 1 });
-    this.heroPortrait = page.locator('#hero img[src="/images/hero-cyber.png"]').first();
-    this.heroSuitPortrait = page.locator('#hero img[src="/images/hero-suit.png"]').first();
+    this.heroPortrait = page.locator('#hero img[src="/images/hero-cyber.webp"]').first();
+    this.heroSuitPortrait = page.locator('#hero img[src="/images/hero-suit.webp"]').first();
     this.skyCanvas = page.locator("canvas").first();
     this.heroExploreBtn = page.locator("#hero").getByRole("button", { name: /Xem dự án/i });
     this.workSection = page.locator("#work");

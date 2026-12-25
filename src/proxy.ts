@@ -130,7 +130,12 @@ export function proxy(request: NextRequest) {
     }
   }
 
-  return withVaryHost(NextResponse.next());
+  const nextRes = withVaryHost(NextResponse.next());
+  // Prevent preview/backup hosts (*.vercel.app, *.workers.dev) from competing in Google SEO
+  if (host.endsWith(".vercel.app") || host.endsWith(".workers.dev")) {
+    nextRes.headers.set("X-Robots-Tag", "noindex, nofollow");
+  }
+  return nextRes;
 }
 
 export const config = {

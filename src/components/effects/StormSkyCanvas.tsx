@@ -211,7 +211,7 @@ export function StormSkyCanvas({
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/sky-storm.jpg"
+          src="/images/sky-storm.webp"
           alt=""
           draggable={false}
           className="h-full w-full object-cover brightness-[0.68] contrast-[1.12] saturate-[0.95]"
@@ -226,7 +226,7 @@ export function StormSkyCanvas({
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/sky-storm-bolt.jpg"
+          src="/images/sky-storm-bolt.webp"
           alt=""
           draggable={false}
           className="h-full w-full object-cover brightness-[1.15] contrast-[1.18]"

@@ -19,8 +19,8 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
       "Thiết kế và trực tiếp lập trình Web App, SaaS và hệ thống doanh nghiệp hiệu năng cao.",
     primaryCtaLabel: "Xem dự án",
     secondaryCtaLabel: "Liên hệ hợp tác",
-    cyberPortrait: "/images/hero-cyber.png",
-    suitPortrait: "/images/hero-suit.png",
+    cyberPortrait: "/images/hero-cyber.webp",
+    suitPortrait: "/images/hero-suit.webp",
   },
   showcaseProjects: SHOWCASE_PROJECTS,
   sdlcStages: [

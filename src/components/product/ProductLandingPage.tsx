@@ -13,6 +13,7 @@ import {
   FileText,
   MapPin,
   Send,
+  Share2,
   ShieldCheck,
   Smartphone,
 } from "lucide-react";
@@ -160,6 +161,7 @@ export function ProductLandingPage({
   const [supportSubmitting, setSupportSubmitting] = useState(false);
   const [supportServerError, setSupportServerError] = useState<string | null>(null);
   const [supportSubmitted, setSupportSubmitted] = useState(false);
+  const [shareCopied, setShareCopied] = useState(false);
 
   const heroTitle = landing?.heroTitle?.trim() || project.title;
   const heroSubtitle = landing?.heroSubtitle?.trim() || project.summary;
@@ -256,6 +258,32 @@ export function ProductLandingPage({
       setSupportSubmitted(false);
     } finally {
       setSupportSubmitting(false);
+    }
+  };
+
+  const handleShare = async () => {
+    const shareUrl =
+      typeof window !== "undefined"
+        ? window.location.origin + window.location.pathname
+        : isActiveSubdomain && subdomain
+          ? `https://${subdomain.host}/`
+          : `${MAIN_SITE_ORIGIN}${basePath}`;
+    try {
+      if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+        await navigator.share({
+          title: project.title,
+          text: heroSubtitle,
+          url: shareUrl,
+        });
+        return;
+      }
+      if (typeof navigator !== "undefined" && navigator.clipboard) {
+        await navigator.clipboard.writeText(shareUrl);
+        setShareCopied(true);
+        window.setTimeout(() => setShareCopied(false), 2200);
+      }
+    } catch {
+      // User dismissed share dialog or clipboard unavailable
     }
   };
 
@@ -358,15 +386,25 @@ export function ProductLandingPage({
                   </a>
                 )}
 
-                {privacyEnabled && (
-                  <Link
-                    href={privacyPath}
-                    className="col-span-2 inline-flex h-8 w-fit items-center gap-1 text-[12.5px] font-semibold text-[#0B172A]/85 transition-colors hover:text-[#0284C7] sm:h-11 sm:text-[13.5px]"
+                <div className="col-span-2 flex flex-wrap items-center gap-x-4 gap-y-1 sm:col-span-1">
+                  {privacyEnabled && (
+                    <Link
+                      href={privacyPath}
+                      className="inline-flex h-10 w-fit items-center gap-1 text-[12.5px] font-semibold text-[#0B172A]/85 transition-colors hover:text-[#0284C7] sm:h-11 sm:text-[13.5px]"
+                    >
+                      <span>Chính sách quyền riêng tư</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  )}
+                  <button
+                    type="button"
+                    onClick={handleShare}
+                    className="inline-flex h-10 w-fit cursor-pointer items-center gap-1.5 text-[12.5px] font-medium text-slate-600 transition-colors hover:text-[#0284C7] sm:h-11 sm:text-[13.5px]"
                   >
-                    <span>Chính sách quyền riêng tư</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                )}
+                    <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{shareCopied ? "Đã sao chép link" : "Chia sẻ"}</span>
+                  </button>
+                </div>
               </div>
             </div>
 

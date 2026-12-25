@@ -14,8 +14,8 @@ import {
 export function HeroIntro() {
   const { config } = useSiteConfig();
   const hh = config.homeHero;
-  const cyberSrc = hh?.cyberPortrait || "/images/hero-cyber.png";
-  const suitSrc = hh?.suitPortrait || "/images/hero-suit.png";
+  const cyberSrc = hh?.cyberPortrait || "/images/hero-cyber.webp";
+  const suitSrc = hh?.suitPortrait || "/images/hero-suit.webp";
   const sectionRef = useRef<HTMLElement>(null);
   const headlineRef = useRef<HTMLDivElement>(null);
   const portraitWrapRef = useRef<HTMLDivElement>(null);
