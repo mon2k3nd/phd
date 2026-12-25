@@ -359,11 +359,11 @@ export const FULOOK_TERMS_SECTIONS: FulookTermsSection[] = [
     titleVi: "1. Chấp nhận điều khoản & Phạm vi áp dụng",
     titleEn: "1. Acceptance of Terms & Scope",
     paragraphsVi: [
-      "Khi tải xuống, cài đặt hoặc sử dụng ứng dụng di động Fulook (trên Android và iOS) do PHD Developer phát triển, bạn xác nhận đã đọc, hiểu và đồng ý tuân thủ các Điều khoản Sử dụng này cùng Chính sách Quyền riêng tư tại /fulook/privacy-policy.",
+      "Khi tải xuống, cài đặt hoặc sử dụng ứng dụng di động Fulook (trên Android và iOS) do PHD Developer phát triển, bạn xác nhận đã đọc, hiểu và đồng ý tuân thủ các Điều khoản Sử dụng này cùng Chính sách Quyền riêng tư tại https://fulook.phd.ap.vn/privacy-policy.",
       "Fulook là công cụ hỗ trợ chụp ảnh, quay video đóng dấu thời gian/GPS, quét tài liệu PDF và lập hồ sơ hiện trường. Nếu bạn không đồng ý với bất kỳ nội dung nào trong điều khoản này, vui lòng ngừng sử dụng và gỡ cài đặt ứng dụng khỏi thiết bị.",
     ],
     paragraphsEn: [
-      "By downloading, installing, or using the Fulook mobile application (for Android and iOS) developed by PHD Developer, you agree to be bound by these Terms of Use and our Privacy Policy available at /fulook/privacy-policy.",
+      "By downloading, installing, or using the Fulook mobile application (for Android and iOS) developed by PHD Developer, you agree to be bound by these Terms of Use and our Privacy Policy available at https://fulook.phd.ap.vn/privacy-policy.",
       "Fulook is a utility designed for GPS-stamped field photography, video recording, document scanning, and offline PDF reporting. If you do not agree with these terms, please discontinue use and uninstall the application.",
     ],
   },
@@ -424,12 +424,12 @@ export const FULOOK_TERMS_SECTIONS: FulookTermsSection[] = [
     titleVi: "6. Sửa đổi điều khoản & Liên hệ hỗ trợ",
     titleEn: "6. Modifications & Support Contact",
     paragraphsVi: [
-      "PHD Developer có thể cập nhật Điều khoản Sử dụng này khi ứng dụng bổ sung tính năng mới hoặc theo yêu cầu của Google Play, Apple App Store và pháp luật hiện hành. Phiên bản mới có hiệu lực ngay khi được công bố trên trang /fulook/terms.",
-      "Mọi câu hỏi về điều khoản, hỗ trợ kỹ thuật, khiếu nại bản quyền hoặc yêu cầu hỗ trợ giao dịch xin gửi trực tiếp qua trang hỗ trợ trực tuyến /fulook#ho-tro (thời gian phản hồi trong 24 giờ làm việc).",
+      "PHD Developer có thể cập nhật Điều khoản Sử dụng này khi ứng dụng bổ sung tính năng mới hoặc theo yêu cầu của Google Play, Apple App Store và pháp luật hiện hành. Phiên bản mới có hiệu lực ngay khi được công bố trên trang https://fulook.phd.ap.vn/terms.",
+      "Mọi câu hỏi về điều khoản, hỗ trợ kỹ thuật, khiếu nại bản quyền hoặc yêu cầu hỗ trợ giao dịch xin gửi trực tiếp qua trang hỗ trợ trực tuyến https://fulook.phd.ap.vn/#ho-tro (thời gian phản hồi trong 24 giờ làm việc).",
     ],
     paragraphsEn: [
-      "PHD Developer may update these Terms of Use to reflect new app capabilities, Google Play / Apple App Store requirements, or legal updates. Revised terms take effect upon publication at /fulook/terms.",
-      "For questions regarding these terms, technical support, or purchase inquiries, please submit a request via our support portal at /fulook#ho-tro (typical response within 24 business hours).",
+      "PHD Developer may update these Terms of Use to reflect new app capabilities, Google Play / Apple App Store requirements, or legal updates. Revised terms take effect upon publication at https://fulook.phd.ap.vn/terms.",
+      "For questions regarding these terms, technical support, or purchase inquiries, please submit a request via our support portal at https://fulook.phd.ap.vn/#ho-tro (typical response within 24 business hours).",
     ],
   },
 ];

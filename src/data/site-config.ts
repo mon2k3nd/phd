@@ -277,7 +277,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     responseSla: "Phản hồi trong vòng 4 giờ làm việc",
   },
   socials: {
-    github: "https://github.com/phd-developer",
-    linkedin: "https://linkedin.com/in/phd-developer",
+    github: "https://github.com/mon2k3nd",
+    linkedin: "",
   },
 };

@@ -24,9 +24,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = findProjectBySlug(DEFAULT_SITE_CONFIG.showcaseProjects, slug);
   if (!project) return { title: "Chính sách Quyền riêng tư" };
 
+  const canonicalUrl =
+    slug === "fulook"
+      ? "https://fulook.phd.ap.vn/privacy-policy"
+      : slug === "jotlook"
+        ? "https://phd.ap.vn/jotlook/privacy-policy"
+        : `https://phd.ap.vn/p/${slug}/privacy-policy`;
+
   return {
     title: `Chính sách Quyền riêng tư — ${project.title}`,
     description: `Chính sách Quyền riêng tư & Khai báo An toàn Dữ liệu Google Play (CH Play) cho ứng dụng ${project.title}.`,
+    alternates: {
+      canonical: canonicalUrl,
+    },
+    openGraph: {
+      url: canonicalUrl,
+    },
     icons: project.appIcon
       ? {
           icon: [{ url: project.appIcon, type: "image/png" }],

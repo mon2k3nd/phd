@@ -693,32 +693,32 @@ export function ProductFooter({
 
           <nav
             aria-label={`Liên kết chân trang ${appName}`}
-            className="grid grid-cols-2 gap-x-4 gap-y-2 border-t border-sky-950/[0.06] pt-3 text-[12.5px] font-medium text-slate-700 sm:flex sm:flex-wrap sm:items-center sm:gap-x-6 sm:border-t-0 sm:pt-0 sm:text-[13.5px]"
+            className="grid grid-cols-2 gap-x-4 gap-y-0.5 border-t border-sky-950/[0.06] pt-2 text-[12.5px] font-medium text-slate-700 sm:flex sm:flex-wrap sm:items-center sm:gap-x-6 sm:border-t-0 sm:pt-0 sm:text-[13.5px]"
           >
             <Link
               href={joinBaseHash(basePath, "tinh-nang")}
-              className="whitespace-nowrap hover:text-[#0284C7]"
+              className="inline-flex min-h-[40px] items-center whitespace-nowrap hover:text-[#0284C7] sm:min-h-0"
             >
               Tính năng
             </Link>
             {showDownloadAction && (
               <Link
                 href={joinBaseHash(basePath, "tai-app")}
-                className="whitespace-nowrap hover:text-[#0284C7]"
+                className="inline-flex min-h-[40px] items-center whitespace-nowrap hover:text-[#0284C7] sm:min-h-0"
               >
                 Tải ứng dụng
               </Link>
             )}
             <Link
               href={resolvedFaqHref}
-              className="whitespace-nowrap hover:text-[#0284C7]"
+              className="inline-flex min-h-[40px] items-center whitespace-nowrap hover:text-[#0284C7] sm:min-h-0"
             >
               FAQ &amp; Hỗ trợ
             </Link>
             {showPrivacyLink && (
               <Link
                 href={privacyPath}
-                className="whitespace-nowrap font-semibold text-[#0369A1] hover:text-[#0284C7]"
+                className="inline-flex min-h-[40px] items-center whitespace-nowrap font-semibold text-[#0369A1] hover:text-[#0284C7] sm:min-h-0"
               >
                 Chính sách quyền riêng tư
               </Link>
@@ -726,7 +726,7 @@ export function ProductFooter({
             {hasTermsLink && termsPath && (
               <Link
                 href={termsPath}
-                className="whitespace-nowrap hover:text-[#0284C7]"
+                className="inline-flex min-h-[40px] items-center whitespace-nowrap hover:text-[#0284C7] sm:min-h-0"
               >
                 Điều khoản sử dụng
               </Link>
@@ -796,7 +796,7 @@ export function ProductFooter({
                       ? "/jotlook/studio"
                       : "/fulook/studio"
                 }
-                className="inline-flex items-center gap-1 rounded-full border border-sky-950/15 bg-white/75 px-2.5 py-0.5 text-[11px] font-medium text-slate-600 transition hover:border-[#0284C7]/40 hover:text-[#0284C7]"
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-sky-950/15 bg-white/75 px-3 py-1 text-[11.5px] font-medium text-slate-600 transition hover:border-[#0284C7]/40 hover:text-[#0284C7]"
               >
                 <svg
                   viewBox="0 0 24 24"

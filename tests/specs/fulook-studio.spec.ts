@@ -92,6 +92,9 @@ test.describe("MOD-07: Fulook Studio (Layer Studio, Kit & 20-page Guide) & Serve
     await page.getByLabel("Mật khẩu", { exact: true }).fill("admin");
     await page.getByRole("button", { name: "Mở khóa Fulook Studio" }).click();
 
+    await expect(page.getByRole("tab", { name: /Logo theo mùa/i })).toBeVisible();
+    await page.getByRole("tab", { name: /Layer/i }).click();
+
     const frame = page.frameLocator('iframe[title="Fulook Layer Studio & Cẩm nang"]');
     await expect(frame.locator("#openBook")).toBeVisible({ timeout: 15000 });
     await expect(frame.locator("canvas").first()).toBeVisible({ timeout: 15000 });
@@ -133,6 +136,8 @@ test.describe("MOD-07: Fulook Studio (Layer Studio, Kit & 20-page Guide) & Serve
 
     // Reload persistence
     await page.reload({ waitUntil: "domcontentloaded" });
+    await expect(page.getByRole("tab", { name: /Logo theo mùa/i })).toBeVisible({ timeout: 15000 });
+    await page.getByRole("tab", { name: /Layer/i }).click();
     await expect(frame.getByText("Fulook Layer Studio")).toBeVisible({ timeout: 15000 });
     await base.assertNoHorizontalOverflow();
 
@@ -165,6 +170,9 @@ test.describe("MOD-07: Fulook Studio (Layer Studio, Kit & 20-page Guide) & Serve
     await page.getByLabel("Tài khoản", { exact: true }).fill("mon2k3nd");
     await page.getByLabel("Mật khẩu", { exact: true }).fill("admin");
     await page.getByRole("button", { name: "Mở khóa Fulook Studio" }).click();
+
+    await expect(page.getByRole("tab", { name: /Logo theo mùa/i })).toBeVisible();
+    await page.getByRole("tab", { name: /Layer/i }).click();
 
     const frame = page.frameLocator('iframe[title="Fulook Layer Studio & Cẩm nang"]');
     await expect(frame.locator("#openBook")).toBeVisible({ timeout: 15000 });

@@ -109,7 +109,7 @@ export function Footer() {
             prefetch={false}
             aria-label="Mở PHD Studio (yêu cầu đăng nhập)"
             className={cn(
-              "group inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-3.5 text-[12.5px] font-medium backdrop-blur-md transition-[background-color,border-color,color,transform] duration-200 hover:-translate-y-0.5 active:scale-[0.98] sm:h-10 sm:px-4 sm:text-[13px]",
+              "group inline-flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-3.5 text-[12.5px] font-medium backdrop-blur-md transition-[background-color,border-color,color,transform] duration-200 hover:-translate-y-0.5 active:scale-[0.98] sm:h-10 sm:px-4 sm:text-[13px]",
               isNight
                 ? "border-white/25 bg-[#071226]/78 text-white shadow-[0_8px_24px_rgba(4,10,26,0.36)] hover:border-sky-300/55 hover:bg-[#0B1D3A]/92"
                 : "border-sky-950/12 bg-white/90 text-[#0B172A] shadow-xs hover:border-sky-500/40 hover:bg-white",

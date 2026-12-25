@@ -14,6 +14,12 @@ export function generateMetadata(): Metadata {
   return {
     title: `Điều khoản Sử dụng — ${project.title} (Google Play & App Store)`,
     description: `Điều khoản Sử dụng chính thức của ứng dụng ${project.title} phát triển bởi ${DEFAULT_SITE_CONFIG.brand.name}. Quy định về quyền sở hữu kỷ niệm cục bộ, sao lưu mã hóa AES-GCM-256, Hộp Thời Gian và hỗ trợ trên Google Play & App Store.`,
+    alternates: {
+      canonical: "https://phd.ap.vn/jotlook/terms",
+    },
+    openGraph: {
+      url: "https://phd.ap.vn/jotlook/terms",
+    },
     robots: {
       index: true,
       follow: true,

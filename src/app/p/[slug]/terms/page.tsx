@@ -24,9 +24,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = findProjectBySlug(DEFAULT_SITE_CONFIG.showcaseProjects, slug);
   if (!project) return { title: "Điều khoản Sử dụng" };
 
+  const canonicalUrl =
+    slug === "fulook"
+      ? "https://fulook.phd.ap.vn/terms"
+      : slug === "jotlook"
+        ? "https://phd.ap.vn/jotlook/terms"
+        : `https://phd.ap.vn/p/${slug}/terms`;
+
   return {
     title: `Điều khoản Sử dụng — ${project.title}`,
     description: `Điều khoản Sử dụng chính thức cho ứng dụng ${project.title} trên Google Play & App Store.`,
+    alternates: {
+      canonical: canonicalUrl,
+    },
+    openGraph: {
+      url: canonicalUrl,
+    },
     icons: project.appIcon
       ? {
           icon: [{ url: project.appIcon, type: "image/png" }],

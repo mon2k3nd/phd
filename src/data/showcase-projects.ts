@@ -173,8 +173,8 @@ export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
       heroTitle: "Ảnh chụp thực địa, đúng giờ & đúng nơi.",
       heroSubtitle:
         "Chụp ảnh, quay video đóng dấu thời gian và địa chỉ GPS tự động — vận hành ổn định ngay cả khi không có sóng mạng.",
-      playStoreUrl: "https://play.google.com/store/apps",
-      appStoreUrl: "https://apps.apple.com",
+      playStoreUrl: "#ho-tro",
+      appStoreUrl: "#ho-tro",
       highlights: [
         {
           title: "Đóng dấu tự động khi chụp",
@@ -225,8 +225,8 @@ export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
       heroTitle: "Mỗi ký ức đều có một hình dáng riêng.",
       heroSubtitle:
         "Nhật ký ảnh giọt nước hữu cơ, giữ trọn 4.5 giây âm thanh thật và thư gửi tương lai — vận hành 100% ngoại tuyến, không tài khoản, không quảng cáo.",
-      playStoreUrl: "https://play.google.com/store/apps",
-      appStoreUrl: "https://apps.apple.com",
+      playStoreUrl: "#ho-tro",
+      appStoreUrl: "#ho-tro",
       highlights: [
         {
           title: "Camera Giọt Nước Sống & 4.5s âm thanh",
@@ -276,7 +276,7 @@ export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
       heroTitle: "Quản lý nhà trọ thông minh & tự động.",
       heroSubtitle:
         "Theo dõi tỷ lệ lấp đầy, chốt chỉ số điện nước, xuất hóa đơn PDF/Excel và ký hợp đồng điện tử ngay trên điện thoại.",
-      playStoreUrl: "https://play.google.com/store",
+      playStoreUrl: "#ho-tro",
       highlights: [
         {
           title: "Chốt điện nước & xuất hóa đơn tự động",
@@ -325,7 +325,7 @@ export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
       heroTitle: "Mạng xã hội cư dân, StayReels & Chợ Pass đồ.",
       heroSubtitle:
         "Kết nối hàng xóm cùng khu vực, khám phá video ngắn StayReels và trao đổi đồ dùng nhanh chóng, an toàn.",
-      playStoreUrl: "https://play.google.com/store",
+      playStoreUrl: "#ho-tro",
       highlights: [
         {
           title: "Bản tin cư dân theo khu vực",
@@ -353,7 +353,7 @@ export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
     year: "2026",
     platform: "Web & Tablet",
     band: "tablet",
-    domain: "pulse.phddeveloper.vn",
+    domain: "pulse.phd.ap.vn",
     metric: "< 12ms · 28+ Teams",
     surfaceClass: "bg-[#0F172A]",
     inkClass: "text-white",

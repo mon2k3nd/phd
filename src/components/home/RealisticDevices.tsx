@@ -3255,7 +3255,7 @@ function PadPulse({ chromeSlot }: { chromeSlot?: ReactNode }) {
 
   return (
     <div className="absolute inset-0" style={{ background: "#080e14", color: "#e6f4ee", fontFamily: SF_FONT }}>
-      <SafariChrome url="pulse.phddeveloper.vn" dark rightSlot={chromeSlot} />
+      <SafariChrome url="pulse.phd.ap.vn" dark rightSlot={chromeSlot} />
       <div className="absolute inset-x-0 bottom-0 flex" style={{ top: 44 }}>
         <PadSidebar
           title="Pulse"

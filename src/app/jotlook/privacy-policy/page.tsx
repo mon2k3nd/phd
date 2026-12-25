@@ -14,6 +14,12 @@ export function generateMetadata(): Metadata {
   return {
     title: `Chính sách Quyền riêng tư — ${project.title} (Google Play & App Store)`,
     description: `Chính sách Quyền riêng tư chính thức của ứng dụng ${project.title} phát triển bởi ${DEFAULT_SITE_CONFIG.brand.name}. Cam kết 100% offline-first, không quảng cáo, không theo dõi, bảo mật PIN 6 số PBKDF2 và sao lưu mã hóa AES-GCM-256.`,
+    alternates: {
+      canonical: "https://phd.ap.vn/jotlook/privacy-policy",
+    },
+    openGraph: {
+      url: "https://phd.ap.vn/jotlook/privacy-policy",
+    },
     robots: {
       index: true,
       follow: true,

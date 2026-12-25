@@ -19,9 +19,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = findProjectBySlug(DEFAULT_SITE_CONFIG.showcaseProjects, slug);
   if (!project) return { title: "Không tìm thấy dự án" };
 
+  const canonicalUrl =
+    slug === "fulook"
+      ? "https://fulook.phd.ap.vn/"
+      : slug === "jotlook"
+        ? "https://phd.ap.vn/jotlook"
+        : `https://phd.ap.vn/p/${slug}`;
+
   return {
     title: `${project.title} — ${project.tagline || project.platform}`,
     description: project.landing?.heroSubtitle || project.summary,
+    alternates: {
+      canonical: canonicalUrl,
+    },
     icons: project.appIcon
       ? {
           icon: [{ url: project.appIcon, type: "image/png" }],
@@ -33,9 +43,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ? {
           title: project.title,
           description: project.summary,
+          url: canonicalUrl,
           images: [{ url: project.appIcon, width: 512, height: 512 }],
         }
-      : undefined,
+      : { url: canonicalUrl },
   };
 }
 

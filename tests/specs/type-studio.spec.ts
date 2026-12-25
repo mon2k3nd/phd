@@ -96,6 +96,8 @@ test.describe("MOD-06: Footer PHD Studio (Type Studio 20 & Motion Studio 90) & S
     await expect(brandSwitcher.getByRole("tab", { name: "Jotlook" })).toBeVisible();
 
     await brandSwitcher.getByRole("tab", { name: "Fulook" }).click();
+    await expect(page.getByRole("tab", { name: /Logo theo mùa/i })).toBeVisible();
+    await page.getByRole("tab", { name: /Layer Studio/i }).click();
     await expect(
       page.frameLocator('iframe[title="Fulook Studio Workspace"]').locator("#openBook"),
     ).toBeVisible({ timeout: 15000 });

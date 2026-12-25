@@ -157,6 +157,8 @@ export function ProductLandingPage({
   const [supportEmailInput, setSupportEmailInput] = useState("");
   const [supportMessage, setSupportMessage] = useState("");
   const [supportErrors, setSupportErrors] = useState<SupportFormErrors>({});
+  const [supportSubmitting, setSupportSubmitting] = useState(false);
+  const [supportServerError, setSupportServerError] = useState<string | null>(null);
   const [supportSubmitted, setSupportSubmitted] = useState(false);
 
   const heroTitle = landing?.heroTitle?.trim() || project.title;
@@ -183,16 +185,18 @@ export function ProductLandingPage({
           { title: project.metric || "Hiệu năng ổn định", desc: project.role },
         ];
 
+  const isExternalUrl = (url: string) => /^https?:\/\//i.test(url);
   const qrValue =
-    playStoreUrl ||
-    appStoreUrl ||
-    liveUrl ||
+    (isExternalUrl(playStoreUrl) ? playStoreUrl : "") ||
+    (isExternalUrl(appStoreUrl) ? appStoreUrl : "") ||
+    (isExternalUrl(liveUrl) ? liveUrl : "") ||
     (isActiveSubdomain && subdomain
       ? `https://${subdomain.host}/#tai-app`
       : `${MAIN_SITE_ORIGIN}${joinBaseHash(basePath, "tai-app")}`);
 
-  const handleSupportSubmit = (e: FormEvent) => {
+  const handleSupportSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (supportSubmitting) return;
     const nextErrors: SupportFormErrors = {};
     const cleanName = supportName.trim();
     const cleanContact = supportEmailInput.trim();
@@ -215,24 +219,44 @@ export function ProductLandingPage({
 
     if (Object.keys(nextErrors).length > 0) {
       setSupportErrors(nextErrors);
+      setSupportServerError(null);
       setSupportSubmitted(false);
       return;
     }
 
     setSupportErrors({});
-    setSupportSubmitted(true);
+    setSupportServerError(null);
+    setSupportSubmitting(true);
 
-    void fetch("/api/contact", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        name: cleanName,
-        replyTo: cleanContact,
-        scope: supportTopic,
-        message: cleanMessage,
-        source: project.id || "product",
-      }),
-    }).catch(() => {});
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: cleanName,
+          replyTo: cleanContact,
+          scope: supportTopic,
+          message: cleanMessage,
+          source: project.id || "product",
+        }),
+      });
+      if (!res.ok) {
+        const data = (await res.json().catch(() => ({}))) as { error?: string };
+        setSupportServerError(
+          data.error || "Không thể gửi yêu cầu lúc này. Vui lòng thử lại sau.",
+        );
+        setSupportSubmitted(false);
+        return;
+      }
+      setSupportSubmitted(true);
+    } catch {
+      setSupportServerError(
+        "Mất kết nối mạng khi gửi yêu cầu. Vui lòng kiểm tra kết nối và thử lại.",
+      );
+      setSupportSubmitted(false);
+    } finally {
+      setSupportSubmitting(false);
+    }
   };
 
   const handleResetSupportForm = () => {
@@ -240,6 +264,7 @@ export function ProductLandingPage({
     setSupportEmailInput("");
     setSupportMessage("");
     setSupportErrors({});
+    setSupportServerError(null);
     setSupportSubmitted(false);
   };
 
@@ -290,9 +315,9 @@ export function ProductLandingPage({
                 {playStoreUrl ? (
                   <a
                     href={playStoreUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-full bg-[#0B172A] px-3 text-[12px] font-medium text-white shadow-[0_10px_28px_rgba(11,23,42,0.18)] transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-[#0284C7] sm:h-11 sm:w-auto sm:gap-2 sm:px-6 sm:text-[14px]"
+                    target={isExternalUrl(playStoreUrl) ? "_blank" : undefined}
+                    rel={isExternalUrl(playStoreUrl) ? "noopener noreferrer" : undefined}
+                    className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full bg-[#0B172A] px-3 text-[12px] font-medium text-white shadow-[0_10px_28px_rgba(11,23,42,0.18)] transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-[#0284C7] sm:h-11 sm:w-auto sm:gap-2 sm:px-6 sm:text-[14px]"
                   >
                     <ArrowDownToLine className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
                     <span>
@@ -314,10 +339,10 @@ export function ProductLandingPage({
                 {appStoreUrl && (
                   <a
                     href={appStoreUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    target={isExternalUrl(appStoreUrl) ? "_blank" : undefined}
+                    rel={isExternalUrl(appStoreUrl) ? "noopener noreferrer" : undefined}
                     className={cn(
-                      "inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-full px-3 text-[12px] font-medium transition-[background-color,transform] duration-200 hover:-translate-y-0.5 sm:h-11 sm:w-auto sm:gap-2 sm:px-5 sm:text-[14px]",
+                      "inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full px-3 text-[12px] font-medium transition-[background-color,transform] duration-200 hover:-translate-y-0.5 sm:h-11 sm:w-auto sm:gap-2 sm:px-5 sm:text-[14px]",
                       playStoreUrl
                         ? "border border-sky-950/15 bg-white/88 text-[#0B172A] shadow-[0_6px_20px_rgba(12,74,110,0.08)] hover:bg-white"
                         : "bg-[#0B172A] text-white shadow-[0_10px_28px_rgba(11,23,42,0.18)] hover:bg-[#0284C7]",
@@ -708,9 +733,9 @@ export function ProductLandingPage({
                   {playStoreUrl && (
                     <a
                       href={playStoreUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-full bg-[#0B172A] px-3 text-[12px] font-medium text-white shadow-[0_10px_24px_rgba(11,23,42,0.16)] transition-colors hover:bg-[#0284C7] sm:h-11 sm:w-auto sm:gap-2 sm:px-6 sm:text-[14px]"
+                      target={isExternalUrl(playStoreUrl) ? "_blank" : undefined}
+                      rel={isExternalUrl(playStoreUrl) ? "noopener noreferrer" : undefined}
+                      className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full bg-[#0B172A] px-3 text-[12px] font-medium text-white shadow-[0_10px_24px_rgba(11,23,42,0.16)] transition-colors hover:bg-[#0284C7] sm:h-11 sm:w-auto sm:gap-2 sm:px-6 sm:text-[14px]"
                     >
                       <ArrowDownToLine className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
                       <span>
@@ -722,9 +747,9 @@ export function ProductLandingPage({
                   {appStoreUrl && (
                     <a
                       href={appStoreUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-full border border-sky-950/15 bg-white px-3 text-[12px] font-medium text-[#0B172A] transition-colors hover:border-[#0284C7]/45 hover:bg-sky-50 sm:h-11 sm:w-auto sm:gap-2 sm:px-5 sm:text-[14px]"
+                      target={isExternalUrl(appStoreUrl) ? "_blank" : undefined}
+                      rel={isExternalUrl(appStoreUrl) ? "noopener noreferrer" : undefined}
+                      className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full border border-sky-950/15 bg-white px-3 text-[12px] font-medium text-[#0B172A] transition-colors hover:border-[#0284C7]/45 hover:bg-sky-50 sm:h-11 sm:w-auto sm:gap-2 sm:px-5 sm:text-[14px]"
                     >
                       <Smartphone className="h-3.5 w-3.5 shrink-0 text-[#0284C7] sm:h-4 sm:w-4" />
                       <span className="truncate">App Store (iOS)</span>
@@ -1100,16 +1125,29 @@ export function ProductLandingPage({
                       )}
                     </div>
 
+                    {supportServerError && (
+                      <p
+                        role="alert"
+                        className="flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-[12.5px] font-medium text-rose-700"
+                      >
+                        <AlertCircle className="h-4 w-4 shrink-0" />
+                        <span>{supportServerError}</span>
+                      </p>
+                    )}
+
                     <div className="flex flex-wrap items-center justify-between gap-2.5 pt-0.5 sm:gap-3 sm:pt-1">
                       <span className="hidden text-[13px] text-slate-500 sm:inline">
                         {FULOOK_SUPPORT.responseTimeVi}
                       </span>
                       <button
                         type="submit"
-                        className="inline-flex h-10 w-full cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[#0B172A] px-5 text-[13px] font-medium text-white shadow-[0_10px_24px_rgba(11,23,42,0.16)] transition-colors hover:bg-[#0284C7] sm:h-11 sm:w-auto sm:gap-2 sm:px-6 sm:text-[14px]"
+                        disabled={supportSubmitting}
+                        className="inline-flex h-10 w-full cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[#0B172A] px-5 text-[13px] font-medium text-white shadow-[0_10px_24px_rgba(11,23,42,0.16)] transition-colors hover:bg-[#0284C7] disabled:cursor-not-allowed disabled:opacity-60 sm:h-11 sm:w-auto sm:gap-2 sm:px-6 sm:text-[14px]"
                       >
                         <Send className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                        <span>Gửi yêu cầu hỗ trợ</span>
+                        <span>
+                          {supportSubmitting ? "Đang gửi..." : "Gửi yêu cầu hỗ trợ"}
+                        </span>
                       </button>
                     </div>
                   </form>
