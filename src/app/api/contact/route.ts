@@ -9,6 +9,35 @@ interface ContactSubmission {
   source?: string;
 }
 
+function formatNotificationText(data: {
+  id: string;
+  name: string;
+  replyTo: string;
+  scope: string;
+  budget: string;
+  source: string;
+  message: string;
+  receivedAt: string;
+}): string {
+  const lines = [
+    `[PHD Developer] Yêu cầu mới #${data.id}`,
+    `Nguồn: ${data.source}`,
+    `Người gửi: ${data.name}`,
+    `Liên hệ: ${data.replyTo}`,
+  ];
+  if (data.scope) lines.push(`Chủ đề: ${data.scope}`);
+  if (data.budget) lines.push(`Ngân sách: ${data.budget}`);
+  lines.push(`Nội dung:\n${data.message}`);
+  lines.push(`Thời gian: ${data.receivedAt}`);
+  return lines.join("\n");
+}
+
+function isDiscordWebhookUrl(url: string): boolean {
+  return /^https:\/\/(?:ptb\.|canary\.)?discord(?:app)?\.com\/api\/webhooks\//i.test(
+    url,
+  );
+}
+
 export async function POST(req: Request) {
   let payload: ContactSubmission;
   try {
@@ -33,36 +62,59 @@ export async function POST(req: Request) {
     );
   }
 
-  const submissionId = `PHD-${Date.now().toString(36).toUpperCase()}`;
-  const webhookUrl = process.env.CONTACT_WEBHOOK_URL?.trim();
+  const submission = {
+    id: `PHD-${Date.now().toString(36).toUpperCase()}`,
+    name: name.slice(0, 120),
+    replyTo: replyTo.slice(0, 160),
+    scope: typeof payload.scope === "string" ? payload.scope.slice(0, 80) : "",
+    budget:
+      typeof payload.budget === "string" ? payload.budget.slice(0, 80) : "",
+    source:
+      typeof payload.source === "string" ? payload.source.slice(0, 40) : "web",
+    message: message.slice(0, 2000),
+    receivedAt: new Date().toISOString(),
+  };
 
-  if (webhookUrl) {
-    try {
-      await fetch(webhookUrl, {
+  const deliveries: Promise<unknown>[] = [];
+
+  // 1. Optional Telegram Bot delivery (TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID)
+  const tgToken = process.env.TELEGRAM_BOT_TOKEN?.trim();
+  const tgChatId = process.env.TELEGRAM_CHAT_ID?.trim();
+  if (tgToken && tgChatId) {
+    deliveries.push(
+      fetch(`https://api.telegram.org/bot${tgToken}/sendMessage`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          id: submissionId,
-          name: name.slice(0, 120),
-          replyTo: replyTo.slice(0, 160),
-          scope:
-            typeof payload.scope === "string" ? payload.scope.slice(0, 80) : "",
-          budget:
-            typeof payload.budget === "string"
-              ? payload.budget.slice(0, 80)
-              : "",
-          source:
-            typeof payload.source === "string"
-              ? payload.source.slice(0, 40)
-              : "web",
-          message: message.slice(0, 2000),
-          receivedAt: new Date().toISOString(),
+          chat_id: tgChatId,
+          text: formatNotificationText(submission),
+          disable_web_page_preview: true,
         }),
-      });
-    } catch {
-      // Fall back gracefully when optional webhook endpoint is unreachable.
-    }
+      }).catch(() => {}),
+    );
   }
 
-  return NextResponse.json({ ok: true, id: submissionId });
+  // 2. Optional Discord or generic JSON webhook (CONTACT_WEBHOOK_URL)
+  const webhookUrl = process.env.CONTACT_WEBHOOK_URL?.trim();
+  if (webhookUrl) {
+    const body = isDiscordWebhookUrl(webhookUrl)
+      ? JSON.stringify({
+          content: formatNotificationText(submission).slice(0, 1950),
+        })
+      : JSON.stringify(submission);
+
+    deliveries.push(
+      fetch(webhookUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body,
+      }).catch(() => {}),
+    );
+  }
+
+  if (deliveries.length > 0) {
+    await Promise.allSettled(deliveries);
+  }
+
+  return NextResponse.json({ ok: true, id: submission.id });
 }
