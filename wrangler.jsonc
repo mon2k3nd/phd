@@ -22,5 +22,8 @@
   },
   "vars": {
     "FULOOK_DOMAIN_MODE": "permanent"
+  },
+  "observability": {
+    "enabled": true
   }
 }
