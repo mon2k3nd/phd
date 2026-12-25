@@ -85,6 +85,7 @@ export const APP_SUBDOMAINS: readonly AppSubdomainConfig[] = [
       "/robots.txt",
       "/sitemap.xml",
       "/share.jpg",
+      "/googlef36d5bd4519ed8c4.html",
     ],
     allowedStaticPrefixes: ["/_next/", "/images/"],
     sitemapPaths: ["/", "/privacy-policy", "/terms"],
