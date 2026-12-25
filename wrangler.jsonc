@@ -19,5 +19,8 @@
   ],
   "images": {
     "binding": "IMAGES"
+  },
+  "vars": {
+    "FULOOK_DOMAIN_MODE": "temporary"
   }
 }
